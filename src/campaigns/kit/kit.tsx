@@ -19,7 +19,10 @@ export type KitCfg = {segs: Seg[]; hook: string; emoji?: string; hits?: Hit[]; p
   wide?: number; hookTop?: number;
   // comedy-clip look (Jo Koy 2026-11-22, ref Comedy AEPP short): tight crop zoom, moody grade + vignette, no on-screen hook, plain captions
   zoom?: number; zoomY?: number; grade?: string; vignette?: boolean; capSize?: number;
-  faceX?: Record<string, [number, number][]>}; // per-file face x-track (0..1 over source sec): the 9:16 crop pans to keep the speaker centred // noSfx: original audio only (Wa-Chaa 2026-11-20 "can you not add sfx") // hook typing speed (ms per letter) and head start; Wa-Chaa 2026-11-20 "the top text should type out"
+  faceX?: Record<string, [number, number][]>;
+  // 2026-11-29 standing rule HOOK → STAY → ENGAGE (typed, no pop-ups): open-loop line after the first piece, tension build before the reveal
+  // (push-in, dark vignette, WAIT FOR IT, heartbeat), end prompt typed + LIKE + FOLLOW; all typed in the lower area, below the ad's own subtitles
+  openLoop?: string; tension?: [file: string, srcSec: number]; cta?: string}; // per-file face x-track (0..1 over source sec): the 9:16 crop pans to keep the speaker centred // noSfx: original audio only (Wa-Chaa 2026-11-20 "can you not add sfx") // hook typing speed (ms per letter) and head start; Wa-Chaa 2026-11-20 "the top text should type out"
 
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 
@@ -33,13 +36,18 @@ export const makeKit = (c: KitCfg) => {
     return i < 0 ? -1 : starts[i] + (sec - c.segs[i][1]) * 1000;
   };
   const hits = (c.hits ?? []).map(([fl, s, sound, color]) => ({at: at(fl, s), sound, color: color ?? (sound.includes('akward') ? 'yellow' as const : undefined)})).filter((h) => h.at >= 0);
+  const tR = c.tension ? at(c.tension[0], c.tension[1]) : -1, TW = 2400;
+  const tK = (o: number) => (tR < 0 || o < tR - TW || o >= tR ? 0 : (o - (tR - TW)) / TW);
   const pills = (c.pills ?? []).map(([fl, s, dur, text]) => ({at: at(fl, s), dur, text})).filter((p) => p.at >= 0);
   const capWords: Word[] = c.words ? c.segs.flatMap(([fl, a, b], i) => (c.words![fl] ?? []).filter((w) => w.startMs / 1000 >= a && w.startMs / 1000 < b).map((w) => {
     const t = starts[i] + (w.startMs / 1000 - a) * 1000; const raw = w.text.trim(); const key = raw.toLowerCase().replace(/[^a-z']/g, '');
     return {text: c.fix?.[key] ?? raw, at: t, end: Math.min(t + (w.endMs - w.startMs) + 150, starts[i] + (b - a) * 1000), color: '#FFFFFF'}; }))
     .sort((x, y) => x.at - y.at).map((w, i) => ({...w, color: i % 3 === 0 ? (c.hl ?? '#FF4FA3') : '#FFFFFF'})) : [];
   const list = [sfx('fast-whoosh', 0, 0.45, 400), ...starts.slice(1).map((t) => sfx('mg-whoosh', t - 120, 0.35, 450)),
-    ...hits.map((h) => sfx(h.sound, h.at, 0.65, 1800)), ...pills.map((p) => sfx('jv2-pop-button', p.at, 0.3, 300))];
+    ...hits.map((h) => sfx(h.sound, h.at, 0.65, 1800)), ...pills.map((p) => sfx('jv2-pop-button', p.at, 0.3, 300)),
+    ...(tR > 0 ? [sfx('heartbeat-loud', tR - TW, 0.28, TW), sfx('keyboard-typing', tR - TW, 0.14, 300)] : []),
+    ...(c.openLoop && starts[1] ? [sfx('keyboard-typing', starts[1], 0.14, c.openLoop.length * 24)] : []),
+    ...(c.cta ? [sfx('keyboard-typing', total - 2800, 0.14, c.cta.length * 24)] : [])];
 
   const Comp = () => {
     const o = (useCurrentFrame() * 1000) / FPS;
@@ -48,7 +56,7 @@ export const makeKit = (c: KitCfg) => {
     const segLen = (c.segs[si][2] - c.segs[si][1]) * 1000;
     const hitK = hits.reduce((k, h) => (o >= h.at && o < h.at + 300 ? Math.max(k, 1 - (o - h.at) / 300) : k), 0);
     // every new shot lands with a small punch-in, then a slow push; key moments punch harder
-    const scale = 1 + 0.05 * Math.max(0, 1 - inSeg / 220) + 0.04 * (inSeg / Math.max(segLen, 1)) + 0.07 * hitK;
+    const scale = (1 + 0.05 * Math.max(0, 1 - inSeg / 220) + 0.04 * (inSeg / Math.max(segLen, 1)) + 0.07 * hitK) * (1 + 0.07 * tK(o) ** 1.5);
     const flash = hits.find((h) => h.color && o >= h.at && o < h.at + 500);
     const plain = c.hook.replace(/[[\]]/g, '');
     const n = Math.min(plain.length, Math.max(1, Math.floor((o + (c.typeLead ?? 400)) / (c.typeMs ?? 38))));
@@ -70,6 +78,7 @@ export const makeKit = (c: KitCfg) => {
       </AbsoluteFill>
       {flash && <AbsoluteFill style={{background: flash.color === 'green' ? 'rgba(60,230,40,0.45)' : flash.color === 'yellow' ? 'rgba(255,215,0,0.5)' : 'rgba(240,30,30,0.45)',
         mixBlendMode: 'color', opacity: Math.min(1, (o - flash.at) / 60, (flash.at + 500 - o) / 140)}} />}
+      {tK(o) > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.8) 100%)', opacity: tK(o) * (0.75 + 0.25 * Math.abs(Math.sin((o - tR) / 140)))}} />}
       {c.vignette && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.72) 100%)'}} />}
       {/* typed hook, stays the whole clip */}
       <div style={{position: 'absolute', left: 50, right: 50, top: c.hookTop ?? 70, display: 'flex', justifyContent: 'center'}}>
@@ -87,9 +96,21 @@ export const makeKit = (c: KitCfg) => {
           <div style={{transform: `scale(${k})`, background: 'white', color: '#111', fontFamily: MONT, fontWeight: 900, fontSize: 46, padding: '14px 34px', borderRadius: 60,
             boxShadow: '0 8px 24px rgba(0,0,0,0.35)', border: '5px solid #FF4FA3'}}>{p.text}</div>
         </div>; })}
+      {c.openLoop && starts[1] !== undefined && o >= starts[1] && o < starts[1] + 2600 && tK(o) === 0 && !(c.cta && o >= total - 2800) && <KTyped o={o} a={starts[1]} text={c.openLoop} />}
+      {tK(o) > 0 && !(c.cta && o >= total - 2800) && <KTyped o={o} a={tR - TW} text="WAIT FOR IT…" color="#FFD400" />}
+      {c.cta && o >= total - 2800 && <KTyped o={o} a={total - 2800} text={c.cta} />}
+      {c.cta && o >= total - 2500 + c.cta.length * 24 && <KTyped o={o} a={total - 2500 + c.cta.length * 24} text="LIKE + FOLLOW FOR MORE" color="#FFD400" y={1720} size={44} />}
+      {c.cta && <div style={{position: 'absolute', left: 0, bottom: 0, width: 1080 * Math.min(1, o / total), height: 10, background: '#FFD400'}} />}
       {capWords.length > 0 && <OneWord o={o} words={capWords} y={c.capY ?? 1300} size={c.capSize ?? 78} />}
       {!c.noSfx && <SfxTrack list={list} />}
     </AbsoluteFill>;
   };
   return {Comp, total};
+};
+
+// typed line (no bubble): white Montserrat with a dark stroke, 24 ms per letter + cursor
+const KTyped = ({o, a, text, color = 'white', y = 1610, size = 54}: {o: number; a: number; text: string; color?: string; y?: number; size?: number}) => {
+  const n = Math.max(0, Math.min(text.length, Math.floor((o - a) / 24)));
+  return <div style={{position: 'absolute', left: 50, right: 50, top: y, textAlign: 'center', fontFamily: MONT, fontWeight: 900, fontSize: size, lineHeight: `${size + 10}px`,
+    color, WebkitTextStroke: '7px #111', paintOrder: 'stroke fill', textShadow: '0 4px 14px rgba(0,0,0,0.6)'}}>{text.slice(0, n)}{n < text.length && <span style={{opacity: Math.floor(o / 110) % 2 ? 0.25 : 1}}>|</span>}</div>;
 };

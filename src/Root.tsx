@@ -16,7 +16,7 @@ import {SegaDemo, SEGA_DEMO, SegaSonic, SEGA_SONIC, SegaJrpg, SEGA_JRPG, SegaStr
 import {WaHeat, WA_HEAT, WaLegend, WA_LEGEND, WaVinyl, WA_VINYL, WaMatthew, WA_MATTHEW} from './campaigns/wa/wa';
 import {YlaAura, YLA_AURA, YlaBank, YLA_BANK, YlaJohnny, YLA_JOHNNY, YlaCheck, YLA_CHECK, YlaLate, YLA_LATE, YlaMarlin, YLA_MARLIN, YlaJay, YLA_JAY} from './campaigns/yla/yla';
 import {JoJoseph, JO_JOSEPH, JoFred, JO_FRED, JoBlue, JO_BLUE, JoDeer, JO_DEER, JoTitle, JO_TITLE, JoNuggets, JO_NUGGETS, JoLie, JO_LIE, JoMom, JO_MOM, JoTeeth, JO_TEETH, JoShelter, JO_SHELTER, JoPay, JO_PAY, JoRunaway, JO_RUNAWAY, JoMix, JO_MIX, JoBurger, JO_BURGER, JoHardlove, JO_HARDLOVE, JO_S, JoS} from './campaigns/jo/jo';
-import {KitTax, KIT_TAX, KitMom, KIT_MOM, KitLast, KIT_LAST} from './campaigns/kit/kits';
+import {KitTax, KIT_TAX, KitMom, KIT_MOM, KitLast, KIT_LAST, KitCgo, KIT_CGO, KitCute, KIT_CUTE, KitJeep, KIT_JEEP, KitTax2, KIT_TAX2, KitWhy, KIT_WHY} from './campaigns/kit/kits';
 import {KcScooter, KC_SCOOTER, KcSeaplane, KC_SEAPLANE, KcSwamp, KC_SWAMP, KcAlert, KC_ALERT, KcCountdown, KC_COUNTDOWN, KcAtv, KC_ATV, KcTiktok, KC_TIKTOK, KcBanned, KC_BANNED, KcSteal, KC_STEAL, KcDog, KC_DOG, KcLucia, KC_LUCIA, KcShark, KC_SHARK, KcDog2, KC_DOG2, KcShoe, KC_SHOE, KcDonate, KC_DONATE, KcNarr, KC_NARR, KcRob, KC_ROB, KcBath, KC_BATH, KcClub, KC_CLUB, KcDudes, KC_DUDES, KcNakedw, KC_NAKEDW, KcWife, KC_WIFE, KcBanned2, KC_BANNED2} from './campaigns/gaming/kc';
 import {RefBet, RefTrust, RefSue, RefAsked, RefExcited, REF_BET, REF_TRUST, REF_SUE, REF_ASKED, REF_EXCITED} from './campaigns/neon_clip/ref';
 import {RefClose, RefChatgpt, RefPole, REF_CLOSE, REF_CHATGPT, REF_POLE} from './campaigns/neon_clip/ref';
@@ -230,6 +230,11 @@ export const RemotionRoot = () => (
   <Composition id="SegaIntro" component={SegaIntro} fps={30} width={1080} height={1920} durationInFrames={Math.round((SEGA_INTRO.total / 1000) * 30)} />
   <Composition id="KitTax" component={KitTax} fps={30} width={1080} height={1920} durationInFrames={Math.round((KIT_TAX.total / 1000) * 30)} />
   <Composition id="KitMom" component={KitMom} fps={30} width={1080} height={1920} durationInFrames={Math.round((KIT_MOM.total / 1000) * 30)} />
+  <Composition id="KitCgo" component={KitCgo} fps={30} width={1080} height={1920} durationInFrames={Math.round((KIT_CGO.total / 1000) * 30)} />
+  <Composition id="KitCute" component={KitCute} fps={30} width={1080} height={1920} durationInFrames={Math.round((KIT_CUTE.total / 1000) * 30)} />
+  <Composition id="KitJeep" component={KitJeep} fps={30} width={1080} height={1920} durationInFrames={Math.round((KIT_JEEP.total / 1000) * 30)} />
+  <Composition id="KitTax2" component={KitTax2} fps={30} width={1080} height={1920} durationInFrames={Math.round((KIT_TAX2.total / 1000) * 30)} />
+  <Composition id="KitWhy" component={KitWhy} fps={30} width={1080} height={1920} durationInFrames={Math.round((KIT_WHY.total / 1000) * 30)} />
   <Composition id="KitLast" component={KitLast} fps={30} width={1080} height={1920} durationInFrames={Math.round((KIT_LAST.total / 1000) * 30)} />
   <Composition id="KcAtv" component={KcAtv} fps={30} width={1080} height={1920} durationInFrames={Math.round((KC_ATV.total / 1000) * 30)} />
   <Composition id="KcTiktok" component={KcTiktok} fps={30} width={1080} height={1920} durationInFrames={Math.round((KC_TIKTOK.total / 1000) * 30)} />

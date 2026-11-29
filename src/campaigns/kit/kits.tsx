@@ -16,3 +16,34 @@ export const KIT_LAST = makeKit({hook: "WHO IS SAINT NIC'S [LAST] GIFT FOR?", em
   hits: [[M, 49.1, 'g-sudden-suspense-sound-effect'], [M, 21.06, 'g-akward-sfx'], [M, 25.9, 'cha-ching', 'green'], [M, 64.1, 'g-studio-audience-awwww-sound-fx', 'green'], [M, 68.0, 'ding']],
   pills: [[M, 48.9, 1600, 'KITSCH GIFT BAG'], [M, 22.7, 2300, 'KITSCH x SAINT NIC']]});
 export const KitTax = KIT_TAX.Comp, KitMom = KIT_MOM.Comp, KitLast = KIT_LAST.Comp;
+
+// ---- batch 2 (2026-11-29, user resent the brief: "edit me clips"): 5 NEW cuts with new hooks, HOOK → STAY → ENGAGE, no pop-up pills
+// (product named in the typed text instead; a Kitsch product is on screen in every clip). Nic always sweet / fun; never guess the
+// "special someone". Captions: @mykitsch (IG/YT), @kitsch (TikTok).
+const K2 = {typeMs: 30, typeLead: 0} as const;
+// 4) Kitsch hired him as Santa: costume → "chief gifting officer" → hands out the gifts → "stay nice"
+export const KIT_CGO = makeKit({...K2, hook: 'KITSCH HIRED HIM AS [SANTA]', emoji: '1f381',
+  segs: [[M, 22.6, 25.6], [M, 16.0, 22.6], [M, 28.2, 34.0], [M, 1.3, 2.9], [M, 66.0, 68.8]],
+  hits: [[M, 18.1, 'g-akward-sfx'], [M, 22.7, 'ding', 'green'], [M, 28.6, 'cha-ching']],
+  openLoop: 'Wait for his job title…', cta: 'Would you hire Nic as Santa?'});
+// 5) Her reaction to the Kitsch gift (tension before "This is cute")
+export const KIT_CUTE = makeKit({...K2, hook: 'HER REACTION TO THE [KITSCH] GIFT', emoji: '1f381',
+  segs: [[M, 33.0, 35.5], [M, 17.9, 21.0], [M, 25.5, 35.5]],
+  hits: [[M, 18.1, 'g-akward-sfx'], [M, 34.8, 'g-studio-audience-awwww-sound-fx', 'green']],
+  openLoop: 'Wait for her reaction…', tension: [M, 34.7], cta: 'Which Kitsch gift would you want?'});
+// 6) Mom sees the whole Jeep full of Kitsch
+export const KIT_JEEP = makeKit({...K2, hook: 'HE FILLED A WHOLE [JEEP] WITH KITSCH', emoji: '1f697',
+  segs: [[M, 40.3, 43.6], [M, 8.4, 11.6], [M, 36.0, 40.3], [M, 40.3, 44.6]],
+  hits: [[M, 9.6, 'cha-ching'], [M, 36.3, 'g-anime-wow-sound-effect'], [M, 42.2, 'crowd-cheer', 'green']],
+  openLoop: "Wait for Mom's face…", tension: [M, 40.4], cta: 'Tag someone who deserves this'});
+// 7) The Saint Nic tax (new cut: the Jeep → his hand grabs the Curl Cream → "Saint Nic tax" → the wink)
+export const KIT_TAX2 = makeKit({...K2, hook: 'THE [SAINT NIC TAX] IS REAL', emoji: '1f602',
+  segs: [[M, 45.0, 47.6], [M, 28.2, 31.6], [M, 42.0, 47.6], [M, 49.9, 55.0]],
+  hits: [[M, 28.6, 'cha-ching'], [M, 46.3, 'g-akward-sfx', 'yellow'], [M, 52.0, 'ding']],
+  openLoop: 'Watch his hand…', tension: [M, 46.3], cta: 'Would you pay the Saint Nic tax?'});
+// 8) Why he goes all out (sweet): "a few women in my life who mean everything to me" → the gifts → wink
+export const KIT_WHY = makeKit({...K2, hook: 'WHY SAINT NIC GOES [ALL OUT]', emoji: '1f381',
+  segs: [[M, 8.4, 11.6], [M, 3.0, 8.4], [M, 1.3, 2.9], [M, 28.2, 34.0], [M, 49.9, 55.0]],
+  hits: [[M, 7.4, 'g-studio-audience-awwww-sound-fx', 'green'], [M, 28.6, 'cha-ching'], [M, 52.0, 'ding']],
+  openLoop: 'This is actually sweet…', cta: 'Who would you go all out for?'});
+export const KitCgo = KIT_CGO.Comp, KitCute = KIT_CUTE.Comp, KitJeep = KIT_JEEP.Comp, KitTax2 = KIT_TAX2.Comp, KitWhy = KIT_WHY.Comp;
