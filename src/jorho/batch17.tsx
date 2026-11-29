@@ -129,7 +129,10 @@ export const make = (c: Cfg) => {
   if (tR > 0) dips.push([tR - TW, tR]);
   const end = tl.segOut[segs.length - 1] + spokeEnd - last[0];
   const boards = (c.boards ?? []).map((bd) => ({...bd, oa: at(bd.a), ob: Math.min(at(bd.b), at(bd.a) + 3500)})); // boards ≤ 3.5 s (reviewer: diagrams covered the speaker 7–8 s)
-  const flashO = c.flash ? at(c.flash[0]) : -1;
+  // 2026-11-29 "where are the awkward sfx, the wow, the green flash": the tension reveal used a white flash that hid the colour flash.
+  // Now: the reveal IS the colour flash (the clip's own colour, else green); one flash per clip, held 320 ms so it reads.
+  const flashSpec: [number, 'red' | 'yellow' | 'green'] | undefined = c.tension !== undefined ? [c.tension, c.flash && Math.abs(c.flash[0] - c.tension) < 1500 ? c.flash[1] : c.flash ? c.flash[1] : 'green'] : c.flash;
+  const flashO = flashSpec ? at(flashSpec[0]) : -1;
   const arrow = c.v3?.arrowStart ? 0 : at(c.arrowAt);
   const cuts = (c.v3?.cuts ?? []).map((k) => ({...k, oa: at(k.src)}));
   const camCfg: CamCfg = {src: c.src, tl, track: c.track, grade: VIRAL_WARM, box: [1080, BOX_H], baseH: 640, faceY: 0.42, wideX: c.wideX, who: () => 'M'};
@@ -159,9 +162,8 @@ export const make = (c: Cfg) => {
       {o < tl.segOut[hookN] && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={70} />)}
       {c.yt && <YouTubeCard o={o} a={at(c.yt.a)} b={at(c.yt.b)} title={c.yt.title} cam={camCfg} startAt={c.yt.a} dur={tl.total + 20000} />}
       {tK(o) > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)', opacity: tK(o) * (0.75 + 0.25 * Math.abs(Math.sin((o - tR) / 140)))}} />}
-      {tR > 0 && o >= tR && o < tR + 160 && <AbsoluteFill style={{background: 'white', opacity: 1 - (o - tR) / 160}} />}
-      {flashO >= 0 && o >= flashO && o < flashO + 190 && <AbsoluteFill style={{background: TINT[c.flash![1]], mixBlendMode: 'color',
-        opacity: interpolate(o - flashO, [0, 70, 190], [1, 1, 0], clamp)}} />}
+      {flashO >= 0 && o >= flashO && o < flashO + 320 && <AbsoluteFill style={{background: TINT[flashSpec![1]], mixBlendMode: 'color',
+        opacity: interpolate(o - flashO, [0, 120, 320], [1, 1, 0], clamp)}} />}
     </>,
     overlay: (o, face) => {
       const f = face('M');
@@ -190,9 +192,9 @@ export const make = (c: Cfg) => {
       ...(c.openLoop && !(tR > 0 && tR - TW < tl.segOut[hookN] + c.openLoop.length * 24 && tR > tl.segOut[hookN]) ? [sfx('keyboard-typing', tl.segOut[hookN], 0.16, c.openLoop.length * 24)] : []),
       ...(tR > 0 && !(c.cta && tR - TW >= tl.total - 2800) ? [sfx('keyboard-typing', tR - TW, 0.14, 12 * 24)] : []),
       ...(c.cta ? [sfx('keyboard-typing', tl.total - 2800, 0.16, c.cta.length * 24), sfx('keyboard-typing', tl.total - 2800 + 300 + c.cta.length * 24, 0.12, 25 * 24)] : []),
-      ...(tR > 0 ? [sfx('heartbeat-loud', tR - TW, 0.5, TW), sfx('cinematic-suspense-riser', tR - TW, 0.26, TW), sfx('jv2-sudden-suspense-boom', tR, 0.4, 1500)] : []),
+      ...(tR > 0 ? [sfx('heartbeat-loud', tR - TW, 0.3, TW), sfx('cinematic-suspense-riser', tR - TW, 0.15, TW), sfx('jv2-sudden-suspense-boom', tR, 0.22, 1200)] : []),
       ...cuts.map((k) => sfx('mg-whoosh', k.oa - 120, 0.14, 400)), ...(c.v3?.money ?? []).map((s0) => sfx('cha-ching', at(s0), 0.18)),
-      ...(c.sfx?.(at) ?? []),
+      ...(c.sfx?.(at) ?? []).map((x) => (c.tension !== undefined ? {...x, vol: Math.min(0.55, x.vol * 1.4)} : x)),
       ...beats.filter((t) => t > 400).map((t) => sfx('jv2-pop-button', t, 0.07, 300)),
     ],
   };
