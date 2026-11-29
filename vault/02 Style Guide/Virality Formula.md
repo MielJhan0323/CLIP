@@ -103,3 +103,6 @@ Sources: user feedback across sessions, reference Shorts the user sent, campaign
 7. **No pop-up bubbles** (user 2026-11-29: "wait for it should be typed out at the top or bottom of the screen rather than ai pop ups"):
    open loop, WAIT FOR IT and the end prompt are plain typed text (top-line font, 32 ms/letter, cursor) in the bottom black band;
    end = the comment question typed + "LIKE + SUBSCRIBE FOR MORE" in yellow. No pills, buttons or emoji bubbles.
+8. **Opening graph on some clips** (user 2026-11-29, ref "guess the redemption"): when the clip has a striking number, open on a graph
+   for ~2.4 s (`intro` in batch17 make; `LineGraph` / `BarGraph` in src/jorho/graphs.tsx), camera in the corner, answer shown as ???
+   so it never spoils the reveal. Not on every clip (~3 of 10). Signals "high quality video" → viewers stay.

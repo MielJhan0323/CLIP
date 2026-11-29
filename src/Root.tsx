@@ -31,6 +31,7 @@ import {B26Packs, B26Goat, B26Ant, B26Mills, B26Exmate, B26_MS} from './jorho/ba
 import {B30, B30_MS} from './jorho/batch30';
 import {B31, B31_MS} from './jorho/batch31';
 import {B32, B32_MS} from './jorho/batch32';
+import {B33, B33_MS} from './jorho/batch33';
 import {B29Goat, B29Mills, B29Jesus, B29Whack, B29Lefty, B29Peyton, B29Coen, B29Playbook, B29Presnap, B29Rogers, B29_MS} from './jorho/batch29';
 import {B28Lefty, B28Peyton, B28Rogers, B28Colts, B28Closet, B28Playbook, B28Coen, B28_MS} from './jorho/batch28';
 import {B27Jesus, B27Gift, B27Whack, B27Celly, B27Fields, B27Ew, B27_MS} from './jorho/batch27';
@@ -300,6 +301,16 @@ export const RemotionRoot = () => (
   <Composition id="B21Rogers" component={B21Rogers} fps={30} width={1080} height={1920} durationInFrames={Math.round((B21_MS.Rogers / 1000) * 30)} />
   <Composition id="B21Lair" component={B21Lair} fps={30} width={1080} height={1920} durationInFrames={Math.round((B21_MS.Lair / 1000) * 30)} />
   <Composition id="B21Sig" component={B21Sig} fps={30} width={1080} height={1920} durationInFrames={Math.round((B21_MS.Sig / 1000) * 30)} />
+  <Composition id="B33Fields" component={B33.Fields} fps={30} width={1080} height={1920} durationInFrames={Math.round((B33_MS.Fields / 1000) * 30)} />
+  <Composition id="B33Patch" component={B33.Patch} fps={30} width={1080} height={1920} durationInFrames={Math.round((B33_MS.Patch / 1000) * 30)} />
+  <Composition id="B33Flip" component={B33.Flip} fps={30} width={1080} height={1920} durationInFrames={Math.round((B33_MS.Flip / 1000) * 30)} />
+  <Composition id="B33Packs" component={B33.Packs} fps={30} width={1080} height={1920} durationInFrames={Math.round((B33_MS.Packs / 1000) * 30)} />
+  <Composition id="B33Ant" component={B33.Ant} fps={30} width={1080} height={1920} durationInFrames={Math.round((B33_MS.Ant / 1000) * 30)} />
+  <Composition id="B33Celly" component={B33.Celly} fps={30} width={1080} height={1920} durationInFrames={Math.round((B33_MS.Celly / 1000) * 30)} />
+  <Composition id="B33Ew" component={B33.Ew} fps={30} width={1080} height={1920} durationInFrames={Math.round((B33_MS.Ew / 1000) * 30)} />
+  <Composition id="B33Gift" component={B33.Gift} fps={30} width={1080} height={1920} durationInFrames={Math.round((B33_MS.Gift / 1000) * 30)} />
+  <Composition id="B33Pen" component={B33.Pen} fps={30} width={1080} height={1920} durationInFrames={Math.round((B33_MS.Pen / 1000) * 30)} />
+  <Composition id="B33Rpa" component={B33.Rpa} fps={30} width={1080} height={1920} durationInFrames={Math.round((B33_MS.Rpa / 1000) * 30)} />
   <Composition id="B32Patch" component={B32.Patch} fps={30} width={1080} height={1920} durationInFrames={Math.round((B32_MS.Patch / 1000) * 30)} />
   <Composition id="B32Rip" component={B32.Rip} fps={30} width={1080} height={1920} durationInFrames={Math.round((B32_MS.Rip / 1000) * 30)} />
   <Composition id="B32Rpa" component={B32.Rpa} fps={30} width={1080} height={1920} durationInFrames={Math.round((B32_MS.Rpa / 1000) * 30)} />

@@ -47,6 +47,7 @@ export type Cfg = {
   sfx?: (at: (src: number) => number) => Sfx[]; cutout?: {src: number; file: string; x?: number; y?: number; size?: number; dur?: number};
   fix?: Record<string, string>; // caption spelling fixes (transcript → correct name)
   mark?: 'arrow' | 'circle'; // how Trevor is pointed out once (user: "the arrow or circle with trevor lawrence")
+  intro?: {dur: number; render: (o: number) => ReactNode}; // opening graph (2026-11-29): a board over the first `dur` ms, camera in the corner
   fast?: boolean; // 2026-11-29 "make the editing faster": tighter dead-air cuts (220 ms gaps) + a zoom punch every ~1.4 s inside long shots
   tension?: number; // source ms of the REVEAL (2026-11-29 "add some tension … hold the viewer"): 2.6 s build before it (push-in, dark heartbeat vignette, music drop, heartbeat + riser, WAIT FOR IT pill) → flash + boom
   openLoop?: string; // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
@@ -128,7 +129,8 @@ export const make = (c: Cfg) => {
   const tK = (o: number) => (tR < 0 || o < tR - TW || o >= tR ? 0 : (o - (tR - TW)) / TW);
   if (tR > 0) dips.push([tR - TW, tR]);
   const end = tl.segOut[segs.length - 1] + spokeEnd - last[0];
-  const boards = (c.boards ?? []).map((bd) => ({...bd, oa: at(bd.a), ob: Math.min(at(bd.b), at(bd.a) + 3500)})); // boards ≤ 3.5 s (reviewer: diagrams covered the speaker 7–8 s)
+  const boards = (c.boards ?? []).map((bd) => ({...bd, oa: at(bd.a), ob: Math.min(at(bd.b), at(bd.a) + 3500)}));
+  if (c.intro) boards.unshift({a: -1, b: -1, oa: 0, ob: c.intro.dur, render: (o: number) => c.intro!.render(o)}); // boards ≤ 3.5 s (reviewer: diagrams covered the speaker 7–8 s)
   // 2026-11-29 "where are the awkward sfx, the wow, the green flash": the tension reveal used a white flash that hid the colour flash.
   // Now: the reveal IS the colour flash (the clip's own colour, else green); one flash per clip, held 320 ms so it reads.
   const flashSpec: [number, 'red' | 'yellow' | 'green'] | undefined = c.tension !== undefined ? [c.tension, c.flash && Math.abs(c.flash[0] - c.tension) < 1500 ? c.flash[1] : c.flash ? c.flash[1] : 'green'] : c.flash;
@@ -159,7 +161,7 @@ export const make = (c: Cfg) => {
           : <Sequence from={Math.round((k.oa / 1000) * FPS)} durationInFrames={Math.round((k.dur / 1000) * FPS)} layout="none">
               <OffthreadVideo src={staticFile(k.file)} trimBefore={Math.round((k.from ?? 0) * FPS)} volume={0.9} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence>}
       </AbsoluteFill> : null))}
-      {o < tl.segOut[hookN] && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={70} />)}
+      {o < tl.segOut[hookN] && !(c.intro && o < c.intro.dur) && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={70} />)}
       {c.yt && <YouTubeCard o={o} a={at(c.yt.a)} b={at(c.yt.b)} title={c.yt.title} cam={camCfg} startAt={c.yt.a} dur={tl.total + 20000} />}
       {tK(o) > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)', opacity: tK(o) * (0.75 + 0.25 * Math.abs(Math.sin((o - tR) / 140)))}} />}
       {flashO >= 0 && o >= flashO && o < flashO + 320 && <AbsoluteFill style={{background: TINT[flashSpec![1]], mixBlendMode: 'color',
