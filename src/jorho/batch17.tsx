@@ -47,6 +47,7 @@ export type Cfg = {
   sfx?: (at: (src: number) => number) => Sfx[]; cutout?: {src: number; file: string; x?: number; y?: number; size?: number; dur?: number};
   fix?: Record<string, string>; // caption spelling fixes (transcript → correct name)
   mark?: 'arrow' | 'circle'; // how Trevor is pointed out once (user: "the arrow or circle with trevor lawrence")
+  fast?: boolean; // 2026-11-29 "make the editing faster": tighter dead-air cuts (220 ms gaps) + a zoom punch every ~1.4 s inside long shots
   tension?: number; // source ms of the REVEAL (2026-11-29 "add some tension … hold the viewer"): 2.6 s build before it (push-in, dark heartbeat vignette, music drop, heartbeat + riser, WAIT FOR IT pill) → flash + boom
   openLoop?: string; // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
   cta?: string; // end card (2026-11-25 "HOOK → make viewers stay → ENGAGE: like, comment, subscribe"): comment prompt + like/subscribe, plus a watch-progress bar
@@ -70,7 +71,7 @@ const HOOK_LEAD = 600;
 // (AutoHook); `hook` diagrams are ignored, diagrams live in the body only
 const DIAGRAM_HOOKS = false;
 export const make = (c: Cfg) => {
-  const segs = tighten(c.segs, c.raw);
+  const segs = tighten(c.segs, c.raw, c.fast ? 220 : 380);
   const last = segs[segs.length - 1];
   const after = [...c.raw].sort((x, y) => x.startMs - y.startMs).find((w) => w.startMs >= last[1])?.startMs ?? Infinity;
   const spokeEnd = last[1];
@@ -79,7 +80,7 @@ export const make = (c: Cfg) => {
   segs[segs.length - 1] = [last[0], Math.min(Math.max(last[1], Math.min(last[1] + 300, after - 60)), lastWordEnd + 350), last[2] ?? 0];
   void spokeEnd;
   const tl: TL = timeline(segs);
-  const hookN = tighten([c.segs[0]], c.raw).length;
+  const hookN = tighten([c.segs[0]], c.raw, c.fast ? 220 : 380).length;
   const at = (src: number) => { // body-first source→output
     for (let i = hookN; i < segs.length; i++) if (src >= segs[i][0] && src <= segs[i][1]) return tl.segOut[i] + src - segs[i][0];
     for (let i = 0; i < segs.length; i++) if (src >= segs[i][0] && src <= segs[i][1]) return tl.segOut[i] + src - segs[i][0];
@@ -112,7 +113,13 @@ export const make = (c: Cfg) => {
     }
     arr.splice(0, arr.length, ...kept);
   }
-  const zoomAt = (o: number) => Math.min(1.12, [...zooms].reverse().find(([t]) => o >= t)?.[1] ?? 1);
+  // fast mode: inside any shot that holds > 2.6 s, alternate a punch (×1.07) every ~1.4 s so the frame never sits still
+  if (c.fast) {
+    const extra: [number, number][] = [];
+    zooms.forEach(([t, z], i) => { const end = zooms[i + 1]?.[0] ?? tl.total; let k = 1; for (let u = t + 1400; u < end - 1200; u += 1400, k++) extra.push([u, k % 2 ? z * 1.07 : z]); });
+    zooms.push(...extra); zooms.sort((x, y) => x[0] - y[0]);
+  }
+  const zoomAt = (o: number) => Math.min(c.fast ? 1.18 : 1.12, [...zooms].reverse().find(([t]) => o >= t)?.[1] ?? 1);
   const shotStart = (o: number) => [...zooms].reverse().find(([t]) => o >= t)?.[0] ?? 0;
   const pushK = (o: number) => (c.v3?.push ? 1 + 0.07 * Math.min(1, (o - shotStart(o)) / 4000) : 1);
   let beats: number[] = [];
@@ -179,6 +186,10 @@ export const make = (c: Cfg) => {
       sfx('mg-swoosh', arrow, 0.16, 500),
       ...boards.flatMap((bd) => [sfx('mg-swoosh2', bd.oa, 0.18, 500), sfx('mg-whoosh', bd.ob - 250, 0.14, 500)]),
       ...(c.cutout ? [sfx('jv2-pop-button', at(c.cutout.src), 0.18)] : []),
+      // typing sound under each typed bottom line (user 2026-11-29 "add typing sound")
+      ...(c.openLoop && !(tR > 0 && tR - TW < tl.segOut[hookN] + c.openLoop.length * 24 && tR > tl.segOut[hookN]) ? [sfx('keyboard-typing', tl.segOut[hookN], 0.16, c.openLoop.length * 24)] : []),
+      ...(tR > 0 && !(c.cta && tR - TW >= tl.total - 2800) ? [sfx('keyboard-typing', tR - TW, 0.14, 12 * 24)] : []),
+      ...(c.cta ? [sfx('keyboard-typing', tl.total - 2800, 0.16, c.cta.length * 24), sfx('keyboard-typing', tl.total - 2800 + 300 + c.cta.length * 24, 0.12, 25 * 24)] : []),
       ...(tR > 0 ? [sfx('heartbeat-loud', tR - TW, 0.5, TW), sfx('cinematic-suspense-riser', tR - TW, 0.26, TW), sfx('jv2-sudden-suspense-boom', tR, 0.4, 1500)] : []),
       ...cuts.map((k) => sfx('mg-whoosh', k.oa - 120, 0.14, 400)), ...(c.v3?.money ?? []).map((s0) => sfx('cha-ching', at(s0), 0.18)),
       ...(c.sfx?.(at) ?? []),
@@ -426,14 +437,15 @@ const EndCta = ({o, total, text}: {o: number; total: number; text: string}) => {
   return <>
     <div style={{position: 'absolute', left: 0, bottom: 0, width: 1080 * Math.min(1, o / total), height: 12, background: '#FFD400'}} />
     {o >= a && <Typed o={o} a={a} text={text} y={1560} />}
-    {o >= a + 300 + text.length * 32 && <Typed o={o} a={a + 300 + text.length * 32} text="LIKE + SUBSCRIBE FOR MORE" color="#FFD400" y={1700} size={46} />}
+    {o >= a + 300 + text.length * 24 && <Typed o={o} a={a + 300 + text.length * 24} text="LIKE + SUBSCRIBE FOR MORE" color="#FFD400" y={1700} size={46} skull={false} />}
   </>;
 };
 
 // open-loop / WAIT FOR IT / end prompt (2026-11-29 user: "should be typed out at the top or bottom of the screen rather than ai pop ups"):
 // plain typed text in the bottom black band, same type as the top line, 32 ms per letter + cursor while typing. No bubbles.
-const Typed = ({o, a, text, color = 'white', y = 1590, size = 56}: {o: number; a: number; text: string; color?: string; y?: number; size?: number}) => {
-  const n = Math.max(0, Math.min(text.length, Math.floor((o - a) / 32)));
+const Typed = ({o, a, text, color = 'white', y = 1590, size = 56, skull = true}: {o: number; a: number; text: string; color?: string; y?: number; size?: number; skull?: boolean}) => {
+  const n = Math.max(0, Math.min(text.length, Math.floor((o - a) / 24)));
   return <div style={{position: 'absolute', left: 50, right: 50, top: y, textAlign: 'center', fontFamily: MONT, fontWeight: 900, fontSize: size, lineHeight: `${size + 10}px`,
-    color, WebkitTextStroke: '6px #111', paintOrder: 'stroke fill'}}>{text.slice(0, n)}{n < text.length && <span style={{opacity: Math.floor(o / 110) % 2 ? 0.25 : 1}}>|</span>}</div>;
+    color, WebkitTextStroke: '6px #111', paintOrder: 'stroke fill'}}>{text.slice(0, n)}{n < text.length && <span style={{opacity: Math.floor(o / 110) % 2 ? 0.25 : 1}}>|</span>}
+    {skull && n >= text.length && <Img src={staticFile('emoji-ios/1f480.png')} style={{width: size, height: size, marginLeft: 10, verticalAlign: `-${Math.round(size * 0.15)}px`}} />}</div>;
 };

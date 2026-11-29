@@ -16,7 +16,7 @@ const B_FLIP = (o: number, at: At) => <><DT t="1-OF-1 VALUE" />
 const B_TOP = (o: number, at: At) => <AbsoluteFill style={{transform: 'translateY(40px) scale(0.95)'}}><Top10 o={o} checkAt={at(65560)} /></AbsoluteFill>;
 import {PATCH_C, RIP_C, RPA_C, REDEEM_C, PEN_C, TIGER_C, FLIP_C, JOSH_C, MARINO_C, FIELDS_C} from './batch31';
 
-const re = (c: Cfg, x: Partial<Cfg>) => make({...c, ...x});
+const re = (c: Cfg, x: Partial<Cfg>) => make({...c, fast: true, ...x}); // fast pacing (user 2026-11-29)
 const PATCH = re(PATCH_C, {tension: 8500, openLoop: 'One of these is worth $15K…'}); // PS5 (kept)
 const RIP = re(RIP_C, {top: 'Ripping packs with more focus than a [GTA 6] heist', tension: 43540, openLoop: 'Watch how they open it…'});
 const RPA = re(RPA_C, {tension: 122120, openLoop: 'Guess who it is before the end'}); // plain
