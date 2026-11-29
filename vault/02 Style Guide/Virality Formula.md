@@ -100,3 +100,6 @@ Sources: user feedback across sessions, reference Shorts the user sent, campaign
    dark heartbeat vignette + music drop + heartbeat/riser + red "WAIT FOR IT…" pill → white flash + boom on the reveal) and an
    `openLoop` curiosity pill right after the cold open ("Guess what it's worth now…"). Never let a diagram show the answer during the build.
 6. **Gaming refs ratio**: ~70 % of BYB clips carry a PS4/PS5/GTA 6/Madden line, ~30 % stay plain (user 2026-11-29).
+7. **No pop-up bubbles** (user 2026-11-29: "wait for it should be typed out at the top or bottom of the screen rather than ai pop ups"):
+   open loop, WAIT FOR IT and the end prompt are plain typed text (top-line font, 32 ms/letter, cursor) in the bottom black band;
+   end = the comment question typed + "LIKE + SUBSCRIBE FOR MORE" in yellow. No pills, buttons or emoji bubbles.

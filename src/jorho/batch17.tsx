@@ -163,8 +163,8 @@ export const make = (c: Cfg) => {
         {c.cutout && <MemePop o={o} at={at(c.cutout.src)} to={at(c.cutout.src) + (c.cutout.dur ?? 900)} src={c.cutout.file} x={c.cutout.x ?? 560} y={c.cutout.y ?? 820} size={c.cutout.size ?? 440} />}
         {c.overlay?.(o, at)}
         {c.cta && <EndCta o={o} total={tl.total} text={c.cta} />}
-        {c.openLoop && o >= tl.segOut[hookN] && o < tl.segOut[hookN] + 2200 && <Pill o={o} a={tl.segOut[hookN]} text={c.openLoop} />}
-        {tK(o) > 0 && <Pill o={o} a={tR - TW} text="WAIT FOR IT…" warn />}
+        {c.openLoop && o >= tl.segOut[hookN] && o < tl.segOut[hookN] + 2600 && <Typed o={o} a={tl.segOut[hookN]} text={c.openLoop} />}
+        {tK(o) > 0 && <Typed o={o} a={tR - TW} text="WAIT FOR IT…" color="#FFD400" />}
         {(c.v3?.stickers ?? []).map(([s0, file], i) => <MemePop key={i} o={o} at={at(s0)} to={at(s0) + 1000} src={file} x={760} y={980} size={300} />)}
         {(c.v3?.money ?? []).map((s0, i) => { const m = at(s0); return o >= m && o < m + 1750 ? <AbsoluteFill key={i} style={{mixBlendMode: 'screen'}}>
           <Sequence from={Math.round((m / 1000) * FPS)} durationInFrames={Math.round(1.75 * FPS)} layout="none"><OffthreadVideo src={staticFile('byb/ov/ov-money_cash_falling.mp4')} muted style={{width: '100%', height: '100%'}} /></Sequence></AbsoluteFill> : null; })}
@@ -422,26 +422,18 @@ export const B17_SWEAT_MS = SWEAT.total;
 // end card (2026-11-25): last 2.8 s = comment prompt (the clip's own question) + LIKE / SUBSCRIBE; thin progress bar the whole clip
 // so viewers see how little is left (retention). Icons are the iOS emoji PNGs in public/emoji-ios.
 const EndCta = ({o, total, text}: {o: number; total: number; text: string}) => {
-  const a = total - 2800, k = o >= a ? Math.min(1, pop(o, a, 11, 260)) : 0, k2 = o >= a + 450 ? Math.min(1, pop(o, a + 450, 11, 260)) : 0;
-  const tap = o >= a + 1300 ? Math.min(1, (o - a - 1300) / 250) : 0;
+  const a = total - 2800;
   return <>
     <div style={{position: 'absolute', left: 0, bottom: 0, width: 1080 * Math.min(1, o / total), height: 12, background: '#FFD400'}} />
-    {o >= a && <div style={{position: 'absolute', left: 0, right: 0, top: 1420, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26}}>
-      <div style={{transform: `scale(${k})`, background: 'white', color: '#111', fontFamily: MONT, fontWeight: 900, fontSize: 50, padding: '18px 34px', borderRadius: 26,
-        boxShadow: '0 10px 30px rgba(0,0,0,0.45)', display: 'flex', alignItems: 'center', gap: 16, maxWidth: 960, textAlign: 'center'}}>
-        <Img src={staticFile('emoji-ios/1f4e3.png')} style={{width: 60, height: 60}} />{text}</div>
-      <div style={{transform: `scale(${k2})`, display: 'flex', gap: 22, alignItems: 'center'}}>
-        <div style={{background: '#fff', color: '#111', fontFamily: MONT, fontWeight: 900, fontSize: 40, padding: '14px 28px', borderRadius: 40}}>LIKE</div>
-        <div style={{background: tap ? '#606060' : '#E8261F', color: 'white', fontFamily: MONT, fontWeight: 900, fontSize: 40, padding: '14px 30px', borderRadius: 40,
-          display: 'flex', alignItems: 'center', gap: 12, transform: `scale(${1 - 0.08 * Math.sin(Math.PI * Math.min(1, tap))})`}}>
-          {tap ? 'SUBSCRIBED' : 'SUBSCRIBE'}<Img src={staticFile('emoji-ios/1f514.png')} style={{width: 44, height: 44}} /></div>
-      </div>
-    </div>}
+    {o >= a && <Typed o={o} a={a} text={text} y={1560} />}
+    {o >= a + 300 + text.length * 32 && <Typed o={o} a={a + 300 + text.length * 32} text="LIKE + SUBSCRIBE FOR MORE" color="#FFD400" y={1700} size={46} />}
   </>;
 };
 
-// open-loop / WAIT FOR IT pill (2026-11-29): centred above the captions
-const Pill = ({o, a, text, warn}: {o: number; a: number; text: string; warn?: boolean}) => <div style={{position: 'absolute', left: 0, right: 0, top: 1085, display: 'flex', justifyContent: 'center'}}>
-  <div style={{transform: `scale(${Math.min(1, pop(o, a, 11, 240)) * (warn ? 1 + 0.04 * Math.sin((o - a) / 90) : 1)})`, background: warn ? '#E8261F' : '#FFD400', color: warn ? 'white' : '#111',
-    fontFamily: MONT, fontWeight: 900, fontSize: 46, padding: '12px 30px', borderRadius: 18, boxShadow: '0 8px 24px rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', gap: 12}}>
-    {text}<Img src={staticFile('emoji-ios/1f440.png')} style={{width: 50, height: 50}} /></div></div>;
+// open-loop / WAIT FOR IT / end prompt (2026-11-29 user: "should be typed out at the top or bottom of the screen rather than ai pop ups"):
+// plain typed text in the bottom black band, same type as the top line, 32 ms per letter + cursor while typing. No bubbles.
+const Typed = ({o, a, text, color = 'white', y = 1590, size = 56}: {o: number; a: number; text: string; color?: string; y?: number; size?: number}) => {
+  const n = Math.max(0, Math.min(text.length, Math.floor((o - a) / 32)));
+  return <div style={{position: 'absolute', left: 50, right: 50, top: y, textAlign: 'center', fontFamily: MONT, fontWeight: 900, fontSize: size, lineHeight: `${size + 10}px`,
+    color, WebkitTextStroke: '6px #111', paintOrder: 'stroke fill'}}>{text.slice(0, n)}{n < text.length && <span style={{opacity: Math.floor(o / 110) % 2 ? 0.25 : 1}}>|</span>}</div>;
+};
