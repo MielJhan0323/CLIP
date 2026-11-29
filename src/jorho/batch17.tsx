@@ -163,8 +163,8 @@ export const make = (c: Cfg) => {
         {c.cutout && <MemePop o={o} at={at(c.cutout.src)} to={at(c.cutout.src) + (c.cutout.dur ?? 900)} src={c.cutout.file} x={c.cutout.x ?? 560} y={c.cutout.y ?? 820} size={c.cutout.size ?? 440} />}
         {c.overlay?.(o, at)}
         {c.cta && <EndCta o={o} total={tl.total} text={c.cta} />}
-        {c.openLoop && o >= tl.segOut[hookN] && o < tl.segOut[hookN] + 2600 && <Typed o={o} a={tl.segOut[hookN]} text={c.openLoop} />}
-        {tK(o) > 0 && <Typed o={o} a={tR - TW} text="WAIT FOR IT…" color="#FFD400" />}
+        {c.openLoop && o >= tl.segOut[hookN] && o < tl.segOut[hookN] + 2600 && tK(o) === 0 && !(c.cta && o >= tl.total - 2800) && <Typed o={o} a={tl.segOut[hookN]} text={c.openLoop} />}
+        {tK(o) > 0 && !(c.cta && o >= tl.total - 2800) && <Typed o={o} a={tR - TW} text="WAIT FOR IT…" color="#FFD400" />}
         {(c.v3?.stickers ?? []).map(([s0, file], i) => <MemePop key={i} o={o} at={at(s0)} to={at(s0) + 1000} src={file} x={760} y={980} size={300} />)}
         {(c.v3?.money ?? []).map((s0, i) => { const m = at(s0); return o >= m && o < m + 1750 ? <AbsoluteFill key={i} style={{mixBlendMode: 'screen'}}>
           <Sequence from={Math.round((m / 1000) * FPS)} durationInFrames={Math.round(1.75 * FPS)} layout="none"><OffthreadVideo src={staticFile('byb/ov/ov-money_cash_falling.mp4')} muted style={{width: '100%', height: '100%'}} /></Sequence></AbsoluteFill> : null; })}
