@@ -47,6 +47,8 @@ export type Cfg = {
   sfx?: (at: (src: number) => number) => Sfx[]; cutout?: {src: number; file: string; x?: number; y?: number; size?: number; dur?: number};
   fix?: Record<string, string>; // caption spelling fixes (transcript → correct name)
   mark?: 'arrow' | 'circle'; // how Trevor is pointed out once (user: "the arrow or circle with trevor lawrence")
+  tension?: number; // source ms of the REVEAL (2026-11-29 "add some tension … hold the viewer"): 2.6 s build before it (push-in, dark heartbeat vignette, music drop, heartbeat + riser, WAIT FOR IT pill) → flash + boom
+  openLoop?: string; // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
   cta?: string; // end card (2026-11-25 "HOOK → make viewers stay → ENGAGE: like, comment, subscribe"): comment prompt + like/subscribe, plus a watch-progress bar
   hookText?: string; // short summary typed over the cold open (user 2026-11-17: "on screen text should be summarized and typed out")
   hi?: Hi; // key-word colours (+ iOS emoji); all other caption words white
@@ -115,6 +117,9 @@ export const make = (c: Cfg) => {
   const pushK = (o: number) => (c.v3?.push ? 1 + 0.07 * Math.min(1, (o - shotStart(o)) / 4000) : 1);
   let beats: number[] = [];
   const dips = speechDips(c.raw, tl);
+  const tR = c.tension !== undefined ? at(c.tension) : -1, TW = 2600;
+  const tK = (o: number) => (tR < 0 || o < tR - TW || o >= tR ? 0 : (o - (tR - TW)) / TW);
+  if (tR > 0) dips.push([tR - TW, tR]);
   const end = tl.segOut[segs.length - 1] + spokeEnd - last[0];
   const boards = (c.boards ?? []).map((bd) => ({...bd, oa: at(bd.a), ob: Math.min(at(bd.b), at(bd.a) + 3500)})); // boards ≤ 3.5 s (reviewer: diagrams covered the speaker 7–8 s)
   const flashO = c.flash ? at(c.flash[0]) : -1;
@@ -132,7 +137,7 @@ export const make = (c: Cfg) => {
     capsOff: capsOffList, // v2: captions off while a diagram owns the box
     camFx: (o) => {
       const whip = 0; // 2026-11-16: crisp first frame
-      return {transform: `translateX(${-whip * 140}px) scale(${zoomAt(o) * pushK(o) * (1 + whip * 0.1) * (1 + beatK(o) * 0.045)})`, transformOrigin: '50% 42%', filter: whip ? `blur(${whip * 12}px)` : undefined};
+      return {transform: `translateX(${-whip * 140}px) scale(${zoomAt(o) * pushK(o) * (1 + whip * 0.1) * (1 + beatK(o) * 0.045) * (1 + 0.08 * tK(o) ** 1.5)})`, transformOrigin: '50% 42%', filter: whip ? `blur(${whip * 12}px)` : undefined};
     },
     inBox: (o) => <>
       {boards.map((bd, i) => (o >= bd.oa && o < bd.ob ? <BoardShell key={i} o={o} a={bd.oa} b={bd.ob} cam={camCfg}>{bd.render(o, at)}</BoardShell> : null))}
@@ -146,6 +151,8 @@ export const make = (c: Cfg) => {
       </AbsoluteFill> : null))}
       {o < tl.segOut[hookN] && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={70} />)}
       {c.yt && <YouTubeCard o={o} a={at(c.yt.a)} b={at(c.yt.b)} title={c.yt.title} cam={camCfg} startAt={c.yt.a} dur={tl.total + 20000} />}
+      {tK(o) > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)', opacity: tK(o) * (0.75 + 0.25 * Math.abs(Math.sin((o - tR) / 140)))}} />}
+      {tR > 0 && o >= tR && o < tR + 160 && <AbsoluteFill style={{background: 'white', opacity: 1 - (o - tR) / 160}} />}
       {flashO >= 0 && o >= flashO && o < flashO + 190 && <AbsoluteFill style={{background: TINT[c.flash![1]], mixBlendMode: 'color',
         opacity: interpolate(o - flashO, [0, 70, 190], [1, 1, 0], clamp)}} />}
     </>,
@@ -156,6 +163,8 @@ export const make = (c: Cfg) => {
         {c.cutout && <MemePop o={o} at={at(c.cutout.src)} to={at(c.cutout.src) + (c.cutout.dur ?? 900)} src={c.cutout.file} x={c.cutout.x ?? 560} y={c.cutout.y ?? 820} size={c.cutout.size ?? 440} />}
         {c.overlay?.(o, at)}
         {c.cta && <EndCta o={o} total={tl.total} text={c.cta} />}
+        {c.openLoop && o >= tl.segOut[hookN] && o < tl.segOut[hookN] + 2200 && <Pill o={o} a={tl.segOut[hookN]} text={c.openLoop} />}
+        {tK(o) > 0 && <Pill o={o} a={tR - TW} text="WAIT FOR IT…" warn />}
         {(c.v3?.stickers ?? []).map(([s0, file], i) => <MemePop key={i} o={o} at={at(s0)} to={at(s0) + 1000} src={file} x={760} y={980} size={300} />)}
         {(c.v3?.money ?? []).map((s0, i) => { const m = at(s0); return o >= m && o < m + 1750 ? <AbsoluteFill key={i} style={{mixBlendMode: 'screen'}}>
           <Sequence from={Math.round((m / 1000) * FPS)} durationInFrames={Math.round(1.75 * FPS)} layout="none"><OffthreadVideo src={staticFile('byb/ov/ov-money_cash_falling.mp4')} muted style={{width: '100%', height: '100%'}} /></Sequence></AbsoluteFill> : null; })}
@@ -170,6 +179,7 @@ export const make = (c: Cfg) => {
       sfx('mg-swoosh', arrow, 0.16, 500),
       ...boards.flatMap((bd) => [sfx('mg-swoosh2', bd.oa, 0.18, 500), sfx('mg-whoosh', bd.ob - 250, 0.14, 500)]),
       ...(c.cutout ? [sfx('jv2-pop-button', at(c.cutout.src), 0.18)] : []),
+      ...(tR > 0 ? [sfx('heartbeat-loud', tR - TW, 0.5, TW), sfx('cinematic-suspense-riser', tR - TW, 0.26, TW), sfx('jv2-sudden-suspense-boom', tR, 0.4, 1500)] : []),
       ...cuts.map((k) => sfx('mg-whoosh', k.oa - 120, 0.14, 400)), ...(c.v3?.money ?? []).map((s0) => sfx('cha-ching', at(s0), 0.18)),
       ...(c.sfx?.(at) ?? []),
       ...beats.filter((t) => t > 400).map((t) => sfx('jv2-pop-button', t, 0.07, 300)),
@@ -429,3 +439,9 @@ const EndCta = ({o, total, text}: {o: number; total: number; text: string}) => {
     </div>}
   </>;
 };
+
+// open-loop / WAIT FOR IT pill (2026-11-29): centred above the captions
+const Pill = ({o, a, text, warn}: {o: number; a: number; text: string; warn?: boolean}) => <div style={{position: 'absolute', left: 0, right: 0, top: 1085, display: 'flex', justifyContent: 'center'}}>
+  <div style={{transform: `scale(${Math.min(1, pop(o, a, 11, 240)) * (warn ? 1 + 0.04 * Math.sin((o - a) / 90) : 1)})`, background: warn ? '#E8261F' : '#FFD400', color: warn ? 'white' : '#111',
+    fontFamily: MONT, fontWeight: 900, fontSize: 46, padding: '12px 30px', borderRadius: 18, boxShadow: '0 8px 24px rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', gap: 12}}>
+    {text}<Img src={staticFile('emoji-ios/1f440.png')} style={{width: 50, height: 50}} /></div></div>;

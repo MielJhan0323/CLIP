@@ -96,3 +96,7 @@ Sources: user feedback across sessions, reference Shorts the user sent, campaign
 3. **ENGAGE**: last ~2.8 s = the clip's own comment question + LIKE / SUBSCRIBE (BYB: `cta: '…'` in batch17 `make`).
 4. **BYB on-screen text voice** (user examples): "Bro could've bought 20 PS5 Pros with this card 💀", "Bro's card value got robbed like GTA 6 💀".
    Use PS5 / GTA 6 ONLY where it fits naturally (user 2026-11-25: "not everything has to be a gta 6 reference … only some that fit"; e.g. card values, prices). Gen-Z "Bro…" tone, always true numbers (PS5 Pro US $749.99). Jo Koy stays as is (user: "they are fine").
+5. **TENSION (user 2026-11-29 "add some tension … hold the viewer")**: every BYB clip sets `tension: <reveal src ms>` (2.6 s push-in +
+   dark heartbeat vignette + music drop + heartbeat/riser + red "WAIT FOR IT…" pill → white flash + boom on the reveal) and an
+   `openLoop` curiosity pill right after the cold open ("Guess what it's worth now…"). Never let a diagram show the answer during the build.
+6. **Gaming refs ratio**: ~70 % of BYB clips carry a PS4/PS5/GTA 6/Madden line, ~30 % stay plain (user 2026-11-29).
