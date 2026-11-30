@@ -130,12 +130,20 @@ export const make = (c: Cfg) => {
   if (tR > 0) dips.push([tR - TW, tR]);
   const end = tl.segOut[segs.length - 1] + spokeEnd - last[0];
   const boards = (c.boards ?? []).map((bd) => ({...bd, oa: at(bd.a), ob: Math.min(at(bd.b), at(bd.a) + 3500)}));
+  // QC 2026-11-30 (reviewer): a board ending < 1 s before the next cut / clip end left a 0.3–0.6 s flash shot → hold the board to that cut
+  for (const bd of boards) {
+    const nxt = Math.min(tl.total, ...shots.map(([t]) => t).filter((t) => t > bd.ob + 1), ...tl.segOut.filter((t) => t > bd.ob + 1));
+    if (nxt - bd.ob < 1000) bd.ob = nxt;
+  }
   if (c.intro && !c.intro.overlay) boards.unshift({a: -1, b: -1, oa: 0, ob: c.intro.dur, render: (o: number) => c.intro!.render(o)}); // boards ≤ 3.5 s (reviewer: diagrams covered the speaker 7–8 s)
   // 2026-11-29 "where are the awkward sfx, the wow, the green flash": the tension reveal used a white flash that hid the colour flash.
   // Now: the reveal IS the colour flash (the clip's own colour, else green); one flash per clip, held 320 ms so it reads.
   const flashSpec: [number, 'red' | 'yellow' | 'green'] | undefined = c.tension !== undefined ? [c.tension, c.flash && Math.abs(c.flash[0] - c.tension) < 1500 ? c.flash[1] : c.flash ? c.flash[1] : 'green'] : c.flash;
   const flashO = flashSpec ? at(flashSpec[0]) : -1;
-  const arrow = c.v3?.arrowStart ? 0 : at(c.arrowAt);
+  const arrow0 = c.v3?.arrowStart ? 0 : at(c.arrowAt);
+  // QC 2026-11-30: the *Trevor Lawrence* arrow must land on a shot that shows Trevor (seat M or wide), else it points at a helmet
+  const seatAt = (t: number) => [...shots].reverse().find(([x]) => t >= x)?.[1] ?? c.hookSeat;
+  const arrow = seatAt(arrow0) === 'M' || seatAt(arrow0) === 'W' ? arrow0 : (shots.find(([x, st]) => x > arrow0 && (st === 'M' || st === 'W'))?.[0] ?? arrow0);
   const cuts = (c.v3?.cuts ?? []).map((k) => ({...k, oa: at(k.src)}));
   const camCfg: CamCfg = {src: c.src, tl, track: c.track, grade: VIRAL_WARM, box: [1080, BOX_H], baseH: 640, faceY: 0.42, wideX: c.wideX, who: () => 'M'};
   const capsOffList: [number, number][] = [[arrow, arrow + 1300], ...cuts.map((k) => [k.oa, k.oa + k.dur] as [number, number]), ...boards.map((bd) => [bd.oa, bd.ob] as [number, number]), ...(c.capsOff ?? []).map(([a, b]) => [at(a), at(b)] as [number, number]), [0, tl.segOut[hookN]] as [number, number], ...(c.intro ? [[0, c.intro.dur] as [number, number]] : [])];

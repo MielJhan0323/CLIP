@@ -100,7 +100,7 @@ const TIGER = make(TIGER_C);
 
 export const FLIP_C: Cfg = {hookText: 'BOUGHT FOR 10, NOW [20]', src: 'pod/t4_natty_ticket.mp4', track: T(tkT), raw: R(tkW), wideX: 960, top: 'Cards are basically [stocks] now',
   segs: [[2860, 4400], [700, 6100], [70060, 81500]], hookSeat: 'L', music: 'du-bist-gut-genug.mp3', from: 0, arrowAt: 1400, flash: [80420, 'green'],
-  shots: [[700, 'L'], [2860, 'L', 1.08], [70060, 'L'], [74000, 'M'], [76200, 'L', 1.08], [79500, 'W']],
+  shots: [[700, 'L'], [2860, 'L', 1.08], [70060, 'L'], [76200, 'L', 1.08], [79500, 'W']] /* QC: Grant talks 72.6–81 s, no Trevor cut */,
   hi: {hold: Y, '20': G, '10': Y, nfl: G, clemson: [Y, '1f3c6'], million: [G, '1f4b0'], hobby: C, '500': G},
   sfx: (at) => [sfx('cha-ching', at(4300), 0.3, 900), sfx('g-riser-sfx', at(80420) - 2000, 0.28, 2100), sfx('g-anime-wow-sound-effect', at(80420), 0.38, 1800)],
   boards: [{a: 76000, b: 79500, render: B_ONE}], v3: V3, cta: "What's your best card flip?"};

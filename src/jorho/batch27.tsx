@@ -80,7 +80,7 @@ const FIELDS = make(FIELDS_C);
 
 export const EW_C: Cfg = {hookText: '[EW]… PUT IT AWAY', src: 'b3/v_nt_rip.mp4', track: T(ntT), raw: R(ntW), wideX: 900, top: "Trevor saw ONE card and said '[Ew]'",
   segs: [[78180, 80400], [62060, 70900], [73380, 83400]], hookSeat: 'M', music: 'Curb_Credits.mp3', from: 20000, arrowAt: 62400, flash: [78180, 'red'],
-  shots: [[62060, 'L'], [65200, 'M'], [67000, 'L'], [69700, 'M', 1.06], [73380, 'W'], [77100, 'M', 1.1], [80300, 'W']],
+  shots: [[62060, 'W'], [65200, 'M'], [67000, 'W'], [69700, 'M', 1.06], [73380, 'W'], [77100, 'M', 1.1], [80300, 'W']] /* QC: standing Grant crops cut his head → wide */,
   hi: {ew: [RD, '1f922'], show: RD, away: [RD, '1f648'], marino: C, dan: C, rip: [G, '1f525'], sling: G, top: Y, '10': Y},
   sfx: (at) => [sfx('g-riser-sfx', at(78180) - 2000, 0.3, 2100), sfx('bass-boosted-vine-boom', at(78180), 0.36, 1200), sfx('g-fahhh-sfx', at(82200), 0.34, 1800)],
   boards: [{a: 64800, b: 68300, render: B_TOP10}], v3: V3};

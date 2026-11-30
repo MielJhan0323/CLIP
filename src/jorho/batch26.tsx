@@ -113,7 +113,7 @@ export const ANT_C: Cfg = {hookText: 'HIS AUTO LOOKS LIKE AN [ANT]', src: 'pod/t
   segs: [[15000, 16500], [6200, 8600], [9300, 14800], [15000, 20100]], hookSeat: 'R', music: 'Fluffing_a_Duck.mp3', from: 60000, arrowAt: 14700,
   shots: [[1100, 'L'], [6200, 'M', 1.06], [7400, 'L'], [12240, 'L', 1.08], [14600, 'M', 1.1], [15800, 'L', 1.1], [18000, 'L']] /* golden rule 2026-11-30: Grant (L) has the mic, R was a bystander */,
   hi: {ant: [RD, '1f41c'], respect: Y, richardson: C, anthony: C, disrespect: RD, big: Y},
-  cutout: {src: 15900, file: 'img/jorho/richardson.png', x: 660, y: 780, size: 480, dur: 1600}, sfx: (at) => [sfx('g-sudden-suspense-sound-effect', at(12800), 0.32, 1400), sfx('bass-boosted-vine-boom', at(16200), 0.35, 1200), sfx('g-fahhh-sfx', at(19900), 0.35, 1800)],
+  cutout: {src: 15900, file: 'img/jorho/richardson.png', x: 660, y: 780, size: 480, dur: 1150}, sfx: (at) => [sfx('g-sudden-suspense-sound-effect', at(12800), 0.32, 1400), sfx('bass-boosted-vine-boom', at(16200), 0.35, 1200), sfx('g-fahhh-sfx', at(19900), 0.35, 1800)],
   boards: [{a: 17200, b: 20100, render: B_ANT}],
   v3: {push: true, musicGain: 1.8, musicFloor: 0.6}};
 const ANT = make(ANT_C);
