@@ -99,6 +99,10 @@ export const make = (c: Cfg) => {
     shots.push([tl.segOut[i], cur[1]]); zooms.push([tl.segOut[i], cur[2] ?? 1]);
     plan.filter(([s]) => s > a && s < b).forEach(([s, seat, z]) => { shots.push([tl.segOut[i] + s - a, seat]); zooms.push([tl.segOut[i] + s - a, z ?? 1]); });
   }
+  // QC 2026-11-30: one-frame framing blips at piece starts — footage pieces start on Math.round(ms·FPS/1000) frames, so snap every
+  // framing change to that same frame (otherwise one frame showed the new footage with the old crop)
+  const snap = (t: number) => (Math.round((t / 1000) * FPS) * 1000) / FPS - 0.5;
+  shots.forEach((x) => { if (x[0] > 0) x[0] = snap(x[0]); }); zooms.forEach((x) => { if (x[0] > 0) x[0] = snap(x[0]); });
   shots.sort((x, y) => x[0] - y[0]); zooms.sort((x, y) => x[0] - y[0]);
   // reviewer 2026-11-17: "0.1–0.4 s flash shots" → an angle must hold ≥ 1.3 s; drop changes that come sooner (except at segment cuts)
   const segStarts = new Set(tl.segOut.map((x) => Math.round(x)));
