@@ -106,3 +106,9 @@ Sources: user feedback across sessions, reference Shorts the user sent, campaign
 8. **Opening graph on some clips** (user 2026-11-29, ref "guess the redemption"): when the clip has a striking number, open on a graph
    for ~2.4 s (`intro` in batch17 make; `LineGraph` / `BarGraph` in src/jorho/graphs.tsx), camera in the corner, answer shown as ???
    so it never spoils the reveal. Not on every clip (~3 of 10). Signals "high quality video" → viewers stay.
+9. **GOLDEN RULE: the camera follows whoever has the mic / whoever the scene concerns** (user 2026-11-30). Never hold a bystander
+   while Grant (or anyone) talks. Check seats per source (t1: Grant = L, Trevor = M, R = bystander).
+10. **Graphs are formal overlays** (user 2026-11-30, ref viral "$20,000 card lose 97%"): drawn over the dimmed video (`intro.overlay`),
+   thin lines, plain white labels, green → red drop, no board / no corner camera / no chunky goofy styling (`OverlayDrop`, `OverlayBars`).
+11. **QC with the reviewer sub-agent**: after rendering, one sub-agent pass checks every clip for glitchy scenes and wrong focus.
+   A 2nd pass ONLY if the 1st finds real problems (max 2 rounds, user 2026-11-30).

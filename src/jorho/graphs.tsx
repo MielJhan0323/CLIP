@@ -47,3 +47,37 @@ export const BarGraph = ({o, a, title, bars, max}: {o: number; a: number; title:
   </>;
 };
 export const GraphIcon = ({e, x, y, s = 80}: {e: string; x: number; y: number; s?: number}) => <Img src={staticFile(`emoji-ios/${e}.png`)} style={{position: 'absolute', left: x, top: y, width: s, height: s}} />;
+
+// ---- formal OVERLAY graphs (user 2026-11-30: "more formal rather than goofy … the graph is the main focus, the video can be seen",
+// ref: the viral "$20,000 card lose 97%" short): drawn straight over the dimmed video, thin lines, clean white labels, no board/PiP.
+const LBL = {fontFamily: MONT, fontWeight: 800, textShadow: '0 2px 10px rgba(0,0,0,0.7)'} as const;
+export const OverlayDrop = ({o, a, title, from, to}: {o: number; a: number; title: string; from: [string, string]; to: [string, string]}) => {
+  const p1 = ease3((o - a) / 600), p2 = ease3((o - a - 650) / 800);
+  const sx = 110, mx = 560, ex = 900, sy = 330, ey = 760;
+  const L1 = mx - sx, L2 = Math.hypot(ex - mx, ey - sy);
+  return <>
+    <div style={{...LBL, position: 'absolute', left: 110, top: 190, fontSize: 32, color: 'rgba(255,255,255,0.85)', letterSpacing: 2}}>{title}</div>
+    <svg width={1080} height={1077} style={{position: 'absolute', left: 0, top: 0}}>
+      <line x1={sx} y1={sy} x2={sx + L1 * p1} y2={sy} stroke="#7CFC00" strokeWidth={7} strokeLinecap="round" />
+      {p2 > 0 && <path d={`M${mx},${sy} C${mx + 120},${sy + 20} ${mx + 140},${sy + 120} ${(mx + ex) / 2},${(sy + ey) / 2} S${ex - 60},${ey - 20} ${ex},${ey}`} fill="none" stroke="#FF3B30" strokeWidth={7}
+        strokeLinecap="round" strokeDasharray={L2 * 1.15} strokeDashoffset={L2 * 1.15 * (1 - p2)} />}
+    </svg>
+    <div style={{...LBL, position: 'absolute', left: sx - 6, top: sy - 84, fontSize: 64, color: '#7CFC00', opacity: Math.min(1, (o - a) / 200)}}>{from[1]}</div>
+    <div style={{...LBL, position: 'absolute', left: sx, top: sy + 22, fontSize: 28, color: 'rgba(255,255,255,0.8)'}}>{from[0]}</div>
+    {p2 > 0.95 && <><div style={{...LBL, position: 'absolute', left: ex - 170, top: ey + 18, width: 260, textAlign: 'right', fontSize: 64, color: '#FF3B30', transform: `scale(${Math.min(1, pop(o, a + 1450, 11, 240))})`, transformOrigin: '100% 0'}}>{to[1]}</div>
+      <div style={{...LBL, position: 'absolute', left: ex - 170, top: ey + 96, width: 260, textAlign: 'right', fontSize: 28, color: 'rgba(255,255,255,0.8)'}}>{to[0]}</div></>}
+  </>;
+};
+export const OverlayBars = ({o, a, title, bars, max}: {o: number; a: number; title: string; bars: [string, number, string, string][]; max: number}) => {
+  const base = 820, top = 330, w = 150, gap = 170, x0 = (1080 - bars.length * w - (bars.length - 1) * gap) / 2;
+  return <>
+    <div style={{...LBL, position: 'absolute', left: 110, top: 190, fontSize: 32, color: 'rgba(255,255,255,0.85)', letterSpacing: 2}}>{title}</div>
+    <div style={{position: 'absolute', left: 110, right: 110, top: base, height: 3, background: 'rgba(255,255,255,0.7)'}} />
+    {bars.map(([lab, v, txt, col], i) => { const p = ease3((o - a - i * 500) / 800), h = Math.max(4, (base - top) * (v / max) * p), x = x0 + i * (w + gap);
+      return <div key={i}>
+        <div style={{position: 'absolute', left: x, width: w, top: base - h, height: h, background: col, opacity: 0.9}} />
+        <div style={{...LBL, position: 'absolute', left: x - 90, width: w + 180, top: base + 16, textAlign: 'center', fontSize: 28, color: 'rgba(255,255,255,0.85)', letterSpacing: 1}}>{lab}</div>
+        {p > 0.7 && <div style={{...LBL, position: 'absolute', left: x - 120, width: w + 240, top: base - h - 76, textAlign: 'center', fontSize: 56, color: col}}>{txt}</div>}
+      </div>; })}
+  </>;
+};

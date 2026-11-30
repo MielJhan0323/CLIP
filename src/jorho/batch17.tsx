@@ -47,7 +47,7 @@ export type Cfg = {
   sfx?: (at: (src: number) => number) => Sfx[]; cutout?: {src: number; file: string; x?: number; y?: number; size?: number; dur?: number};
   fix?: Record<string, string>; // caption spelling fixes (transcript → correct name)
   mark?: 'arrow' | 'circle'; // how Trevor is pointed out once (user: "the arrow or circle with trevor lawrence")
-  intro?: {dur: number; render: (o: number) => ReactNode}; // opening graph (2026-11-29): a board over the first `dur` ms, camera in the corner
+  intro?: {dur: number; render: (o: number) => ReactNode; overlay?: boolean}; // overlay = drawn over the dimmed video (formal ref style) // opening graph (2026-11-29): a board over the first `dur` ms, camera in the corner
   fast?: boolean; // 2026-11-29 "make the editing faster": tighter dead-air cuts (220 ms gaps) + a zoom punch every ~1.4 s inside long shots
   tension?: number; // source ms of the REVEAL (2026-11-29 "add some tension … hold the viewer"): 2.6 s build before it (push-in, dark heartbeat vignette, music drop, heartbeat + riser, WAIT FOR IT pill) → flash + boom
   openLoop?: string; // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
@@ -130,7 +130,7 @@ export const make = (c: Cfg) => {
   if (tR > 0) dips.push([tR - TW, tR]);
   const end = tl.segOut[segs.length - 1] + spokeEnd - last[0];
   const boards = (c.boards ?? []).map((bd) => ({...bd, oa: at(bd.a), ob: Math.min(at(bd.b), at(bd.a) + 3500)}));
-  if (c.intro) boards.unshift({a: -1, b: -1, oa: 0, ob: c.intro.dur, render: (o: number) => c.intro!.render(o)}); // boards ≤ 3.5 s (reviewer: diagrams covered the speaker 7–8 s)
+  if (c.intro && !c.intro.overlay) boards.unshift({a: -1, b: -1, oa: 0, ob: c.intro.dur, render: (o: number) => c.intro!.render(o)}); // boards ≤ 3.5 s (reviewer: diagrams covered the speaker 7–8 s)
   // 2026-11-29 "where are the awkward sfx, the wow, the green flash": the tension reveal used a white flash that hid the colour flash.
   // Now: the reveal IS the colour flash (the clip's own colour, else green); one flash per clip, held 320 ms so it reads.
   const flashSpec: [number, 'red' | 'yellow' | 'green'] | undefined = c.tension !== undefined ? [c.tension, c.flash && Math.abs(c.flash[0] - c.tension) < 1500 ? c.flash[1] : c.flash ? c.flash[1] : 'green'] : c.flash;
@@ -138,7 +138,7 @@ export const make = (c: Cfg) => {
   const arrow = c.v3?.arrowStart ? 0 : at(c.arrowAt);
   const cuts = (c.v3?.cuts ?? []).map((k) => ({...k, oa: at(k.src)}));
   const camCfg: CamCfg = {src: c.src, tl, track: c.track, grade: VIRAL_WARM, box: [1080, BOX_H], baseH: 640, faceY: 0.42, wideX: c.wideX, who: () => 'M'};
-  const capsOffList: [number, number][] = [[arrow, arrow + 1300], ...cuts.map((k) => [k.oa, k.oa + k.dur] as [number, number]), ...boards.map((bd) => [bd.oa, bd.ob] as [number, number]), ...(c.capsOff ?? []).map(([a, b]) => [at(a), at(b)] as [number, number]), [0, tl.segOut[hookN]] as [number, number]];
+  const capsOffList: [number, number][] = [[arrow, arrow + 1300], ...cuts.map((k) => [k.oa, k.oa + k.dur] as [number, number]), ...boards.map((bd) => [bd.oa, bd.ob] as [number, number]), ...(c.capsOff ?? []).map(([a, b]) => [at(a), at(b)] as [number, number]), [0, tl.segOut[hookN]] as [number, number], ...(c.intro ? [[0, c.intro.dur] as [number, number]] : [])];
   const capWords = applyHi(wordsFrom(c.raw, tl, {goaded: 'goated', fields: 'Fields', ...(c.fix ?? {})}), c.hi);
   beats = capWords.filter((w) => { const h = c.hi?.[w.text.toLowerCase().replace(/^[^a-z0-9$*]+|[^a-z0-9%*]+$/g, '')]; return Array.isArray(h); }).map((w) => w.at)
     .filter((t, i, a) => i === 0 || t - a[i - 1] > 700);
@@ -153,6 +153,7 @@ export const make = (c: Cfg) => {
     },
     inBox: (o) => <>
       {boards.map((bd, i) => (o >= bd.oa && o < bd.ob ? <BoardShell key={i} o={o} a={bd.oa} b={bd.ob} cam={camCfg}>{bd.render(o, at)}</BoardShell> : null))}
+      {c.intro?.overlay && o < c.intro.dur && <AbsoluteFill style={{background: `rgba(0,0,0,${0.62 * Math.min(1, o / 150, (c.intro.dur - o) / 200)})`}}><AbsoluteFill style={{opacity: Math.min(1, (c.intro.dur - o) / 200)}}>{c.intro.render(o)}</AbsoluteFill></AbsoluteFill>}
       {c.inBox?.(o, at)}
       {c.v3?.green && o < 900 && <AbsoluteFill style={{background: '#8BE612', mixBlendMode: 'color', opacity: interpolate(o, [0, 500, 900], [0.85, 0.85, 0], clamp)}} />}
       {cuts.map((k, i) => (o >= k.oa && o < k.oa + k.dur ? <AbsoluteFill key={i} style={{background: '#000', overflow: 'hidden'}}>
