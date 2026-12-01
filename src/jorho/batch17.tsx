@@ -11,6 +11,7 @@
 import type {ReactNode} from 'react';
 import {AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {MONT} from '../e3/bars';
+import SRC_DUR from './src_dur.json';
 import {Cam, clamp, ease, FPS, pop, sfx, timeline, type CamCfg, type Seg, type Sfx, type TL} from '../e3/kit';
 import {BOX_H, HeadRing, MemePop, wordsFrom} from './kit';
 import {Jorho, VIRAL_WARM, type Spec} from './clips';
@@ -72,7 +73,9 @@ const HOOK_LEAD = 600;
 // (AutoHook); `hook` diagrams are ignored, diagrams live in the body only
 const DIAGRAM_HOOKS = false;
 export const make = (c: Cfg) => {
-  const segs = tighten(c.segs, c.raw, c.fast ? 220 : 380);
+  // QC 2026-12-01: tighten's +250 ms tail ran past the source end → black frames at the end; cap every piece at the real length − 80 ms
+  const srcEnd = ((SRC_DUR as Record<string, number>)[c.src] ?? Infinity) - 300;
+  const segs = tighten(c.segs, c.raw, c.fast ? 220 : 380).map(([a, b, h]) => (h ? [a, Math.min(b, srcEnd), h] : [a, Math.min(b, srcEnd)]) as Seg).filter(([a, b]) => b - a > 120);
   const last = segs[segs.length - 1];
   const after = [...c.raw].sort((x, y) => x.startMs - y.startMs).find((w) => w.startMs >= last[1])?.startMs ?? Infinity;
   const spokeEnd = last[1];
@@ -134,11 +137,15 @@ export const make = (c: Cfg) => {
   if (tR > 0) dips.push([tR - TW, tR]);
   const end = tl.segOut[segs.length - 1] + spokeEnd - last[0];
   const boards = (c.boards ?? []).map((bd) => ({...bd, oa: at(bd.a), ob: Math.min(at(bd.b), at(bd.a) + 3500)}));
+  // QC 2026-12-01: a shot change < 400 ms before a board start left a 1-frame flash → start the board on that change
+  for (const bd of boards) { const prev = shots.map(([t]) => t).filter((t) => t <= bd.oa && bd.oa - t < 400).pop(); if (prev !== undefined && prev > 0) bd.oa = prev; }
   // QC 2026-11-30 (reviewer): a board ending < 1 s before the next cut / clip end left a 0.3–0.6 s flash shot → hold the board to that cut
   for (const bd of boards) {
     const nxt = Math.min(tl.total, ...shots.map(([t]) => t).filter((t) => t > bd.ob + 1), ...tl.segOut.filter((t) => t > bd.ob + 1));
     if (nxt - bd.ob < 1000) bd.ob = nxt;
   }
+  // QC 2026-12-01: the cold open running < 1.2 s past the graph intro left a 0.3 s hook flash → the intro covers the whole cold open
+  if (c.intro && tl.segOut[hookN] - c.intro.dur < 1200 && tl.segOut[hookN] > c.intro.dur) c.intro = {...c.intro, dur: tl.segOut[hookN]};
   if (c.intro && !c.intro.overlay) boards.unshift({a: -1, b: -1, oa: 0, ob: c.intro.dur, render: (o: number) => c.intro!.render(o)}); // boards ≤ 3.5 s (reviewer: diagrams covered the speaker 7–8 s)
   // 2026-11-29 "where are the awkward sfx, the wow, the green flash": the tension reveal used a white flash that hid the colour flash.
   // Now: the reveal IS the colour flash (the clip's own colour, else green); one flash per clip, held 320 ms so it reads.
