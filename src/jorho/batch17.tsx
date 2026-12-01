@@ -138,7 +138,7 @@ export const make = (c: Cfg) => {
   const end = tl.segOut[segs.length - 1] + spokeEnd - last[0];
   const boards = (c.boards ?? []).map((bd) => ({...bd, oa: at(bd.a), ob: Math.min(at(bd.b), at(bd.a) + 3500)}));
   // QC 2026-12-01: a shot change < 400 ms before a board start left a 1-frame flash → start the board on that change
-  for (const bd of boards) { const prev = shots.map(([t]) => t).filter((t) => t <= bd.oa && bd.oa - t < 400).pop(); if (prev !== undefined && prev > 0) bd.oa = prev; }
+  for (const bd of boards) { const prev = [...shots.map(([t]) => t), ...tl.segOut.map((t) => (Math.round((t / 1000) * FPS) * 1000) / FPS - 0.5)].filter((t) => t <= bd.oa && bd.oa - t < 400).sort((x, y) => x - y)[0]; if (prev !== undefined && prev > 0) bd.oa = prev; bd.oa = (Math.round((bd.oa / 1000) * FPS) * 1000) / FPS - 1; /* frame-exact start (9899.99 vs 9900 float) */ }
   // QC 2026-11-30 (reviewer): a board ending < 1 s before the next cut / clip end left a 0.3–0.6 s flash shot → hold the board to that cut
   for (const bd of boards) {
     const nxt = Math.min(tl.total, ...shots.map(([t]) => t).filter((t) => t > bd.ob + 1), ...tl.segOut.filter((t) => t > bd.ob + 1));
