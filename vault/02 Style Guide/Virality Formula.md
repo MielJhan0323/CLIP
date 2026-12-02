@@ -112,3 +112,7 @@ Sources: user feedback across sessions, reference Shorts the user sent, campaign
    thin lines, plain white labels, green → red drop, no board / no corner camera / no chunky goofy styling (`OverlayDrop`, `OverlayBars`).
 11. **QC with the reviewer sub-agent**: after rendering, one sub-agent pass checks every clip for glitchy scenes and wrong focus.
    A 2nd pass ONLY if the 1st finds real problems (max 2 rounds, user 2026-11-30).
+12. **Newspaper word-lock ~20 % of clips** (user 2026-12-02: "do the newspaper thing when nba goat and when it fits the dialogue like maybe
+   20% of the time"): `ArticleHighlight` (src/jorho/batch9.tsx; per-clip `txt`) — the key word/phrase locked centre, yellow highlight,
+   article pages cutting every ~100 ms, the asker's line echoed (repeat muted). ALWAYS on NBA GOAT clips ("NBA GOAT?"); otherwise only
+   where the dialogue has one punchy keyword/question (e.g. "TRUE RPA", "REDEMPTION", "TOP 10?"). Never two in one clip.
