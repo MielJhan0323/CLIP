@@ -52,7 +52,8 @@ export type Cfg = {
   fast?: boolean;
   points?: [srcMs: number, seat: 'L' | 'M' | 'R', label: string][]; // 2026-12-02 "arrows indicating stuff": a drawn ring + label on that person for 1.4 s // 2026-11-29 "make the editing faster": tighter dead-air cuts (220 ms gaps) + a zoom punch every ~1.4 s inside long shots
   tension?: number; // source ms of the REVEAL (2026-11-29 "add some tension … hold the viewer"): 2.6 s build before it (push-in, dark heartbeat vignette, music drop, heartbeat + riser, WAIT FOR IT pill) → flash + boom
-  openLoop?: string; // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
+  openLoop?: string;
+  revealText?: string; // 2026-12-02 QC: big centred payoff stamp for ~1 s on the reveal (the one-word caption alone flashed by) // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
   cta?: string; // end card (2026-11-25 "HOOK → make viewers stay → ENGAGE: like, comment, subscribe"): comment prompt + like/subscribe, plus a watch-progress bar
   hookText?: string; // short summary typed over the cold open (user 2026-11-17: "on screen text should be summarized and typed out")
   hi?: Hi; // key-word colours (+ iOS emoji); all other caption words white
@@ -199,6 +200,7 @@ export const make = (c: Cfg) => {
         {c.cutout && <MemePop o={o} at={at(c.cutout.src)} to={at(c.cutout.src) + (c.cutout.dur ?? 900)} src={c.cutout.file} x={c.cutout.x ?? 560} y={c.cutout.y ?? 820} size={c.cutout.size ?? 440} />}
         {c.overlay?.(o, at)}
         {c.cta && <EndCta o={o} total={tl.total} text={c.cta} a={ctaA(tl.total)} />}
+        {c.revealText && tR > 0 && o >= tR && o < tR + 1100 && <RevealStamp o={o} a={tR} text={c.revealText} />}
         {(c.points ?? []).map(([s0, seat, label], i) => { const p0 = at(s0); const fp = face(seat); return o >= p0 && o < p0 + 1400 && !boards.some((bd) => o >= bd.oa && o < bd.ob) ? <HeadRing key={'pt' + i} o={o} a={p0} b={p0 + 1500} x={fp.x} y={fp.y} k={1.2} label={label} /> : null; })}
         {c.openLoop && o >= tl.segOut[hookN] && o < tl.segOut[hookN] + 2600 && tK(o) === 0 && !(c.cta && o >= ctaA(tl.total)) && <Typed o={o} a={tl.segOut[hookN]} text={c.openLoop} />}
         {tK(o) > 0 && !(c.cta && o >= ctaA(tl.total)) && <Typed o={o} a={tR - TW} text="WAIT FOR IT…" color="#FFD400" />}
@@ -479,3 +481,8 @@ const Typed = ({o, a, text, color = 'white', y = 1590, size = 56, skull = true}:
     color, WebkitTextStroke: '6px #111', paintOrder: 'stroke fill'}}>{text.slice(0, n)}{n < text.length && <span style={{opacity: Math.floor(o / 110) % 2 ? 0.25 : 1}}>|</span>}
     {skull && n >= text.length && <Img src={staticFile('emoji-ios/1f480.png')} style={{width: size, height: size, marginLeft: 10, verticalAlign: `-${Math.round(size * 0.15)}px`}} />}</div>;
 };
+
+// payoff stamp (2026-12-02): centred over the video box, pops in on the reveal and holds ~1 s
+const RevealStamp = ({o, a, text}: {o: number; a: number; text: string}) => <div style={{position: 'absolute', left: 40, right: 40, top: 820, textAlign: 'center',
+  fontFamily: MONT, fontWeight: 900, fontSize: text.length > 12 ? 92 : 128, lineHeight: 1.05, color: '#FFD400', WebkitTextStroke: '10px #111', paintOrder: 'stroke fill',
+  textShadow: '0 8px 24px rgba(0,0,0,0.6)', transform: `scale(${Math.min(1, pop(o, a, 10, 260))}) rotate(-3deg)`, opacity: Math.min(1, (a + 1100 - o) / 180)}}>{text}</div>;
