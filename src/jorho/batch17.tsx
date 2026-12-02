@@ -49,7 +49,8 @@ export type Cfg = {
   fix?: Record<string, string>; // caption spelling fixes (transcript → correct name)
   mark?: 'arrow' | 'circle'; // how Trevor is pointed out once (user: "the arrow or circle with trevor lawrence")
   intro?: {dur: number; render: (o: number) => ReactNode; overlay?: boolean}; // overlay = drawn over the dimmed video (formal ref style) // opening graph (2026-11-29): a board over the first `dur` ms, camera in the corner
-  fast?: boolean; // 2026-11-29 "make the editing faster": tighter dead-air cuts (220 ms gaps) + a zoom punch every ~1.4 s inside long shots
+  fast?: boolean;
+  points?: [srcMs: number, seat: 'L' | 'M' | 'R', label: string][]; // 2026-12-02 "arrows indicating stuff": a drawn ring + label on that person for 1.4 s // 2026-11-29 "make the editing faster": tighter dead-air cuts (220 ms gaps) + a zoom punch every ~1.4 s inside long shots
   tension?: number; // source ms of the REVEAL (2026-11-29 "add some tension … hold the viewer"): 2.6 s build before it (push-in, dark heartbeat vignette, music drop, heartbeat + riser, WAIT FOR IT pill) → flash + boom
   openLoop?: string; // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
   cta?: string; // end card (2026-11-25 "HOOK → make viewers stay → ENGAGE: like, comment, subscribe"): comment prompt + like/subscribe, plus a watch-progress bar
@@ -163,7 +164,7 @@ export const make = (c: Cfg) => {
     .filter((t, i, a) => i === 0 || t - a[i - 1] > 700);
   const beatK = (o: number) => beats.reduce((k, t) => (o >= t && o < t + 260 ? Math.max(k, 1 - (o - t) / 260) : k), 0);
   const spec: Spec = {
-    tl, src: c.src, track: c.track, top: c.top, wordY: 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: 60, grade: VIRAL_WARM,
+    tl, src: c.src, track: c.track, top: c.top, wordY: 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: c.fast ? 76 : 60, /* 2026-12-02 "larger captions" */ grade: VIRAL_WARM,
     words: capWords, shots, strobes: [], tints: [], swish: [],
     capsOff: capsOffList, // v2: captions off while a diagram owns the box
     camFx: (o) => {
@@ -194,6 +195,7 @@ export const make = (c: Cfg) => {
         {c.cutout && <MemePop o={o} at={at(c.cutout.src)} to={at(c.cutout.src) + (c.cutout.dur ?? 900)} src={c.cutout.file} x={c.cutout.x ?? 560} y={c.cutout.y ?? 820} size={c.cutout.size ?? 440} />}
         {c.overlay?.(o, at)}
         {c.cta && <EndCta o={o} total={tl.total} text={c.cta} />}
+        {(c.points ?? []).map(([s0, seat, label], i) => { const p0 = at(s0); const fp = face(seat); return o >= p0 && o < p0 + 1400 && !boards.some((bd) => o >= bd.oa && o < bd.ob) ? <HeadRing key={'pt' + i} o={o} a={p0} b={p0 + 1500} x={fp.x} y={fp.y} k={1.2} label={label} /> : null; })}
         {c.openLoop && o >= tl.segOut[hookN] && o < tl.segOut[hookN] + 2600 && tK(o) === 0 && !(c.cta && o >= tl.total - 2800) && <Typed o={o} a={tl.segOut[hookN]} text={c.openLoop} />}
         {tK(o) > 0 && !(c.cta && o >= tl.total - 2800) && <Typed o={o} a={tR - TW} text="WAIT FOR IT…" color="#FFD400" />}
         {(c.v3?.stickers ?? []).map(([s0, file], i) => <MemePop key={i} o={o} at={at(s0)} to={at(s0) + 1000} src={file} x={760} y={980} size={300} />)}
@@ -210,6 +212,7 @@ export const make = (c: Cfg) => {
       sfx('mg-swoosh', arrow, 0.16, 500),
       ...boards.flatMap((bd) => [sfx('mg-swoosh2', bd.oa, 0.18, 500), sfx('mg-whoosh', bd.ob - 250, 0.14, 500)]),
       ...(c.cutout ? [sfx('jv2-pop-button', at(c.cutout.src), 0.18)] : []),
+      ...(c.points ?? []).map(([s0]) => sfx('mg-whoosh', at(s0), 0.22, 500)),
       // typing sound under each typed bottom line (user 2026-11-29 "add typing sound")
       ...(c.openLoop && !(tR > 0 && tR - TW < tl.segOut[hookN] + c.openLoop.length * 24 && tR > tl.segOut[hookN]) ? [sfx('keyboard-typing', tl.segOut[hookN], 0.16, c.openLoop.length * 24)] : []),
       ...(tR > 0 && !(c.cta && tR - TW >= tl.total - 2800) ? [sfx('keyboard-typing', tR - TW, 0.14, 12 * 24)] : []),
