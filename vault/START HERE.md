@@ -215,4 +215,4 @@ Edit podcast/streamer clips into viral vertical Shorts in a **meme / brainrot cl
 
 - **2026-11-25 standing rule:** every video must HOOK, make viewers STAY to the end, then ENGAGE (like, comment, subscribe). BYB text: PS5 / GTA 6 jokes ("Bro could've bought 20 PS5 Pros with this card 💀"). See Virality Formula.md. (HOOK → STAY → ENGAGE)
 
-- **BYB required tags (user 2026-11-29): #whatnot #bbpulls** in every caption AND description. **No #TrevorLawrence** (user 2026-12-02). Captions < 100 characters including spaces and tags.
+- **BYB required tags (user 2026-11-29): #whatnot #bbpulls** in every caption AND description. **No #TrevorLawrence** (user 2026-12-02). **#backyardbreaks** in every caption AND description (user 2026-12-02). Captions < 100 characters including spaces and tags.
