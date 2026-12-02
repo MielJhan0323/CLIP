@@ -69,15 +69,15 @@ export const OverlayDrop = ({o, a, title, from, to}: {o: number; a: number; titl
   </>;
 };
 export const OverlayBars = ({o, a, title, bars, max}: {o: number; a: number; title: string; bars: [string, number, string, string][]; max: number}) => {
-  const base = 820, top = 330, w = 150, gap = 170, x0 = (1080 - bars.length * w - (bars.length - 1) * gap) / 2;
+  const base = 860, top = 400, w = 170, gap = 170, x0 = (1080 - bars.length * w - (bars.length - 1) * gap) / 2;
   return <>
-    <div style={{...LBL, position: 'absolute', left: 110, top: 190, fontSize: 32, color: 'rgba(255,255,255,0.85)', letterSpacing: 2}}>{title}</div>
+    <div style={{...LBL, position: 'absolute', left: 110, top: 260, fontSize: 42, color: 'rgba(255,255,255,0.9)', letterSpacing: 2}}>{title}</div>
     <div style={{position: 'absolute', left: 110, right: 110, top: base, height: 3, background: 'rgba(255,255,255,0.7)'}} />
     {bars.map(([lab, v, txt, col], i) => { const p = ease3((o - a - i * 500) / 800), h = Math.max(4, (base - top) * (v / max) * p), x = x0 + i * (w + gap);
       return <div key={i}>
         <div style={{position: 'absolute', left: x, width: w, top: base - h, height: h, background: col, opacity: 0.9}} />
-        <div style={{...LBL, position: 'absolute', left: x - 90, width: w + 180, top: base + 16, textAlign: 'center', fontSize: 28, color: 'rgba(255,255,255,0.85)', letterSpacing: 1}}>{lab}</div>
-        {p > 0.7 && <div style={{...LBL, position: 'absolute', left: x - 120, width: w + 240, top: base - h - 76, textAlign: 'center', fontSize: 56, color: col}}>{txt}</div>}
+        <div style={{...LBL, position: 'absolute', left: x - 90, width: w + 180, top: base + 16, textAlign: 'center', fontSize: 38, color: 'rgba(255,255,255,0.9)', letterSpacing: 1}}>{lab}</div>
+        {p > 0.7 && <div style={{...LBL, position: 'absolute', left: x - 120, width: w + 240, top: base - h - 76, textAlign: 'center', fontSize: 68, color: col}}>{txt}</div>}
       </div>; })}
   </>;
 };

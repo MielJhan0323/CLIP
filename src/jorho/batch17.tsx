@@ -134,6 +134,7 @@ export const make = (c: Cfg) => {
   let beats: number[] = [];
   const dips = speechDips(c.raw, tl);
   const tR = c.tension !== undefined ? at(c.tension) : -1, TW = 2600;
+  const ctaA = (tot: number) => (tR > 0 ? Math.max(tot - 2800, tR + 700) : tot - 2800); // 2026-12-02 QC: end prompt never types before the reveal
   const tK = (o: number) => (tR < 0 || o < tR - TW || o >= tR ? 0 : (o - (tR - TW)) / TW);
   if (tR > 0) dips.push([tR - TW, tR]);
   const end = tl.segOut[segs.length - 1] + spokeEnd - last[0];
@@ -159,7 +160,10 @@ export const make = (c: Cfg) => {
   const cuts = (c.v3?.cuts ?? []).map((k) => ({...k, oa: at(k.src)}));
   const camCfg: CamCfg = {src: c.src, tl, track: c.track, grade: VIRAL_WARM, box: [1080, BOX_H], baseH: 640, faceY: 0.42, wideX: c.wideX, who: () => 'M'};
   const capsOffList: [number, number][] = [[arrow, arrow + 1300], ...cuts.map((k) => [k.oa, k.oa + k.dur] as [number, number]), ...boards.map((bd) => [bd.oa, bd.ob] as [number, number]), ...(c.capsOff ?? []).map(([a, b]) => [at(a), at(b)] as [number, number]), [0, tl.segOut[hookN]] as [number, number], ...(c.intro ? [[0, c.intro.dur] as [number, number]] : [])];
-  const capWords = applyHi(wordsFrom(c.raw, tl, {goaded: 'goated', fields: 'Fields', ...(c.fix ?? {})}), c.hi);
+  const capWords0 = applyHi(wordsFrom(c.raw, tl, {goaded: 'goated', fields: 'Fields', ...(c.fix ?? {})}), c.hi);
+  // 2026-12-02 QC: the payoff word flashed for 0.25 s → the first word at/after the reveal stays up ~1 s (until the next word)
+  const rvI = tR > 0 ? capWords0.findIndex((w) => w.at >= tR - 60) : -1;
+  const capWords = capWords0.map((w, i) => (i === rvI ? {...w, end: Math.max(w.end ?? w.at + 300, Math.min(w.at + 1000, capWords0[i + 1]?.at ?? w.at + 1000))} : w));
   beats = capWords.filter((w) => { const h = c.hi?.[w.text.toLowerCase().replace(/^[^a-z0-9$*]+|[^a-z0-9%*]+$/g, '')]; return Array.isArray(h); }).map((w) => w.at)
     .filter((t, i, a) => i === 0 || t - a[i - 1] > 700);
   const beatK = (o: number) => beats.reduce((k, t) => (o >= t && o < t + 260 ? Math.max(k, 1 - (o - t) / 260) : k), 0);
@@ -173,7 +177,7 @@ export const make = (c: Cfg) => {
     },
     inBox: (o) => <>
       {boards.map((bd, i) => (o >= bd.oa && o < bd.ob ? <BoardShell key={i} o={o} a={bd.oa} b={bd.ob} cam={camCfg}>{bd.render(o, at)}</BoardShell> : null))}
-      {c.intro?.overlay && o < c.intro.dur && <AbsoluteFill style={{background: `rgba(0,0,0,${0.62 * Math.min(1, o / 150, (c.intro.dur - o) / 200)})`}}><AbsoluteFill style={{opacity: Math.min(1, (c.intro.dur - o) / 200)}}>{c.intro.render(o)}</AbsoluteFill></AbsoluteFill>}
+      {c.intro?.overlay && o < c.intro.dur && <AbsoluteFill style={{background: `rgba(0,0,0,${0.62 * Math.min(1, (c.intro.dur - o) / 200)})`}}><AbsoluteFill style={{opacity: Math.min(1, (c.intro.dur - o) / 200)}}>{c.intro.render(o)}</AbsoluteFill></AbsoluteFill>}
       {c.inBox?.(o, at)}
       {c.v3?.green && o < 900 && <AbsoluteFill style={{background: '#8BE612', mixBlendMode: 'color', opacity: interpolate(o, [0, 500, 900], [0.85, 0.85, 0], clamp)}} />}
       {cuts.map((k, i) => (o >= k.oa && o < k.oa + k.dur ? <AbsoluteFill key={i} style={{background: '#000', overflow: 'hidden'}}>
@@ -182,7 +186,7 @@ export const make = (c: Cfg) => {
           : <Sequence from={Math.round((k.oa / 1000) * FPS)} durationInFrames={Math.round((k.dur / 1000) * FPS)} layout="none">
               <OffthreadVideo src={staticFile(k.file)} trimBefore={Math.round((k.from ?? 0) * FPS)} volume={0.9} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence>}
       </AbsoluteFill> : null))}
-      {o < tl.segOut[hookN] && !(c.intro && o < c.intro.dur) && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={70} />)}
+      {o < tl.segOut[hookN] && !(c.intro && !c.intro.overlay && o < c.intro.dur) && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={70} />)}
       {c.yt && <YouTubeCard o={o} a={at(c.yt.a)} b={at(c.yt.b)} title={c.yt.title} cam={camCfg} startAt={c.yt.a} dur={tl.total + 20000} />}
       {tK(o) > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)', opacity: tK(o) * (0.75 + 0.25 * Math.abs(Math.sin((o - tR) / 140)))}} />}
       {flashO >= 0 && o >= flashO && o < flashO + 320 && <AbsoluteFill style={{background: TINT[flashSpec![1]], mixBlendMode: 'color',
@@ -194,10 +198,10 @@ export const make = (c: Cfg) => {
         {o >= arrow && o < arrow + 1300 && !boards.some((bd) => o >= bd.oa && o < bd.ob) && (c.mark === 'circle' ? <HeadRing o={o} a={arrow} b={arrow + 1500} x={f.x} y={f.y} k={1.25} label="Trevor Lawrence" /> : <ArrowName o={o - arrow} x={f.x} y={f.y} />)}
         {c.cutout && <MemePop o={o} at={at(c.cutout.src)} to={at(c.cutout.src) + (c.cutout.dur ?? 900)} src={c.cutout.file} x={c.cutout.x ?? 560} y={c.cutout.y ?? 820} size={c.cutout.size ?? 440} />}
         {c.overlay?.(o, at)}
-        {c.cta && <EndCta o={o} total={tl.total} text={c.cta} />}
+        {c.cta && <EndCta o={o} total={tl.total} text={c.cta} a={ctaA(tl.total)} />}
         {(c.points ?? []).map(([s0, seat, label], i) => { const p0 = at(s0); const fp = face(seat); return o >= p0 && o < p0 + 1400 && !boards.some((bd) => o >= bd.oa && o < bd.ob) ? <HeadRing key={'pt' + i} o={o} a={p0} b={p0 + 1500} x={fp.x} y={fp.y} k={1.2} label={label} /> : null; })}
-        {c.openLoop && o >= tl.segOut[hookN] && o < tl.segOut[hookN] + 2600 && tK(o) === 0 && !(c.cta && o >= tl.total - 2800) && <Typed o={o} a={tl.segOut[hookN]} text={c.openLoop} />}
-        {tK(o) > 0 && !(c.cta && o >= tl.total - 2800) && <Typed o={o} a={tR - TW} text="WAIT FOR IT…" color="#FFD400" />}
+        {c.openLoop && o >= tl.segOut[hookN] && o < tl.segOut[hookN] + 2600 && tK(o) === 0 && !(c.cta && o >= ctaA(tl.total)) && <Typed o={o} a={tl.segOut[hookN]} text={c.openLoop} />}
+        {tK(o) > 0 && !(c.cta && o >= ctaA(tl.total)) && <Typed o={o} a={tR - TW} text="WAIT FOR IT…" color="#FFD400" />}
         {(c.v3?.stickers ?? []).map(([s0, file], i) => <MemePop key={i} o={o} at={at(s0)} to={at(s0) + 1000} src={file} x={760} y={980} size={300} />)}
         {(c.v3?.money ?? []).map((s0, i) => { const m = at(s0); return o >= m && o < m + 1750 ? <AbsoluteFill key={i} style={{mixBlendMode: 'screen'}}>
           <Sequence from={Math.round((m / 1000) * FPS)} durationInFrames={Math.round(1.75 * FPS)} layout="none"><OffthreadVideo src={staticFile('byb/ov/ov-money_cash_falling.mp4')} muted style={{width: '100%', height: '100%'}} /></Sequence></AbsoluteFill> : null; })}
@@ -216,7 +220,7 @@ export const make = (c: Cfg) => {
       // typing sound under each typed bottom line (user 2026-11-29 "add typing sound")
       ...(c.openLoop && !(tR > 0 && tR - TW < tl.segOut[hookN] + c.openLoop.length * 24 && tR > tl.segOut[hookN]) ? [sfx('keyboard-typing', tl.segOut[hookN], 0.16, c.openLoop.length * 24)] : []),
       ...(tR > 0 && !(c.cta && tR - TW >= tl.total - 2800) ? [sfx('keyboard-typing', tR - TW, 0.14, 12 * 24)] : []),
-      ...(c.cta ? [sfx('keyboard-typing', tl.total - 2800, 0.16, c.cta.length * 24), sfx('keyboard-typing', tl.total - 2800 + 300 + c.cta.length * 24, 0.12, 25 * 24)] : []),
+      ...(c.cta ? [sfx('keyboard-typing', ctaA(tl.total), 0.16, c.cta.length * 24), sfx('keyboard-typing', ctaA(tl.total) + 300 + c.cta.length * 24, 0.12, 25 * 24)] : []),
       ...(tR > 0 ? [sfx('heartbeat-loud', tR - TW, 0.3, TW), sfx('cinematic-suspense-riser', tR - TW, 0.15, TW), sfx('jv2-sudden-suspense-boom', tR, 0.22, 1200)] : []),
       ...cuts.map((k) => sfx('mg-whoosh', k.oa - 120, 0.14, 400)), ...(c.v3?.money ?? []).map((s0) => sfx('cha-ching', at(s0), 0.18)),
       ...(c.sfx?.(at) ?? []).map((x) => (c.tension !== undefined ? {...x, vol: Math.min(0.55, x.vol * 1.4)} : x)),
@@ -459,8 +463,7 @@ export const B17_SWEAT_MS = SWEAT.total;
 
 // end card (2026-11-25): last 2.8 s = comment prompt (the clip's own question) + LIKE / SUBSCRIBE; thin progress bar the whole clip
 // so viewers see how little is left (retention). Icons are the iOS emoji PNGs in public/emoji-ios.
-const EndCta = ({o, total, text}: {o: number; total: number; text: string}) => {
-  const a = total - 2800;
+const EndCta = ({o, total, text, a}: {o: number; total: number; text: string; a: number}) => {
   return <>
     <div style={{position: 'absolute', left: 0, bottom: 0, width: 1080 * Math.min(1, o / total), height: 12, background: '#FFD400'}} />
     {o >= a && <Typed o={o} a={a} text={text} y={1560} />}
