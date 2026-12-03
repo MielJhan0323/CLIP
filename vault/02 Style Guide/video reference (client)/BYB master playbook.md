@@ -62,3 +62,7 @@ from feedback goes here too**, with the date. Details live in `Virality Formula.
 - 2026-11-30 formal overlay graphs; golden rule camera; reviewer sub-agent.
 - 2026-12-02 question hook + late reveal at peak tension; reveal stamp; more stimulation without over-stim; newspaper ~20 %.
 - 2026-12-03 channel links; this playbook.
+- 2026-12-03 (b36 QC): spoilers come from MANY places — top line, open loop, highlighted captions of guesses ("With Fields?"),
+  cut-outs shown early (Peyton), riddle lines ("gifting you with you"). Check all of them. Boards ≤ ~3.6 s. The Trevor label never
+  within 1.5 s of the reveal. Freeze-frame holds take a frame ≥ 0.5 s before the source end (else black). Hooks > ~2.5 s are split
+  so captions start early. Never name an unclear person/brand in the top line (e.g. "Rogers Realm" spelling unknown).
