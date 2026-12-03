@@ -11,6 +11,7 @@
 import type {ReactNode} from 'react';
 import {AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, staticFile} from 'remotion';
 import {MONT} from '../e3/bars';
+import {ArticleHighlight} from './batch9';
 import SRC_DUR from './src_dur.json';
 import {Cam, clamp, ease, FPS, pop, sfx, timeline, type CamCfg, type Seg, type Sfx, type TL} from '../e3/kit';
 import {BOX_H, HeadRing, MemePop, wordsFrom} from './kit';
@@ -53,7 +54,8 @@ export type Cfg = {
   points?: [srcMs: number, seat: 'L' | 'M' | 'R', label: string][]; // 2026-12-02 "arrows indicating stuff": a drawn ring + label on that person for 1.4 s // 2026-11-29 "make the editing faster": tighter dead-air cuts (220 ms gaps) + a zoom punch every ~1.4 s inside long shots
   tension?: number; // source ms of the REVEAL (2026-11-29 "add some tension … hold the viewer"): 2.6 s build before it (push-in, dark heartbeat vignette, music drop, heartbeat + riser, WAIT FOR IT pill) → flash + boom
   openLoop?: string;
-  revealText?: string; // 2026-12-02 QC: big centred payoff stamp for ~1 s on the reveal (the one-word caption alone flashed by) // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
+  revealText?: string;
+  paper?: {a: number; b: number; word: string}; // newspaper word-lock (ArticleHighlight) over source a–b ms; NBA GOAT always, ~20 % otherwise (2026-12-02) // 2026-12-02 QC: big centred payoff stamp for ~1 s on the reveal (the one-word caption alone flashed by) // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
   cta?: string; // end card (2026-11-25 "HOOK → make viewers stay → ENGAGE: like, comment, subscribe"): comment prompt + like/subscribe, plus a watch-progress bar
   hookText?: string; // short summary typed over the cold open (user 2026-11-17: "on screen text should be summarized and typed out")
   hi?: Hi; // key-word colours (+ iOS emoji); all other caption words white
@@ -157,10 +159,12 @@ export const make = (c: Cfg) => {
   const arrow0 = c.v3?.arrowStart ? 0 : at(c.arrowAt);
   // QC 2026-11-30: the *Trevor Lawrence* arrow must land on a shot that shows Trevor (seat M or wide), else it points at a helmet
   const seatAt = (t: number) => [...shots].reverse().find(([x]) => t >= x)?.[1] ?? c.hookSeat;
-  const arrow = seatAt(arrow0) === 'M' || seatAt(arrow0) === 'W' ? arrow0 : (shots.find(([x, st]) => x > arrow0 && (st === 'M' || st === 'W'))?.[0] ?? arrow0);
+  const arrow1 = seatAt(arrow0) === 'M' || seatAt(arrow0) === 'W' ? arrow0 : (shots.find(([x, st]) => x > arrow0 && (st === 'M' || st === 'W'))?.[0] ?? arrow0);
+  // never over the newspaper word-lock (2026-12-03)
+  const arrow = c.paper && arrow1 >= at(c.paper.a) - 1300 && arrow1 < at(c.paper.b) ? (shots.find(([x, st]) => x >= at(c.paper!.b) && (st === 'M' || st === 'W'))?.[0] ?? at(c.paper.b)) : arrow1;
   const cuts = (c.v3?.cuts ?? []).map((k) => ({...k, oa: at(k.src)}));
   const camCfg: CamCfg = {src: c.src, tl, track: c.track, grade: VIRAL_WARM, box: [1080, BOX_H], baseH: 640, faceY: 0.42, wideX: c.wideX, who: () => 'M'};
-  const capsOffList: [number, number][] = [[arrow, arrow + 1300], ...cuts.map((k) => [k.oa, k.oa + k.dur] as [number, number]), ...boards.map((bd) => [bd.oa, bd.ob] as [number, number]), ...(c.capsOff ?? []).map(([a, b]) => [at(a), at(b)] as [number, number]), [0, tl.segOut[hookN]] as [number, number], ...(c.intro ? [[0, c.intro.dur] as [number, number]] : [])];
+  const capsOffList: [number, number][] = [[arrow, arrow + 1300], ...cuts.map((k) => [k.oa, k.oa + k.dur] as [number, number]), ...boards.map((bd) => [bd.oa, bd.ob] as [number, number]), ...(c.capsOff ?? []).map(([a, b]) => [at(a), at(b)] as [number, number]), [0, tl.segOut[hookN]] as [number, number], ...(c.intro ? [[0, c.intro.dur] as [number, number]] : []), ...(c.paper ? [[at(c.paper.a), at(c.paper.b)] as [number, number]] : [])];
   const capWords0 = applyHi(wordsFrom(c.raw, tl, {goaded: 'goated', fields: 'Fields', ...(c.fix ?? {})}), c.hi);
   // 2026-12-02 QC: the payoff word flashed for 0.25 s → the first word at/after the reveal stays up ~1 s (until the next word)
   const rvI = tR > 0 ? capWords0.findIndex((w) => w.at >= tR - 60) : -1;
@@ -179,6 +183,7 @@ export const make = (c: Cfg) => {
     inBox: (o) => <>
       {boards.map((bd, i) => (o >= bd.oa && o < bd.ob ? <BoardShell key={i} o={o} a={bd.oa} b={bd.ob} cam={camCfg}>{bd.render(o, at)}</BoardShell> : null))}
       {c.intro?.overlay && o < c.intro.dur && <AbsoluteFill style={{background: `rgba(0,0,0,${0.62 * Math.min(1, (c.intro.dur - o) / 200)})`}}><AbsoluteFill style={{opacity: Math.min(1, (c.intro.dur - o) / 200)}}>{c.intro.render(o)}</AbsoluteFill></AbsoluteFill>}
+      {c.paper && <ArticleHighlight o={o} a={at(c.paper.a)} b={at(c.paper.b)} word={c.paper.word} />}
       {c.inBox?.(o, at)}
       {c.v3?.green && o < 900 && <AbsoluteFill style={{background: '#8BE612', mixBlendMode: 'color', opacity: interpolate(o, [0, 500, 900], [0.85, 0.85, 0], clamp)}} />}
       {cuts.map((k, i) => (o >= k.oa && o < k.oa + k.dur ? <AbsoluteFill key={i} style={{background: '#000', overflow: 'hidden'}}>
@@ -219,6 +224,7 @@ export const make = (c: Cfg) => {
       ...boards.flatMap((bd) => [sfx('mg-swoosh2', bd.oa, 0.18, 500), sfx('mg-whoosh', bd.ob - 250, 0.14, 500)]),
       ...(c.cutout ? [sfx('jv2-pop-button', at(c.cutout.src), 0.18)] : []),
       ...(c.points ?? []).map(([s0]) => sfx('mg-whoosh', at(s0), 0.22, 500)),
+      ...(c.paper ? [sfx('fast-whoosh', at(c.paper.b) - 200, 0.3, 500)] : []),
       // typing sound under each typed bottom line (user 2026-11-29 "add typing sound")
       ...(c.openLoop && !(tR > 0 && tR - TW < tl.segOut[hookN] + c.openLoop.length * 24 && tR > tl.segOut[hookN]) ? [sfx('keyboard-typing', tl.segOut[hookN], 0.16, c.openLoop.length * 24)] : []),
       ...(tR > 0 && !(c.cta && tR - TW >= tl.total - 2800) ? [sfx('keyboard-typing', tR - TW, 0.14, 12 * 24)] : []),
