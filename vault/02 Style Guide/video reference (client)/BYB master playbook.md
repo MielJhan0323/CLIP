@@ -1,0 +1,64 @@
+# BYB master playbook (everything learned, kept up to date)
+
+Started 2026-12-03 (user: "add everything we have learned and will learn to references folder"). **Every new rule or lesson
+from feedback goes here too**, with the date. Details live in `Virality Formula.md`, `Jorho v2 style.md`, `START HERE.md`.
+
+## 1. Structure of every BYB Short (HOOK → STAY → ENGAGE), 15–25 s
+1. **Hook (0–3 s): the QUESTION or setup, never the answer.** Typed hook text at the top of the video box (+ typing sound).
+   The top line (black band) is a provocative claim/question that does NOT spoil the payoff (2026-12-02: "they lack a hook
+   and reveal too early").
+2. **Build:** context → guesses → a **??? board** (Jorho v2 diagram that poses the question, never shows the answer),
+   something new every ~1.5–2.5 s: bigger one-word captions (76 px) with iOS emoji pops, a labelled ring on whoever matters,
+   cut-outs of people named, SFX. Not over-stimulating — one new thing at a time.
+3. **Tension:** typed "WAIT FOR IT… 💀" in the bottom band, 2.6 s push-in + dark heartbeat vignette, music drop,
+   heartbeat + riser.
+4. **Reveal at ~70–85 % of the clip, at peak tension**, before interest drops: one colour flash (green/yellow/red),
+   boom, meme SFX (wow / fahhh / awkward / vine boom), and a **big yellow REVEAL STAMP** (e.g. JESUS, $1 MILLION) for ~1 s.
+5. **Short reaction / punchline**, then the typed end prompt: the clip's own comment question + "LIKE + SUBSCRIBE FOR MORE"
+   (never typed before the reveal). Thin yellow progress bar the whole clip. End on a face, not a board; end on a finished
+   sentence (hold the last frame if needed).
+
+## 2. On-screen text
+- Typed, never pop-up bubbles or pills (2026-11-29). Open loop line after the hook ("Guess what it's worth now…").
+- ~70 % of clips carry a gaming line in the top caption (PS4/PS5/GTA 6/Madden/2K) where it fits; ~30 % plain.
+  Examples: "Bro could've bought 20 PS5 Pros with this card 💀", "Bro's card value got robbed like GTA 6 💀".
+  Numbers must be true (PS5 Pro US $749.99).
+- Typed lines end with 💀 (not the LIKE + SUBSCRIBE line). Only one bottom line at a time (end > wait > open loop).
+
+## 3. Diagrams & graphs
+- **Jorho v2 diagrams** (boards with rows, X-Y neck graph with heads, foursome slots, top-10 list, PSA slab…), ≤ 3.5 s, in the
+  build, with ??? until the reveal. Boards start exactly on a camera cut (no 1-frame flashes).
+- **Opening graph** on ~3 of 10 clips when a number leads: formal overlay over the dimmed video (thin lines, green → red drop,
+  plain white labels, answer as ???), not a goofy board (2026-11-30, ref: viral "$20,000 card lose 97%").
+- **Newspaper word-lock** (`ArticleHighlight`): ALWAYS on NBA GOAT ("NBA GOAT?"), otherwise ~20 % of clips when the
+  dialogue has one punchy keyword/question. Never two per clip.
+
+## 4. Camera (golden rule)
+- The camera follows **whoever has the mic / whoever the scene concerns** (2026-11-30). Never hold a bystander while Grant
+  talks. Seats differ per source — check them (t1: Grant L, Trevor M; v_nt_rip: M is NOT Trevor → use wide). When unsure, wide.
+- Fast pacing: zoom punch every ~1.4 s inside long shots; tighter dead-air cuts; every angle ≥ 1.3 s.
+
+## 5. Sound
+- Music sits ~14 dB under the voice; every song must be in the loudness table (`MUSIC_LUFS` in src/jorho/clips.tsx) — songs
+  missing there played 13 dB too loud (2026-11-25). Different song per clip.
+- Meme SFX audible (wow, awkward, fahhh, vine boom, ding, cha-ching); tension bed (heartbeat/riser/boom) quieter under them.
+- Keyboard typing sound under every typed line.
+
+## 6. Captions / descriptions (posting)
+- Caption < 100 characters incl. spaces and tags. Always **#backyardbreaks #whatnot #bbpulls** (+ #shorts). **No #TrevorLawrence**.
+- Description: 3–5 sentence story + 8–15 hashtags (with #backyardbreaks #whatnot #bbpulls) + plain keyword tags.
+- Title: hook line + emoji; optionally "@BackyardBreaks".
+- Channel links (Backyard Break Grounds): Whatnot `whatnot.com/user/backyardbreaks` first, then YouTube @BackyardBreaks,
+  TikTok/Instagram/Twitch `backyardbreaks` (from the official channel's About page, 2026-12-03).
+
+## 7. QC
+- After rendering, the `shorts-reviewer` agent checks hook, reveal timing, dead stretches, glitches, focus — **max 2 rounds**,
+  the 2nd only if the 1st finds real problems; anything left after that I verify myself with stills.
+- Known traps fixed in the builder: pieces capped at the source's real length (black tails), boards start frame-exact on the
+  earliest nearby cut, intro graph covers the whole cold open, Trevor label only on Trevor/wide shots.
+
+## 8. Log of lessons (append here)
+- 2026-11-29 tension + open loop; typed text not pop-ups; typing sound + 💀; colour flash must not be covered by a white flash.
+- 2026-11-30 formal overlay graphs; golden rule camera; reviewer sub-agent.
+- 2026-12-02 question hook + late reveal at peak tension; reveal stamp; more stimulation without over-stim; newspaper ~20 %.
+- 2026-12-03 channel links; this playbook.
