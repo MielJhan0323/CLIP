@@ -115,7 +115,7 @@ export const Cam = ({c, o, behind, blur = 0, style}: {c: CamCfg; o: number; behi
               <OffthreadVideo src={staticFile(c.src)} muted trimBefore={f(a)} style={{width: '100%', height: '100%'}} />
             </Sequence>
             {hold ? <Sequence from={f(segOut[i] + b - a) - f(segOut[i])} layout="none">
-              <Freeze frame={0}><OffthreadVideo src={staticFile(c.src)} muted trimBefore={f(b - 40)} style={{width: '100%', height: '100%'}} /></Freeze>
+              <Freeze frame={0}><OffthreadVideo src={staticFile(c.src)} muted trimBefore={f(b - 500)} /* 2026-12-03: frames within ~0.45 s of a source end render black */ style={{width: '100%', height: '100%'}} /></Freeze>
             </Sequence> : null}
           </Sequence>
         ))}

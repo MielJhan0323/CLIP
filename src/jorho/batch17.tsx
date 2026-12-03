@@ -51,6 +51,7 @@ export type Cfg = {
   mark?: 'arrow' | 'circle'; // how Trevor is pointed out once (user: "the arrow or circle with trevor lawrence")
   intro?: {dur: number; render: (o: number) => ReactNode; overlay?: boolean}; // overlay = drawn over the dimmed video (formal ref style) // opening graph (2026-11-29): a board over the first `dur` ms, camera in the corner
   fast?: boolean;
+  srcPad?: number; // ms kept clear of the source end (default 450; lower only when the last word sits at the very end)
   points?: [srcMs: number, seat: 'L' | 'M' | 'R', label: string][]; // 2026-12-02 "arrows indicating stuff": a drawn ring + label on that person for 1.4 s // 2026-11-29 "make the editing faster": tighter dead-air cuts (220 ms gaps) + a zoom punch every ~1.4 s inside long shots
   tension?: number; // source ms of the REVEAL (2026-11-29 "add some tension … hold the viewer"): 2.6 s build before it (push-in, dark heartbeat vignette, music drop, heartbeat + riser, WAIT FOR IT pill) → flash + boom
   openLoop?: string;
@@ -78,7 +79,7 @@ const HOOK_LEAD = 600;
 const DIAGRAM_HOOKS = false;
 export const make = (c: Cfg) => {
   // QC 2026-12-01: tighten's +250 ms tail ran past the source end → black frames at the end; cap every piece at the real length − 80 ms
-  const srcEnd = ((SRC_DUR as Record<string, number>)[c.src] ?? Infinity) - 300;
+  const srcEnd = ((SRC_DUR as Record<string, number>)[c.src] ?? Infinity) - (c.srcPad ?? 450);
   const segs = tighten(c.segs, c.raw, c.fast ? 220 : 380).map(([a, b, h]) => (h ? [a, Math.min(b, srcEnd), h] : [a, Math.min(b, srcEnd)]) as Seg).filter(([a, b]) => b - a > 120);
   const last = segs[segs.length - 1];
   const after = [...c.raw].sort((x, y) => x.startMs - y.startMs).find((w) => w.startMs >= last[1])?.startMs ?? Infinity;
@@ -147,7 +148,9 @@ export const make = (c: Cfg) => {
   // QC 2026-11-30 (reviewer): a board ending < 1 s before the next cut / clip end left a 0.3–0.6 s flash shot → hold the board to that cut
   for (const bd of boards) {
     const nxt = Math.min(tl.total, ...shots.map(([t]) => t).filter((t) => t > bd.ob + 1), ...tl.segOut.filter((t) => t > bd.ob + 1));
-    if (nxt - bd.ob < 1000) bd.ob = nxt;
+    // 2026-12-03 QC: never past ~3.6 s; if holding to the cut would exceed it, end on the previous cut instead (≥ 2 s)
+    if (nxt - bd.ob < 1000 && nxt - bd.oa <= 3600) bd.ob = nxt;
+    else if (nxt - bd.ob < 1000) { const prevCut = Math.max(...shots.map(([t]) => t).filter((t) => t > bd.oa + 2000 && t <= bd.ob), -1); if (prevCut > 0) bd.ob = prevCut; }
   }
   // QC 2026-12-01: the cold open running < 1.2 s past the graph intro left a 0.3 s hook flash → the intro covers the whole cold open
   if (c.intro && tl.segOut[hookN] - c.intro.dur < 1200 && tl.segOut[hookN] > c.intro.dur) c.intro = {...c.intro, dur: tl.segOut[hookN]};
@@ -161,7 +164,10 @@ export const make = (c: Cfg) => {
   const seatAt = (t: number) => [...shots].reverse().find(([x]) => t >= x)?.[1] ?? c.hookSeat;
   const arrow1 = seatAt(arrow0) === 'M' || seatAt(arrow0) === 'W' ? arrow0 : (shots.find(([x, st]) => x > arrow0 && (st === 'M' || st === 'W'))?.[0] ?? arrow0);
   // never over the newspaper word-lock (2026-12-03)
-  const arrow = c.paper && arrow1 >= at(c.paper.a) - 1300 && arrow1 < at(c.paper.b) ? (shots.find(([x, st]) => x >= at(c.paper!.b) && (st === 'M' || st === 'W'))?.[0] ?? at(c.paper.b)) : arrow1;
+  // 2026-12-03 QC: never within 1.5 s of the reveal (it covered the payoff caption and flash)
+  const arrow2 = c.paper && arrow1 >= at(c.paper.a) - 1300 && arrow1 < at(c.paper.b) ? (shots.find(([x, st]) => x >= at(c.paper!.b) && (st === 'M' || st === 'W'))?.[0] ?? at(c.paper.b)) : arrow1;
+  const tR0 = c.tension !== undefined ? at(c.tension) : -1e9;
+  const arrow = Math.abs(arrow2 - tR0) < 1500 ? (shots.find(([x, st]) => (x < tR0 - 2900 || x > tR0 + 1500) && x > 1500 && (st === 'M' || st === 'W'))?.[0] ?? -1e9) : arrow2;
   const cuts = (c.v3?.cuts ?? []).map((k) => ({...k, oa: at(k.src)}));
   const camCfg: CamCfg = {src: c.src, tl, track: c.track, grade: VIRAL_WARM, box: [1080, BOX_H], baseH: 640, faceY: 0.42, wideX: c.wideX, who: () => 'M'};
   const capsOffList: [number, number][] = [[arrow, arrow + 1300], ...cuts.map((k) => [k.oa, k.oa + k.dur] as [number, number]), ...boards.map((bd) => [bd.oa, bd.ob] as [number, number]), ...(c.capsOff ?? []).map(([a, b]) => [at(a), at(b)] as [number, number]), [0, tl.segOut[hookN]] as [number, number], ...(c.intro ? [[0, c.intro.dur] as [number, number]] : []), ...(c.paper ? [[at(c.paper.a), at(c.paper.b)] as [number, number]] : [])];

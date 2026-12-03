@@ -30,7 +30,7 @@ const GOAT = re(GOAT_C, {top: 'His NBA GOAT pick broke the [whole table]', hookT
   tension: 13840, revealText: 'DELLAVEDOVA', openLoop: 'Guess his answer…', cta: "Who's YOUR NBA GOAT?"});
 // 2 · RPA guess (newspaper "TRUE RPA")
 const RPA = re(RPA_C, {top: 'The $20K card everyone chases… [guess who]', hookText: "WHO'S ON THE [$20K] CARD?", hookSeat: 'W',
-  segs: [[119440, 121200], [95580, 98000], [103080, 105400], [111760, 115700], [121200, 123700], [124480, 128200]],
+  segs: [[119440, 121200], [95580, 98000], [103080, 105400], [111760, 113400], [121200, 123700], [124480, 128200]],
   shots: [[119440, 'W', 1.06], [95580, 'W'], [103080, 'W', 1.06], [111760, 'W'], [121200, 'W', 1.1], [124480, 'W']],
   paper: {a: 96700, b: 98000, word: 'TRUE RPA'}, boards: [], points: [[111800, 'L', 'THE GUESS']],
   tension: 122120, revealText: 'JUSTIN FIELDS', openLoop: 'Guess who it is before the end', cta: 'Who did you think it was?'});
@@ -49,7 +49,7 @@ const PATCH = re(PATCH_C, {top: 'One patch = [20 PS5 Pros]. Guess the other', ho
   boards: [], tension: 8500, revealText: 'A NAPKIN', openLoop: 'One of these is worth $15K…', cta: 'Which patch would you rather pull?'});
 // 5 · Packs
 const PACKS = re(PACKS_C, {top: "Ripping packs like it's [GTA 6] release day", hookText: "WHAT'S IN THE [T-LAW PACK]?", hookSeat: 'L',
-  segs: [[6060, 9400], [2620, 6060], [15660, 17100], [17280, 22000], [22680, 27700]],
+  arrowAt: 22000, segs: [[6060, 9400], [2620, 6060], [15660, 17100], [17280, 22000], [22680, 25000]],
   shots: [[6060, 'L'], [2620, 'L', 1.06], [15660, 'L'], [17280, 'L', 1.08], [20800, 'M', 1.1], [22680, 'L']],
   boards: [{a: 2700, b: 6000, render: rows('BACKYARD PACKS', [[3500, 'RIP IT ONLINE', true], [4600, 'SHIPPED TO YOUR HOUSE', true], [5600, 'EVERY CARD = ???', undefined, true]])}],
   tension: 20800, revealText: 'ALL TREVOR', openLoop: "Wait for what's inside…", cta: 'Would you rip a Trevor-only pack?'});
@@ -64,20 +64,21 @@ const ANT = re(ANT_C, {top: "Bro's autograph has lower resolution than a [PS1] g
 const CELLY = re(CELLY_C, {top: 'This celly would go harder than any [Madden] TD', hookText: 'TREVOR NEEDS A [CELLY]', hookSeat: 'L',
   segs: [[3960, 8000], [12960, 15200], [20840, 25300], [25500, 29000], [30000, 32300]],
   shots: [[3960, 'L'], [6000, 'M'], [12960, 'M', 1.06], [20840, 'L'], [25500, 'L', 1.1], [29400, 'M']],
-  boards: [{a: 21300, b: 24800, render: rows('THE IDEA', [[21500, 'NO CHOREOGRAPHY', true], [23000, 'PSA 10 = BEST GRADE', true], [24400, 'THE CELLY = ???', undefined, true]])}],
+  boards: [{a: 20840, b: 24300, render: rows('THE IDEA', [[21000, 'NO CHOREOGRAPHY', true], [22400, 'SOMETHING EASY', true], [23600, 'THE CELLY = ???', undefined, true]])}],
   tension: 27580, revealText: '10! 10! 10!', openLoop: 'Wait for the celly…', cta: 'Should Trevor do this celly?'});
 // 8 · Ew
-const EW = re(EW_C, {top: "Trevor looked at this card like it's a [PS4] in 2026", hookText: 'WHAT DID HE [PULL]?', hookSeat: 'W',
+const EW = re(EW_C, {top: "Trevor looked at this card like it's a [PS4] in 2026", hookText: 'TREVOR REACTS TO [THIS] CARD', hookSeat: 'W',
   segs: [[73380, 76100], [50040, 53440], [53440, 60000], [77100, 82400], [83540, 85400]],
   shots: [[73380, 'W', 1.06], [50040, 'W'], [53440, 'W', 1.06], [56080, 'W', 1.1], [77100, 'W', 1.1], [80300, 'W']],
-  boards: [], points: [[53500, 'M', 'TREVOR']],
-  tension: 78180, revealText: 'EW', openLoop: 'Wait for his face…', cta: 'Guess whose card it was'});
+  boards: [],
+  tension: 78180, revealText: 'EW', openLoop: 'Wait for his face…', cta: 'What card makes YOU say ew?'});
 // 9 · Gift (riddle build → the ticket)
-const GIFT = re(GIFT_C, {top: 'Bro gifted Trevor… [Trevor]', hookText: 'HE BROUGHT TREVOR [A GIFT]', hookSeat: 'L',
-  segs: [[9800, 12000], [14360, 17300], [17520, 20500], [38140, 42100], [21540, 29100], [30480, 33300]],
-  shots: [[9800, 'L'], [14360, 'L', 1.06], [17520, 'L'], [21540, 'L', 1.08], [24400, 'M'], [30480, 'M', 1.1], [38140, 'L', 1.06]],
-  boards: [{a: 25500, b: 29000, render: (o, at) => <Ticket o={o} a={at(25500)} signAt={at(27200)} />}],
-  tension: 24540, revealText: 'HIS OWN NATTY TICKET', openLoop: '"Gifting you with you"?', cta: 'Would you gift a player their own card?'});
+const GIFT = re(GIFT_C, {top: 'What he gifted Trevor is [wild]', hookText: 'HE BROUGHT TREVOR [A GIFT]', hookSeat: 'W', hi: {gift: [HC.green, '1f381'], ticket: [HC.yellow, '1f39f'], championship: HC.yellow, national: HC.yellow, mvp: HC.cyan, signature: [HC.cyan, '270d'], thank: HC.green},
+  segs: [[9800, 12000], [12300, 13800], [17520, 20500], [21540, 27900], [30480, 33300, 600]],
+  shots: [[9800, 'W'], [12300, 'L', 1.06], [17520, 'W'], [21540, 'L', 1.08], [24400, 'M'], [30480, 'M', 1.1]],
+  points: [[17600, 'M', 'TREVOR']],
+  boards: [{a: 25800, b: 27900, render: (o, at) => <Ticket o={o} a={at(25800)} signAt={at(27200)} />}],
+  tension: 24540, revealText: 'HIS OWN NATTY TICKET', openLoop: 'What could it be?…', cta: 'Would you gift a player their own card?'});
 // 10 · Pen (who told him?)
 const PEN = re(PEN_C, {top: "Trevor's autograph has [Madden] 99 consistency", hookText: 'WHO TOLD HIM [THAT]?', hookSeat: 'M',
   segs: [[27900, 29400], [9300, 11420], [20520, 25000], [25500, 27200], [30960, 33000], [35880, 39600]],
@@ -85,14 +86,14 @@ const PEN = re(PEN_C, {top: "Trevor's autograph has [Madden] 99 consistency", ho
   boards: [{a: 21000, b: 24500, render: rows('AUTOGRAPH CHECK', [[21200, 'SAME EVERY TIME', true], [22800, 'WHO TAUGHT HIM? ???', undefined, true]])}],
   tension: 31360, revealText: 'PEYTON MANNING', openLoop: 'Guess who told him…', cta: "Rate Trevor's signature 1 to 10"});
 // 11 · Peyton (who does he call?)
-const PEYTON = re(PEYTON_C, {top: 'Trevor has a [Madden] legend on speed dial', hookText: 'WHO DOES HE [CALL]?', hookSeat: 'L',
+const PEYTON = re(PEYTON_C, {cutout: {src: 1700, file: 'img/jorho/peyton.png', x: 820, y: 620, size: 380, dur: 1400}, top: 'Trevor has a [Madden] legend on speed dial', hookText: 'WHO DOES HE [CALL]?', hookSeat: 'L',
   segs: [[20540, 24900], [26480, 29000], [38120, 42800], [43760, 49600], [1600, 2200], [50960, 53800]],
   shots: [[20540, 'L'], [26480, 'M'], [38120, 'M', 1.06], [43760, 'M', 1.1], [1600, 'M', 1.12], [50960, 'M']],
   boards: [{a: 44000, b: 47500, render: rows('THE CLUES', [[44200, 'HAD A ROUGH START', true], [45400, 'PLAYED IN INDY', true], [46600, 'LED LEAGUE IN INTs', true]])}],
   tension: 1680, revealText: 'PEYTON MANNING', openLoop: 'Guess who it is…', cta: 'Who would YOU call?'});
 // 12 · Colts joke
 const COLTS = re(COLTS_C, {top: 'They invited Trevor back… then said [THIS]', hookText: 'WOULD TREVOR [COME BACK]?', hookSeat: 'W',
-  segs: [[3660, 9100], [9860, 11500], [12440, 14700], [15420, 19000], [19160, 20900, 1800]],
+  srcPad: 30, segs: [[3660, 5600], [5600, 9100], [9860, 11500], [12440, 14700], [15420, 19000], [19160, 20900, 2400]],
   shots: [[3660, 'W'], [5000, 'M', 1.06], [9860, 'W'], [12440, 'W'], [14260, 'M', 1.06], [19160, 'W', 1.1]],
   boards: [], points: [[12500, 'M', 'TREVOR']],
   tension: 20620, revealText: 'THE COLTS?!', openLoop: 'Wait for the last line…', cta: 'Would Trevor ever go to the Colts?'});
@@ -108,15 +109,15 @@ const PRESNAP = make({src: 'b3/v_presnap.mp4', track: psT as never, raw: psW as 
   tension: 13820, revealText: '50-65%', openLoop: 'Guess the percentage…', cta: 'Could you read a defense pre-snap?'});
 // 14 · Playbook
 const PLAYBOOK = re(PLAYBOOK_C, {top: "Trevor's playbook makes [Madden] look easy", hookText: 'HOW MANY [NEW PLAYS]?', hookSeat: 'L',
-  segs: [[0, 2600], [14260, 18000], [31580, 36000], [36840, 42900], [49220, 54900]],
-  shots: [[0, 'L'], [14260, 'M'], [31580, 'M', 1.06], [36840, 'M', 1.08], [49220, 'M', 1.1]],
-  boards: [{a: 14500, b: 18000, render: rows('THE PLAYBOOK', [[14700, 'INSTALLED: HUNDREDS', true], [16500, 'NEW EACH WEEK: ???', undefined, true]])}],
+  segs: [[0, 2600], [14260, 18000], [36840, 42900], [49220, 54900, 1500]],
+  shots: [[0, 'L'], [14260, 'M'], [36840, 'M', 1.08], [39500, 'M'], [49220, 'M', 1.1]], points: [[36900, 'M', 'THE QB']],
+  boards: [{a: 14300, b: 17500, render: rows('THE PLAYBOOK', [[14700, 'INSTALLED: HUNDREDS', true], [16500, 'NEW EACH WEEK: ???', undefined, true]])}],
   tension: 52580, revealText: '8-10 A WEEK', openLoop: 'Wait for the number…', cta: 'Could you learn 10 new plays a week?'});
 // 15 · Rogers Realm
-const ROGERS = re(ROGERS_C, {top: 'Traveling Trevors vs Rogers Realm is a [GTA 6] side mission', hookText: 'TRAVELING TREVORS VS [???]', hookSeat: 'W',
-  segs: [[9200, 12460], [0, 6100], [17580, 20300], [12820, 15100], [15480, 17000], [22180, 25700]],
-  shots: [[9200, 'W', 1.06], [0, 'W'], [17580, 'M'], [12820, 'W', 1.1], [15480, 'W'], [22180, 'L', 1.06]],
-  boards: [], points: [[17600, 'M', 'TREVOR']],
+const ROGERS = re(ROGERS_C, {top: "The Traveling Trevors' next rival is a [GTA 6] side mission", hookText: 'TRAVELING TREVORS VS [???]', hookSeat: 'W',
+  segs: [[9200, 10600], [10600, 12460], [0, 6100], [17580, 20300], [12820, 15100], [15480, 17000], [22180, 24600]],
+  shots: [[9200, 'W', 1.06], [0, 'W'], [17580, 'M'], [12820, 'W', 1.1], [15480, 'W'], [22180, 'W', 1.06]],
+  boards: [],
   tension: 13580, revealText: 'BOX HIM?!', openLoop: 'Wait for his idea…', cta: 'Who wins: Trevors or Rogers Realm?'});
 
 const C15 = {Goat: GOAT, Rpa: RPA, Fields: FIELDS, Patch: PATCH, Packs: PACKS, Ant: ANT, Celly: CELLY, Ew: EW, Gift: GIFT, Pen: PEN, Peyton: PEYTON, Colts: COLTS, Presnap: PRESNAP, Playbook: PLAYBOOK, Rogers: ROGERS};
