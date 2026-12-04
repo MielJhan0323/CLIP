@@ -163,7 +163,7 @@ const JOSH2 = re(JOSH_C, {top: "This Josh Allen Card Isn't Who You Think", topEm
 const ANT2 = re(ANT_C, {top: "Is This The Worst Autograph In The NFL?", topEmoji: '1f480', hookText: 'WHOSE AUTO IS [THE WORST]?', hookSeat: 'L', music: 'wtf-u-tryna-say.mp3', arrowAt: 20600,
   segs: [[20520, 25500], [9300, 11420], [12240, 14680], [14980, 16300], [16960, 20000]],
   shots: [[20520, 'L'], [22460, 'L', 1.08], [9300, 'L'], [12240, 'L', 1.1], [14980, 'L', 1.16], [16960, 'W']],
-  boards: [{a: 20520, b: 23900, render: rows('RATE THE AUTO', [[20800, 'TREVOR: 10/10', true], [22100, 'RICHARDSON: ???', undefined, true]])}],
+  boards: [{a: 22460, b: 25500, render: rows('RATE THE AUTO', [[22600, 'TREVOR: 10/10', true], [23600, 'RICHARDSON: ???', undefined, true]])}], // QC: not on the cold open
   cutout: {src: 12800, file: 'img/jorho/richardson.png', x: 820, y: 620, size: 360, dur: 1200},
   tension: 15360, revealText: 'AN ANT', openLoop: 'Wait for the roast…', cta: 'Whose autograph is the worst?',
   sfx: (at) => [S('g-sudden-suspense-sound-effect', at(12240), 0.26, 1400), S('g-anime-wow-sound-effect', at(15360), 0.4, 1800), S('g-fahhh-sfx', at(17000), 0.3, 1500)]});
@@ -173,7 +173,7 @@ const GIFT2 = re(GIFT_C, {top: "What Do You Gift The NFL QB Who Has Everything?"
   segs: [[9800, 11460], [12300, 13640], [17520, 20420], [21540, 26200], [31860, 33440]],
   shots: [[9800, 'L'], [12300, 'L', 1.06], [17520, 'W'], [21540, 'L', 1.08], [24120, 'W', 1.06], [31860, 'M', 1.1]],
   boards: [{a: 17520, b: 20420, render: rows('THE GIFT', [[17700, 'BOUGHT 2 WEEKS AGO', true], [18800, "HE DOESN'T COLLECT THESE", true], [19700, 'IT IS: ???', undefined, true]])},
-    {a: 24400, b: 26200, render: (o, at) => <Ticket o={o} a={at(24400)} signAt={at(25500)} />}],
+    {a: 25200, b: 26200, render: (o, at) => <Ticket o={o} a={at(25200)} signAt={at(25700)} />} /* QC: after the reveal stamp */],
   tension: 24120, revealText: 'HIS OWN NATTY TICKET', openLoop: "You won't guess the gift…", cta: 'What would YOU gift Trevor?',
   sfx: (at) => [S('g-sudden-suspense-sound-effect', at(17520), 0.26, 1400), S('g-anime-wow-sound-effect', at(24120), 0.4, 1800), S('g-ding-sfx', at(32300), 0.24, 1200)]});
 // 20 · Trevor's honest hobby take: buy at 10, now it's 20 → "that's how it works" (short, plain top)
