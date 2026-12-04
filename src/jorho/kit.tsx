@@ -182,9 +182,9 @@ export const PhraseCaps = ({o, words, y, size = 70}: {o: number; words: Word[]; 
   const i = chunks.findIndex((c, j) => o >= c[0].at && o < Math.min(chunks[j + 1]?.[0].at ?? Infinity, (c[c.length - 1].end ?? c[c.length - 1].at + 400) + 450));
   if (i < 0) return null;
   const ch = chunks[i];
-  return <div style={{position: 'absolute', left: 60, right: 60, top: y - 50, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 24, fontFamily: MONT, fontWeight: 900, fontSize: size, lineHeight: `${size + 8}px`,
+  return <div style={{position: 'absolute', left: 60, right: 60, top: y - 50, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 32, fontFamily: MONT, fontWeight: 900, fontSize: size, lineHeight: `${size + 8}px`,
     letterSpacing: 2, textTransform: 'uppercase'}}>
-    {ch.filter((w) => o >= w.at).map((w, j) => { const k = fr(o) - fr(w.at); const s = k < 4 ? [1.25, 1.12, 1.04, 1.01][k] : 1;
+    {ch.filter((w) => o >= w.at).map((w, j) => { const k = fr(o) - fr(w.at); const s = k < 3 ? [1.1, 1.05, 1.02][k] : 1;
       return <span key={j} style={{display: 'inline-block', color: w.color, transform: `scale(${s})`, WebkitTextStroke: '3px rgba(0,0,0,0.85)', paintOrder: 'stroke fill',
         textShadow: '0 0 14px rgba(0,0,0,0.55), 0 4px 0 rgba(0,0,0,0.55)'}}>{w.text}</span>; })}
   </div>;
