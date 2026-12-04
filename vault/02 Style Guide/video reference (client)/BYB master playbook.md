@@ -70,3 +70,5 @@ from feedback goes here too**, with the date. Details live in `Virality Formula.
   the user adds it to descriptions himself. **Video titles must never repeat** — check `BYB titles log.md` before writing a title
   and add every new one there. **Every viral video the user sends (edits of ours that went viral) and every suggestion he makes
   goes into this references folder** (`Viral wins/` + this log), so each new batch is built from what actually performed.
+- 2026-12-04: b33 Packs ("Ripping packs like it's GTA 6 release day", cold-open payoff + early board) did NOT go viral — user had
+  it removed from the references. Only log videos the user confirms went viral in `Viral wins/`.
