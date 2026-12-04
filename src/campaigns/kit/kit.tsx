@@ -22,7 +22,10 @@ export type KitCfg = {segs: Seg[]; hook: string; emoji?: string; hits?: Hit[]; p
   faceX?: Record<string, [number, number][]>;
   // 2026-11-29 standing rule HOOK → STAY → ENGAGE (typed, no pop-ups): open-loop line after the first piece, tension build before the reveal
   // (push-in, dark vignette, WAIT FOR IT, heartbeat), end prompt typed + LIKE + FOLLOW; all typed in the lower area, below the ad's own subtitles
-  openLoop?: string; tension?: [file: string, srcSec: number]; cta?: string}; // per-file face x-track (0..1 over source sec): the 9:16 crop pans to keep the speaker centred // noSfx: original audio only (Wa-Chaa 2026-11-20 "can you not add sfx") // hook typing speed (ms per letter) and head start; Wa-Chaa 2026-11-20 "the top text should type out"
+  openLoop?: string; tension?: [file: string, srcSec: number]; cta?: string;
+  // 2026-12-04 user ref ("titles that look like this"): timed slam-in title cards in 3 looks — 'green' (white Anton + neon-green word),
+  // 'red' (glowing red on a dark-red band), 'yellow' (slanted yellow in *asterisks*). [file, srcSec, durMs, text with [hl], look]
+  titles?: [file: string, srcSec: number, durMs: number, text: string, look: 'green' | 'red' | 'yellow'][]}; // per-file face x-track (0..1 over source sec): the 9:16 crop pans to keep the speaker centred // noSfx: original audio only (Wa-Chaa 2026-11-20 "can you not add sfx") // hook typing speed (ms per letter) and head start; Wa-Chaa 2026-11-20 "the top text should type out"
 
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 
@@ -45,6 +48,7 @@ export const makeKit = (c: KitCfg) => {
     .sort((x, y) => x.at - y.at).map((w, i) => ({...w, color: i % 3 === 0 ? (c.hl ?? '#FF4FA3') : '#FFFFFF'})) : [];
   const list = [sfx('fast-whoosh', 0, 0.45, 400), ...starts.slice(1).map((t) => sfx('mg-whoosh', t - 120, 0.35, 450)),
     ...hits.map((h) => sfx(h.sound, h.at, 0.65, 1800)), ...pills.map((p) => sfx('jv2-pop-button', p.at, 0.3, 300)),
+    ...(c.titles ?? []).map(([fl, s0]) => sfx('jv2-sudden-suspense-boom', at(fl, s0), 0.22, 700)).filter((x) => x.at >= 0),
     ...(tR > 0 ? [sfx('heartbeat-loud', tR - TW, 0.28, TW), sfx('keyboard-typing', tR - TW, 0.14, 300)] : []),
     ...(c.openLoop && starts[1] ? [sfx('keyboard-typing', starts[1], 0.14, c.openLoop.length * 24)] : []),
     ...(c.cta ? [sfx('keyboard-typing', total - 2800, 0.14, c.cta.length * 24)] : [])];
@@ -101,6 +105,7 @@ export const makeKit = (c: KitCfg) => {
       {c.cta && o >= total - 2800 && <KTyped o={o} a={total - 2800} text={c.cta} />}
       {c.cta && o >= total - 2500 + c.cta.length * 24 && <KTyped o={o} a={total - 2500 + c.cta.length * 24} text="LIKE + FOLLOW FOR MORE" color="#FFD400" y={1720} size={44} />}
       {c.cta && <div style={{position: 'absolute', left: 0, bottom: 0, width: 1080 * Math.min(1, o / total), height: 10, background: '#FFD400'}} />}
+      {(c.titles ?? []).map(([fl, s0, dur, text, look], i) => { const a0 = at(fl, s0); return a0 >= 0 && o >= a0 && o < a0 + dur ? <TitleCard key={'tc' + i} o={o} a={a0} b={a0 + dur} text={text} look={look} /> : null; })}
       {capWords.length > 0 && <OneWord o={o} words={capWords} y={c.capY ?? 1300} size={c.capSize ?? 78} />}
       {!c.noSfx && <SfxTrack list={list} />}
     </AbsoluteFill>;
@@ -113,4 +118,21 @@ const KTyped = ({o, a, text, color = 'white', y = 1610, size = 54}: {o: number; 
   const n = Math.max(0, Math.min(text.length, Math.floor((o - a) / 24)));
   return <div style={{position: 'absolute', left: 50, right: 50, top: y, textAlign: 'center', fontFamily: MONT, fontWeight: 900, fontSize: size, lineHeight: `${size + 10}px`,
     color, WebkitTextStroke: '7px #111', paintOrder: 'stroke fill', textShadow: '0 4px 14px rgba(0,0,0,0.6)'}}>{text.slice(0, n)}{n < text.length && <span style={{opacity: Math.floor(o / 110) % 2 ? 0.25 : 1}}>|</span>}</div>;
+};
+
+// slam-in title cards (2026-12-04 ref): Anton caps, big, punchy; hold, then a quick fade
+const TitleCard = ({o, a, b, text, look}: {o: number; a: number; b: number; text: string; look: 'green' | 'red' | 'yellow'}) => {
+  const k = o - a < 180 ? 1.35 - 0.35 * ((o - a) / 180) : 1; const op = Math.min(1, (o - a) / 60, (b - o) / 160);
+  const parts = text.split(/(\[[^\]]+\])/g).filter(Boolean);
+  const base = {fontFamily: 'Anton', fontSize: look === 'red' ? 104 : 116, lineHeight: 1.02, letterSpacing: '0.01em', textTransform: 'uppercase' as const, textAlign: 'center' as const};
+  const body = parts.map((p, i) => { const hl = p.startsWith('['); const t = hl ? p.slice(1, -1) : p;
+    if (look === 'green') return <span key={i} style={{color: hl ? '#3CFF5C' : 'white', textShadow: hl ? '0 0 22px rgba(60,255,92,0.75)' : '0 0 14px rgba(0,0,0,0.6)'}}>{t}</span>;
+    return <span key={i}>{t}</span>; });
+  if (look === 'red') return <div style={{position: 'absolute', left: 0, right: 0, top: 230, opacity: op, transform: `scale(${k})`}}>
+    <div style={{background: 'linear-gradient(90deg, rgba(70,0,0,0.55), rgba(110,0,0,0.85) 50%, rgba(70,0,0,0.55))', padding: '18px 30px', boxShadow: '0 0 40px rgba(255,0,0,0.35)'}}>
+      <div style={{...base, color: '#FF2B2B', WebkitTextStroke: '3px #3a0000', paintOrder: 'stroke fill', textShadow: '0 0 18px rgba(255,40,40,0.85), 0 0 40px rgba(255,0,0,0.5)'}}>{body}</div></div></div>;
+  if (look === 'yellow') return <div style={{position: 'absolute', left: 40, right: 40, top: 230, opacity: op, transform: `scale(${k}) skewX(-9deg)`}}>
+    <div style={{...base, color: '#F6F05A', WebkitTextStroke: '6px #1d1d00', paintOrder: 'stroke fill', textShadow: '0 0 16px rgba(246,240,90,0.55), 0 6px 18px rgba(0,0,0,0.6)'}}>*{body}*</div></div>;
+  return <div style={{position: 'absolute', left: 40, right: 40, top: 230, opacity: op, transform: `scale(${k})`}}>
+    <div style={{...base, WebkitTextStroke: '7px #0b0b0b', paintOrder: 'stroke fill'}}>{body}</div></div>;
 };

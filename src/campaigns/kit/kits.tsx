@@ -47,3 +47,12 @@ export const KIT_WHY = makeKit({...K2, hook: 'WHY SAINT NIC GOES [ALL OUT]', emo
   hits: [[M, 7.4, 'g-studio-audience-awwww-sound-fx', 'green'], [M, 28.6, 'cha-ching'], [M, 52.0, 'ding']],
   openLoop: 'This is actually sweet…', cta: 'Who would you go all out for?'});
 export const KitCgo = KIT_CGO.Comp, KitCute = KIT_CUTE.Comp, KitJeep = KIT_JEEP.Comp, KitTax2 = KIT_TAX2.Comp, KitWhy = KIT_WHY.Comp;
+
+// 9) Jeep with the slam-in title-card look (user 2026-12-04 ref image): same cut as KIT_JEEP, no top typed hook, 4 title cards
+export const KIT_JEEP_T = makeKit({...K2, hook: '',
+  segs: [[M, 40.3, 43.6], [M, 8.4, 11.6], [M, 36.0, 40.3], [M, 40.3, 44.6]],
+  hits: [[M, 9.6, 'cha-ching'], [M, 36.3, 'g-anime-wow-sound-effect'], [M, 42.2, 'crowd-cheer', 'green']],
+  titles: [[M, 40.35, 2600, 'HE FILLED A WHOLE [JEEP] WITH GIFTS', 'green'], [M, 8.45, 2400, 'SAINT NIC GOES ALL OUT…', 'yellow'],
+    [M, 36.05, 2300, "MOM HAS NO IDEA", 'red'], [M, 42.2, 2200, "MOM'S [REACTION]", 'green']],
+  openLoop: "Wait for Mom's face…", tension: [M, 40.4], cta: 'Tag someone who deserves this'});
+export const KitJeepT = KIT_JEEP_T.Comp;
