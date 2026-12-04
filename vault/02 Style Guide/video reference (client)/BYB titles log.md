@@ -59,3 +59,6 @@ Add every new title here when it is written.
 - Peyton Manning threw HOW many rookie picks? 😳
 - Born accurate or built in practice? Trevor answers 🎯
 - Trevor's honest verdict on the Jax superfans 😂
+- Where does an NFL QB keep his game-worn jerseys? 👀
+- Rate this card roast 1 to 10 💀
+- Two guys designed Trevor's next TD celly 🔥
