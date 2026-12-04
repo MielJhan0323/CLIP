@@ -3,12 +3,13 @@
 // Nic always shown sweet / fun / kind, never name or guess the "special someone".
 // The source ad already has burned-in subtitles, so no extra word captions: typed hook on top, cuts, punch-ins, flashes,
 // SFX, and a product call-out pill when a Kitsch product is on screen.
-import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame, Img} from 'remotion';
+import {AbsoluteFill, OffthreadVideo, Sequence, staticFile, useCurrentFrame, Img, Audio} from 'remotion';
+import LUFS from '../../jorho/music_lufs.json';
 import {FPS, SfxTrack, sfx, pop} from '../../e3/kit';
 import {MONT} from '../../e3/bars';
 import {OneWord, type Word} from '../../jorho/kit';
 
-type Seg = [file: string, from: number, to: number]; // seconds in the source file
+type Seg = [file: string, from: number, to: number, rate?: number]; // seconds in the source file; rate < 1 = slow-mo replay (muted)
 type Hit = [file: string, srcSec: number, sound: string, color?: 'green' | 'red' | 'yellow']; // placed where that source moment lands
 type Pill = [file: string, srcSec: number, durMs: number, text: string];
 // optional word captions (2026-11-20, Wa-Chaa): words per source file, a spelling fix map, caption y; hook highlight colour
@@ -25,18 +26,21 @@ export type KitCfg = {segs: Seg[]; hook: string; emoji?: string; hits?: Hit[]; p
   openLoop?: string; tension?: [file: string, srcSec: number]; cta?: string;
   // 2026-12-04 user ref ("titles that look like this"): timed slam-in title cards in 3 looks — 'green' (white Anton + neon-green word),
   // 'red' (glowing red on a dark-red band), 'yellow' (slanted yellow in *asterisks*). [file, srcSec, durMs, text with [hl], look]
-  titles?: [file: string, srcSec: number, durMs: number, text: string, look: 'green' | 'red' | 'yellow'][]}; // per-file face x-track (0..1 over source sec): the 9:16 crop pans to keep the speaker centred // noSfx: original audio only (Wa-Chaa 2026-11-20 "can you not add sfx") // hook typing speed (ms per letter) and head start; Wa-Chaa 2026-11-20 "the top text should type out"
+  titles?: [file: string, srcSec: number, durMs: number, text: string, look: 'green' | 'red' | 'yellow'][];
+  // 2026-12-04 Popdarts: required brand line held the whole clip under the video + small corner CTA; low music bed (~14 dB under the game audio)
+  brand?: {main: string; corner?: string}; music?: string; musicDb?: number}; // per-file face x-track (0..1 over source sec): the 9:16 crop pans to keep the speaker centred // noSfx: original audio only (Wa-Chaa 2026-11-20 "can you not add sfx") // hook typing speed (ms per letter) and head start; Wa-Chaa 2026-11-20 "the top text should type out"
 
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 
 export const makeKit = (c: KitCfg) => {
   const starts: number[] = [];
   let acc = 0;
-  for (const [, a, b] of c.segs) { starts.push(acc); acc += (b - a) * 1000; }
+  const R = (i: number) => c.segs[i][3] ?? 1;
+  c.segs.forEach(([, a, b], i) => { starts.push(acc); acc += ((b - a) * 1000) / R(i); });
   const total = acc;
   const at = (file: string, sec: number) => { // source moment -> output ms (first segment that contains it)
     const i = c.segs.findIndex(([fl, a, b]) => fl === file && sec >= a && sec < b);
-    return i < 0 ? -1 : starts[i] + (sec - c.segs[i][1]) * 1000;
+    return i < 0 ? -1 : starts[i] + ((sec - c.segs[i][1]) * 1000) / R(i);
   };
   const hits = (c.hits ?? []).map(([fl, s, sound, color]) => ({at: at(fl, s), sound, color: color ?? (sound.includes('akward') ? 'yellow' as const : undefined)})).filter((h) => h.at >= 0);
   const tR = c.tension ? at(c.tension[0], c.tension[1]) : -1, TW = 2400;
@@ -57,7 +61,7 @@ export const makeKit = (c: KitCfg) => {
     const o = (useCurrentFrame() * 1000) / FPS;
     const si = starts.findLastIndex((t) => o >= t);
     const inSeg = o - starts[si];
-    const segLen = (c.segs[si][2] - c.segs[si][1]) * 1000;
+    const segLen = ((c.segs[si][2] - c.segs[si][1]) * 1000) / R(si);
     const hitK = hits.reduce((k, h) => (o >= h.at && o < h.at + 300 ? Math.max(k, 1 - (o - h.at) / 300) : k), 0);
     // every new shot lands with a small punch-in, then a slow push; key moments punch harder
     const scale = (1 + 0.05 * Math.max(0, 1 - inSeg / 220) + 0.04 * (inSeg / Math.max(segLen, 1)) + 0.07 * hitK) * (1 + 0.07 * tK(o) ** 1.5);
@@ -67,11 +71,11 @@ export const makeKit = (c: KitCfg) => {
     let left = n;
     return <AbsoluteFill style={{background: '#000'}}>
       <AbsoluteFill style={{transform: `scale(${scale * (c.zoom ?? 1)})`, transformOrigin: `50% ${c.zoomY ?? 50}%`, filter: c.grade}}>
-        {c.segs.map(([fl, a, b], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={Math.max(1, f(starts[i] + (b - a) * 1000) - f(starts[i]))}>
+        {c.segs.map(([fl, a, b], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={Math.max(1, f(starts[i] + ((b - a) * 1000) / R(i)) - f(starts[i]))}>
           {c.wide ? <AbsoluteFill>
-            <AbsoluteFill style={{filter: 'blur(40px) brightness(0.55)', transform: 'scale(1.2)'}}><OffthreadVideo src={staticFile(fl)} trimBefore={Math.round(a * FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill>
+            <AbsoluteFill style={{filter: 'blur(40px) brightness(0.55)', transform: 'scale(1.2)'}}><OffthreadVideo src={staticFile(fl)} trimBefore={Math.round(a * FPS)} playbackRate={R(i)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill>
             <div style={{position: 'absolute', left: (1080 - 1080 * c.wide) / 2, top: 960 - (607.5 * c.wide) / 2, width: 1080 * c.wide, height: 607.5 * c.wide}}>
-              <OffthreadVideo src={staticFile(fl)} trimBefore={Math.round(a * FPS)} style={{width: '100%', height: '100%'}} /></div>
+              <OffthreadVideo src={staticFile(fl)} trimBefore={Math.round(a * FPS)} playbackRate={R(i)} muted={R(i) < 1} style={{width: '100%', height: '100%'}} /></div>
           </AbsoluteFill> : c.faceX?.[fl] ? (() => { const tr = c.faceX![fl]; const t = a + Math.max(0, o - starts[i]) / 1000;
               const j = tr.findIndex(([x]) => x > t); const A = tr[Math.max(0, j - 1)] ?? tr[0], B = j < 0 ? tr[tr.length - 1] : tr[j];
               const fx = !A ? 0.5 : B[0] === A[0] ? A[1] : A[1] + (B[1] - A[1]) * Math.min(1, Math.max(0, (t - A[0]) / (B[0] - A[0])));
@@ -107,6 +111,10 @@ export const makeKit = (c: KitCfg) => {
       {c.cta && <div style={{position: 'absolute', left: 0, bottom: 0, width: 1080 * Math.min(1, o / total), height: 10, background: '#FFD400'}} />}
       {(c.titles ?? []).map(([fl, s0, dur, text, look], i) => { const a0 = at(fl, s0); return a0 >= 0 && o >= a0 && o < a0 + dur ? <TitleCard key={'tc' + i} o={o} a={a0} b={a0 + dur} text={text} look={look} /> : null; })}
       {capWords.length > 0 && <OneWord o={o} words={capWords} y={c.capY ?? 1300} size={c.capSize ?? 78} />}
+      {c.brand && <BrandLine o={o} text={c.brand.main} y={960 + (607.5 * (c.wide ?? 1)) / 2 + 26} />}
+      {c.brand?.corner && <div style={{position: 'absolute', right: 34, top: 960 - (607.5 * (c.wide ?? 1)) / 2 - 62, fontFamily: MONT, fontWeight: 900, fontSize: 30, color: 'white',
+        WebkitTextStroke: '5px #111', paintOrder: 'stroke fill', opacity: 0.95}}>{c.brand.corner}</div>}
+      {c.music && <Audio src={staticFile(`music/${c.music}`)} loop volume={Math.pow(10, ((c.musicDb ?? -31) - ((LUFS as Record<string, number>)[c.music] ?? -12)) / 20)} />}
       {!c.noSfx && <SfxTrack list={list} />}
     </AbsoluteFill>;
   };
@@ -133,4 +141,15 @@ const TitleCard = ({o, a, b, text, look}: {o: number; a: number; b: number; text
     return <span key={i} style={hl ? {color: '#3CFF5C', textShadow: '0 0 14px rgba(60,255,92,0.55)'} : undefined}>{t}</span>; });
   return <div style={{position: 'absolute', left: 40, right: 40, top: 230, opacity: op, transform: `scale(${k})${look === 'yellow' ? ' skewX(-9deg)' : ''}`, willChange: 'transform'}}>
     <div style={{...base, color: col, textShadow: glow}}>{look === 'yellow' ? <>*{body}*</> : body}</div></div>;
+};
+
+// Popdarts required CTA (2026-12-04 brief: "GET POPDARTS FOR CHRISTMAS" on every video, readable, never over the gameplay):
+// held under the video the whole clip, Christmas red/green, gentle pulse every 2 s so it reads as part of the edit
+const BrandLine = ({o, text, y}: {o: number; text: string; y: number}) => {
+  const k = 1 + 0.035 * Math.max(0, Math.sin(((o % 2000) / 2000) * Math.PI * 2)) ** 6;
+  const parts = text.split(/(\[[^\]]+\])/g).filter(Boolean);
+  return <div style={{position: 'absolute', left: 30, right: 30, top: y, display: 'flex', justifyContent: 'center', transform: `scale(${k})`}}>
+    <div style={{fontFamily: 'Anton', fontSize: 74, lineHeight: 1.05, textTransform: 'uppercase', textAlign: 'center', color: 'white', letterSpacing: '0.01em',
+      WebkitTextStroke: '6px #0b3d1a', paintOrder: 'stroke fill', textShadow: '0 4px 14px rgba(0,0,0,0.6)'}}>
+      {parts.map((q, i) => q.startsWith('[') ? <span key={i} style={{color: '#FF3B3B'}}>{q.slice(1, -1)}</span> : <span key={i}>{q}</span>)}</div></div>;
 };
