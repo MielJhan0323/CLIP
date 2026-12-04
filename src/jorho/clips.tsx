@@ -60,6 +60,7 @@ export type Spec = {
   fahVol?: number;
   fah?: number[]; // "fahhh" right after roasts / shots at people / crazy statements (user, 2026-11-01)
   overlay?: (o: number, face: (who: 'L' | 'M' | 'R') => {x: number; y: number; k: number}) => ReactNode; // face(): tracked face in FRAME px (stickers stay accurate) // full-frame layer (light look: meme pops go in the blurred area under the box) // Jorho v2: graphics inside the video box, extra sounds
+  phrase?: boolean; // phrase captions without full-screen
   full?: boolean; // 2026-12-04 edit look: full-screen footage, phrase captions
   grade?: string; // CSS filter on the footage (default GRADE; VIRAL_WARM = the 500K-view look)
   tl: TL; src: string; track: Track; top: string; topEmoji?: string; words: Word[]; wordY: number; wideX: number | ((src: number) => number); shots: Shot[];
@@ -79,7 +80,7 @@ export const Jorho = ({s}: {s: Spec}) => {
         const top = s.full ? 0 : s.light ? LIGHT.box[0] - (BOX_H - (LIGHT.box[1] - LIGHT.box[0])) / 2 : BOX_TOP;
         return {x: (fa.x - r.x0) * r.k, y: top + (fa.y - r.y0) * r.k, k: r.k};
       })}
-      {!inAny(o, s.capsOff ?? []) && (s.full ? <PhraseCaps o={o} words={s.words} y={s.wordY} /> : <OneWord o={o} words={s.words} y={s.wordY} size={s.capSize} />)}
+      {!inAny(o, s.capsOff ?? []) && (s.full || s.phrase ? <PhraseCaps o={o} words={s.words} y={s.wordY} /> : <OneWord o={o} words={s.words} y={s.wordY} size={s.capSize} />)}
       <SpeechTrack src={s.src} tl={s.tl} gain={1.05 * (s.speechGain ?? 1)} duck={s.vo || s.mute ? (t) => (s.vo && t < s.vo.to - s.vo.from + 150 ? 0.12 : 1) * (inAny(t, s.mute ?? []) ? 0 : 1) : undefined} />
       {s.vo && <Sequence durationInFrames={Math.round(((s.vo.to - s.vo.from) / 1000) * FPS)}><Audio src={staticFile(s.vo.file)} trimBefore={Math.round((s.vo.from / 1000) * FPS)} /></Sequence>}
       <Music file={s.music.file} songFrom={s.music.from} level={(t) => (s.music.until !== undefined && t >= s.music.until ? 0 : musicGain(s.music.file) * (s.music.gain ?? 1) * Math.min(1, (s.tl.total - t) / 400) * duckK(t, s.music.dips ?? [], s.music.floor ?? 0.25, s.music.ramp ?? 0)

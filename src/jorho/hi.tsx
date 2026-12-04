@@ -32,7 +32,7 @@ export const EmojiPop = ({o, words, hi, y}: {o: number; words: Word[]; hi?: Hi; 
 
 // AUTO HOOK (user 2026-11-16: "make sure the edits always have a hook … high retention"): when a clip has no custom hook graphic, the
 // cold open gets the title punched in word-by-word over the dimmed footage + an emoji pop, so nothing ever opens on plain footage.
-export const AutoHook = ({o, end, text, emoji = '1f480', top = 330}: {o: number; end: number; text: string; emoji?: string; top?: number}) => {
+export const AutoHook = ({o, end, text, emoji = '1f480', top = 330, dim = 0.3}: {o: number; end: number; text: string; emoji?: string; top?: number; dim?: number}) => {
   // 2026-11-17 "the on screen text should type out in the beginning": typewriter over the cold open (key words keep their colours),
   // ≤ 45 ms per character and finished by ~60 % of the hook; a cursor blinks while typing; emoji pops once the line is done
   if (o >= end) return null;
@@ -50,7 +50,7 @@ export const AutoHook = ({o, end, text, emoji = '1f480', top = 330}: {o: number;
     const t = body.slice(0, Math.max(0, left)); left -= body.length;
     return t ? <span key={i} style={{color: col}}>{t}</span> : null;
   });
-  return <AbsoluteFill style={{background: 'rgba(0,0,0,0.3)', opacity: fade}}>
+  return <AbsoluteFill style={{background: `rgba(0,0,0,${dim})`, opacity: fade}}>
     <div style={{position: 'absolute', left: 60, right: 60, top, textAlign: 'center', fontFamily: MONT, fontWeight: 900, fontSize: 72, lineHeight: '86px', color: 'white',
       WebkitTextStroke: '6px #111', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>{shown}
       {typing && Math.floor(o / 260) % 2 === 0 && <span style={{color: 'white'}}>|</span>}

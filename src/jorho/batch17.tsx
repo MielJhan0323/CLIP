@@ -14,7 +14,7 @@ import {MONT} from '../e3/bars';
 import {ArticleHighlight} from './batch9';
 import SRC_DUR from './src_dur.json';
 import {Cam, clamp, ease, FPS, pop, sfx, timeline, type CamCfg, type Seg, type Sfx, type TL} from '../e3/kit';
-import {BOX_H, HeadRing, MemePop, wordsFrom} from './kit';
+import {BOX_H, BOX_TOP, HeadRing, MemePop, wordsFrom} from './kit';
 import {Jorho, VIRAL_WARM, type Spec} from './clips';
 import {TypedAction, YouTubeCard} from './v2';
 import {speechDips} from '../campaigns/neon_clip/neon';
@@ -187,7 +187,7 @@ export const make = (c0: Cfg) => {
   const seatAt2 = (o: number) => { const st = [...shots].reverse().find(([x]) => o >= x)?.[1] ?? c.hookSeat; return (st === 'W' ? 'M' : st) as 'L' | 'M' | 'R'; };
   const reactAt = c.react?.at !== undefined ? at(c.react.at) : tR > 0 ? tR + 1200 : -1;
   const spec: Spec = {
-    full: c.edit, tl, src: c.src, track: c.track, top: c.top, topEmoji: c.topEmoji, wordY: c.edit ? 1210 : 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: c.fast ? 76 : 60, /* 2026-12-02 "larger captions" */ grade: c.edit ? EDIT_GRADE : VIRAL_WARM,
+    phrase: c.edit, full: false /* user 2026-12-04: keep black top/bottom bands + title */, tl, src: c.src, track: c.track, top: c.top, topEmoji: c.topEmoji, wordY: c.edit ? 1210 : 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: c.fast ? 76 : 60, /* 2026-12-02 "larger captions" */ grade: c.edit ? EDIT_GRADE : VIRAL_WARM,
     words: capWords, shots, strobes: [], tints: [], swish: [],
     capsOff: capsOffList, // v2: captions off while a diagram owns the box
     camFx: (o) => {
@@ -208,7 +208,7 @@ export const make = (c0: Cfg) => {
           : <Sequence from={Math.round((k.oa / 1000) * FPS)} durationInFrames={Math.round((k.dur / 1000) * FPS)} layout="none">
               <OffthreadVideo src={staticFile(k.file)} trimBefore={Math.round((k.from ?? 0) * FPS)} volume={0.9} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence>}
       </AbsoluteFill> : null))}
-      {o < tl.segOut[hookN] && !(c.intro && !c.intro.overlay && o < c.intro.dur) && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={c.edit ? 690 : 70} />)}
+      {o < tl.segOut[hookN] && !(c.intro && !c.intro.overlay && o < c.intro.dur) && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={c.edit ? 690 : 70} dim={c.edit ? 0 : 0.3} />)}
       {c.yt && <YouTubeCard o={o} a={at(c.yt.a)} b={at(c.yt.b)} title={c.yt.title} cam={camCfg} startAt={c.yt.a} dur={tl.total + 20000} />}
       {!c.edit && tK(o) > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)', opacity: tK(o) * (0.75 + 0.25 * Math.abs(Math.sin((o - tR) / 140)))}} />}
       {!c.edit && flashO >= 0 && o >= flashO && o < flashO + 320 && <AbsoluteFill style={{background: TINT[flashSpec![1]], mixBlendMode: 'color',
@@ -219,14 +219,14 @@ export const make = (c0: Cfg) => {
       const onBoard = boards.some((bd) => o >= bd.oa && o < bd.ob);
       const fs = face(seatAt2(o));
       return <>
-        {c.edit && <>
+        {c.edit && <AbsoluteFill style={{clipPath: `inset(${BOX_TOP}px 0 ${1920 - BOX_TOP - BOX_H}px 0)`}}>
           <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)'}} />
           {tK(o) > 0 && !onBoard && <AbsoluteFill style={{background: `radial-gradient(circle at ${fs.x}px ${fs.y - 40}px, rgba(0,0,0,0) 210px, rgba(0,0,0,0.82) 560px)`, opacity: Math.min(1, tK(o) * 2.2)}} />}
           {flashO >= 0 && o >= flashO && o < flashO + 320 && <AbsoluteFill style={{background: TINT[flashSpec![1]], mixBlendMode: 'color', opacity: interpolate(o - flashO, [0, 120, 320], [1, 1, 0], clamp)}} />}
           {tR > 0 && !onBoard && <FaceTag o={o} a={tR - TW + 150} b={tR - TW + 1700} x={fs.x} y={fs.y} k={fs.k} emoji="1f633" label="???" ring />}
           {reactAt > 0 && !onBoard && <FaceTag o={o} a={reactAt} b={reactAt + 1300} x={fs.x} y={fs.y} k={fs.k} emoji={c.react?.emoji ?? '1f480'} label={c.react?.label} color="#FF4FA3" />}
           {o > tl.total - 600 && <AbsoluteFill style={{background: 'black', opacity: 0.6 * Math.min(1, (o - (tl.total - 600)) / 600)}} />}
-        </>}
+        </AbsoluteFill>}
         {o >= arrow && o < arrow + 1300 && !onBoard && (c.edit ? <NameTag o={o - arrow} x={f.x} y={f.y} k={f.k} /> : c.mark === 'circle' ? <HeadRing o={o} a={arrow} b={arrow + 1500} x={f.x} y={f.y} k={1.25} label="Trevor Lawrence" /> : <ArrowName o={o - arrow} x={f.x} y={f.y} />)}
         {c.cutout && <MemePop o={o} at={at(c.cutout.src)} to={at(c.cutout.src) + (c.cutout.dur ?? 900)} src={c.cutout.file} x={c.cutout.x ?? 560} y={c.cutout.y ?? 820} size={c.cutout.size ?? 440} />}
         {c.overlay?.(o, at)}
@@ -286,7 +286,7 @@ const EDIT_GRADE = 'saturate(1.5) contrast(1.15) brightness(1.03)';
 // yellow italic name over the head with a red pointer (ref frame 4)
 const NameTag = ({o, x, y, k}: {o: number; x: number; y: number; k: number}) => {
   const p = interpolate(o, [0, 160], [0, 1], clamp), fade = interpolate(o, [1100, 1300], [1, 0], clamp);
-  const ty = Math.max(120, y - 150 * k - 150);
+  const ty = Math.max(BOX_TOP + 20, y - 150 * k - 150);
   const cx = Math.min(Math.max(x, 300), 780);
   return <div style={{position: 'absolute', left: cx - 400, width: 800, top: ty, textAlign: 'center', opacity: fade * p, transform: `translateY(${(1 - p) * -30}px)`}}>
     <div style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: 62, letterSpacing: 3, color: '#FFE14D', WebkitTextStroke: '4px #111', paintOrder: 'stroke fill',
@@ -298,7 +298,7 @@ const NameTag = ({o, x, y, k}: {o: number; x: number; y: number; k: number}) => 
 const FaceTag = ({o, a, b, x, y, k, emoji, label, ring, color = '#FF2A2A'}: {o: number; a: number; b: number; x: number; y: number; k: number; emoji: string; label?: string; ring?: boolean; color?: string}) => {
   if (o < a || o >= b) return null;
   const p = Math.min(1, pop(o, a, 12, 240)), fade = interpolate(o, [b - 160, b], [1, 0], clamp);
-  const r = 100 * k, top = Math.max(150, y - r - 210), cx = Math.min(Math.max(x, 200), 880);
+  const r = 100 * k, top = Math.max(BOX_TOP + 10, y - r - 210), cx = Math.min(Math.max(x, 200), 880);
   return <div style={{position: 'absolute', inset: 0, opacity: fade}}>
     {ring && <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}><circle cx={x} cy={y - 10} r={r} fill="none" stroke="#FF1E1E" strokeWidth={10}
       strokeDasharray={2 * Math.PI * r} strokeDashoffset={2 * Math.PI * r * (1 - Math.min(1, (o - a) / 220))} transform={`rotate(-90 ${x} ${y - 10})`} style={{filter: 'drop-shadow(0 0 8px rgba(255,30,30,0.7))'}} /></svg>}
