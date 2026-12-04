@@ -61,7 +61,7 @@ export type Spec = {
   fah?: number[]; // "fahhh" right after roasts / shots at people / crazy statements (user, 2026-11-01)
   overlay?: (o: number, face: (who: 'L' | 'M' | 'R') => {x: number; y: number; k: number}) => ReactNode; // face(): tracked face in FRAME px (stickers stay accurate) // full-frame layer (light look: meme pops go in the blurred area under the box) // Jorho v2: graphics inside the video box, extra sounds
   grade?: string; // CSS filter on the footage (default GRADE; VIRAL_WARM = the 500K-view look)
-  tl: TL; src: string; track: Track; top: string; words: Word[]; wordY: number; wideX: number | ((src: number) => number); shots: Shot[];
+  tl: TL; src: string; track: Track; top: string; topEmoji?: string; words: Word[]; wordY: number; wideX: number | ((src: number) => number); shots: Shot[];
   strobes: number[]; beeps?: number[]; tints: [number, string][]; swish: number[]; cut?: Cut; cuts?: Cut[];
   music: {file: string; from: number; level: number; until?: number; dips?: [number, number][]; gain?: number; floor?: number; ramp?: number; start?: number; swell?: [number, number]}; // start = bed fades in here (viral #3: at the first cut); swell = [from ms, ×gain] for a LOUD ending (viral #3: the laugh) // floor/ramp = dip depth (default 0.25) and fade ms (default 0) // gain = per-clip multiplier (user: "music too quiet") // until = hard stop; dips = windows at −12 dB (suspense before a reveal)
 };
@@ -71,7 +71,7 @@ export const Jorho = ({s}: {s: Spec}) => {
   // the shot list is in output time; Cam asks by source time, so keep a reverse lookup on the output clock
   const cam: CamCfg = {src: s.src, tl: s.tl, track: s.track, grade: s.grade ?? GRADE, box: [1080, BOX_H], baseH: 640, faceY: 0.42, wideX: s.wideX,
     who: () => shotAt(s.shots, o)};
-  return <Frame o={o} top={s.top} light={s.light}
+  return <Frame o={o} top={s.top} light={s.light} emoji={s.topEmoji}
     over={<>
       {s.overlay?.(o, (who) => {
         const r = camRect(cam, o); const fa = faceAt(s.track, who, r.src);

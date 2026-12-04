@@ -42,7 +42,7 @@ const Emo = ({code, size}: {code: string; size: number}) => <Img src={staticFile
 
 type Board = {a: number; b: number; render: (o: number, at: (src: number) => number) => ReactNode}; // a/b in SOURCE ms
 export type Cfg = {
-  src: string; track: Track; raw: Raw; segs: Seg[]; top: string; wideX: number; music: string; from: number;
+  src: string; track: Track; raw: Raw; segs: Seg[]; top: string; topEmoji?: string; wideX: number; music: string; from: number;
   shots: [src: number, seat: Seat, zoom?: number][]; // the camera plan, in source time (applies in the body; the cold open uses its first entry)
   hookSeat: Seat; arrowAt: number; flash?: [src: number, color: 'red' | 'yellow' | 'green']; boards?: Board[];
   overlay?: (o: number, at: (src: number) => number) => ReactNode; inBox?: (o: number, at: (src: number) => number) => ReactNode;
@@ -179,7 +179,7 @@ export const make = (c: Cfg) => {
     .filter((t, i, a) => i === 0 || t - a[i - 1] > 700);
   const beatK = (o: number) => beats.reduce((k, t) => (o >= t && o < t + 260 ? Math.max(k, 1 - (o - t) / 260) : k), 0);
   const spec: Spec = {
-    tl, src: c.src, track: c.track, top: c.top, wordY: 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: c.fast ? 76 : 60, /* 2026-12-02 "larger captions" */ grade: VIRAL_WARM,
+    tl, src: c.src, track: c.track, top: c.top, topEmoji: c.topEmoji, wordY: 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: c.fast ? 76 : 60, /* 2026-12-02 "larger captions" */ grade: VIRAL_WARM,
     words: capWords, shots, strobes: [], tints: [], swish: [],
     capsOff: capsOffList, // v2: captions off while a diagram owns the box
     camFx: (o) => {

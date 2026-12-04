@@ -47,7 +47,7 @@ const FlashIn = ({o}: {o: number}) => {
   const k = [1, 0.85, 0.7, 0.55, 0.42, 0.3, 0.18, 0.08][fr(o)];
   return k ? <AbsoluteFill style={{background: 'white', opacity: k}} /> : null;
 };
-export const Frame = ({o, top, children, over, light}: {o: number; top: string; children: ReactNode; over?: ReactNode; light?: boolean}) => {
+export const Frame = ({o, top, children, over, light, emoji = '1f480'}: {o: number; top: string; children: ReactNode; over?: ReactNode; light?: boolean; emoji?: string}) => {
   if (light) {
     const bh = LIGHT.box[1] - LIGHT.box[0];
     return <AbsoluteFill style={{background: '#222'}}>
@@ -57,7 +57,7 @@ export const Frame = ({o, top, children, over, light}: {o: number; top: string; 
       <div style={{position: 'absolute', left: 0, top: LIGHT.band[0], width: W, height: LIGHT.band[1] - LIGHT.band[0], background: 'white',
         display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 60, lineHeight: '70px', color: '#111', textAlign: 'center', maxWidth: 940, textTransform: 'uppercase'}}>
-          <TopText text={top} /><Img src={staticFile('emoji-ios/1f480.png')} style={{width: 56, height: 56, verticalAlign: '-8px', marginLeft: 6}} /></div>
+          <TopText text={top} /><Img src={staticFile(`emoji-ios/${emoji}.png`)} style={{width: 56, height: 56, verticalAlign: '-8px', marginLeft: 6}} /></div>
       </div>
       <div style={{position: 'absolute', left: 0, top: LIGHT.box[0], width: W, height: bh, overflow: 'hidden'}}>
         <div style={{position: 'absolute', left: 0, top: -(BOX_H - bh) / 2, width: W, height: BOX_H}}>{children}</div>
@@ -76,7 +76,7 @@ export const Frame = ({o, top, children, over, light}: {o: number; top: string; 
     </div>
     <div style={{position: 'absolute', left: 0, width: W, bottom: 1920 - t + 3, display: 'flex', justifyContent: 'center'}}>
       <div style={{fontFamily: MONT, fontWeight: 700, fontSize: 58, lineHeight: '65px', color: 'white', textAlign: 'center', maxWidth: 900}}>
-        <TopText text={top} /><Img src={staticFile('emoji-ios/1f480.png')} style={{width: 50, height: 50, verticalAlign: '-6px', marginLeft: 4}} />
+        <TopText text={top} /><Img src={staticFile(`emoji-ios/${emoji}.png`)} style={{width: 50, height: 50, verticalAlign: '-6px', marginLeft: 4}} />
       </div>
     </div>
     {over}

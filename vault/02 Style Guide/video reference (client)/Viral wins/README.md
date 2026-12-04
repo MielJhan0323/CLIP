@@ -27,3 +27,15 @@ Files: `b35_jesus_viral.mp4` (16.6 s), `b35_jesus_sheet.jpg`, `b35_jesus_phone.j
 3. A board that lists the obvious options or shows blank slots, so the viewer guesses.
 4. A real thinking pause before the answer (kept, with WAIT FOR IT), then a surprising, funny answer.
 5. The table's big reaction, end on the comment question "Who's YOUR …?".
+
+## 2026-12-04 — user's posted BYB clips (screenshot `2026-12-04_posted_titles_screenshot.webp`), "use these as reference"
+| Posted title (top line) | Cover / first frame | Views (same day) |
+|---|---|---|
+| **He Took Forever To Answer. It Was Worth It 💀** (NBA GOAT) | one big full-frame photo of the answer (Dellavedova in Cavs jersey) + green word "Dellavedova" | **2,076** |
+| Nobody Had THIS Name On Their NBA GOAT List 😳 (NBA GOAT) | collage of Jordan / LeBron / Kobe over the table, green "goat?" | 7 |
+| His Most Expensive Card Ever Had One Big Problem 💀 (redemption) | table shot, green "redeem" | 3 |
+| True Gold RPA. Worth Almost Nothing Now 😳 (Fields RPA) | table shot | – |
+What to copy: **Title Case curiosity line in the black top band, ending in one emoji** ("He Took Forever To Answer. It Was Worth It 💀"):
+a situation + a promise that the payoff is worth waiting for, no answer given. **One big, clear face/photo** (the answer person, full
+frame) as the cover moment beats a busy collage. Single green word captions mid-frame. Same GOAT footage got 2,076 vs 7 → the
+title + cover moment decide it.

@@ -75,3 +75,6 @@ from feedback goes here too**, with the date. Details live in `Virality Formula.
 - 2026-12-04: **winners = b34 GOAT and b35 Jesus (2K+ views, one 3K)** — both are universal-question clips ("who's your…?") with a
   question hook, a guess board, a kept thinking pause and a surprising answer + table reaction. See `Viral wins/README.md`; build
   new batches around this pattern first.
+- 2026-12-04 (user screenshot of posted clips, see `Viral wins/README.md`): top line in **Title Case, curiosity + payoff promise,
+  one emoji at the end** ("He Took Forever To Answer. It Was Worth It 💀" = 2,076 views; same GOAT footage with a collage cover = 7).
+  Reveal moment = **one big full-frame photo of the answer** (good cover frame). Keep word captions single + green-highlighted.
