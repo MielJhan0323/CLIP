@@ -54,3 +54,7 @@ and scores), then the crowd/player cams for reaction cutaways.
 Hook = the shot itself (stick/clutch throw) in the first second → replay/slow-mo of the stick → score context
 (never altered) → reaction → typed CTA "GET POPDARTS FOR CHRISTMAS 🎄🎯" low in the frame + small corner CTA
 the whole clip. Gameplay audio first, music ≈ −14 dB under it. Captions per the examples above.
+
+## Log
+- 2026-12-04: Drive "Quota exceeded" on the big files (highlight reels, ESPN view, IMG_0442). Files that still download: West Coast Wildcard → 6. Jhay Edit Deliverables → Reel 1 (1VMg_-Mnoia0qSOq_z4L9By4c3-2zYQRz), Reel 2 (1bLJ15UR64rQARkyFQXVN4Eh-_ay9x5nL). Test a 5 MB range first; 2040-byte reply = quota page → stop.
+- Batch 1 (src/campaigns/popd/popd.tsx): Pd25k, PdShirt, PdTnob — brand line held, slow-mo replays, chronological order, no added music.
