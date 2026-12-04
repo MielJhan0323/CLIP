@@ -81,3 +81,10 @@ from feedback goes here too**, with the date. Details live in `Virality Formula.
 
 ## Edit look (2026-12-04, from the user's effects reference)
 Default for new BYB edits: `edit: true` → full-screen, phrase captions, name tag, blur cuts, spotlight + ??? ring on the build, reaction tag over the head after the reveal (`react: {label, emoji}`), dark fade-out. Typed bottom lines, reveal stamp, boards and newspaper rules still apply.
+
+## 2026-12-04 user feedback
+- "Weird box in the center, get rid of that" → edit look has NO board cards, newspaper or graph intros (make() strips them when `edit: true`). Info goes in captions, face tags and the reveal stamp instead.
+- "Someone said the caption hook is better than the video hook — put effort into the caption and description too." Rules:
+  - Caption = its own hook, written fresh (not the on-screen hook copied): an open loop / curiosity gap that names a stake (a number, a famous name, a "you won't believe") but NEVER gives the answer.
+  - ≤ 100 chars total incl. "@BackyardBreaks #backyardbreaks #whatnot #bbpulls #shorts" (56) → ~40 chars of hook. Front-load the strongest 3–4 words.
+  - Description: first sentence is a second hook (feed shows ~1 line), then the story without the punchline spelled out in line 1, end with a comment question. 8–15 hashtags + plain keywords.

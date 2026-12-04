@@ -79,7 +79,9 @@ const HOOK_LEAD = 600;
 // user 2026-11-16: "don't put diagrams directly in the start, keep it semi simple" → the cold open is the footage + the punched-in title
 // (AutoHook); `hook` diagrams are ignored, diagrams live in the body only
 const DIAGRAM_HOOKS = false;
-export const make = (c: Cfg) => {
+export const make = (c0: Cfg) => {
+  // 2026-12-04 user: "weird box in the center, get rid of that" → edit look has no board cards, newspaper or graph intros
+  const c: Cfg = c0.edit ? {...c0, boards: [], paper: undefined, intro: undefined} : c0;
   // QC 2026-12-01: tighten's +250 ms tail ran past the source end → black frames at the end; cap every piece at the real length − 80 ms
   const srcEnd = ((SRC_DUR as Record<string, number>)[c.src] ?? Infinity) - (c.srcPad ?? 450);
   const segs = tighten(c.segs, c.raw, c.fast ? 220 : 380).map(([a, b, h]) => (h ? [a, Math.min(b, srcEnd), h] : [a, Math.min(b, srcEnd)]) as Seg).filter(([a, b]) => b - a > 120);
