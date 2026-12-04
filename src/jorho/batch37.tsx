@@ -120,7 +120,7 @@ const HANDLE = re(RIP_C, {top: "You've Been Opening Cards Wrong This Whole Time"
 const REDEMP = re(RIP_C, {top: "He Pulled A Big Hit. The Card Wasn't Even Inside", topEmoji: '1f480', hookText: 'WHY DO YOU [REDEEM] IT?', hookSeat: 'W', music: 'funk-sigilo.mp3', arrowAt: 136500,
   segs: [[88360, 90380], [91280, 94180], [133640, 136180], [136460, 139620], [140340, 140800]],
   shots: [[88360, 'W', 1.06], [91280, 'W', 1.12], [133640, 'W'], [135500, 'W', 1.08], [136460, 'W', 1.14]],
-  paper: {a: 91280, b: 94180, word: 'REDEMPTION'},
+  // QC b37: paper removed (Trevor arrow landed on the newspaper)
   tension: 137580, revealText: 'PLAYERS SIGN LATE', openLoop: 'The reason is wild…', cta: 'Redemption or nothing: which would you take?',
   sfx: (at) => [S('g-sudden-suspense-sound-effect', at(133640), 0.26, 1400), S('g-anime-wow-sound-effect', at(137580), 0.4, 1800), S('g-akward-sfx', at(140340), 0.3, 1400)]});
 // 13 · Mills roast
