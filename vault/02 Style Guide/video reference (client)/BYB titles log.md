@@ -55,3 +55,7 @@ Add every new title here when it is written.
 - Is this the worst autograph in the NFL? ✍️
 - What do you gift the NFL QB who has everything? 🎁
 - Are sports cards the new stocks? 📈
+- (b37 edit-look remakes, 2026-12-04)
+- Peyton Manning threw HOW many rookie picks? 😳
+- Born accurate or built in practice? Trevor answers 🎯
+- Trevor's honest verdict on the Jax superfans 😂
