@@ -47,7 +47,9 @@ const FlashIn = ({o}: {o: number}) => {
   const k = [1, 0.85, 0.7, 0.55, 0.42, 0.3, 0.18, 0.08][fr(o)];
   return k ? <AbsoluteFill style={{background: 'white', opacity: k}} /> : null;
 };
-export const Frame = ({o, top, children, over, light, emoji = '1f480'}: {o: number; top: string; children: ReactNode; over?: ReactNode; light?: boolean; emoji?: string}) => {
+export const Frame = ({o, top, children, over, light, full, emoji = '1f480'}: {o: number; top: string; children: ReactNode; over?: ReactNode; light?: boolean; full?: boolean; emoji?: string}) => {
+  // 2026-12-04 "effects like this" ref: full-screen 9:16, no title band — the footage fills the frame, text sits on it
+  if (full) return <AbsoluteFill style={{background: 'black'}}><AbsoluteFill>{children}</AbsoluteFill>{over}</AbsoluteFill>;
   if (light) {
     const bh = LIGHT.box[1] - LIGHT.box[0];
     return <AbsoluteFill style={{background: '#222'}}>
@@ -164,6 +166,28 @@ export const MemePop = ({o, at, to, src, x = 340, y = 1480, size = 400}: {o: num
   const out = interpolate(o, [to - 120, to], [1, 0], clamp);
   return <Img src={staticFile(src)} style={{position: 'absolute', left: x, top: y, width: size, transform: `scale(${s})`, opacity: out,
     filter: 'drop-shadow(0 10px 20px rgba(0,0,0,0.45))'}} />;
+};
+
+// ---- phrase captions (2026-12-04 ref): 1–3 words build up word by word, big centred caps, key words keep their colour
+export const PhraseCaps = ({o, words, y, size = 70}: {o: number; words: Word[]; y: number; size?: number}) => {
+  const chunks: Word[][] = [];
+  let cur: Word[] = [];
+  words.forEach((w) => {
+    const prev = cur[cur.length - 1];
+    const len = cur.map((x) => x.text).join(' ').length;
+    if (prev && (cur.length >= 3 || w.at - (prev.end ?? prev.at + 300) > 350 || len + w.text.length > 15 || /[.?!,]$/.test(prev.text))) { chunks.push(cur); cur = []; }
+    cur.push(w);
+  });
+  if (cur.length) chunks.push(cur);
+  const i = chunks.findIndex((c, j) => o >= c[0].at && o < Math.min(chunks[j + 1]?.[0].at ?? Infinity, (c[c.length - 1].end ?? c[c.length - 1].at + 400) + 450));
+  if (i < 0) return null;
+  const ch = chunks[i];
+  return <div style={{position: 'absolute', left: 60, right: 60, top: y - 50, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 24, fontFamily: MONT, fontWeight: 900, fontSize: size, lineHeight: `${size + 8}px`,
+    letterSpacing: 2, textTransform: 'uppercase'}}>
+    {ch.filter((w) => o >= w.at).map((w, j) => { const k = fr(o) - fr(w.at); const s = k < 4 ? [1.25, 1.12, 1.04, 1.01][k] : 1;
+      return <span key={j} style={{display: 'inline-block', color: w.color, transform: `scale(${s})`, WebkitTextStroke: '3px rgba(0,0,0,0.85)', paintOrder: 'stroke fill',
+        textShadow: '0 0 14px rgba(0,0,0,0.55), 0 4px 0 rgba(0,0,0,0.55)'}}>{w.text}</span>; })}
+  </div>;
 };
 
 // ---- asterisk narration label (refs 2026-11-01: *thinking*, *impressed*, *bros too rich to care*, *20,000$ card*) -------

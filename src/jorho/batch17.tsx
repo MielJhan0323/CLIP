@@ -58,6 +58,8 @@ export type Cfg = {
   revealText?: string;
   paper?: {a: number; b: number; word: string}; // newspaper word-lock (ArticleHighlight) over source a–b ms; NBA GOAT always, ~20 % otherwise (2026-12-02) // 2026-12-02 QC: big centred payoff stamp for ~1 s on the reveal (the one-word caption alone flashed by) // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
   cta?: string; // end card (2026-11-25 "HOOK → make viewers stay → ENGAGE: like, comment, subscribe"): comment prompt + like/subscribe, plus a watch-progress bar
+  edit?: boolean; // 2026-12-04 ref edit: full-screen, punchy grade, phrase caps, name tag, blur cuts, spotlight + ??? on the build, reaction tag, dark fade-out
+  react?: {label?: string; emoji?: string; at?: number}; // edit look: tag over the head after the reveal (default 💀, source ms default reveal + 1.2 s)
   hookText?: string; // short summary typed over the cold open (user 2026-11-17: "on screen text should be summarized and typed out")
   hi?: Hi; // key-word colours (+ iOS emoji); all other caption words white
   hook?: (o: number, end: number) => ReactNode; // a graphic over the cold open (end = output ms where the body starts)
@@ -178,13 +180,19 @@ export const make = (c: Cfg) => {
   beats = capWords.filter((w) => { const h = c.hi?.[w.text.toLowerCase().replace(/^[^a-z0-9$*]+|[^a-z0-9%*]+$/g, '')]; return Array.isArray(h); }).map((w) => w.at)
     .filter((t, i, a) => i === 0 || t - a[i - 1] > 700);
   const beatK = (o: number) => beats.reduce((k, t) => (o >= t && o < t + 260 ? Math.max(k, 1 - (o - t) / 260) : k), 0);
+  const cutTs = tl.segOut.slice(1).map((t) => (Math.round((t / 1000) * FPS) * 1000) / FPS);
+  const cutK = (o: number) => cutTs.reduce((k, t) => Math.max(k, o >= t - 70 && o < t + 100 ? 1 - Math.abs(o - t) / (o < t ? 70 : 100) : 0), 0);
+  const seatAt2 = (o: number) => { const st = [...shots].reverse().find(([x]) => o >= x)?.[1] ?? c.hookSeat; return (st === 'W' ? 'M' : st) as 'L' | 'M' | 'R'; };
+  const reactAt = c.react?.at !== undefined ? at(c.react.at) : tR > 0 ? tR + 1200 : -1;
   const spec: Spec = {
-    tl, src: c.src, track: c.track, top: c.top, topEmoji: c.topEmoji, wordY: 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: c.fast ? 76 : 60, /* 2026-12-02 "larger captions" */ grade: VIRAL_WARM,
+    full: c.edit, tl, src: c.src, track: c.track, top: c.top, topEmoji: c.topEmoji, wordY: c.edit ? 1210 : 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: c.fast ? 76 : 60, /* 2026-12-02 "larger captions" */ grade: c.edit ? EDIT_GRADE : VIRAL_WARM,
     words: capWords, shots, strobes: [], tints: [], swish: [],
     capsOff: capsOffList, // v2: captions off while a diagram owns the box
     camFx: (o) => {
       const whip = 0; // 2026-11-16: crisp first frame
-      return {transform: `translateX(${-whip * 140}px) scale(${zoomAt(o) * pushK(o) * (1 + whip * 0.1) * (1 + beatK(o) * 0.045) * (1 + 0.08 * tK(o) ** 1.5)})`, transformOrigin: '50% 42%', filter: whip ? `blur(${whip * 12}px)` : undefined};
+      const bc = c.edit ? cutK(o) : 0; // edit look: soft blur + glow across every cut (ref: green-blur frame between shots)
+      return {transform: `translateX(${-whip * 140}px) scale(${zoomAt(o) * pushK(o) * (1 + whip * 0.1) * (1 + beatK(o) * 0.045) * (1 + 0.08 * tK(o) ** 1.5) * (1 + bc * 0.05)})`, transformOrigin: '50% 42%',
+        filter: bc ? `blur(${bc * 14}px) brightness(${1 + bc * 0.3}) saturate(${1 + bc * 0.6})` : undefined};
     },
     inBox: (o) => <>
       {boards.map((bd, i) => (o >= bd.oa && o < bd.ob ? <BoardShell key={i} o={o} a={bd.oa} b={bd.ob} cam={camCfg}>{bd.render(o, at)}</BoardShell> : null))}
@@ -198,16 +206,26 @@ export const make = (c: Cfg) => {
           : <Sequence from={Math.round((k.oa / 1000) * FPS)} durationInFrames={Math.round((k.dur / 1000) * FPS)} layout="none">
               <OffthreadVideo src={staticFile(k.file)} trimBefore={Math.round((k.from ?? 0) * FPS)} volume={0.9} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence>}
       </AbsoluteFill> : null))}
-      {o < tl.segOut[hookN] && !(c.intro && !c.intro.overlay && o < c.intro.dur) && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={70} />)}
+      {o < tl.segOut[hookN] && !(c.intro && !c.intro.overlay && o < c.intro.dur) && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={c.edit ? 690 : 70} />)}
       {c.yt && <YouTubeCard o={o} a={at(c.yt.a)} b={at(c.yt.b)} title={c.yt.title} cam={camCfg} startAt={c.yt.a} dur={tl.total + 20000} />}
-      {tK(o) > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)', opacity: tK(o) * (0.75 + 0.25 * Math.abs(Math.sin((o - tR) / 140)))}} />}
-      {flashO >= 0 && o >= flashO && o < flashO + 320 && <AbsoluteFill style={{background: TINT[flashSpec![1]], mixBlendMode: 'color',
+      {!c.edit && tK(o) > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)', opacity: tK(o) * (0.75 + 0.25 * Math.abs(Math.sin((o - tR) / 140)))}} />}
+      {!c.edit && flashO >= 0 && o >= flashO && o < flashO + 320 && <AbsoluteFill style={{background: TINT[flashSpec![1]], mixBlendMode: 'color',
         opacity: interpolate(o - flashO, [0, 120, 320], [1, 1, 0], clamp)}} />}
     </>,
     overlay: (o, face) => {
       const f = face('M');
+      const onBoard = boards.some((bd) => o >= bd.oa && o < bd.ob);
+      const fs = face(seatAt2(o));
       return <>
-        {o >= arrow && o < arrow + 1300 && !boards.some((bd) => o >= bd.oa && o < bd.ob) && (c.mark === 'circle' ? <HeadRing o={o} a={arrow} b={arrow + 1500} x={f.x} y={f.y} k={1.25} label="Trevor Lawrence" /> : <ArrowName o={o - arrow} x={f.x} y={f.y} />)}
+        {c.edit && <>
+          <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)'}} />
+          {tK(o) > 0 && !onBoard && <AbsoluteFill style={{background: `radial-gradient(circle at ${fs.x}px ${fs.y - 40}px, rgba(0,0,0,0) 210px, rgba(0,0,0,0.82) 560px)`, opacity: Math.min(1, tK(o) * 2.2)}} />}
+          {flashO >= 0 && o >= flashO && o < flashO + 320 && <AbsoluteFill style={{background: TINT[flashSpec![1]], mixBlendMode: 'color', opacity: interpolate(o - flashO, [0, 120, 320], [1, 1, 0], clamp)}} />}
+          {tR > 0 && !onBoard && <FaceTag o={o} a={tR - TW + 150} b={tR - TW + 1700} x={fs.x} y={fs.y} k={fs.k} emoji="1f633" label="???" ring />}
+          {reactAt > 0 && !onBoard && <FaceTag o={o} a={reactAt} b={reactAt + 1300} x={fs.x} y={fs.y} k={fs.k} emoji={c.react?.emoji ?? '1f480'} label={c.react?.label} color="#FF4FA3" />}
+          {o > tl.total - 600 && <AbsoluteFill style={{background: 'black', opacity: 0.6 * Math.min(1, (o - (tl.total - 600)) / 600)}} />}
+        </>}
+        {o >= arrow && o < arrow + 1300 && !onBoard && (c.edit ? <NameTag o={o - arrow} x={f.x} y={f.y} k={f.k} /> : c.mark === 'circle' ? <HeadRing o={o} a={arrow} b={arrow + 1500} x={f.x} y={f.y} k={1.25} label="Trevor Lawrence" /> : <ArrowName o={o - arrow} x={f.x} y={f.y} />)}
         {c.cutout && <MemePop o={o} at={at(c.cutout.src)} to={at(c.cutout.src) + (c.cutout.dur ?? 900)} src={c.cutout.file} x={c.cutout.x ?? 560} y={c.cutout.y ?? 820} size={c.cutout.size ?? 440} />}
         {c.overlay?.(o, at)}
         {c.cta && <EndCta o={o} total={tl.total} text={c.cta} a={ctaA(tl.total)} />}
@@ -218,7 +236,7 @@ export const make = (c: Cfg) => {
         {(c.v3?.stickers ?? []).map(([s0, file], i) => <MemePop key={i} o={o} at={at(s0)} to={at(s0) + 1000} src={file} x={760} y={980} size={300} />)}
         {(c.v3?.money ?? []).map((s0, i) => { const m = at(s0); return o >= m && o < m + 1750 ? <AbsoluteFill key={i} style={{mixBlendMode: 'screen'}}>
           <Sequence from={Math.round((m / 1000) * FPS)} durationInFrames={Math.round(1.75 * FPS)} layout="none"><OffthreadVideo src={staticFile('byb/ov/ov-money_cash_falling.mp4')} muted style={{width: '100%', height: '100%'}} /></Sequence></AbsoluteFill> : null; })}
-        {!boards.some((bd) => o >= bd.oa && o < bd.ob) && !capsOffList.some(([x, y]) => o >= x && o < y) && <EmojiPop o={o} words={capWords} hi={c.hi} y={1230} />}
+        {!c.edit && !boards.some((bd) => o >= bd.oa && o < bd.ob) && !capsOffList.some(([x, y]) => o >= x && o < y) && <EmojiPop o={o} words={capWords} hi={c.hi} y={1230} />}
       </>;
     },
     music: {file: c.music, from: c.from, level: 0, gain: c.v3?.musicGain ?? 1, floor: c.v3?.musicFloor ?? 0.55, ramp: 150, dips, start: tl.segOut[1], swell: [end, 3]},
@@ -259,6 +277,35 @@ const BoardShell = ({o, a, b, cam, children}: {o: number; a: number; b: number; 
       <Cam c={cfg} o={o} />
     </div>
   </AbsoluteFill>;
+};
+
+// ---- edit look (2026-12-04 ref) ----
+const EDIT_GRADE = 'saturate(1.5) contrast(1.15) brightness(1.03)';
+// yellow italic name over the head with a red pointer (ref frame 4)
+const NameTag = ({o, x, y, k}: {o: number; x: number; y: number; k: number}) => {
+  const p = interpolate(o, [0, 160], [0, 1], clamp), fade = interpolate(o, [1100, 1300], [1, 0], clamp);
+  const ty = Math.max(120, y - 150 * k - 150);
+  const cx = Math.min(Math.max(x, 300), 780);
+  return <div style={{position: 'absolute', left: cx - 400, width: 800, top: ty, textAlign: 'center', opacity: fade * p, transform: `translateY(${(1 - p) * -30}px)`}}>
+    <div style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: 62, letterSpacing: 3, color: '#FFE14D', WebkitTextStroke: '4px #111', paintOrder: 'stroke fill',
+      textShadow: '0 0 18px rgba(255,225,77,0.55), 0 4px 0 rgba(0,0,0,0.6)'}}>TREVOR LAWRENCE</div>
+    <svg width={50} height={34} style={{marginTop: 4, transform: `translateY(${Math.sin(o / 90) * 5}px)`}}><path d="M2 2 L48 2 L25 32 Z" fill="#E8261F" stroke="#111" strokeWidth={3} /></svg>
+  </div>;
+};
+// emoji + *label* over a head, optional red ring on the face (ref: 🤔 *THINKING*, 😳 ??? + ring, 💀 OH NO)
+const FaceTag = ({o, a, b, x, y, k, emoji, label, ring, color = '#FF2A2A'}: {o: number; a: number; b: number; x: number; y: number; k: number; emoji: string; label?: string; ring?: boolean; color?: string}) => {
+  if (o < a || o >= b) return null;
+  const p = Math.min(1, pop(o, a, 12, 240)), fade = interpolate(o, [b - 160, b], [1, 0], clamp);
+  const r = 100 * k, top = Math.max(150, y - r - 210), cx = Math.min(Math.max(x, 200), 880);
+  return <div style={{position: 'absolute', inset: 0, opacity: fade}}>
+    {ring && <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}><circle cx={x} cy={y - 10} r={r} fill="none" stroke="#FF1E1E" strokeWidth={10}
+      strokeDasharray={2 * Math.PI * r} strokeDashoffset={2 * Math.PI * r * (1 - Math.min(1, (o - a) / 220))} transform={`rotate(-90 ${x} ${y - 10})`} style={{filter: 'drop-shadow(0 0 8px rgba(255,30,30,0.7))'}} /></svg>}
+    <div style={{position: 'absolute', left: cx - 300, width: 600, top, textAlign: 'center', transform: `scale(${p})`, transformOrigin: '50% 100%'}}>
+      <Img src={staticFile(`emoji-ios/${emoji}.png`)} style={{width: 96, height: 96, transform: `translateY(${Math.sin((o - a) / 110) * 6}px)`}} />
+      {label && <div style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: 54, letterSpacing: 3, color, WebkitTextStroke: '3px #111', paintOrder: 'stroke fill',
+        textShadow: `0 0 16px ${color}88`}}>{label === '???' ? '???' : `*${label}*`}</div>}
+    </div>
+  </div>;
 };
 
 const ArrowName = ({o, x, y}: {o: number; x: number; y: number}) => {

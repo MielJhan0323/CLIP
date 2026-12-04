@@ -39,3 +39,14 @@ What to copy: **Title Case curiosity line in the black top band, ending in one e
 a situation + a promise that the payoff is worth waiting for, no answer given. **One big, clear face/photo** (the answer person, full
 frame) as the cover moment beats a busy collage. Single green word captions mid-frame. Same GOAT footage got 2,076 vs 7 → the
 title + cover moment decide it.
+
+## 2026-12-04 — effects reference (user: "i want effects like this")
+File: `2026-12-04_effects_reference.mp4` (GOAT question re-cut, 16 s). What it does:
+- Full-screen footage, no title band; saturated/contrasty grade, soft vignette, dark fade-out at the end
+- Captions: 1–3 word phrases building word by word, big centred caps on the shirt, key words green/cyan
+- *TREVOR LAWRENCE* yellow italic name tag with a red ▼ over his head on his first shot
+- Blur/glow frame on every cut
+- Topic image over the head (NBA legends collage on "greatest of all time"); player cut-out with his name in green
+- Spotlight + red arrow; emoji + red *THINKING* over the head; red ring on the face + ??? 😳 while he thinks
+- Reaction tag after the answer (💀 OH NO, 😂, *HIS NBA GOAT* 😭)
+Applied as the `edit: true` look in make() (batch17) — b37 clips 4–20 re-made with it.

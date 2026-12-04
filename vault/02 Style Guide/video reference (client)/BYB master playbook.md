@@ -78,3 +78,6 @@ from feedback goes here too**, with the date. Details live in `Virality Formula.
 - 2026-12-04 (user screenshot of posted clips, see `Viral wins/README.md`): top line in **Title Case, curiosity + payoff promise,
   one emoji at the end** ("He Took Forever To Answer. It Was Worth It 💀" = 2,076 views; same GOAT footage with a collage cover = 7).
   Reveal moment = **one big full-frame photo of the answer** (good cover frame). Keep word captions single + green-highlighted.
+
+## Edit look (2026-12-04, from the user's effects reference)
+Default for new BYB edits: `edit: true` → full-screen, phrase captions, name tag, blur cuts, spotlight + ??? ring on the build, reaction tag over the head after the reveal (`react: {label, emoji}`), dark fade-out. Typed bottom lines, reveal stamp, boards and newspaper rules still apply.
