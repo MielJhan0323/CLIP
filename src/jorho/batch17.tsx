@@ -208,6 +208,10 @@ export const make = (c0: Cfg) => {
           : <Sequence from={Math.round((k.oa / 1000) * FPS)} durationInFrames={Math.round((k.dur / 1000) * FPS)} layout="none">
               <OffthreadVideo src={staticFile(k.file)} trimBefore={Math.round((k.from ?? 0) * FPS)} volume={0.9} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence>}
       </AbsoluteFill> : null))}
+      {c.edit && c.cutout && (() => { const a0 = at(c.cutout.src), a1 = a0 + Math.max(1400, c.cutout.dur ?? 900); if (o < a0 || o >= a1) return null;
+        const k = Math.round(((o - a0) / 1000) * FPS); const sc = interpolate(k, [0, 3, 6], [0.4, 1.08, 1], clamp); const out = interpolate(o, [a1 - 150, a1], [1, 0], clamp);
+        return <Img src={staticFile(c.cutout.file)} style={{position: 'absolute', left: 540 - 330, bottom: 0, width: 660, transform: `scale(${sc})`, transformOrigin: '50% 100%', opacity: out,
+          filter: 'drop-shadow(0 10px 24px rgba(0,0,0,0.5))'}} />; })()}
       {o < tl.segOut[hookN] && !(c.intro && !c.intro.overlay && o < c.intro.dur) && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={c.edit ? 690 : 70} dim={c.edit ? 0 : 0.3} />)}
       {c.yt && <YouTubeCard o={o} a={at(c.yt.a)} b={at(c.yt.b)} title={c.yt.title} cam={camCfg} startAt={c.yt.a} dur={tl.total + 20000} />}
       {!c.edit && tK(o) > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)', opacity: tK(o) * (0.75 + 0.25 * Math.abs(Math.sin((o - tR) / 140)))}} />}
@@ -228,7 +232,7 @@ export const make = (c0: Cfg) => {
           {o > tl.total - 600 && <AbsoluteFill style={{background: 'black', opacity: 0.6 * Math.min(1, (o - (tl.total - 600)) / 600)}} />}
         </AbsoluteFill>}
         {o >= arrow && o < arrow + 1300 && !onBoard && (c.edit ? <NameTag o={o - arrow} x={f.x} y={f.y} k={f.k} /> : c.mark === 'circle' ? <HeadRing o={o} a={arrow} b={arrow + 1500} x={f.x} y={f.y} k={1.25} label="Trevor Lawrence" /> : <ArrowName o={o - arrow} x={f.x} y={f.y} />)}
-        {c.cutout && <MemePop o={o} at={at(c.cutout.src)} to={at(c.cutout.src) + (c.cutout.dur ?? 900)} src={c.cutout.file} x={c.cutout.x ?? 560} y={c.cutout.y ?? 820} size={c.cutout.size ?? 440} />}
+        {c.cutout && !c.edit && <MemePop o={o} at={at(c.cutout.src)} to={at(c.cutout.src) + (c.cutout.dur ?? 900)} src={c.cutout.file} x={c.cutout.x ?? 560} y={c.cutout.y ?? 820} size={c.cutout.size ?? 440} />}
         {c.overlay?.(o, at)}
         {c.cta && <EndCta o={o} total={tl.total} text={c.cta} a={ctaA(tl.total)} />}
         {c.revealText && tR > 0 && o >= tR && o < tR + 1100 && <RevealStamp o={o} a={tR} text={c.revealText} />}
