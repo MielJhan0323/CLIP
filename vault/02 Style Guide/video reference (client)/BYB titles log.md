@@ -65,3 +65,17 @@ Add every new title here when it is written.
 - (b37 no-box remakes)
 - Tiger Woods sent Trevor something nobody has 🐐
 - He knows before the snap. How often? 🧠
+- NFL QB: talent or practice? His answer surprised us 🎯
+- These Jaguars fans dress up as him every game 😂
+- He keeps his game-worn jerseys WHERE? 👀
+- This card got roasted harder than Mike Glennon 💀
+- His next TD celly was invented on a podcast 🔥
+- An NFL QB learns HOW many plays? 🤯
+- He spots the coverage before the snap 🧠
+- Never open a $1,000 card like this 😬
+- Begging for his own card… then THIS came out 😱
+- This card wasn't even in the pack 😳
+- Wrong Josh Allen 😭
+- Same 1-of-1. One is worth a MILLION more 💰
+- The gift that made an NFL QB speechless 🎟️
+- This NFL autograph looks like an ant 🐜
