@@ -72,3 +72,6 @@ from feedback goes here too**, with the date. Details live in `Virality Formula.
   goes into this references folder** (`Viral wins/` + this log), so each new batch is built from what actually performed.
 - 2026-12-04: b33 Packs ("Ripping packs like it's GTA 6 release day", cold-open payoff + early board) did NOT go viral — user had
   it removed from the references. Only log videos the user confirms went viral in `Viral wins/`.
+- 2026-12-04: **winners = b34 GOAT and b35 Jesus (2K+ views, one 3K)** — both are universal-question clips ("who's your…?") with a
+  question hook, a guess board, a kept thinking pause and a surprising answer + table reaction. See `Viral wins/README.md`; build
+  new batches around this pattern first.
