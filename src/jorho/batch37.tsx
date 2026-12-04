@@ -161,7 +161,7 @@ const JOSH2 = re(JOSH_C, {top: "This Josh Allen Card Isn't Who You Think", topEm
   sfx: (at) => [S('g-sudden-suspense-sound-effect', at(5360), 0.26, 1400), S('g-anime-wow-sound-effect', at(22360), 0.4, 1800)]});
 // 18 · Worst autograph?
 const ANT2 = re(ANT_C, {top: "Is This The Worst Autograph In The NFL?", topEmoji: '1f480', hookText: 'WHOSE AUTO IS [THE WORST]?', hookSeat: 'L', music: 'wtf-u-tryna-say.mp3', arrowAt: 20600,
-  segs: [[20520, 25500], [9300, 11420], [12240, 14680], [14980, 16300], [16960, 20000]],
+  segs: [[20520, 22460], [22460, 25500], [9300, 11420], [12240, 14680], [14980, 16300], [16960, 20000]],
   shots: [[20520, 'L'], [22460, 'L', 1.08], [9300, 'L'], [12240, 'L', 1.1], [14980, 'L', 1.16], [16960, 'W']],
   boards: [{a: 22460, b: 25500, render: rows('RATE THE AUTO', [[22600, 'TREVOR: 10/10', true], [23600, 'RICHARDSON: ???', undefined, true]])}], // QC: not on the cold open
   cutout: {src: 12800, file: 'img/jorho/richardson.png', x: 820, y: 620, size: 360, dur: 1200},
