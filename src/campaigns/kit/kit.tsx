@@ -120,19 +120,17 @@ const KTyped = ({o, a, text, color = 'white', y = 1610, size = 54}: {o: number; 
     color, WebkitTextStroke: '7px #111', paintOrder: 'stroke fill', textShadow: '0 4px 14px rgba(0,0,0,0.6)'}}>{text.slice(0, n)}{n < text.length && <span style={{opacity: Math.floor(o / 110) % 2 ? 0.25 : 1}}>|</span>}</div>;
 };
 
-// slam-in title cards (2026-12-04 ref): Anton caps, big, punchy; hold, then a quick fade
+// title cards (2026-12-04 ref; v2 "glitchy … just the style of text, not pasted onto the video"): text only — no band, no box —
+// smooth pop (1.08 → 1 over 220 ms, eased) + fade; soft glow kept small so it sits on the footage
 const TitleCard = ({o, a, b, text, look}: {o: number; a: number; b: number; text: string; look: 'green' | 'red' | 'yellow'}) => {
-  const k = o - a < 180 ? 1.35 - 0.35 * ((o - a) / 180) : 1; const op = Math.min(1, (o - a) / 60, (b - o) / 160);
+  const p = Math.min(1, (o - a) / 220), k = 1.08 - 0.08 * (1 - (1 - p) ** 3); const op = Math.min(1, (o - a) / 120, (b - o) / 200);
   const parts = text.split(/(\[[^\]]+\])/g).filter(Boolean);
-  const base = {fontFamily: 'Anton', fontSize: look === 'red' ? 104 : 116, lineHeight: 1.02, letterSpacing: '0.01em', textTransform: 'uppercase' as const, textAlign: 'center' as const};
-  const body = parts.map((p, i) => { const hl = p.startsWith('['); const t = hl ? p.slice(1, -1) : p;
-    if (look === 'green') return <span key={i} style={{color: hl ? '#3CFF5C' : 'white', textShadow: hl ? '0 0 22px rgba(60,255,92,0.75)' : '0 0 14px rgba(0,0,0,0.6)'}}>{t}</span>;
-    return <span key={i}>{t}</span>; });
-  if (look === 'red') return <div style={{position: 'absolute', left: 0, right: 0, top: 230, opacity: op, transform: `scale(${k})`}}>
-    <div style={{background: 'linear-gradient(90deg, rgba(70,0,0,0.55), rgba(110,0,0,0.85) 50%, rgba(70,0,0,0.55))', padding: '18px 30px', boxShadow: '0 0 40px rgba(255,0,0,0.35)'}}>
-      <div style={{...base, color: '#FF2B2B', WebkitTextStroke: '3px #3a0000', paintOrder: 'stroke fill', textShadow: '0 0 18px rgba(255,40,40,0.85), 0 0 40px rgba(255,0,0,0.5)'}}>{body}</div></div></div>;
-  if (look === 'yellow') return <div style={{position: 'absolute', left: 40, right: 40, top: 230, opacity: op, transform: `scale(${k}) skewX(-9deg)`}}>
-    <div style={{...base, color: '#F6F05A', WebkitTextStroke: '6px #1d1d00', paintOrder: 'stroke fill', textShadow: '0 0 16px rgba(246,240,90,0.55), 0 6px 18px rgba(0,0,0,0.6)'}}>*{body}*</div></div>;
-  return <div style={{position: 'absolute', left: 40, right: 40, top: 230, opacity: op, transform: `scale(${k})`}}>
-    <div style={{...base, WebkitTextStroke: '7px #0b0b0b', paintOrder: 'stroke fill'}}>{body}</div></div>;
+  const base = {fontFamily: 'Anton', fontSize: 112, lineHeight: 1.02, letterSpacing: '0.01em', textTransform: 'uppercase' as const, textAlign: 'center' as const,
+    WebkitTextStroke: '6px rgba(0,0,0,0.85)', paintOrder: 'stroke fill' as const};
+  const col = look === 'red' ? '#FF2E2E' : look === 'yellow' ? '#F6F05A' : 'white';
+  const glow = look === 'red' ? '0 0 14px rgba(255,46,46,0.55)' : look === 'yellow' ? '0 0 12px rgba(246,240,90,0.4)' : '0 4px 14px rgba(0,0,0,0.55)';
+  const body = parts.map((q, i) => { const hl = q.startsWith('['); const t = hl ? q.slice(1, -1) : q;
+    return <span key={i} style={hl ? {color: '#3CFF5C', textShadow: '0 0 14px rgba(60,255,92,0.55)'} : undefined}>{t}</span>; });
+  return <div style={{position: 'absolute', left: 40, right: 40, top: 230, opacity: op, transform: `scale(${k})${look === 'yellow' ? ' skewX(-9deg)' : ''}`, willChange: 'transform'}}>
+    <div style={{...base, color: col, textShadow: glow}}>{look === 'yellow' ? <>*{body}*</> : body}</div></div>;
 };
