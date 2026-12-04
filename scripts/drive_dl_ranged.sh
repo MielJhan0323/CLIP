@@ -6,6 +6,6 @@ tot=$(curl -sL -r 0-0 -D - -o /dev/null "$U" | grep -i '^content-range' | tail -
 [ -z "$tot" ] && { echo "FAILED $out (no size)"; exit 1; }
 tmp="$out.parts"; mkdir -p "$tmp"; i=0
 for ((s=0; s<tot; s+=C)); do e=$((s+C-1)); [ $e -ge $tot ] && e=$((tot-1)); p=$(printf "%s/%05d" "$tmp" $i)
-  want=$((e-s+1)); for try in 1 2 3 4 5; do [ "$(stat -c%s "$p" 2>/dev/null)" = "$want" ] && break; curl -sL -r $s-$e -o "$p" "$U"; [ "$(stat -c%s "$p" 2>/dev/null)" = "$want" ] || sleep $((try*5)); done
+  want=$((e-s+1)); for try in $(seq 1 40); do [ "$(stat -c%s "$p" 2>/dev/null)" = "$want" ] && break; curl -sL -r $s-$e -o "$p" "$U"; [ "$(stat -c%s "$p" 2>/dev/null)" = "$want" ] || sleep 20; done
   [ "$(stat -c%s "$p" 2>/dev/null)" = "$want" ] || { echo "FAILED $out chunk $i"; exit 1; }; i=$((i+1)); done
 cat "$tmp"/* > "$out" && rm -rf "$tmp" && echo "OK $out $tot bytes $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$out")"
