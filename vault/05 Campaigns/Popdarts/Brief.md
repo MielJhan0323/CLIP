@@ -58,3 +58,13 @@ the whole clip. Gameplay audio first, music ≈ −14 dB under it. Captions per 
 ## Log
 - 2026-12-04: Drive "Quota exceeded" on the big files (highlight reels, ESPN view, IMG_0442). Files that still download: West Coast Wildcard → 6. Jhay Edit Deliverables → Reel 1 (1VMg_-Mnoia0qSOq_z4L9By4c3-2zYQRz), Reel 2 (1bLJ15UR64rQARkyFQXVN4Eh-_ay9x5nL). Test a 5 MB range first; 2040-byte reply = quota page → stop.
 - Batch 1 (src/campaigns/popd/popd.tsx): Pd25k, PdShirt, PdTnob — brand line held, slow-mo replays, chronological order, no added music.
+
+## Reference (user, 2026-12-04): refs/2026-12-04_user_ref.mp4 — "something like this"
+Clipper edit "He Wants To Face His Own Dad 👀💀" (15 s):
+- White top band: Title Case curiosity title, black text, one red key phrase, emoji
+- Footage cropped 3:4 in the middle; white bottom band: GET **POPDARTS** (red) FOR **CHRISTMAS** (green) 🎁, held all clip
+- Story first (interview / setup), then the gameplay payoff; APL logo flash transition between them
+- One-word captions, key words green / cyan / yellow
+- Yellow "WATCH THIS" pill over the gameplay before the throw; green tint flash on the hit
+- Meme pops (vuvuzela/horn, reaction guy cut-out) with sounds; APL watermark corner
+Built as makePop() in src/campaigns/popd/popdRef.tsx (first: PdRip).
