@@ -34,3 +34,24 @@ Add every new title here when it is written.
 - This card flips better than a PS5 on launch day 💀
 - He pulled Josh Allen… but not THAT Josh Allen 😭
 - Trevor's NBA GOAT pick / "Not LeBron. Not Jordan." variants
+- (b37, 2026-12-04)
+- Rate this NBA GOAT answer 1 to 10 💀
+- 6 seconds of silence… then his NBA GOAT 😳
+- Pick ANY 4 people for a round of golf ⛳
+- He called Tiger the GOAT… then got THIS 🐐
+- Guess how often Trevor knows the play will work 👀
+- Even Peyton Manning had a rookie year like this 😳
+- Is NFL accuracy talent or practice? 🎯
+- Would YOU dress as your QB every game? 🏈
+- Does an NFL QB keep his own game-worn gear? 👕
+- How an NFL QB reads the defense before the snap 🧠
+- You've been opening cards wrong this whole time 😳
+- Why does this card show up late? 😤
+- This roast hit harder than a Madden hit stick 💀
+- Fans invented Trevor's new TD celebration 🙌
+- Guess how many plays an NFL QB has to learn 🧠
+- Begging the box for a Trevor card 🙏
+- This Josh Allen card isn't who you think 👀
+- Is this the worst autograph in the NFL? ✍️
+- What do you gift the NFL QB who has everything? 🎁
+- Are sports cards the new stocks? 📈

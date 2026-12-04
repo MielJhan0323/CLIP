@@ -241,7 +241,7 @@ export const make = (c: Cfg) => {
       ...beats.filter((t) => t > 400).map((t) => sfx('jv2-pop-button', t, 0.07, 300)),
     ],
   };
-  return {spec, total: tl.total};
+  return {spec, total: tl.total, tR};
 };
 
 // the full cam shrinks into a corner face-cam (top-right) while a diagram owns the box, then grows back (no elastic: a light settle)
