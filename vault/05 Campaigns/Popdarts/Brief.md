@@ -1,0 +1,56 @@
+# Popdarts x ClipHouse — Christmas CTA campaign
+Added 2026-12-04 from the client Google Doc (full text: `Original brief (ClipHouse SOP).txt`).
+
+## Goal
+Make viewers want to buy **Popdarts as a Christmas gift** to play with friends and family. Every post = **viral tournament
+gameplay** + **Christmas gifting CTA**. Should feel like a sports/entertainment clip, not a commercial.
+
+## Hard requirements (every video)
+- On-screen text **"GET POPDARTS FOR CHRISTMAS"**, readable and never covering throws, players, scores or reactions.
+- Extra small corner CTA allowed: "POPDARTS FOR CHRISTMAS 🎯" / "SHOP POPDARTS THIS CHRISTMAS" / "GIVE THE GIFT OF POPDARTS" /
+  "GET POPDARTS FOR THE WHOLE FAMILY".
+- Only footage from the 2 approved folders (2025 National Championship, 2026 West Coast Wildcard).
+- 9:16, hook in the first 1–3 s (strongest moment), cut downtime.
+- Music allowed but LOW, under the gameplay audio. **No AI voice-over.**
+- Never change scores/results/quotes. No discounts, prices, retailer claims or deadlines.
+- Spell **Popdarts** correctly; don't alter branding. No watermarks, bad crops, blurry footage, broken audio.
+- Vary clips, hooks, captions and edit choices (no duplicate spam).
+- Posting account: **≥ 50 % US audience**.
+- Ad disclosures per the final campaign instructions + platform rules.
+- The old Target campaign's hashtags/tags/submission rules do NOT apply.
+
+## Still TBC by ClipHouse (ask a moderator)
+Budget, campaign dates, CPM / payout caps, eligible platforms, tagging + hashtags, disclosure wording, retailer details,
+analytics proof.
+
+## What to clip (priority)
+Game-winning/clutch throws · trick shots and unexpected sticks · close finishes · big celebrations/reactions ·
+crowd hype · funny competitive moments · replay-worthy shots.
+
+## Example hooks (suggestions, not approved copy)
+"THIS GAME GETS WAY TOO COMPETITIVE 😭" · "ONE THROW TO WIN IT ALL 🎯" · "HOW DID HE EVEN MAKE THAT?!" ·
+"POPDARTS IS THE ULTIMATE PARTY GAME" · "THIS IS YOUR SIGN TO TRY POPDARTS"
+
+## Example captions
+"One throw changed everything 😳 Get Popdarts for Christmas." · "HOW did that stick?! 🤯 Shop Popdarts this Christmas." ·
+"This game gets competitive FAST 😂 Imagine playing this with your family on Christmas." ·
+"Would you make this throw? 🎯 Add Popdarts to your Christmas list." ·
+"The pressure was REAL 😮‍💨 Give the gift of Popdarts this Christmas."
+
+## Footage (public Drive)
+**2025 National Championship** — folder 1ewUEw0yiJmcDpF_Kx3_gLc6fbUGm5fXd
+- 1. Main Cam 1 (Cam 1 .MOV) · 2. Cam 2 (Beauty) · Photos
+- ESPN BROADCAST + CUTS: Highlight Reel 2025 horizontal / vertical (1 min), "Host a league CTA" cut, full ESPN-view .mov
+
+**2026 West Coast Wildcard** — folder 1ec6zkObPtujyl8IVxEK4gbvstw0Am2o6
+- Cams 1–5 (main, beauty, player, crowd, Meta glasses POV), Ian's Meta POV, Photos
+- 6. Jhay Edit Deliverables: Reel 1, Reel 2 + "West Coast Wild Card Content Brief" (doc)
+- 7. Ryan Longform YouTube deliverables · 8. Full ESPN Show (48-min cut + individual games)
+
+Best starting points: the 48-min ESPN show and the 2025 ESPN-view file (already broadcast-mixed, with commentary
+and scores), then the crowd/player cams for reaction cutaways.
+
+## Edit plan (our system)
+Hook = the shot itself (stick/clutch throw) in the first second → replay/slow-mo of the stick → score context
+(never altered) → reaction → typed CTA "GET POPDARTS FOR CHRISTMAS 🎄🎯" low in the frame + small corner CTA
+the whole clip. Gameplay audio first, music ≈ −14 dB under it. Captions per the examples above.
