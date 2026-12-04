@@ -1,0 +1,36 @@
+# BYB titles already used (never reuse — rule 2026-12-04)
+Add every new title here when it is written.
+
+- Trevor's NBA GOAT will shock you 😬
+- His NBA GOAT pick broke the whole table 😬
+- Davis Mills' neck has more range than the GTA 6 map 🦒
+- Trevor drafted his dream golf group like it's 2K ⛳
+- Trevor unlocked a Madden ability as a kid 🎮
+- This card is rarer than a PS5 in 2020 😳
+- This true gold card has a secret 🤯
+- Guess what his NFL 1-of-1 is worth 💰
+- Waiting on a redemption is worse than a PS5 preorder 😭
+- Is Dan Marino a top 10 QB all time? 🐐
+- Trevor rated Dan Marino like a Madden 99 🎮
+- These fans dress as Trevor at every game… then he reviews them 😂
+- The $20K card everyone chases… guess who 👀
+- This card went from 26 PS5 Pros to this 📉
+- One patch = 20 PS5 Pros. Guess the other 💀
+- One patch = 20 PS5 Pros… the other is a napkin 💀
+- Ripping packs like it's GTA 6 release day 📦
+- Bro's autograph has lower resolution than a PS1 game 🐜 (used more than once — never again)
+- This celly would go harder than any Madden TD 🏈
+- Trevor looked at this card like it's a PS4 in 2026 💀
+- What he gifted Trevor is wild 🎁
+- Trevor's autograph has Madden 99 consistency ✍️
+- Trevor has a Madden legend on speed dial 📞
+- They invited Trevor back… then said THIS 😭
+- Does an NFL QB know who's open before the snap? 🏈
+- Trevor's playbook makes Madden look easy 📚
+- The Traveling Trevors' next rival is a GTA 6 side mission 🥊
+- Ripping packs with more focus than a GTA 6 heist 💀
+- One card = 1,300 PS5 Pros?! 💀
+- Peyton Manning gave Trevor this signature advice 🖊️
+- This card flips better than a PS5 on launch day 💀
+- He pulled Josh Allen… but not THAT Josh Allen 😭
+- Trevor's NBA GOAT pick / "Not LeBron. Not Jordan." variants

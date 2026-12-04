@@ -66,3 +66,7 @@ from feedback goes here too**, with the date. Details live in `Virality Formula.
   cut-outs shown early (Peyton), riddle lines ("gifting you with you"). Check all of them. Boards ≤ ~3.6 s. The Trevor label never
   within 1.5 s of the reveal. Freeze-frame holds take a frame ≥ 0.5 s before the source end (else black). Hooks > ~2.5 s are split
   so captions start early. Never name an unclear person/brand in the top line (e.g. "Rogers Realm" spelling unknown).
+- 2026-12-04 (user): **every caption includes @BackyardBreaks** (still < 100 chars with #backyardbreaks #whatnot #bbpulls #shorts);
+  the user adds it to descriptions himself. **Video titles must never repeat** — check `BYB titles log.md` before writing a title
+  and add every new one there. **Every viral video the user sends (edits of ours that went viral) and every suggestion he makes
+  goes into this references folder** (`Viral wins/` + this log), so each new batch is built from what actually performed.
