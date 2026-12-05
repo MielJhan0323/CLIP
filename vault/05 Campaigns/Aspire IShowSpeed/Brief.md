@@ -26,3 +26,15 @@ standalone soundbites; things that start a debate.
 
 ## Delivery rule (2026-12-05 user)
 ALWAYS send a caption + description with every clip sent (singles too), separate copyable code blocks. Caption: #aspirewithemmagrede, @emmagrede, @aspirewithemmagrede (TikTok/IG), #ad, rotate the CTA.
+
+## Titles used (never repeat)
+- Speed Showed His Mom His $20 AdSense Paycheck
+- Speed Hit 1 Million Subs In One Week
+- Speed On Feeling Lonely With Millions Watching
+- Speed Tours With Up To A 20-Man Team
+- Speed Paid $250,000 To Whoever Found Him
+- Speed Got Kicked Out Of School At 16
+- Speed's Longest Break Ever Was 1 Month Since 13
+- Speed Realized He Was Famous At 19 In Europe
+- How Speed Built 200 Million Followers
+Used episode moments (src s): 860–944, 1151–1180, 2001–2025, 648–695, 287–315, 337–355, 399–411, 488–496, 529–547, 212–237.

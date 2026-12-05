@@ -63,7 +63,7 @@ import {JA_OHTANI_MS, JaOhtani} from './justinaugh/clips';
 import {JA_CADE, JA_CLARK, JA_DART, JA_FLAGG, JA_KON, JA_LEBRON, JA_MAHOMES, JA_STARWARS, JA_PURDY, JA_TLKABOOM, JA_HUNTER, JA_CALEB} from './justinaugh/batch';
 import {CELLY_J_MS, ENTERS_J_MS, JorhoCelly, JorhoEnters, JorhoLefty, JorhoTicket, JorhoTicketLight, JorhoFormulaAnt, FORMULA_MS, JorhoNbaGoat, NBAGOAT_MS, JorhoPlaybookDemo, PLAYBOOK_DEMO_MS, JorhoLeftyVO, LEFTY_VO_MS, B7NbaGoat, B7_NBA_MS, B7Peyton, B7_PEYTON_MS, B7Redeem, B7_REDEEM_MS, B7Golf, B7_GOLF_MS, B7Coen, B7_COEN_MS, JorhoTigerGift, LEFTY_J_MS, TICKET_J_MS, TIGER_J_MS} from './jorho/clips';
 import {ANT_MS, COEN_MS, GOLF_MS, JOSH_MS, JorhoAnt, JorhoCoen, JorhoGolf, JorhoJosh, JorhoPeyton, JorhoRedeem, JorhoTrav, PEYTON_MS, REDEEM_MS, TRAV_MS} from './jorho/clips';
-import {AspMom, ASP_MOM, AspLonely, ASP_LONELY, AspMillion, ASP_MILLION, AspTour, ASP_TOUR} from './campaigns/aspire/clips';
+import {AspMom, ASP_MOM, AspLonely, ASP_LONELY, AspMillion, ASP_MILLION, AspTour, ASP_TOUR, AspCash, ASP_CASH, AspSchool, ASP_SCHOOL, AspBreak, ASP_BREAK, AspCrowds, ASP_CROWDS, AspFans, ASP_FANS} from './campaigns/aspire/clips';
 
 export const RemotionRoot = () => (
   <>
@@ -250,6 +250,11 @@ export const RemotionRoot = () => (
   <Composition id="PdChamp" component={PdChamp} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_CHAMP.total / 1000) * 30)} />
   <Composition id="AspMom" component={AspMom} fps={30} width={1080} height={1920} durationInFrames={Math.round((ASP_MOM.total / 1000) * 30)} />
   <Composition id="AspTour" component={AspTour} fps={30} width={1080} height={1920} durationInFrames={Math.round((ASP_TOUR.total / 1000) * 30)} />
+  <Composition id="AspCash" component={AspCash} fps={30} width={1080} height={1920} durationInFrames={Math.round((ASP_CASH.total / 1000) * 30)} />
+  <Composition id="AspSchool" component={AspSchool} fps={30} width={1080} height={1920} durationInFrames={Math.round((ASP_SCHOOL.total / 1000) * 30)} />
+  <Composition id="AspBreak" component={AspBreak} fps={30} width={1080} height={1920} durationInFrames={Math.round((ASP_BREAK.total / 1000) * 30)} />
+  <Composition id="AspCrowds" component={AspCrowds} fps={30} width={1080} height={1920} durationInFrames={Math.round((ASP_CROWDS.total / 1000) * 30)} />
+  <Composition id="AspFans" component={AspFans} fps={30} width={1080} height={1920} durationInFrames={Math.round((ASP_FANS.total / 1000) * 30)} />
   <Composition id="AspLonely" component={AspLonely} fps={30} width={1080} height={1920} durationInFrames={Math.round((ASP_LONELY.total / 1000) * 30)} />
   <Composition id="AspMillion" component={AspMillion} fps={30} width={1080} height={1920} durationInFrames={Math.round((ASP_MILLION.total / 1000) * 30)} />
   <Composition id="Pd25k" component={PdTk} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_25K.total / 1000) * 30)} />
