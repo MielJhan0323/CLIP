@@ -5,7 +5,7 @@ import {Jorho} from './clips';
 import {make, type Cfg} from './batch17';
 import {RAW37} from './batch37';
 
-const re = (key: string, x: Partial<Cfg>) => { const [c, y] = RAW37[key]; return make({...c, fast: true, boards: [], points: [], cutout: undefined, paper: undefined, intro: undefined, flash: undefined, ...y, edit: true, speed: true, ...x}); };
+const re = (key: string, x: Partial<Cfg>) => { const [c, y] = RAW37[key]; return make({...c, fast: true, boards: [], points: [], cutout: undefined, paper: undefined, intro: undefined, flash: undefined, ...y, edit: true, speed: true, clean: true, ...x}); };
 
 const GOAT = re("He Took 6 Seconds To Answer. Worth Every One", {top: 'He picked his NBA GOAT like a [2K] draft', topEmoji: '1f480', react: {label: 'NO WAY', emoji: '1f62d'}});
 const FOUR = re("Any 4 People Ever For A Round Of Golf. His First Pick Is Wild", {top: 'He drafted 4 all-time legends. [Pick #1] is wild', topEmoji: '1f480', react: {label: 'UNREAL', emoji: '1f64f'}});

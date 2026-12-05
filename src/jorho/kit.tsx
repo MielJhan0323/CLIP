@@ -47,7 +47,8 @@ const FlashIn = ({o}: {o: number}) => {
   const k = [1, 0.85, 0.7, 0.55, 0.42, 0.3, 0.18, 0.08][fr(o)];
   return k ? <AbsoluteFill style={{background: 'white', opacity: k}} /> : null;
 };
-export const Frame = ({o, top, children, over, light, full, emoji = '1f480'}: {o: number; top: string; children: ReactNode; over?: ReactNode; light?: boolean; full?: boolean; emoji?: string}) => {
+export const introE = (o: number) => 1 - (1 - Math.min(1, o / 500)) ** 3; // bar slide-in progress (clean intro)
+export const Frame = ({o, top, children, over, light, full, emoji = '1f480', intro}: {o: number; top: string; children: ReactNode; over?: ReactNode; light?: boolean; full?: boolean; emoji?: string; intro?: boolean}) => {
   // 2026-12-04 "effects like this" ref: full-screen 9:16, no title band — the footage fills the frame, text sits on it
   if (full) return <AbsoluteFill style={{background: 'black'}}><AbsoluteFill>{children}</AbsoluteFill>{over}</AbsoluteFill>;
   if (light) {
@@ -72,11 +73,21 @@ export const Frame = ({o, top, children, over, light, full, emoji = '1f480'}: {o
   const t = NO_INTRO ? BOX_TOP : interpolate(f, INTRO_F, INTRO_TOP, clamp);
   const b = NO_INTRO ? BOX_BOTTOM : interpolate(f, INTRO_F, INTRO_BOT, clamp);
   const smear = !NO_INTRO && f < 16 ? interpolate(f, [0, 16], [70, 0], clamp) : 0;
+  // 2026-12-05 user "intro = key frames for the margin / a zoom in at the beginning": frame 0 is the sharp footage filling the
+  // screen; over 0.5 s the black bars slide in to the box (ease-out) and the title drops in with the top bar, while the shot keeps
+  // a slow 1.5 s push-in. No blur, so frame 0 stays a sharp hook.
+  const e = intro ? introE(o) : 1;
+  const s0 = 1920 / BOX_H, sc = s0 + (1 - s0) * e, ty = (960 - (BOX_TOP + BOX_H / 2)) * (1 - e);
+  const push = intro ? 1 + 0.07 * (1 - (1 - Math.min(1, o / 1500)) ** 2) : 1;
+  const tt = intro ? BOX_TOP * e : t, bb = intro ? 1920 + (BOX_BOTTOM - 1920) * e : b;
   return <AbsoluteFill style={{background: 'black'}}>
-    <div style={{position: 'absolute', left: 0, top: BOX_TOP, width: W, height: BOX_H, overflow: 'hidden', clipPath: `inset(${t - BOX_TOP}px 0 ${BOX_BOTTOM - b}px 0)`}}>
-      <AbsoluteFill style={{transform: !NO_INTRO && f < 19 ? `translateX(${smear}px) scale(1.12)` : undefined, filter: introFilter(o) || undefined}}>{children}</AbsoluteFill>
+    <div style={{position: 'absolute', inset: 0, clipPath: `inset(${tt}px 0 ${1920 - bb}px 0)`}}>
+      <div style={{position: 'absolute', left: 0, top: BOX_TOP, width: W, height: BOX_H, overflow: 'hidden', transform: intro ? `translateY(${ty}px) scale(${sc})` : undefined,
+        clipPath: intro ? undefined : `inset(${t - BOX_TOP}px 0 ${BOX_BOTTOM - b}px 0)`}}>
+        <AbsoluteFill style={{transform: intro ? `scale(${push})` : !NO_INTRO && f < 19 ? `translateX(${smear}px) scale(1.12)` : undefined, filter: introFilter(o) || undefined}}>{children}</AbsoluteFill>
+      </div>
     </div>
-    <div style={{position: 'absolute', left: 0, width: W, bottom: 1920 - t + 3, display: 'flex', justifyContent: 'center'}}>
+    <div style={{position: 'absolute', left: 0, width: W, bottom: 1920 - tt + 3, display: 'flex', justifyContent: 'center', opacity: e, transform: `translateY(${-40 * (1 - e)}px)`}}>
       <div style={{fontFamily: MONT, fontWeight: 700, fontSize: 58, lineHeight: '65px', color: 'white', textAlign: 'center', maxWidth: 900}}>
         <TopText text={top} /><Img src={staticFile(`emoji-ios/${emoji}.png`)} style={{width: 50, height: 50, verticalAlign: '-6px', marginLeft: 4}} />
       </div>

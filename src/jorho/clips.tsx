@@ -64,6 +64,7 @@ export type Spec = {
   fah?: number[]; // "fahhh" right after roasts / shots at people / crazy statements (user, 2026-11-01)
   overlay?: (o: number, face: (who: 'L' | 'M' | 'R') => {x: number; y: number; k: number}) => ReactNode; // face(): tracked face in FRAME px (stickers stay accurate) // full-frame layer (light look: meme pops go in the blurred area under the box) // Jorho v2: graphics inside the video box, extra sounds
   phrase?: boolean; // phrase captions without full-screen
+  intro?: boolean; // bars slide in + push-in over the first 0.5–1.5 s
   speed?: boolean; // 2026-12-05 user TEXT_STYLE_GUIDE: speed-edit pack captions (src/speedtext), a different preset per caption
   full?: boolean; // 2026-12-04 edit look: full-screen footage, phrase captions
   grade?: string; // CSS filter on the footage (default GRADE; VIRAL_WARM = the 500K-view look)
@@ -77,7 +78,7 @@ export const Jorho = ({s}: {s: Spec}) => {
   // the shot list is in output time; Cam asks by source time, so keep a reverse lookup on the output clock
   const cam: CamCfg = {src: s.src, tl: s.tl, track: s.track, grade: s.grade ?? GRADE, box: s.full ? [1080, 1920] : [1080, BOX_H], baseH: s.full ? 900 : 640, faceY: s.full ? 0.4 : 0.42, wideX: s.wideX,
     who: () => shotAt(s.shots, o)};
-  return <Frame o={o} top={s.top} light={s.light} full={s.full} emoji={s.topEmoji}
+  return <Frame o={o} top={s.top} light={s.light} full={s.full} emoji={s.topEmoji} intro={s.intro}
     over={<>
       {s.overlay?.(o, (who) => {
         const r = camRect(cam, o); const fa = faceAt(s.track, who, r.src);

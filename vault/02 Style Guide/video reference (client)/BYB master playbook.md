@@ -93,3 +93,8 @@ Default for new BYB edits: `edit: true` → full-screen, phrase captions, name t
 - 2026-12-05 (user: "use the colored captions like this, also add the animation" + `TEXT_STYLE_GUIDE (speed edit).md`): BYB captions now use the
   speed-edit pack text (`speed: true` → `src/speedtext/`): exact preset values copied from the guide, a different preset per caption (a7 order),
   per-word fade-in on the spoken frame, Montserrat ExtraBold base with every 4th line in Lemon Milk. Don't re-tune the numbers.
+- 2026-12-05 user: "very messy… things just thrown together. Every element needs a purpose." → `clean: true`:
+  keep only elements with a job — title (context), captions (speech), hook (stake), name tag once (who), WAIT FOR IT + spotlight
+  (tension), one flash + reveal stamp (payoff), end question (comments). Cut: open-loop line, ???/reaction face tags, beat pops,
+  record scratch, point rings. **Intro** ("key frames for the margin / zoom in at the beginning"): frame 0 = sharp full-screen
+  footage, black bars slide in over 0.5 s (ease-out) with the title, slow 1.5 s push-in. Hook text stays unscaled (screen space).

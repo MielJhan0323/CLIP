@@ -14,7 +14,7 @@ import {MONT} from '../e3/bars';
 import {ArticleHighlight} from './batch9';
 import SRC_DUR from './src_dur.json';
 import {Cam, clamp, ease, FPS, pop, sfx, timeline, type CamCfg, type Seg, type Sfx, type TL} from '../e3/kit';
-import {BOX_H, BOX_TOP, HeadRing, MemePop, wordsFrom} from './kit';
+import {BOX_H, BOX_TOP, HeadRing, MemePop, introE, wordsFrom} from './kit';
 import {Jorho, VIRAL_WARM, type Spec} from './clips';
 import {TypedAction, YouTubeCard} from './v2';
 import {speechDips} from '../campaigns/neon_clip/neon';
@@ -58,6 +58,7 @@ export type Cfg = {
   revealText?: string;
   paper?: {a: number; b: number; word: string}; // newspaper word-lock (ArticleHighlight) over source a–b ms; NBA GOAT always, ~20 % otherwise (2026-12-02) // 2026-12-02 QC: big centred payoff stamp for ~1 s on the reveal (the one-word caption alone flashed by) // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
   cta?: string; // end card (2026-11-25 "HOOK → make viewers stay → ENGAGE: like, comment, subscribe"): comment prompt + like/subscribe, plus a watch-progress bar
+  clean?: boolean; // 2026-12-05 user "messy, things thrown together": every element needs a job → intro, no open loop, no ???/reaction face tags, no beat pops / record scratch / point rings
   speed?: boolean; // speed-edit pack captions (TEXT_STYLE_GUIDE)
   edit?: boolean; // 2026-12-04 ref edit: full-screen, punchy grade, phrase caps, name tag, blur cuts, spotlight + ??? on the build, reaction tag, dark fade-out
   react?: {label?: string; emoji?: string; at?: number}; // edit look: tag over the head after the reveal (default 💀, source ms default reveal + 1.2 s)
@@ -188,7 +189,7 @@ export const make = (c0: Cfg) => {
   const seatAt2 = (o: number) => { const st = [...shots].reverse().find(([x]) => o >= x)?.[1] ?? c.hookSeat; return (st === 'W' ? 'M' : st) as 'L' | 'M' | 'R'; };
   const reactAt = c.react?.at !== undefined ? at(c.react.at) : tR > 0 ? tR + 1200 : -1;
   const spec: Spec = {
-    phrase: c.edit, speed: c.speed, full: false /* user 2026-12-04: keep black top/bottom bands + title */, tl, src: c.src, track: c.track, top: c.top, topEmoji: c.topEmoji, wordY: c.edit ? 1210 : 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: c.fast ? 76 : 60, /* 2026-12-02 "larger captions" */ grade: c.edit ? EDIT_GRADE : VIRAL_WARM,
+    phrase: c.edit, speed: c.speed, intro: c.clean, full: false /* user 2026-12-04: keep black top/bottom bands + title */, tl, src: c.src, track: c.track, top: c.top, topEmoji: c.topEmoji, wordY: c.edit ? 1210 : 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: c.fast ? 76 : 60, /* 2026-12-02 "larger captions" */ grade: c.edit ? EDIT_GRADE : VIRAL_WARM,
     words: capWords, shots, strobes: [], tints: [], swish: [],
     capsOff: capsOffList, // v2: captions off while a diagram owns the box
     camFx: (o) => {
@@ -213,7 +214,7 @@ export const make = (c0: Cfg) => {
         const k = Math.round(((o - a0) / 1000) * FPS); const sc = interpolate(k, [0, 3, 6], [0.4, 1.08, 1], clamp); const out = interpolate(o, [a1 - 150, a1], [1, 0], clamp);
         return <Img src={staticFile(c.cutout.file)} style={{position: 'absolute', left: 540 - 330, bottom: 0, width: 660, transform: `scale(${sc})`, transformOrigin: '50% 100%', opacity: out,
           filter: 'drop-shadow(0 10px 24px rgba(0,0,0,0.5))'}} />; })()}
-      {o < tl.segOut[hookN] && !(c.intro && !c.intro.overlay && o < c.intro.dur) && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={c.edit ? 690 : 70} dim={c.edit ? 0 : 0.3} />)}
+      {!c.clean && o < tl.segOut[hookN] && !(c.intro && !c.intro.overlay && o < c.intro.dur) && (DIAGRAM_HOOKS && c.hook ? c.hook(o + HOOK_LEAD, tl.segOut[hookN] + HOOK_LEAD) : <AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={c.edit ? 690 : 70} dim={c.edit ? 0 : 0.3} />)}
       {c.yt && <YouTubeCard o={o} a={at(c.yt.a)} b={at(c.yt.b)} title={c.yt.title} cam={camCfg} startAt={c.yt.a} dur={tl.total + 20000} />}
       {!c.edit && tK(o) > 0 && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.85) 100%)', opacity: tK(o) * (0.75 + 0.25 * Math.abs(Math.sin((o - tR) / 140)))}} />}
       {!c.edit && flashO >= 0 && o >= flashO && o < flashO + 320 && <AbsoluteFill style={{background: TINT[flashSpec![1]], mixBlendMode: 'color',
@@ -224,21 +225,22 @@ export const make = (c0: Cfg) => {
       const onBoard = boards.some((bd) => o >= bd.oa && o < bd.ob);
       const fs = face(seatAt2(o));
       return <>
-        {c.edit && <AbsoluteFill style={{clipPath: `inset(${BOX_TOP}px 0 ${1920 - BOX_TOP - BOX_H}px 0)`}}>
+        {c.edit && <AbsoluteFill style={{clipPath: `inset(${BOX_TOP * (c.clean ? introE(o) : 1)}px 0 ${(1920 - BOX_TOP - BOX_H) * (c.clean ? introE(o) : 1)}px 0)`}}>
           <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)'}} />
           {tK(o) > 0 && !onBoard && <AbsoluteFill style={{background: `radial-gradient(circle at ${fs.x}px ${fs.y - 40}px, rgba(0,0,0,0) 210px, rgba(0,0,0,0.82) 560px)`, opacity: Math.min(1, tK(o) * 2.2)}} />}
           {flashO >= 0 && o >= flashO && o < flashO + 320 && <AbsoluteFill style={{background: TINT[flashSpec![1]], mixBlendMode: 'color', opacity: interpolate(o - flashO, [0, 120, 320], [1, 1, 0], clamp)}} />}
-          {tR > 0 && !onBoard && <FaceTag o={o} a={tR - TW + 150} b={tR - TW + 1700} x={fs.x} y={fs.y} k={fs.k} emoji="1f633" label="???" ring />}
-          {reactAt > 0 && !onBoard && <FaceTag o={o} a={reactAt} b={reactAt + 1300} x={fs.x} y={fs.y} k={fs.k} emoji={c.react?.emoji ?? '1f480'} label={c.react?.label} color="#FF4FA3" />}
+          {tR > 0 && !onBoard && !c.clean && <FaceTag o={o} a={tR - TW + 150} b={tR - TW + 1700} x={fs.x} y={fs.y} k={fs.k} emoji="1f633" label="???" ring />}
+          {reactAt > 0 && !onBoard && !c.clean && <FaceTag o={o} a={reactAt} b={reactAt + 1300} x={fs.x} y={fs.y} k={fs.k} emoji={c.react?.emoji ?? '1f480'} label={c.react?.label} color="#FF4FA3" />}
           {o > tl.total - 600 && <AbsoluteFill style={{background: 'black', opacity: 0.6 * Math.min(1, (o - (tl.total - 600)) / 600)}} />}
         </AbsoluteFill>}
         {o >= arrow && o < arrow + 1300 && !onBoard && (c.edit ? <NameTag o={o - arrow} x={f.x} y={f.y} k={f.k} /> : c.mark === 'circle' ? <HeadRing o={o} a={arrow} b={arrow + 1500} x={f.x} y={f.y} k={1.25} label="Trevor Lawrence" /> : <ArrowName o={o - arrow} x={f.x} y={f.y} />)}
         {c.cutout && !c.edit && <MemePop o={o} at={at(c.cutout.src)} to={at(c.cutout.src) + (c.cutout.dur ?? 900)} src={c.cutout.file} x={c.cutout.x ?? 560} y={c.cutout.y ?? 820} size={c.cutout.size ?? 440} />}
+        {c.clean && o < tl.segOut[hookN] && <div style={{position: 'absolute', left: 0, right: 0, top: BOX_TOP, height: BOX_H}}><AutoHook o={o + HOOK_LEAD} end={tl.segOut[hookN] + HOOK_LEAD} text={c.hookText ?? c.top} top={690} dim={0} /></div>}
         {c.overlay?.(o, at)}
         {c.cta && <EndCta o={o} total={tl.total} text={c.cta} a={ctaA(tl.total)} />}
         {c.revealText && tR > 0 && o >= tR && o < tR + 1100 && <RevealStamp o={o} a={tR} text={c.revealText} />}
-        {(c.points ?? []).map(([s0, seat, label], i) => { const p0 = at(s0); const fp = face(seat); return o >= p0 && o < p0 + 1400 && !boards.some((bd) => o >= bd.oa && o < bd.ob) ? <HeadRing key={'pt' + i} o={o} a={p0} b={p0 + 1500} x={fp.x} y={fp.y} k={1.2} label={label} /> : null; })}
-        {c.openLoop && o >= tl.segOut[hookN] && o < tl.segOut[hookN] + 2600 && tK(o) === 0 && !(c.cta && o >= ctaA(tl.total)) && <Typed o={o} a={tl.segOut[hookN]} text={c.openLoop} />}
+        {(c.clean ? [] : c.points ?? []).map(([s0, seat, label], i) => { const p0 = at(s0); const fp = face(seat); return o >= p0 && o < p0 + 1400 && !boards.some((bd) => o >= bd.oa && o < bd.ob) ? <HeadRing key={'pt' + i} o={o} a={p0} b={p0 + 1500} x={fp.x} y={fp.y} k={1.2} label={label} /> : null; })}
+        {c.openLoop && !c.clean && o >= tl.segOut[hookN] && o < tl.segOut[hookN] + 2600 && tK(o) === 0 && !(c.cta && o >= ctaA(tl.total)) && <Typed o={o} a={tl.segOut[hookN]} text={c.openLoop} />}
         {tK(o) > 0 && !(c.cta && o >= ctaA(tl.total)) && <Typed o={o} a={tR - TW} text="WAIT FOR IT…" color="#FFD400" />}
         {(c.v3?.stickers ?? []).map(([s0, file], i) => <MemePop key={i} o={o} at={at(s0)} to={at(s0) + 1000} src={file} x={760} y={980} size={300} />)}
         {(c.v3?.money ?? []).map((s0, i) => { const m = at(s0); return o >= m && o < m + 1750 ? <AbsoluteFill key={i} style={{mixBlendMode: 'screen'}}>
@@ -249,21 +251,21 @@ export const make = (c0: Cfg) => {
     music: {file: c.music, from: c.from, level: 0, gain: c.v3?.musicGain ?? 1, floor: c.v3?.musicFloor ?? 0.55, ramp: 150, dips, start: tl.segOut[1], swell: [end, 3]},
     extraSfx: [
       sfx('keyboard-typing', 0, 0.12, Math.max(300, hookTypeMs(c.hookText ?? c.top, tl.segOut[hookN] + HOOK_LEAD) - HOOK_LEAD)),
-      sfx('record-scratch', tl.segOut[1] - 60, 0.16, 450),
+      ...(c.clean ? [] : [sfx('record-scratch', tl.segOut[1] - 60, 0.16, 450)]),
       ...(flashO >= 0 ? [sfx('bass-boosted-vine-boom', flashO - 60, 0.07, 450)] : []),
-      sfx('mg-swoosh', arrow, 0.16, 500),
+      ...(c.clean ? [sfx('mg-whoosh', 0, 0.16, 500)] : [sfx('mg-swoosh', arrow, 0.16, 500)]),
       ...boards.flatMap((bd) => [sfx('mg-swoosh2', bd.oa, 0.18, 500), sfx('mg-whoosh', bd.ob - 250, 0.14, 500)]),
       ...(c.cutout ? [sfx('jv2-pop-button', at(c.cutout.src), 0.18)] : []),
       ...(c.points ?? []).map(([s0]) => sfx('mg-whoosh', at(s0), 0.22, 500)),
       ...(c.paper ? [sfx('fast-whoosh', at(c.paper.b) - 200, 0.3, 500)] : []),
       // typing sound under each typed bottom line (user 2026-11-29 "add typing sound")
-      ...(c.openLoop && !(tR > 0 && tR - TW < tl.segOut[hookN] + c.openLoop.length * 24 && tR > tl.segOut[hookN]) ? [sfx('keyboard-typing', tl.segOut[hookN], 0.16, c.openLoop.length * 24)] : []),
+      ...(c.openLoop && !c.clean && !(tR > 0 && tR - TW < tl.segOut[hookN] + c.openLoop.length * 24 && tR > tl.segOut[hookN]) ? [sfx('keyboard-typing', tl.segOut[hookN], 0.16, c.openLoop.length * 24)] : []),
       ...(tR > 0 && !(c.cta && tR - TW >= tl.total - 2800) ? [sfx('keyboard-typing', tR - TW, 0.14, 12 * 24)] : []),
       ...(c.cta ? [sfx('keyboard-typing', ctaA(tl.total), 0.16, c.cta.length * 24), sfx('keyboard-typing', ctaA(tl.total) + 300 + c.cta.length * 24, 0.12, 25 * 24)] : []),
       ...(tR > 0 ? [sfx('heartbeat-loud', tR - TW, 0.3, TW), sfx('cinematic-suspense-riser', tR - TW, 0.15, TW), sfx('jv2-sudden-suspense-boom', tR, 0.22, 1200)] : []),
       ...cuts.map((k) => sfx('mg-whoosh', k.oa - 120, 0.14, 400)), ...(c.v3?.money ?? []).map((s0) => sfx('cha-ching', at(s0), 0.18)),
       ...(c.sfx?.(at) ?? []).map((x) => (c.tension !== undefined ? {...x, vol: Math.min(0.55, x.vol * 1.4)} : x)),
-      ...beats.filter((t) => t > 400).map((t) => sfx('jv2-pop-button', t, 0.07, 300)),
+      ...(c.clean ? [] : beats).filter((t) => t > 400).map((t) => sfx('jv2-pop-button', t, 0.07, 300)),
     ],
   };
   return {spec, total: tl.total, tR};
