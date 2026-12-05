@@ -4,8 +4,8 @@
 import {Jorho} from './clips';
 import {make, type Cfg} from './batch17';
 import {RAW37} from './batch37';
-import {FIELDS_C} from './batch31';
-import {keep} from './batch26';
+import {FIELDS_C, RIP_C} from './batch31';
+import {keep, MILLS_C} from './batch26';
 import {OverlayDrop} from './graphs';
 const CLEAN: Partial<Cfg> = {fast: true, edit: true, speed: true, clean: true, points: [], boards: [], flash: undefined};
 
@@ -19,8 +19,11 @@ const C15 = {
   Superfans: re('They Dress Up As Him Every Game. Then He Gave His Verdict', 'These fans cosplay him harder than [Fortnite] skins'),
   Closet: re('Does An NFL QB Keep His Own Jerseys? Not Where You Think', "His game-worn jerseys live [somewhere] you won't guess"),
   Tell: re('He Reads Defenses Faster Than Madden Slow-Mo', 'He reads Cover 3 faster than a [PS5] loads'),
-  Redemp: re("He Pulled A Big Hit. The Card Wasn't Even Inside", 'The hit was real. The card was [missing]'),
-  Mills: re('This Roast Hit Harder Than A Madden Hit Stick', 'One name made the whole table [lose it]'),
+  // ≥ 15 s (user rule): more of the redemption setup + hold the reaction after "I see."
+  Redemp: re("He Pulled A Big Hit. The Card Wasn't Even Inside", 'The hit was real. The card was [missing]', {raw: keep(RIP_C.raw, [[140340, 142400]]),
+    segs: [[86420, 90380], [91280, 94180], [133640, 136180], [136460, 139620], [140340, 142400]]}),
+  // ≥ 15 s: the whole bit, incl. the silent "Ew" beat and the table's laugh after the roast
+  Mills: re('This Roast Hit Harder Than A Madden Hit Stick', 'One name made the whole table [lose it]', {raw: MILLS_C.raw, segs: [[1700, 9160], [9160, 16700]]}),
   Celly: re('They Invented His New TD Celebration On The Spot', 'They built his TD celly like a [2K] create-a-move'),
   Playbook: re('Guess How Many Plays An NFL QB Has To Learn', 'Learning an NFL playbook is harder than any [Madden] tutorial'),
   Chase: re('Begging The Box For A Trevor Card. Then This Came Out', 'Chasing a Trevor card like a [FIFA] pack opening'),
