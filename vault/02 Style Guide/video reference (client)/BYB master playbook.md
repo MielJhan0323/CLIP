@@ -107,3 +107,6 @@ Default for new BYB edits: `edit: true` → full-screen, phrase captions, name t
   topic cut-outs of the obvious answers, short pause, reveal. Front-load diagrams; don't save them for the middle.
 - 2026-12-05 user: "don't put the laughing part first, people might scroll — just the regular clip asking first" → NO reaction cold
   opens. Frame 0 = the person asking the question (hook typed over it). Diagrams go right after, e.g. on the thinking pause (~5 s).
+- 2026-12-05 **NEW #1 = the redemption value-crash clip (24.3K views, 4× anything else)** — see `Viral wins/README.md`. Rule from now:
+  any clip with a money number opens on it: graph drawn over the dimmed footage in the first 2 s (OverlayDrop / OverlayBars /
+  ValueGraph), green = before, red = after, and a top line like "Watch a $20,000 card lose 97% of its value 💀" (exact $ + extreme result).

@@ -63,3 +63,17 @@ Lessons:
 - Funniest top lines use a **gaming / pop-culture comparison** (PS1 game, 26 PS5 Pros, like it's 2K) — use one on most clips.
 - A big famous-face cut-out next to Trevor (Peyton) = the cover frame of the #1 clip.
 - Replays push avg % viewed ≥ 100 %: keep clips ~16–18 s with a loop-friendly ending.
+
+## 2026-12-05 — NEW #1: Redemption value crash (24.3K views, $45.27) — screen: `2026-12-05_redemption_value_24.3k.png`
+Source: `src/jorho/batch8.tsx` → `REDEEM_V2` (B8RedeemV2), footage `pod2/u3_redemptions.mp4`, 0:17.
+Top line: "Watch a $20,000 card lose 97% of its value 💀". **4× the old #1 (Peyton 6.1K).**
+What it does:
+- Frame 0 = the man holding the card saying "this card, I promise you, $20,000" — the stake is spoken in the first second.
+- **Value line graph drawn straight over the dimmed footage**: green $20,000 flat line → red line crashes → red $500, small "-98% VALUE" label.
+  Full width, thin lines, clean labels, no board/box. The graph IS the hook.
+- Top line = "Watch a [exact $] [thing] [do something extreme / exact %]" — a number promise, plain words, no gaming comparison needed.
+- Green/red tints on the numbers, strobe on the drop, then the explanation (why redemptions are hated) + typed action text.
+Lessons:
+- **Money numbers + a graph in the first 2 s beat everything else.** Lead with the number whenever the clip has one.
+- "Watch a $X …" top lines work: the viewer stays to see the number move.
+- Keep it ~17 s.

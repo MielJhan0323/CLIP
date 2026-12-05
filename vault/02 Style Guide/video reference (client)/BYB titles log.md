@@ -101,3 +101,10 @@ Add every new title here when it is written.
 - One card rule every collector needs to know
 - From $20K to this. The hobby is brutal
 - Hold or sell? This 1-of-1 decision is brutal
+
+## b40 (2026-12-05, speed edits after the redemption winner)
+- Same card. One patch is worth $15,000 more
+- His rookie-year lifeline was a Madden cover legend
+- Their offseason invite ended with a plot twist
+- This pack would break every FIFA pack rule
+- Ask him who taught him to sign like this

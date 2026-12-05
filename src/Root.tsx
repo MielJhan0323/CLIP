@@ -40,6 +40,7 @@ import {B36, B36_MS} from './jorho/batch36';
 import {B37, B37_MS} from './jorho/batch37';
 import {B38, B38_MS} from './jorho/batch38';
 import {B39, B39_MS} from './jorho/batch39';
+import {B40, B40_MS} from './jorho/batch40';
 import {B29Goat, B29Mills, B29Jesus, B29Whack, B29Lefty, B29Peyton, B29Coen, B29Playbook, B29Presnap, B29Rogers, B29_MS} from './jorho/batch29';
 import {B28Lefty, B28Peyton, B28Rogers, B28Colts, B28Closet, B28Playbook, B28Coen, B28_MS} from './jorho/batch28';
 import {B27Jesus, B27Gift, B27Whack, B27Celly, B27Fields, B27Ew, B27_MS} from './jorho/batch27';
@@ -353,6 +354,11 @@ export const RemotionRoot = () => (
   <Composition id="B39Handle" component={B39.Handle} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Handle / 1000) * 30)} />
   <Composition id="B39Fields" component={B39.Fields} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Fields / 1000) * 30)} />
   <Composition id="B39Flip" component={B39.Flip} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Flip / 1000) * 30)} />
+  <Composition id="B40Patch" component={B40.Patch} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Patch / 1000) * 30)} />
+  <Composition id="B40Peyton" component={B40.Peyton} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Peyton / 1000) * 30)} />
+  <Composition id="B40Colts" component={B40.Colts} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Colts / 1000) * 30)} />
+  <Composition id="B40Packs" component={B40.Packs} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Packs / 1000) * 30)} />
+  <Composition id="B40Pen" component={B40.Pen} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Pen / 1000) * 30)} />
   <Composition id="B38Goat" component={B38.Goat} fps={30} width={1080} height={1920} durationInFrames={Math.round((B38_MS.Goat / 1000) * 30)} />
   <Composition id="B38Four" component={B38.Four} fps={30} width={1080} height={1920} durationInFrames={Math.round((B38_MS.Four / 1000) * 30)} />
   <Composition id="B38Tiger" component={B38.Tiger} fps={30} width={1080} height={1920} durationInFrames={Math.round((B38_MS.Tiger / 1000) * 30)} />
