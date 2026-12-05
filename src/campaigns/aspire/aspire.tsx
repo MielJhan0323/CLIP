@@ -27,9 +27,9 @@ export type AspCfg = {
   shots?: [src: number, cx: number, cy: number, fh: number][]; // face track per camera shot (scripts/face_track.py): face centre + face height, 0–1 of source
   // intro trick (user ref: speed's outline at the start): first seg, person cut-out (scripts/person_cutout.py) with a white outline + glow,
   // big word BEHIND him, background desaturated (not darkened), punch-in
-  outline?: {dir: string; n: number; until: number; behind: string; color: string};
+  outline?: {dir: string; n: number; until: number; behind: string; color: string; size?: number};
   cards?: [atMs: number, durMs: number, src: number, label?: string][]; // episode b-roll of past Speed as a tilted photo card
-  money?: [atMs: number, durMs: number, amount: string, label: string]; // payment card (what he's talking about)
+  money?: [atMs: number, durMs: number, amount: string, label: string, footer?: string]; // payment card (what he's talking about)
 };
 
 export const Y = '#FFE23B', RD = '#FF3B3B', G = '#4BFF5A', BL = '#3BC8FF', PK = '#FF4BD8';
@@ -99,7 +99,7 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
       {/* intro outline trick: word behind him, cut-out with white outline + glow on top */}
       {ol && si === 0 && o < ol.until && sh && <>
         <AbsoluteFill style={{opacity: olK}}><div style={{position: 'absolute', left: 0, right: 0, top: 0.06 * VH, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700,
-          fontSize: 400, lineHeight: '420px', color: ol.color, textShadow: glow(ol.color), transform: `scale(${interpolate(o, [0, 220], [1.35, 1], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)})})`}}>{ol.behind}</div></AbsoluteFill>
+          fontSize: ol.size ?? 400, lineHeight: `${(ol.size ?? 400) * 1.05}px`, color: ol.color, textShadow: glow(ol.color), transform: `scale(${interpolate(o, [0, 220], [1.35, 1], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)})})`}}>{ol.behind}</div></AbsoluteFill>
         <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '50% 38%', filter: 'contrast(1.14) saturate(1.28) brightness(1.03)'}}>
           <div style={{position: 'absolute', ...faceBox(sh, mult)}}>
             <Img src={staticFile(`${ol.dir}/line_${String(Math.min(ol.n - 1, Math.floor(o * FPS / 1000))).padStart(3, '0')}.png`)} style={{position: 'absolute', width: '100%', height: '100%', opacity: olK,
@@ -126,8 +126,8 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
       {mon && <div style={{position: 'absolute', left: 34, top: VT + 46, width: 456, padding: '26px 30px', background: 'white', borderRadius: 18, boxShadow: '0 14px 34px rgba(0,0,0,0.6)', fontFamily: 'Montserrat, sans-serif',
         transform: `translateX(${interpolate(o - mon[0], [0, 220], [-520, 0], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)})}px) rotate(-4deg)`, opacity: interpolate(o - mon[0] - mon[1], [-180, 0], [1, 0], clamp)}}>
         <div style={{fontSize: 26, fontWeight: 700, color: '#5f6368', letterSpacing: 1}}>{mon[3]}</div>
-        <div style={{fontSize: 96, fontWeight: 900, color: '#1e8e3e', lineHeight: '110px', transform: `scale(${interpolate(o - mon[0], [200, 360], [1.3, 1], clamp)})`, transformOrigin: 'left center'}}>{mon[2]}</div>
-        <div style={{fontSize: 24, fontWeight: 700, color: '#5f6368'}}>PAYMENT ✓</div></div>}
+        <div style={{fontSize: mon[2].length > 7 ? 74 : 96, fontWeight: 900, color: '#1e8e3e', lineHeight: '110px', transform: `scale(${interpolate(o - mon[0], [200, 360], [1.3, 1], clamp)})`, transformOrigin: 'left center'}}>{mon[2]}</div>
+        <div style={{fontSize: 24, fontWeight: 700, color: '#5f6368'}}>{mon[4] ?? 'PAYMENT ✓'}</div></div>}
       {/* title (top black bar) */}
       <div style={{position: 'absolute', left: 70, right: 70, top: VT - 30, transform: 'translateY(-100%)', textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 56, lineHeight: '70px',
         color: 'white', textShadow: '0 3px 10px rgba(0,0,0,0.9)'}}>

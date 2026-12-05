@@ -21,19 +21,39 @@ export const ASP_MOM = makeAsp({title: 'Speed Showed His Mom His [$20 AdSense] {
   money: [33300, 2400, '$20.00', 'ADSENSE'],
   sfx: [[1650, 'Cha-Ching_ Money SOUND ( HD ) THE LUCKY SOUND(1080P_HD).mp4', 0.3]], music: 'interstellar-piano.mp3'}, tw);
 
+// shots with no face (b-roll) get a near-full-width centre crop
+const fx = (l: [number, number | null, number | null, number | null][]) => l.map(([t, cx, cy, fh]) => (cx == null ? [t, 0.5, 0.5, 0.5] : [t, cx, cy, fh]) as [number, number, number, number]);
+
 // 2) Lonely with millions watching: "You go back to your hotel room and it's just me… I'm a human"
-export const ASP_LONELY = makeAsp({title: 'Speed On Feeling [Lonely] With {Millions} Watching', segs: [[1151.2, 1180.45]],
-  xs: [[1150, 0.3], [1153.4, E], [1156.41, S], [1167.88, E], [1169.71, S], [1173.59, C], [1178.22, S]],
+export const ASP_LONELY = makeAsp({title: 'Speed On Feeling [Lonely] With {Millions} Watching', segs: [[1156.5, 1180.45]],
+  shots: fx([[1156.49, 0.481, 0.312, 0.32], [1167.88, 0.424, 0.324, 0.246], [1169.71, 0.443, 0.35, 0.317], [1173.59, 0.435, 0.449, 0.502], [1178.22, 0.487, 0.319, 0.328]]),
   keys: {LONELY: BL, MILLIONS: Y, INDONESIA: G, HOTEL: Y, MIRROR: PK, HUMAN: RD, NATURAL: G, EVERYBODY: Y, EMOTIONS: BL},
-  tags: [[6900, 'MILLIONS WATCHING', Y], [15300, 'HOTEL ROOM', BL], [21500, "I'M A HUMAN", RD]],
-  flashes: [[16100, BL], [21500, RD]], punch: [[17300, 20300]], music: 'experience-einaudi.mp3', snow: true}, tw);
+  tags: [[5200, 'INDONESIA', G], [9900, 'HOTEL ROOM', BL], [16400, "I'M A HUMAN", RD]],
+  outline: {dir: 'aspire/fx/lonely', n: 66, until: 1900, behind: 'ALONE', color: BL, size: 250},
+  cards: [[5100, 2600, 681.3, 'INDONESIA'], [7900, 1900, 1865.3]], // episode b-roll: his Indonesia stream crowd, a night street crowd
+  flashes: [[9900, BL], [16400, RD]], punch: [[11000, 13600]], music: 'experience-einaudi.mp3'}, tw);
 
 // 3) A million subs in one week at 16 — "I need to do a backflip" — Emma: "Shut up. Really?"
-export const ASP_MILLION = makeAsp({title: 'Speed Hit [1 Million] Subs In {One Week}', segs: [[1998.2, 2024.7]],
-  xs: [[1990, E], [2001.12, S], [2003.13, 0.5], [2007.26, S], [2008.76, 0.75], [2012.76, E], [2017.14, S], [2018.56, E], [2021.98, 0.3]],
+export const ASP_MILLION = makeAsp({title: 'Speed Hit [1 Million] Subs In {One Week}', segs: [[2001.1, 2024.7]],
+  shots: fx([[2001.08, null, null, null], [2001.12, 0.461, 0.421, 0.249], [2003.13, 0.58, 0.441, 0.363], [2007.26, 0.493, 0.331, 0.339], [2008.76, 0.699, 0.376, 0.131], [2012.76, 0.323, 0.344, 0.208], [2017.14, 0.508, 0.364, 0.321], [2018.56, 0.334, 0.366, 0.204], [2021.98, 0.713, 0.372, 0.124]]),
   keys: {MILLION: G, SUBSCRIBERS: G, WEEK: Y, '16': Y, CRAZY: RD, FAST: BL, BACKFLIP: PK, '300': Y, ',000': Y, SHUT: RD, UP: RD, REALLY: Y},
-  tags: [[9000, 'ONE WEEK', Y], [19200, 'NEEDS A BACKFLIP', PK], [24300, 'SHUT UP', RD]],
-  flashes: [[9000, G], [24300, RD]], leaks: [4900], punch: [[19200, 20800]],
-  sfx: [[10400, 'Sheeeeeesh.MP3', 0.3], [19300, 'WEEEEE - Sound - SR.mp3', 0.3]], music: 'joyful-chess-guide.mp3', snow: true}, tw);
+  tags: [[6700, 'ONE WEEK', Y], [17000, 'NEEDS A BACKFLIP', PK], [21300, 'SHUT UP', RD]],
+  outline: {dir: 'aspire/fx/million', n: 66, until: 1900, behind: '1M', color: G},
+  cards: [[11900, 2500, 228.3]], // episode b-roll: an old stream while he talks about 300,000 subs
+  money: [18900, 2600, '1,000,000', 'SUBSCRIBERS', 'IN ONE WEEK'],
+  flashes: [[6700, G], [21300, RD]], punch: [[17000, 18600]],
+  sfx: [[7400, 'Sheeeeeesh.MP3', 0.3], [17100, 'WEEEEE - Sound - SR.mp3', 0.3]], music: 'joyful-chess-guide.mp3'}, tw);
 
-export const AspMom = ASP_MOM.Comp, AspLonely = ASP_LONELY.Comp, AspMillion = ASP_MILLION.Comp;
+// 4) Africa tour: planned 3-4 months ahead, a 15-20 person team, 3-4 cameramen; the unexpected is what people love (episode b-roll built in)
+const TOUR: [number, number][] = [[648.55, 664.7], [665.3, 666.45], [680.7, 686.9], [690.7, 695.45]];
+let ot = 0; const to = TOUR.map(([a, b]) => { const r = ot; ot += (b - a) * 1000; return r; });
+export const ASP_TOUR = makeAsp({title: 'Speed Tours With Up To A [20-Man] {Team}', segs: TOUR,
+  shots: fx([[648.56, 0.434, 0.39, 0.35], [650.15, 0.516, 0.38, 0.256], [657.11, 0.53, 0.299, 0.228], [664.04, 0.677, 0.738, 0.15], [665.3, 0.5, 0.5, 0.5],
+    [680.7, 0.211, 0.557, 0.15], [685.77, 0.423, 0.483, 0.367], [690.7, 0.499, 0.307, 0.328]]),
+  keys: {TOURS: Y, AFRICA: G, MONTHS: Y, SECURITY: RD, CARS: BL, HOTEL: BL, '15': Y, '20': Y, TEAM: Y, PRODUCTION: PK, CAMERAMAN: BL, "CAMERAMAN'S": BL, UNEXPECTED: RD, CAREER: G},
+  tags: [[3600, 'AFRICA TOUR', G], [to[1], '3-4 CAMERAMEN', BL], [to[2] + 600, 'THE UNEXPECTED', RD]],
+  outline: {dir: 'aspire/fx/tour', n: 66, until: 1500, behind: 'TOUR', color: Y, size: 300},
+  money: [5600, 2600, '3-4', 'MONTHS OF PLANNING', 'PER TOUR'],
+  flashes: [[3600, G], [13600, Y], [to[2] + 600, RD]], leaks: [to[1], to[2], to[3]], music: 'joyful-chess-guide.mp3'}, tw);
+
+export const AspMom = ASP_MOM.Comp, AspLonely = ASP_LONELY.Comp, AspMillion = ASP_MILLION.Comp, AspTour = ASP_TOUR.Comp;
