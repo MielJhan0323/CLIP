@@ -83,3 +83,18 @@ Add every new title here when it is written.
 - He picked his NBA GOAT like a 2K draft 💀
 - He drafted 4 all-time legends. Pick #1 is wild 💀
 - He called Tiger the GOAT… then this box showed up 💀
+- (b39 clean speed remakes, 2026-12-05)
+- He reads the defense like All-Madden mode
+- Peyton
+- Talent or grind? An NFL QB settles it for real
+- These fans cosplay him harder than Fortnite skins
+- His game-worn jerseys live somewhere you won
+- He reads Cover 3 faster than a PS5 loads
+- One name made the whole table lose it
+- They built his TD celly like a 2K create-a-move
+- Learning an NFL playbook is harder than any Madden tutorial
+- Chasing a Trevor card like a FIFA pack opening
+- His autograph looks like a Sims glitch
+- They found a gift money can
+- From $20K to this. The hobby is brutal
+- Hold or sell? This 1-of-1 decision is brutal

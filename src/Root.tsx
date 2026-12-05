@@ -350,6 +350,8 @@ export const RemotionRoot = () => (
   <Composition id="B39Josh" component={B39.Josh} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Josh / 1000) * 30)} />
   <Composition id="B39Ant" component={B39.Ant} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Ant / 1000) * 30)} />
   <Composition id="B39Gift" component={B39.Gift} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Gift / 1000) * 30)} />
+  <Composition id="B39Handle" component={B39.Handle} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Handle / 1000) * 30)} />
+  <Composition id="B39Fields" component={B39.Fields} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Fields / 1000) * 30)} />
   <Composition id="B39Flip" component={B39.Flip} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Flip / 1000) * 30)} />
   <Composition id="B38Goat" component={B38.Goat} fps={30} width={1080} height={1920} durationInFrames={Math.round((B38_MS.Goat / 1000) * 30)} />
   <Composition id="B38Four" component={B38.Four} fps={30} width={1080} height={1920} durationInFrames={Math.round((B38_MS.Four / 1000) * 30)} />

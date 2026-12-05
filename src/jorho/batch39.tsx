@@ -4,6 +4,10 @@
 import {Jorho} from './clips';
 import {make, type Cfg} from './batch17';
 import {RAW37} from './batch37';
+import {FIELDS_C} from './batch31';
+import {keep} from './batch26';
+import {OverlayDrop} from './graphs';
+const CLEAN: Partial<Cfg> = {fast: true, edit: true, speed: true, clean: true, points: [], boards: [], flash: undefined};
 
 const re = (key: string, top: string, x: Partial<Cfg> = {}) => { const [c, y] = RAW37[key]; return make({...c, fast: true, points: [], paper: undefined, intro: undefined, flash: undefined, ...y,
   boards: [], edit: true, speed: true, clean: true, top, ...x}); };
@@ -23,6 +27,14 @@ const C15 = {
   Josh: re("This Josh Allen Card Isn't Who You Think", 'Not THAT Josh Allen. The [other] one'),
   Ant: re('Is This The Worst Autograph In The NFL?', 'His autograph looks like a [Sims] glitch'),
   Gift: re('What Do You Gift The NFL QB Who Has Everything?', "They found a gift money [can't] buy him"),
+  Handle: re("You've Been Opening Cards Wrong This Whole Time", 'One card rule every collector [needs] to know'),
+  // Justin Fields value drop: opening value graph = the diagram in the first second (b36 cut, re-built clean)
+  Fields: make({...FIELDS_C, ...CLEAN, top: 'From $20K to [this]. The hobby is brutal', hookText: 'IT WAS WORTH [$20,000]', hookSeat: 'W',
+    raw: keep(FIELDS_C.raw, [[129300, 131400]]),
+    segs: [[124480, 128460], [103080, 105400], [112020, 114100], [119440, 123700], [128660, 132700, 1500]],
+    shots: [[124480, 'W', 1.06], [103080, 'W'], [112020, 'W', 1.06], [119440, 'W'], [122120, 'W', 1.1], [128660, 'W', 1.12]],
+    intro: {dur: 2400, overlay: true, render: (o) => <OverlayDrop o={o} a={150} title="JUSTIN FIELDS TRUE RPA" from={['2021', '$20,000']} to={['NOW', '???']} />},
+    tension: 131440, revealText: '$500', cta: 'Would you have sold at $20K?'}),
   Flip: re('Same Player, Same 1-Of-1. One Is Worth Way More', 'Hold or sell? This 1-of-1 [decision] is brutal'),
 };
 export const B39 = Object.fromEntries(Object.entries(C15).map(([k, v]) => [k, () => <Jorho s={v.spec} />])) as Record<keyof typeof C15, () => React.ReactElement>;
