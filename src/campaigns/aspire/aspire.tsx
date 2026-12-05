@@ -54,9 +54,11 @@ const phrases = (segs: Seg[], tw: TW[]): Ph[] => {
 const xAt = (c: AspCfg, src: number) => c.xs?.filter(([t]) => t <= src + 0.02).at(-1)?.[1];
 const shotAt = (c: AspCfg, src: number) => c.shots?.filter(([t]) => t <= src + 0.02).at(-1);
 // face-locked crop like the ref: face centred, eyes ~36% down, face ~560 px tall; returns css box for the 1920×1080 source
+// letterbox like the ref: black bars, video box VT..VT+VH
+const VT = 430, VH = 1220;
 const faceBox = (sh: [number, number, number, number], mult: number) => {
-  const [, cx, cy, fh] = sh, k = Math.min(2.6, Math.max(1920 / 1080, 560 / (fh * 1080))) * mult, W = 1920 * k, H = 1080 * k;
-  return {width: W, height: H, left: Math.max(1080 - W, Math.min(0, 540 - cx * W)), top: Math.max(1920 - H, Math.min(0, 700 - cy * H))};
+  const [, cx, cy, fh] = sh, k = Math.min(2.4, Math.max(VH / 1080, 420 / (fh * 1080))) * mult, W = 1920 * k, H = 1080 * k;
+  return {width: W, height: H, left: Math.max(1080 - W, Math.min(0, 540 - cx * W)), top: Math.max(VH - H, Math.min(0, 0.4 * VH - cy * H))};
 };
 
 export const makeAsp = (c: AspCfg, tw: TW[]) => {
@@ -79,9 +81,10 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
     const tag = (c.tags ?? []).find(([t], i, A) => o >= t && o < Math.min(t + 1600, A[i + 1]?.[0] ?? Infinity));
     return <AbsoluteFill style={{background: '#000'}}>
       {/* footage — full-frame 9:16 crop of the 16:9 episode, pack CC */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: VT, height: VH, overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: `scale(${zoom}) translateX(${shake}px)`, transformOrigin: '50% 38%', filter: 'contrast(1.14) saturate(1.28) brightness(1.03)'}}>
         {c.segs.map(([a, b, x], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={Math.max(1, f(starts[i] + (b - a) * 1000) - f(starts[i]))}>
-          <div style={{position: 'absolute', ...(sh && i === si ? faceBox(sh, mult) : {top: 0, height: 1920, width: 3413, left: Math.max(1080 - 3413, Math.min(0, 540 - (xAt(c, i === si ? a + inSeg / 1000 : a) ?? x ?? 0.5) * 3413))})}}>
+          <div style={{position: 'absolute', ...(sh && i === si ? faceBox(sh, mult) : {top: 0, height: VH, width: VH * 16 / 9, left: Math.max(1080 - VH * 16 / 9, Math.min(0, 540 - (xAt(c, i === si ? a + inSeg / 1000 : a) ?? x ?? 0.5) * VH * 16 / 9))})}}>
             <OffthreadVideo src={staticFile(V)} trimBefore={Math.round(a * FPS)} style={{width: '100%', height: '100%'}} /></div>
         </Sequence>)}
       </AbsoluteFill>
@@ -93,15 +96,16 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
         <AbsoluteFill style={{mixBlendMode: 'screen'}}><OffthreadVideo src={staticFile(`packs/vipfx/${LEAKS[i % LEAKS.length]}`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill></Sequence>)}
       {c.snow && <Sequence from={0}><AbsoluteFill style={{mixBlendMode: 'screen', opacity: 0.55}}>
         <OffthreadVideo src={staticFile('packs/vipfx/snow_overlay.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill></Sequence>}
-      {/* title */}
-      <div style={{position: 'absolute', left: 150, right: 150, top: 190, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 50, lineHeight: '62px',
+      </div>
+      {/* title (top black bar) */}
+      <div style={{position: 'absolute', left: 70, right: 70, top: VT - 30, transform: 'translateY(-100%)', textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 56, lineHeight: '70px',
         color: 'white', textShadow: '0 3px 10px rgba(0,0,0,0.9)'}}>
         {c.title.split(/(\[[^\]]+\]|\{[^}]+\})/g).filter(Boolean).map((s, i) => s[0] === '[' ? <span key={i} style={{color: Y, textShadow: glow(Y)}}>{s.slice(1, -1)}</span>
           : s[0] === '{' ? <span key={i} style={{color: RD, textShadow: glow(RD)}}>{s.slice(1, -1)}</span> : <span key={i}>{s}</span>)}</div>
       {/* Aspire logo watermark (required, always visible) */}
-      <Img src={staticFile('aspire/logos/logo1.png')} style={{position: 'absolute', right: 60, top: 70, width: 300, opacity: 1, filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.7))'}} />
+      <Img src={staticFile('aspire/logos/logo1.png')} style={{position: 'absolute', right: 36, top: VT + 30, width: 260, opacity: 1, filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.7))'}} />
       {/* key-phrase tag */}
-      {tag && <div style={{position: 'absolute', left: 160, right: 160, top: 1290, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 36, color: tag[2],
+      {tag && <div style={{position: 'absolute', left: 160, right: 160, top: 1300, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 36, color: tag[2],
         textShadow: glow(tag[2]), transform: `scale(${interpolate(o - tag[0], [0, 120], [1.25, 1], clamp)})`, opacity: interpolate(o - tag[0], [0, 80], [0, 1], clamp)}}>*{tag[1]}*</div>}
       {/* captions: build word by word, key words coloured + glow */}
       {p && <div style={{position: 'absolute', left: 190, right: 190, top: 1360, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 60, lineHeight: '72px', color: 'white'}}>
