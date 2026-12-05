@@ -25,6 +25,11 @@ export type AspCfg = {
   music?: string; snow?: boolean;
   xs?: [src: number, x: number][]; // camera framing keyframes by source time (overrides seg x)
   shots?: [src: number, cx: number, cy: number, fh: number][]; // face track per camera shot (scripts/face_track.py): face centre + face height, 0–1 of source
+  // intro trick (user ref: speed's outline at the start): first seg, person cut-out (scripts/person_cutout.py) with a white outline + glow,
+  // big word BEHIND him, background desaturated (not darkened), punch-in
+  outline?: {dir: string; n: number; until: number; behind: string; color: string};
+  cards?: [atMs: number, durMs: number, src: number, label?: string][]; // episode b-roll of past Speed as a tilted photo card
+  money?: [atMs: number, durMs: number, amount: string, label: string]; // payment card (what he's talking about)
 };
 
 export const Y = '#FFE23B', RD = '#FF3B3B', G = '#4BFF5A', BL = '#3BC8FF', PK = '#FF4BD8';
@@ -72,24 +77,36 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
     const src = c.segs[si][0] + inSeg / 1000, sh = shotAt(c, src);
     const shotEl = sh ? (src - Math.max(sh[0], c.segs[si][0])) * 1000 : inSeg; // ms since this shot started on screen
     // ref-style jump zooms: hold 1.0 → step to 1.12 every ~1.8 s inside a shot, slow push-in, eased punch on key lines
-    const mult = (Math.floor(shotEl / 1800) % 2 ? 1.12 : 1) * (1 + 0.025 * Math.min(1, (shotEl % 1800) / 1800))
+    const ip = o < 450 ? 1 + 0.14 * Math.pow(1 - o / 450, 3) : 1; // intro punch
+    const mult = ip * (Math.floor(shotEl / 1800) % 2 ? 1.12 : 1) * (1 + 0.025 * Math.min(1, (shotEl % 1800) / 1800))
       * (pw ? 1 + 0.2 * interpolate(o - pw[0], [0, 160], [0, 1], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)}) : 1);
     const zoom = sh ? 1 : (c.segs[si][3] ?? 1) * mult, shake = 0;
     const fl = (c.flashes ?? []).find(([t]) => o >= t && o < t + 420);
     const segEnd = starts[si] + (c.segs[si][1] - c.segs[si][0]) * 1000;
     const p = ph.find((x, i) => o >= x.start && o < Math.min(Math.max(x.end + 250, x.start + 500), x.start >= starts[si] ? segEnd : x.start) && o < (ph[i + 1]?.start ?? Infinity));
+    const ol = c.outline, olK = ol ? interpolate(o, [ol.until - 350, ol.until], [1, 0], clamp) : 0;
+    const card = (c.cards ?? []).find(([t, d]) => o >= t && o < t + d), mon = c.money && o >= c.money[0] && o < c.money[0] + c.money[1] ? c.money : undefined;
     const tag = (c.tags ?? []).find(([t], i, A) => o >= t && o < Math.min(t + 1600, A[i + 1]?.[0] ?? Infinity));
     return <AbsoluteFill style={{background: '#000'}}>
       {/* footage — full-frame 9:16 crop of the 16:9 episode, pack CC */}
       <div style={{position: 'absolute', left: 0, right: 0, top: VT, height: VH, overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `scale(${zoom}) translateX(${shake}px)`, transformOrigin: '50% 38%', filter: 'contrast(1.14) saturate(1.28) brightness(1.03)'}}>
+      <AbsoluteFill style={{transform: `scale(${zoom}) translateX(${shake}px)`, transformOrigin: '50% 38%', filter: `contrast(1.14) saturate(1.28) brightness(1.03)${ol && si === 0 && o < ol.until ? ` grayscale(${olK}) blur(${(2.5 * olK).toFixed(2)}px)` : ''}`}}>
         {c.segs.map(([a, b, x], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={Math.max(1, f(starts[i] + (b - a) * 1000) - f(starts[i]))}>
           <div style={{position: 'absolute', ...(sh && i === si ? faceBox(sh, mult) : {top: 0, height: VH, width: VH * 16 / 9, left: Math.max(1080 - VH * 16 / 9, Math.min(0, 540 - (xAt(c, i === si ? a + inSeg / 1000 : a) ?? x ?? 0.5) * VH * 16 / 9))})}}>
             <OffthreadVideo src={staticFile(V)} trimBefore={Math.round(a * FPS)} style={{width: '100%', height: '100%'}} /></div>
         </Sequence>)}
       </AbsoluteFill>
-      {/* CC: vignette + soft warm/cool gradient (PERFECT / QUALITY CC look) */}
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)'}} />
+      {/* intro outline trick: word behind him, cut-out with white outline + glow on top */}
+      {ol && si === 0 && o < ol.until && sh && <>
+        <AbsoluteFill style={{opacity: olK}}><div style={{position: 'absolute', left: 0, right: 0, top: 0.06 * VH, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700,
+          fontSize: 400, lineHeight: '420px', color: ol.color, textShadow: glow(ol.color), transform: `scale(${interpolate(o, [0, 220], [1.35, 1], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)})})`}}>{ol.behind}</div></AbsoluteFill>
+        <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '50% 38%', filter: 'contrast(1.14) saturate(1.28) brightness(1.03)'}}>
+          <div style={{position: 'absolute', ...faceBox(sh, mult)}}>
+            <Img src={staticFile(`${ol.dir}/line_${String(Math.min(ol.n - 1, Math.floor(o * FPS / 1000))).padStart(3, '0')}.png`)} style={{position: 'absolute', width: '100%', height: '100%', opacity: olK,
+              filter: `drop-shadow(0 0 ${14 + 8 * Math.sin(o / 90)}px ${ol.color}) drop-shadow(0 0 4px ${ol.color})`}} />
+            <Img src={staticFile(`${ol.dir}/cut_${String(Math.min(ol.n - 1, Math.floor(o * FPS / 1000))).padStart(3, '0')}.png`)} style={{position: 'absolute', width: '100%', height: '100%'}} />
+          </div></AbsoluteFill></>}
+      {/* soft warm/cool gradient (no darkening vignette — user 2026-12-05) */}
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,170,90,0.10), rgba(0,0,0,0) 45%, rgba(70,110,255,0.10))', mixBlendMode: 'soft-light'}} />
       {fl && <AbsoluteFill style={{background: fl[1], mixBlendMode: 'hard-light', opacity: interpolate(o - fl[0], [0, 90, 420], [0.72, 0.72, 0], clamp)}} />}
       {(c.leaks ?? []).map((t, i) => <Sequence key={i} from={Math.max(0, f(t - 350))} durationInFrames={f(1000)}>
@@ -97,6 +114,20 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
       {c.snow && <Sequence from={0}><AbsoluteFill style={{mixBlendMode: 'screen', opacity: 0.55}}>
         <OffthreadVideo src={staticFile('packs/vipfx/snow_overlay.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill></Sequence>}
       </div>
+      {/* b-roll photo card (episode footage of past Speed) */}
+      {card && <div style={{position: 'absolute', left: 34, top: VT + 46, width: 456, padding: 10, background: 'white', borderRadius: 14, boxShadow: '0 14px 34px rgba(0,0,0,0.6)',
+        transform: `translateX(${interpolate(o - card[0], [0, 220], [-520, 0], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)})}px) rotate(${interpolate(o - card[0], [0, 260], [-12, -4], clamp)}deg)`,
+        opacity: interpolate(o - card[0] - card[1], [-180, 0], [1, 0], clamp)}}>
+        <div style={{width: 436, height: 245, overflow: 'hidden', borderRadius: 6}}>
+          <Sequence from={f(card[0])} layout="none"><OffthreadVideo src={staticFile(V)} muted trimBefore={Math.round(card[2] * FPS)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence></div>
+        {card[3] && <div style={{position: 'absolute', left: 0, right: 0, bottom: -52, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 30, color: Y, textShadow: glow(Y)}}>{card[3]}</div>}
+      </div>}
+      {/* payment card: what he's talking about */}
+      {mon && <div style={{position: 'absolute', left: 34, top: VT + 46, width: 456, padding: '26px 30px', background: 'white', borderRadius: 18, boxShadow: '0 14px 34px rgba(0,0,0,0.6)', fontFamily: 'Montserrat, sans-serif',
+        transform: `translateX(${interpolate(o - mon[0], [0, 220], [-520, 0], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)})}px) rotate(-4deg)`, opacity: interpolate(o - mon[0] - mon[1], [-180, 0], [1, 0], clamp)}}>
+        <div style={{fontSize: 26, fontWeight: 700, color: '#5f6368', letterSpacing: 1}}>{mon[3]}</div>
+        <div style={{fontSize: 96, fontWeight: 900, color: '#1e8e3e', lineHeight: '110px', transform: `scale(${interpolate(o - mon[0], [200, 360], [1.3, 1], clamp)})`, transformOrigin: 'left center'}}>{mon[2]}</div>
+        <div style={{fontSize: 24, fontWeight: 700, color: '#5f6368'}}>PAYMENT ✓</div></div>}
       {/* title (top black bar) */}
       <div style={{position: 'absolute', left: 70, right: 70, top: VT - 30, transform: 'translateY(-100%)', textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 56, lineHeight: '70px',
         color: 'white', textShadow: '0 3px 10px rgba(0,0,0,0.9)'}}>
@@ -113,7 +144,8 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
           return <span key={i} style={{display: 'inline-block', marginRight: 20, color: k ?? 'white', textShadow: k ? glow(k) : '0 4px 10px rgba(0,0,0,0.95), 0 0 2px #000',
             letterSpacing: interpolate(o - t, [0, 140], [6, 0], clamp), transform: `scale(${interpolate(o - t, [0, 120], [1.08, 1], clamp)})`, transformOrigin: 'left center'}}>{w}</span>; })}</div>}
       {c.music && <Audio src={staticFile(`music/${c.music}`)} volume={(fr) => 1.5 * musicGain(c.music!) * Math.min(1, fr / 9, (f(total) - fr) / 24)} />}
-      <SfxTrack list={(c.leaks ?? []).map((t) => sfx('mg-whoosh', t - 150, 0.12, 500))} />
+      <SfxTrack list={[...(c.leaks ?? []).map((t) => sfx('mg-whoosh', t - 150, 0.12, 500)), ...(c.cards ?? []).map(([t]) => sfx('mg-swoosh', t - 60, 0.16, 500)),
+        ...(c.money ? [sfx('mg-swoosh', c.money[0] - 60, 0.16, 500)] : []), ...(c.outline ? [sfx('mg-whoosh', 0, 0.2, 600)] : [])]} />
       {(c.sfx ?? []).map(([t, s, v], i) => <Sequence key={i} from={Math.max(0, f(t))} durationInFrames={f(3000)}>
         <Audio src={staticFile(`packs/vipfx/speed_sfx/${s}`)} volume={(fr) => v * Math.min(1, (f(3000) - fr) / 6)} /></Sequence>)}
     </AbsoluteFill>;
