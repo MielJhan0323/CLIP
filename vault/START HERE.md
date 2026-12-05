@@ -3,6 +3,8 @@ tags: [index]
 ---
 # START HERE
 
+> **Editing a clip? Follow [[WORKFLOW (follow this)]] (`03 Workflow/WORKFLOW (follow this).md`) step by step. It replaces reading the long notes below.**
+
 This repo is a **Remotion + Whisper Shorts editing setup**, and this `vault/` folder is its memory (open it in Obsidian, or just read the Markdown). A new session should read this file first, then follow the links.
 
 ## What the user wants
