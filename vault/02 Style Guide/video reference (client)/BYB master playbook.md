@@ -98,3 +98,6 @@ Default for new BYB edits: `edit: true` → full-screen, phrase captions, name t
   (tension), one flash + reveal stamp (payoff), end question (comments). Cut: open-loop line, ???/reaction face tags, beat pops,
   record scratch, point rings. **Intro** ("key frames for the margin / zoom in at the beginning"): frame 0 = sharp full-screen
   footage, black bars slide in over 0.5 s (ease-out) with the title, slow 1.5 s push-in. Hook text stays unscaled (screen space).
+- 2026-12-05 user: "still add the Jorho v2 diagrams — graphs, webcams, newspaper — not the numbered people list" → `clean` keeps
+  boards/paper/intro graphs (corner webcam during boards). **Never the numbered rows board (`Rw` 1-2-3-4 lists).** One diagram per clip,
+  placed where it does a job (newspaper = lock the question/claim; empty slots = the blank to fill; graph = when a number leads).

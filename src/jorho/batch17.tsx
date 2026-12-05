@@ -83,7 +83,8 @@ const HOOK_LEAD = 600;
 const DIAGRAM_HOOKS = false;
 export const make = (c0: Cfg) => {
   // 2026-12-04 user: "weird box in the center, get rid of that" → edit look has no board cards, newspaper or graph intros
-  const c: Cfg = c0.edit ? {...c0, boards: [], paper: undefined, intro: undefined} : c0;
+  // 2026-12-05 user: "still add the Jorho v2 diagrams (graphs, webcam, newspaper) — not the numbered people list" → clean keeps them
+  const c: Cfg = c0.edit && !c0.clean ? {...c0, boards: [], paper: undefined, intro: undefined} : c0;
   // QC 2026-12-01: tighten's +250 ms tail ran past the source end → black frames at the end; cap every piece at the real length − 80 ms
   const srcEnd = ((SRC_DUR as Record<string, number>)[c.src] ?? Infinity) - (c.srcPad ?? 450);
   const segs = tighten(c.segs, c.raw, c.fast ? 220 : 380).map(([a, b, h]) => (h ? [a, Math.min(b, srcEnd), h] : [a, Math.min(b, srcEnd)]) as Seg).filter(([a, b]) => b - a > 120);
