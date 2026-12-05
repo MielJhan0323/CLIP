@@ -101,3 +101,7 @@ Default for new BYB edits: `edit: true` → full-screen, phrase captions, name t
 - 2026-12-05 user: "still add the Jorho v2 diagrams — graphs, webcams, newspaper — not the numbered people list" → `clean` keeps
   boards/paper/intro graphs (corner webcam during boards). **Never the numbered rows board (`Rw` 1-2-3-4 lists).** One diagram per clip,
   placed where it does a job (newspaper = lock the question/claim; empty slots = the blank to fill; graph = when a number leads).
+- 2026-12-05 user: "diagrams and the interesting part near the start + the echo thing from the NBA GOAT ref" → GOAT re-edit (b38):
+  cold open on the table's reaction ("No! I can feel the tension") with the question typed over it, newspaper by ~1.5 s, the
+  repeated line as an ECHO (punch-in, big yellow text with 2 expanding ghost copies, audio echo = 2 delayed quieter copies),
+  topic cut-outs of the obvious answers, short pause, reveal. Front-load diagrams; don't save them for the middle.

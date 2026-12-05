@@ -60,7 +60,7 @@ const TIGERGOAT = re(TIGER_C, {edit: true, react: {label: 'NO WAY', emoji: '1f63
   tension: 104180, revealText: 'ALL FOR TREVOR', openLoop: 'Wait for the gift…', cta: 'Is Tiger the GOAT of golf?',
   sfx: (at) => [S('g-anime-wow-sound-effect', at(48000), 0.32, 1800), S('cha-ching', at(89300), 0.28, 900), S('g-sudden-suspense-sound-effect', at(99840), 0.26, 1400), S('g-ding-sfx', at(106000), 0.26, 1200)]});
 // 5 · Pre-snap % (formal opening bars, no newspaper this time)
-const PRESNAP2 = make({edit: true, react: {label: 'BIG BRAIN', emoji: '1f9e0'}, src: 'b3/v_presnap.mp4', track: psT as never, raw: psW as Raw, wideX: 900, fast: true, music: 'Jeopardy_Think.mp3', from: 0, arrowAt: 13200, mark: 'arrow',
+const PRESNAP2 = make((RAW37['__presnap'] = [{} as Cfg, {edit: true, react: {label: 'BIG BRAIN', emoji: '1f9e0'}, src: 'b3/v_presnap.mp4', track: psT as never, raw: psW as Raw, wideX: 900, fast: true, music: 'Jeopardy_Think.mp3', from: 0, arrowAt: 13200, mark: 'arrow',
   top: "How Often Does An NFL QB Know Before The Snap? Guess", topEmoji: '1f633', hookText: 'HOW OFTEN DOES HE [KNOW]?', hookSeat: 'L',
   segs: [[0, 5600], [5820, 9000], [29160, 32300], [18880, 22950], [9740, 10600], [13160, 18200]],
   shots: [[0, 'L'], [2600, 'L', 1.06], [5820, 'L', 1.1], [29160, 'M'], [18880, 'M', 1.08], [9740, 'M', 1.12], [13160, 'M', 1.16], [16500, 'M', 1.06]],
@@ -68,7 +68,7 @@ const PRESNAP2 = make({edit: true, react: {label: 'BIG BRAIN', emoji: '1f9e0'}, 
   hi: {open: [HC.green, '1f440'], '50': HC.yellow, '65': HC.yellow, '70': HC.yellow, '15': HC.red, coverage: HC.cyan, tricks: [HC.red, '1f92f'], there: HC.red, here: HC.green},
   sfx: (at) => [S('g-sudden-suspense-sound-effect', at(29160), 0.28, 1400), S('g-akward-sfx', at(22700), 0.32, 1500), S('g-anime-wow-sound-effect', at(13820), 0.38, 1800)],
   boards: [], v3: {push: true, musicGain: 1.8, musicFloor: 0.6},
-  tension: 13820, revealText: '50-65%', openLoop: 'Guess the % before he says it…', cta: 'What % would YOU have guessed?'});
+  tension: 13820, revealText: '50-65%', openLoop: 'Guess the % before he says it…', cta: 'What % would YOU have guessed?'}])[1] as Cfg);
 // 6 · Mentor: even Peyton struggled (formal bars: rookie-year INTs, real numbers: Trevor 2021 = 17, Peyton 1998 = 28)
 const MENTOR = re(PEYTON_C, {edit: true, react: {label: 'OOF', emoji: '1f62c'}, top: "Even Peyton Manning Had A Rookie Year Like This", topEmoji: '1f633', hookText: 'HIS ROOKIE YEAR [WENT BAD]…', hookSeat: 'M', music: 'interstellar-piano.mp3', arrowAt: 26600,
   segs: [[37620, 42960], [20540, 26300], [26480, 29000], [43760, 46400], [47160, 50000], [50960, 53800]],
