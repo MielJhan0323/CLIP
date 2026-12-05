@@ -124,7 +124,7 @@ export const makePop = (c: PopCfg) => {
 const R2 = 'popd/wcw_reel2.mp4';
 const B = (s: number) => 7889 + (s - 7.6) * 1000;
 export const PD_RIP = makePop({title: '', emoji: '1f480', cropY: 380,
-  segs: [[R2, 2.6, 7.6], [R2, 5.9, 7.2, 0.45], [R2, 7.6, 13.0]],
+  segs: [[R2, 2.6, 7.6], [R2, 5.9, 7.2, 0.45], [R2, 7.6, 11.6]],
   flashes: [3950, B(9.25)], endQ: 'Would you rip your shirt?', words: [], acts: [[3000, '*THROWS*']],
   full: true,
   extra: [[3950, 'crowd-cheer', 0.1]], music: 'funk-sigilo.mp3'});
