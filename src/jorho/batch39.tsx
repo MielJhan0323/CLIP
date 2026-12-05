@@ -21,11 +21,12 @@ const C15 = {
   Tell: re('He Reads Defenses Faster Than Madden Slow-Mo', 'He reads Cover 3 faster than a [PS5] loads'),
   // ≥ 15 s (user rule): more of the redemption setup + hold the reaction after "I see."
   Redemp: re("He Pulled A Big Hit. The Card Wasn't Even Inside", 'The hit was real. The card was [missing]', {raw: keep(RIP_C.raw, [[140340, 142400]]),
-    segs: [[86420, 90380], [91280, 94180], [133640, 136180], [136460, 139620], [140340, 142400]]}),
+    segs: [[86420, 90380], [91280, 94180], [95580, 98300], [133640, 136180], [136460, 139620], [140340, 142400]]}),
   // ≥ 15 s: the whole bit, incl. the silent "Ew" beat and the table's laugh after the roast
   Mills: re('This Roast Hit Harder Than A Madden Hit Stick', 'One name made the whole table [lose it]', {raw: MILLS_C.raw, segs: [[1700, 9160], [9160, 16700]]}),
   Celly: re('They Invented His New TD Celebration On The Spot', 'They built his TD celly like a [2K] create-a-move'),
-  Playbook: re('Guess How Many Plays An NFL QB Has To Learn', 'Learning an NFL playbook is harder than any [Madden] tutorial'),
+  Playbook: re('Guess How Many Plays An NFL QB Has To Learn', 'Learning an NFL playbook is harder than any [Madden] tutorial',
+    {segs: [[0, 2520], [8300, 10000], [11260, 14000], [14260, 18100], [18420, 19400], [23040, 24350]]}), // finish "installing just everything." (>=15 s)
   Chase: re('Begging The Box For A Trevor Card. Then This Came Out', 'Chasing a Trevor card like a [FIFA] pack opening'),
   Josh: re("This Josh Allen Card Isn't Who You Think", 'Not THAT Josh Allen. The [other] one'),
   Ant: re('Is This The Worst Autograph In The NFL?', 'His autograph looks like a [Sims] glitch'),
