@@ -23,6 +23,7 @@ export type AspCfg = {
   punch?: [atMs: number, toMs: number][]; // close-up punch-in windows
   sfx?: [atMs: number, file: string, vol: number][]; // files in packs/vipfx/speed_sfx
   music?: string; snow?: boolean;
+  xs?: [src: number, x: number][]; // camera framing keyframes by source time (overrides seg x)
 };
 
 export const Y = '#FFE23B', RD = '#FF3B3B', G = '#4BFF5A', BL = '#3BC8FF', PK = '#FF4BD8';
@@ -30,28 +31,26 @@ const f = (ms: number) => Math.round((ms / 1000) * FPS);
 const glow = (c: string) => `0 0 10px ${c}, 0 0 22px ${c}99, 0 4px 8px rgba(0,0,0,0.9)`;
 const LEAKS = ['purple_gold_transitions/03.mp4', 'blue_green_transitions/05.mp4', 'purple_gold_transitions/11.mp4', 'blue_green_transitions/15.mp4'];
 
-// source-time → out-time
-const outMap = (segs: Seg[]) => (s: number) => {
-  let acc = 0;
-  for (const [a, b] of segs) { if (s >= a && s < b) return acc + (s - a) * 1000; acc += (b - a) * 1000; }
-  return -1;
-};
-
 // caption phrases (≤ 4 words / 20 chars, split on pauses + punctuation), words appear one by one
 type Ph = {start: number; end: number; words: [number, string][]};
 const phrases = (segs: Seg[], tw: TW[]): Ph[] => {
-  const m = outMap(segs), out: Ph[] = [];
-  let cur: Ph | null = null, prevEnd = -1e9, chars = 0;
-  for (const w of tw) {
-    const t = m(w.startMs / 1000); if (t < 0) { cur = null; continue; }
-    const txt = w.text.toUpperCase().replace(/[",]/g, ''); if (!txt) continue;
-    if (!cur || cur.words.length >= 4 || chars + txt.length > 20 || t - prevEnd > 350) { cur = {start: t, end: t, words: []}; out.push(cur); chars = 0; }
-    cur.words.push([t, txt]); chars += txt.length + 1;
-    cur.end = Math.max(cur.end, m(w.endMs / 1000) > 0 ? m(w.endMs / 1000) : t + 300); prevEnd = cur.end;
-    if (/[.?!]$/.test(txt)) cur = null;
+  const out: Ph[] = []; let acc = 0;
+  for (const [a, b] of segs) { // per seg, so a teaser that repeats later gets its own captions in both places
+    let cur: Ph | null = null, prevEnd = -1e9, chars = 0;
+    for (const w of tw) {
+      const s = w.startMs / 1000; if (s < a || s >= b) continue;
+      const t = acc + (s - a) * 1000, e = acc + (Math.min(w.endMs / 1000, b) - a) * 1000;
+      const txt = w.text.toUpperCase().replace(/[",]/g, ''); if (!txt) continue;
+      if (!cur || cur.words.length >= 4 || chars + txt.length > 20 || t - prevEnd > 350) { cur = {start: t, end: t, words: []}; out.push(cur); chars = 0; }
+      cur.words.push([t, txt]); chars += txt.length + 1; cur.end = Math.max(cur.end, e); prevEnd = cur.end;
+      if (/[.?!]$/.test(txt)) cur = null;
+    }
+    acc += (b - a) * 1000;
   }
-  return out;
+  return out.sort((x, y) => x.start - y.start);
 };
+
+const xAt = (c: AspCfg, src: number) => c.xs?.filter(([t]) => t <= src + 0.02).at(-1)?.[1];
 
 export const makeAsp = (c: AspCfg, tw: TW[]) => {
   const starts: number[] = []; let acc = 0;
@@ -64,13 +63,14 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
     const zoom = (c.segs[si][3] ?? 1) * (1 + 0.04 * Math.max(0, 1 - inSeg / 200) + 0.03 * Math.min(1, inSeg / 5000)) * (pw ? 1 + 0.18 * Math.min(1, (o - pw[0]) / 140) : 1);
     const shake = pw && o - pw[0] < 260 ? Math.sin(o / 18) * 6 * (1 - (o - pw[0]) / 260) : 0;
     const fl = (c.flashes ?? []).find(([t]) => o >= t && o < t + 380);
-    const p = ph.find((x, i) => o >= x.start && o < Math.max(x.end + 250, x.start + 500) && o < (ph[i + 1]?.start ?? Infinity));
+    const segEnd = starts[si] + (c.segs[si][1] - c.segs[si][0]) * 1000;
+    const p = ph.find((x, i) => o >= x.start && o < Math.min(Math.max(x.end + 250, x.start + 500), x.start >= starts[si] ? segEnd : x.start) && o < (ph[i + 1]?.start ?? Infinity));
     const tag = (c.tags ?? []).find(([t], i, A) => o >= t && o < Math.min(t + 1600, A[i + 1]?.[0] ?? Infinity));
     return <AbsoluteFill style={{background: '#000'}}>
       {/* footage — full-frame 9:16 crop of the 16:9 episode, pack CC */}
       <AbsoluteFill style={{transform: `scale(${zoom}) translateX(${shake}px)`, transformOrigin: '50% 38%', filter: 'contrast(1.14) saturate(1.28) brightness(1.03)'}}>
         {c.segs.map(([a, b, x], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={Math.max(1, f(starts[i] + (b - a) * 1000) - f(starts[i]))}>
-          <div style={{position: 'absolute', top: 0, height: 1920, width: 3413, left: Math.max(1080 - 3413, Math.min(0, 540 - (x ?? 0.5) * 3413))}}>
+          <div style={{position: 'absolute', top: 0, height: 1920, width: 3413, left: Math.max(1080 - 3413, Math.min(0, 540 - (xAt(c, i === si ? a + inSeg / 1000 : a) ?? x ?? 0.5) * 3413))}}>
             <OffthreadVideo src={staticFile(V)} trimBefore={Math.round(a * FPS)} style={{width: '100%', height: '100%'}} /></div>
         </Sequence>)}
       </AbsoluteFill>
@@ -88,12 +88,12 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
         {c.title.split(/(\[[^\]]+\]|\{[^}]+\})/g).filter(Boolean).map((s, i) => s[0] === '[' ? <span key={i} style={{color: Y, textShadow: glow(Y)}}>{s.slice(1, -1)}</span>
           : s[0] === '{' ? <span key={i} style={{color: RD, textShadow: glow(RD)}}>{s.slice(1, -1)}</span> : <span key={i}>{s}</span>)}</div>
       {/* Aspire logo watermark (required, always visible) */}
-      <Img src={staticFile('aspire/logos/logo1.png')} style={{position: 'absolute', right: 44, top: 70, width: 250, opacity: 0.92, filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.7))'}} />
+      <Img src={staticFile('aspire/logos/logo1.png')} style={{position: 'absolute', right: 40, top: 60, width: 340, opacity: 1, filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.7))'}} />
       {/* key-phrase tag */}
       {tag && <div style={{position: 'absolute', left: 40, right: 40, top: 1160, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 38, color: tag[2],
         textShadow: glow(tag[2]), transform: `scale(${interpolate(o - tag[0], [0, 120], [1.25, 1], clamp)})`, opacity: interpolate(o - tag[0], [0, 80], [0, 1], clamp)}}>*{tag[1]}*</div>}
       {/* captions: build word by word, key words coloured + glow */}
-      {p && <div style={{position: 'absolute', left: 80, right: 80, top: 1225, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 54, lineHeight: '66px', color: 'white'}}>
+      {p && <div style={{position: 'absolute', left: 80, right: 80, top: 1225, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 58, lineHeight: '70px', color: 'white'}}>
         {p.words.filter(([t]) => o >= t).map(([t, w], i) => { const k = c.keys?.[w.replace(/[.?!]/g, '')];
           return <span key={i} style={{display: 'inline-block', marginRight: 16, color: k ?? 'white', textShadow: k ? glow(k) : '0 4px 10px rgba(0,0,0,0.95), 0 0 2px #000',
             letterSpacing: interpolate(o - t, [0, 140], [6, 0], clamp), transform: `scale(${interpolate(o - t, [0, 120], [1.15, 1], clamp)})`}}>{w}</span>; })}</div>}
