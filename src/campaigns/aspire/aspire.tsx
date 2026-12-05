@@ -15,6 +15,7 @@ type Seg = [from: number, to: number, x?: number, zoom?: number]; // x: horizont
 type TW = {text: string; startMs: number; endMs: number};
 export type AspCfg = {
   title: string; // "[KEY]" words → yellow, "{KEY}" → red
+  hook?: string; // on-screen text hook 0–2.6 s, "[KEY]" → yellow, never spoils
   segs: Seg[];
   keys?: Record<string, string>; // caption words to colour
   tags?: [atMs: number, text: string, color: string][]; // "*KEY PHRASE*" above the caption
@@ -135,6 +136,11 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
           : s[0] === '{' ? <span key={i} style={{color: RD, textShadow: glow(RD)}}>{s.slice(1, -1)}</span> : <span key={i}>{s}</span>)}</div>
       {/* Aspire logo watermark (required, always visible) */}
       <Img src={staticFile('aspire/logos/logo1.png')} style={{position: 'absolute', right: 36, top: VT + 30, width: 260, opacity: 1, filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.7))'}} />
+      {/* text hook (cold open, 0–2.6 s) */}
+      {c.hook && o < 2600 && <div style={{position: 'absolute', left: 60, right: 60, top: 1170, display: 'flex', justifyContent: 'center', opacity: interpolate(o, [0, 80, 2450, 2600], [0, 1, 1, 0], clamp)}}>
+        <div style={{background: 'rgba(0,0,0,0.78)', borderRadius: 16, padding: '10px 26px', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 50, lineHeight: '62px', color: 'white', textAlign: 'center',
+          transform: `scale(${interpolate(o, [0, 140], [1.2, 1], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)})})`}}>
+          {c.hook.split(/(\[[^\]]+\])/g).filter(Boolean).map((x, i) => x[0] === '[' ? <span key={i} style={{color: Y, textShadow: glow(Y)}}>{x.slice(1, -1)}</span> : <span key={i}>{x}</span>)}</div></div>}
       {/* key-phrase tag */}
       {tag && <div style={{position: 'absolute', left: 160, right: 160, top: 1300, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 36, color: tag[2],
         textShadow: glow(tag[2]), transform: `scale(${interpolate(o - tag[0], [0, 120], [1.25, 1], clamp)})`, opacity: interpolate(o - tag[0], [0, 80], [0, 1], clamp)}}>*{tag[1]}*</div>}
