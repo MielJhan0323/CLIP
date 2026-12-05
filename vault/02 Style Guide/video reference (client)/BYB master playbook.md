@@ -105,3 +105,5 @@ Default for new BYB edits: `edit: true` → full-screen, phrase captions, name t
   cold open on the table's reaction ("No! I can feel the tension") with the question typed over it, newspaper by ~1.5 s, the
   repeated line as an ECHO (punch-in, big yellow text with 2 expanding ghost copies, audio echo = 2 delayed quieter copies),
   topic cut-outs of the obvious answers, short pause, reveal. Front-load diagrams; don't save them for the middle.
+- 2026-12-05 user: "don't put the laughing part first, people might scroll — just the regular clip asking first" → NO reaction cold
+  opens. Frame 0 = the person asking the question (hook typed over it). Diagrams go right after, e.g. on the thinking pause (~5 s).

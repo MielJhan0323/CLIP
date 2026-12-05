@@ -13,7 +13,7 @@ import {sfx as S} from '../e3/kit';
 const re = (key: string, x: Partial<Cfg>) => { const [c, y] = RAW37[key]; return make({...c, fast: true, boards: [], points: [], cutout: undefined, paper: undefined, intro: undefined, flash: undefined, ...y, edit: true, speed: true, clean: true, ...x}); };
 
 // 2026-12-05 user: "re-edit NBA GOAT: diagrams + interesting part near the start, and the echo thing from the NBA GOAT ref"
-// cold open = the table's reaction (ref opens on "I can feel the tension"), the question + newspaper by ~3 s, Trevor's repeated
+// opens on the question (user: no laughing cold open, people scroll), newspaper right away, Trevor's repeated
 // "NBA GOAT?" as an ECHO (punch-in, text echo rings, audio echo), legends cut-outs = the obvious answers, short pause, reveal.
 const E0 = 4400, E1 = 5300; // Trevor repeats "NBA GOAT?" (source ms)
 const EchoText = ({o, a, b, text}: {o: number; a: number; b: number; text: string}) => {
@@ -26,11 +26,11 @@ const EchoText = ({o, a, b, text}: {o: number; a: number; b: number; text: strin
   </AbsoluteFill>;
 };
 const GOAT = make({...GOAT_C, fast: true, edit: true, speed: true, clean: true, boards: [], points: [], intro: undefined, flash: undefined,
-  fix: {DelaVedova: 'Dellavedova', delavedova: 'Dellavedova'}, raw: keep(goatRaw, [[9000, 13200]]),
-  top: 'He picked his NBA GOAT like a [2K] draft', topEmoji: '1f480', hookText: 'WHO IS YOUR [NBA GOAT]?', hookSeat: 'L', music: 'Investigations.mp3', arrowAt: 9100,
-  segs: [[16400, 18400], [400, 1400], [2180, 3800], [E0, E1], [5660, 7100], [9000, 13200], [13240, 15100], [15500, 17000]],
-  shots: [[16400, 'L', 1.06], [400, 'L'], [2180, 'L', 1.06], [E0, 'M', 1.35], [5660, 'L'], [9000, 'M', 1.04], [11200, 'M', 1.12], [13240, 'M', 1.14], [15500, 'L', 1.04]],
-  paper: {a: 2180, b: 3800, word: 'NBA GOAT'},
+  fix: {DelaVedova: 'Dellavedova', delavedova: 'Dellavedova'}, raw: keep(goatRaw, [[8000, 13200]]),
+  top: 'He picked his NBA GOAT like a [2K] draft', topEmoji: '1f480', hookText: 'WHO IS YOUR [NBA GOAT]?', hookSeat: 'L', music: 'Investigations.mp3', arrowAt: 8100,
+  segs: [[2180, 3800], [E0, E1], [5660, 7100], [8000, 13200], [13240, 15100], [15500, 18400]],
+  shots: [[2180, 'L', 1.06], [E0, 'M', 1.35], [5660, 'L'], [8000, 'M', 1.04], [11200, 'M', 1.12], [13240, 'M', 1.14], [15500, 'L', 1.04]],
+  paper: {a: 8000, b: 9500, word: 'NBA GOAT'}, // while he thinks: keeps the question on screen
   capsOff: [[E0, E1]],
   cutout: {src: 13900, file: 'img/jorho/dellavedova.png', dur: 1500},
   tension: 14220, revealText: 'DELLAVEDOVA', cta: "Who's YOUR NBA GOAT?",
