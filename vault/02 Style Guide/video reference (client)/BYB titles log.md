@@ -85,16 +85,19 @@ Add every new title here when it is written.
 - He called Tiger the GOAT… then this box showed up 💀
 - (b39 clean speed remakes, 2026-12-05)
 - He reads the defense like All-Madden mode
-- Peyton
+- Peyton's rookie year looked like a Madden fail
 - Talent or grind? An NFL QB settles it for real
 - These fans cosplay him harder than Fortnite skins
-- His game-worn jerseys live somewhere you won
+- His game-worn jerseys live somewhere you won't guess
 - He reads Cover 3 faster than a PS5 loads
+- The hit was real. The card was missing
 - One name made the whole table lose it
 - They built his TD celly like a 2K create-a-move
 - Learning an NFL playbook is harder than any Madden tutorial
 - Chasing a Trevor card like a FIFA pack opening
+- Not THAT Josh Allen. The other one
 - His autograph looks like a Sims glitch
-- They found a gift money can
+- They found a gift money can't buy him
+- One card rule every collector needs to know
 - From $20K to this. The hobby is brutal
 - Hold or sell? This 1-of-1 decision is brutal
