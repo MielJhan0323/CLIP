@@ -110,3 +110,5 @@ Default for new BYB edits: `edit: true` → full-screen, phrase captions, name t
 - 2026-12-05 **NEW #1 = the redemption value-crash clip (24.3K views, 4× anything else)** — see `Viral wins/README.md`. Rule from now:
   any clip with a money number opens on it: graph drawn over the dimmed footage in the first 2 s (OverlayDrop / OverlayBars /
   ValueGraph), green = before, red = after, and a top line like "Watch a $20,000 card lose 97% of its value 💀" (exact $ + extreme result).
+
+- 2026-12-05 user: **ALWAYS give the caption + description with EVERY edit sent** (batches and single clips, every campaign), each in its own copyable code block, right with the files.

@@ -23,3 +23,6 @@ standalone soundbites; things that start a debate.
 - `2026-12-05_ref_first_purchase.mp4`: the target look (see `06 Editing packs/README.md`).
 - `2026-12-05_ref_teenage_life.mp4`: white top title band, condensed bold captions, b-roll photos of young Speed, emoji.
 - `2026-12-05_ref_speed_shannon_style.mp4`: same text style on a different show (style only, NOT usable footage).
+
+## Delivery rule (2026-12-05 user)
+ALWAYS send a caption + description with every clip sent (singles too), separate copyable code blocks. Caption: #aspirewithemmagrede, @emmagrede, @aspirewithemmagrede (TikTok/IG), #ad, rotate the CTA.
