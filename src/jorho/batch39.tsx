@@ -29,8 +29,10 @@ const C15 = {
     {segs: [[0, 2520], [8300, 10000], [11260, 14000], [14260, 18100], [18420, 19400], [23040, 24350]]}), // finish "installing just everything." (>=15 s)
   Chase: re('Begging The Box For A Trevor Card. Then This Came Out', 'Chasing a Trevor card like a [FIFA] pack opening'),
   Josh: re("This Josh Allen Card Isn't Who You Think", 'Not THAT Josh Allen. The [other] one'),
-  Ant: re('Is This The Worst Autograph In The NFL?', 'His autograph looks like a [Sims] glitch'),
-  Gift: re('What Do You Gift The NFL QB Who Has Everything?', "They found a gift money [can't] buy him"),
+  Ant: re('Is This The Worst Autograph In The NFL?', 'His autograph looks like a [Sims] glitch',
+    {segs: [[20520, 22460], [22460, 27200], [9300, 11420], [12240, 14680], [14980, 16300], [16960, 20000]]}),
+  Gift: re('What Do You Gift The NFL QB Who Has Everything?', "They found a gift money [can't] buy him",
+    {segs: [[9800, 11460], [12300, 13640], [17520, 20420], [21540, 29800], [31860, 33440]]}),
   Handle: re("You've Been Opening Cards Wrong This Whole Time", 'One card rule every collector [needs] to know'),
   // Justin Fields value drop: opening value graph = the diagram in the first second (b36 cut, re-built clean)
   Fields: make({...FIELDS_C, ...CLEAN, top: 'From $20K to [this]. The hobby is brutal', hookText: 'IT WAS WORTH [$20,000]', hookSeat: 'W',
