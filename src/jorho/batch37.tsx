@@ -19,7 +19,8 @@ import psT from '../plans/data/v_presnap.seats.json';
 type At = (s: number) => number;
 type Raw = {text: string; startMs: number; endMs: number}[];
 // every override listed explicitly so nothing leaks from the older configs (boards, rings, cut-outs, papers, intros, flashes)
-const re = (c: Cfg, x: Partial<Cfg>) => make({...c, fast: true, boards: [], points: [], cutout: undefined, paper: undefined, intro: undefined, flash: undefined, ...x});
+export const RAW37: Record<string, [Cfg, Partial<Cfg>]> = {}; // raw configs, reused by later batches
+const re = (c: Cfg, x: Partial<Cfg>) => (RAW37[x.top ?? ''] = [c, x], make({...c, fast: true, boards: [], points: [], cutout: undefined, paper: undefined, intro: undefined, flash: undefined, ...x}));
 const rows = (title: string, r: [number, string, boolean | undefined, boolean?][]) => (o: number, at: At) => <><DT t={title} />
   {r.map(([s, label, ok, hl], i) => <Rw key={i} o={o} at={at(s)} i={i} label={label} ok={ok} hl={hl} />)}</>;
 const S = sfx;

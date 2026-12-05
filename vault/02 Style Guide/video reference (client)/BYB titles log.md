@@ -79,3 +79,7 @@ Add every new title here when it is written.
 - Same 1-of-1. One is worth a MILLION more 💰
 - The gift that made an NFL QB speechless 🎟️
 - This NFL autograph looks like an ant 🐜
+- (b38 speed-caption remakes, 2026-12-05)
+- He picked his NBA GOAT like a 2K draft 💀
+- He drafted 4 all-time legends. Pick #1 is wild 💀
+- He called Tiger the GOAT… then this box showed up 💀

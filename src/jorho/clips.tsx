@@ -23,6 +23,7 @@ import ticketTrack from '../plans/data/t4_natty_ticket.seats.json';
 import entersWords from '../plans/data/u5_trevor_enters.words.json';
 import entersTrack from '../plans/data/u5_trevor_enters.seats.json';
 import {Cam, FPS, Music, camRect, faceAt, SfxTrack, SpeechTrack, sfx, timeline, type CamCfg, type Seat, type Sfx, type TL, type Track} from '../e3/kit';
+import {SpeedCaps, buildCaps} from '../speedtext/caps';
 import {Asterisk, BOX_H, BOX_TOP, HeadRing, LIGHT, CallOut, Cutout, Frame, GREEN, MemePop, OneWord, PhraseCaps, RED, STROBE_CUT, Tints, strobe, wordsFrom, type Word} from './kit';
 
 const GRADE = 'contrast(1.06) saturate(1.05)';
@@ -33,6 +34,8 @@ export const VIRAL_WARM = 'sepia(0.5) saturate(1.95) contrast(1.22) brightness(0
 // Gain per file from its measured loudness; the spec's `level` is ignored.
 const MUSIC_LUFS: Record<string, number> = {'wtf-u-tryna-say.mp3': -9.8, 'ts-pmo.mp3': -18.7, 'kai-cenat-suspense.mp3': -21.1, 'joyful-chess-guide.mp3': -9.0, 'say-goodbye-lodoni.mp3': -16.4, 'pixy-legacy.mp3': -6.5, 'zelda-fairy-spring.mp3': -15.0, 'zelda-ocarina.mp3': -14.4, 'midnight-club.mp3': -14.1, 'funk-sigilo.mp3': -16.0, 'montagem-alquimia.mp3': -5.4, 'lose-you-adturnup.mp3': -10.0, 'interstellar-piano.mp3': -13.5, 'tak-tak.mp3': -9.2, 'funk-do-balkan.mp3': -6.2, 'joyful-chess-slowed.mp3': -9.9, 'eclipser.mp3': -3.1, 'Jeopardy_Think.mp3': -18.9, 'Fluffing_a_Duck.mp3': -16.3, 'Monkeys_Spinning_Monkeys.mp3': -17.3, 'du-bist-full.mp3': -9.1, 'blue-yung-kai.mp3': -12.2, 'jorho-qkthr.mp3': -13.8, 'jorho-lullaby.mp3': -14.2, 'Sneaky_Snitch.mp3': -17.5, 'versatile.mp3': -8.4, 'Investigations.mp3': -18.7, 'experience-einaudi.mp3': -12.8, 'spooky-phonk-fennecxx.mp3': -4.6, 'acido-iii.mp3': -7.6, 'Curb_Credits.mp3': -20.5, 'acido.mp3': -22.4, 'acido_1e6rXyW.mp3': -11.4, 'amor-na-praia.mp3': -4.0, 'du-bist-gut-genug.mp3': -6.2, 'funk-abnormal.mp3': -6.3, 'montagem-pegadora.mp3': -4.7, 'montagem-uranium.mp3': -3.5, 'spooky-phonk-fennecxx-spooky.mp3': 1.5, 'tipo-insta-buzeira.mp3': -4.1, 'vem-pere-reka.mp3': -9.2}; // 2026-11-25: songs missing here defaulted to -12 → phonk/funk played up to 13 dB too loud ("music of some is too loud")
 const MUSIC_TARGET = -27.5;
+const capCache = new WeakMap<Word[], ReturnType<typeof buildCaps>>();
+const speedCaps = (w: Word[]) => { let c = capCache.get(w); if (!c) { c = buildCaps(w.map((x) => ({text: x.text, at: x.at, end: x.end, color: x.color})), 30); capCache.set(w, c); } return c; };
 export const musicGain = (file: string) => Math.pow(10, (MUSIC_TARGET - (MUSIC_LUFS[file] ?? -12)) / 20);
 const inAny = (s: number, spans: [number, number][]) => spans.some(([a, b]) => s >= a && s < b);
 // music duck envelope: `floor` inside each window, ramping back to 1 over `ramp` ms on both sides (ramp 0 = hard switch)
@@ -61,6 +64,7 @@ export type Spec = {
   fah?: number[]; // "fahhh" right after roasts / shots at people / crazy statements (user, 2026-11-01)
   overlay?: (o: number, face: (who: 'L' | 'M' | 'R') => {x: number; y: number; k: number}) => ReactNode; // face(): tracked face in FRAME px (stickers stay accurate) // full-frame layer (light look: meme pops go in the blurred area under the box) // Jorho v2: graphics inside the video box, extra sounds
   phrase?: boolean; // phrase captions without full-screen
+  speed?: boolean; // 2026-12-05 user TEXT_STYLE_GUIDE: speed-edit pack captions (src/speedtext), a different preset per caption
   full?: boolean; // 2026-12-04 edit look: full-screen footage, phrase captions
   grade?: string; // CSS filter on the footage (default GRADE; VIRAL_WARM = the 500K-view look)
   tl: TL; src: string; track: Track; top: string; topEmoji?: string; words: Word[]; wordY: number; wideX: number | ((src: number) => number); shots: Shot[];
@@ -80,7 +84,7 @@ export const Jorho = ({s}: {s: Spec}) => {
         const top = s.full ? 0 : s.light ? LIGHT.box[0] - (BOX_H - (LIGHT.box[1] - LIGHT.box[0])) / 2 : BOX_TOP;
         return {x: (fa.x - r.x0) * r.k, y: top + (fa.y - r.y0) * r.k, k: r.k};
       })}
-      {!inAny(o, s.capsOff ?? []) && (s.full || s.phrase ? <PhraseCaps o={o} words={s.words} y={s.wordY} /> : <OneWord o={o} words={s.words} y={s.wordY} size={s.capSize} />)}
+      {!inAny(o, s.capsOff ?? []) && (s.speed ? <SpeedCaps caps={speedCaps(s.words)} y={s.wordY - 60} /> : s.full || s.phrase ? <PhraseCaps o={o} words={s.words} y={s.wordY} /> : <OneWord o={o} words={s.words} y={s.wordY} size={s.capSize} />)}
       <SpeechTrack src={s.src} tl={s.tl} gain={1.05 * (s.speechGain ?? 1)} duck={s.vo || s.mute ? (t) => (s.vo && t < s.vo.to - s.vo.from + 150 ? 0.12 : 1) * (inAny(t, s.mute ?? []) ? 0 : 1) : undefined} />
       {s.vo && <Sequence durationInFrames={Math.round(((s.vo.to - s.vo.from) / 1000) * FPS)}><Audio src={staticFile(s.vo.file)} trimBefore={Math.round((s.vo.from / 1000) * FPS)} /></Sequence>}
       <Music file={s.music.file} songFrom={s.music.from} level={(t) => (s.music.until !== undefined && t >= s.music.until ? 0 : musicGain(s.music.file) * (s.music.gain ?? 1) * Math.min(1, (s.tl.total - t) / 400) * duckK(t, s.music.dips ?? [], s.music.floor ?? 0.25, s.music.ramp ?? 0)

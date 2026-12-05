@@ -1,0 +1,66 @@
+const presetEnter = (preset: TextPresetId, t: number, dur: number, maxPopPeak: number): {sc: number; op: number} => {
+  let sc = 1; let op = 1;
+  // Exact vipfx XML & preset_poori.xml scale & opacity curves per text layer!
+  if (preset === 'vipfx_text_popup') {
+    // Texts L0: scale 1.055->1.391 (0.76->1.0) over 0.325s via elastic(0.3580729, 1.0, 0.0, 0.56369483)
+    const p = clamp01(t / Math.min(0.325, Math.max(0.18, dur * 0.30)));
+    sc = lerp(0.76, 1.0, elasticEase(p, 0.3580729, 0.135));
+    op = clamp01(t / 0.11);
+  } else if (preset === 'vipfx_text_scale' || preset === 'vipfx_text') {
+    // Texts L1: scale 0.65->1.00 over 37% (EASE_VIPFX_SCALE_UP), hold to 75%, then 1.00->0.68 (EASE_VIPFX_SCALE_DOWN)
+    const pUp = clamp01(t / Math.max(0.20, dur * 0.3708));
+    const pDn = clamp01((t - dur * 0.7546) / Math.max(0.14, dur * 0.2454));
+    sc = t < dur * 0.7546 ? lerp(0.65, 1.0, EASE_VIPFX_SCALE_UP(pUp)) : lerp(1.0, 0.68, EASE_VIPFX_SCALE_DOWN(pDn));
+    op = clamp01(t / Math.max(0.08, dur * 0.11));
+  } else if (preset === 'vipfx_text_money') {
+    // Texts L4: giant slam-down elastic 2.224->1.404 (1.55->1.00) over 0.458s via elastic(0.35416666, 1.0, 0.0, 1.0)
+    const p = clamp01(t / Math.min(0.458, Math.max(0.22, dur * 0.28)));
+    const peakStart = Math.min(1.52, maxPopPeak);
+    sc = lerp(peakStart, 1.0, elasticEase(p, 0.35416666, 0.14));
+    op = Math.min(1, t / 0.04 + 0.6);
+  } else if (preset === 'vipfx_text_colorchange') {
+    // Texts L3: scale 0.87->1.00 over 58% via cubicBezier(0, 0, 0.44641986, 1)
+    sc = lerp(0.87, 1.0, EASE_VIPFX_COLOR_SCALE(clamp01(t / Math.max(0.22, dur * 0.5828))));
+    op = 1;
+  } else if (preset === 'vipfx_text_texture') {
+    // Texts L6: scale 0.87->1.00 over 75% via cubicBezier(0, 0, 0.7448, 1)
+    sc = lerp(0.87, 1.0, EASE_TEXT_ZOOM_74(clamp01(t / Math.max(0.22, dur * 0.7475))));
+    op = 1;
+  } else if (preset === 'vipfx_text_fade' || preset === 'vipfx_text_realization' || preset === 'vipfx_text_stroke') {
+    sc = 1.0;
+    op = 1;
+  } else if (preset === 'poori_text_blue_pop') {
+    // L45: scale 0.379->0.923 (0.41->1.0) over 0.492s via elastic(0.31705728, 1.0, 0.12849265, 1.0)
+    const p = clamp01(t / Math.min(0.492, Math.max(0.24, dur * 0.35)));
+    sc = lerp(0.41, 1.0, elasticEase(p, 0.31705728, 0.12849265));
+    op = Math.min(1, t / 0.05 + 0.5);
+  } else if (preset === 'poori_text_orange') {
+    // L39: scale 0.643->0.999 over 0.492*dur via cubicBezier(0,0,0.15583333,1)
+    const p = clamp01(t / Math.max(0.22, dur * 0.4923));
+    sc = lerp(0.643, 1.0, EASE_TEXT_ZOOM_16(p));
+    op = 1;
+  } else if (preset === 'poori_text_red_stroke') {
+    // L46: scale 0.643->0.999 over 0.459*dur via cubicBezier(0,0,0.51,1), fade-in 0.12*dur
+    const p = clamp01(t / Math.max(0.22, dur * 0.4591));
+    sc = lerp(0.643, 1.0, EASE_TEXT_ZOOM_51(p));
+    op = clamp01(t / Math.max(0.10, dur * 0.12));
+  } else if (preset === 'poori_text_pink') {
+    // L43: scale 0.529->1.000 over 0.417*dur via cubicBezier(0,0,0.74,1), fade-in 0.10*dur
+    const p = clamp01(t / Math.max(0.22, dur * 0.4174));
+    sc = lerp(0.529, 1.0, EASE_TEXT_ZOOM_74(p));
+    op = clamp01(t / Math.max(0.09, dur * 0.10));
+  } else if (preset === 'poori_text_gold_aura' || preset === 'poori_text_green_stroke') {
+    // Group 1/2 callout titles: snappy pop-settle
+    sc = popScale(t, Math.min(1.22, maxPopPeak));
+    op = Math.min(1, t / 0.06 + 0.45);
+  } else {
+    // L40, L41, L42, L44: scale 0.643->0.999 over 0.459*dur via cubicBezier(0,0,0.74,1)
+    const p = clamp01(t / Math.max(0.24, dur * 0.4591));
+    sc = lerp(0.643, 1.0, EASE_TEXT_ZOOM_74(p));
+    op = clamp01(t / Math.max(0.10, dur * 0.12));
+  }
+  return {sc, op};
+};
+
+// Speech captions: soft per-word fade-in (~0.10 s), smooth Easy Ease scale-in (93% -> 100%), subtle organic float, clean exit fade-out
+

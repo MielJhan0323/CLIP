@@ -58,6 +58,7 @@ export type Cfg = {
   revealText?: string;
   paper?: {a: number; b: number; word: string}; // newspaper word-lock (ArticleHighlight) over source a–b ms; NBA GOAT always, ~20 % otherwise (2026-12-02) // 2026-12-02 QC: big centred payoff stamp for ~1 s on the reveal (the one-word caption alone flashed by) // curiosity pill right after the cold open ("Guess what it's worth now…") so viewers stay to the end
   cta?: string; // end card (2026-11-25 "HOOK → make viewers stay → ENGAGE: like, comment, subscribe"): comment prompt + like/subscribe, plus a watch-progress bar
+  speed?: boolean; // speed-edit pack captions (TEXT_STYLE_GUIDE)
   edit?: boolean; // 2026-12-04 ref edit: full-screen, punchy grade, phrase caps, name tag, blur cuts, spotlight + ??? on the build, reaction tag, dark fade-out
   react?: {label?: string; emoji?: string; at?: number}; // edit look: tag over the head after the reveal (default 💀, source ms default reveal + 1.2 s)
   hookText?: string; // short summary typed over the cold open (user 2026-11-17: "on screen text should be summarized and typed out")
@@ -187,7 +188,7 @@ export const make = (c0: Cfg) => {
   const seatAt2 = (o: number) => { const st = [...shots].reverse().find(([x]) => o >= x)?.[1] ?? c.hookSeat; return (st === 'W' ? 'M' : st) as 'L' | 'M' | 'R'; };
   const reactAt = c.react?.at !== undefined ? at(c.react.at) : tR > 0 ? tR + 1200 : -1;
   const spec: Spec = {
-    phrase: c.edit, full: false /* user 2026-12-04: keep black top/bottom bands + title */, tl, src: c.src, track: c.track, top: c.top, topEmoji: c.topEmoji, wordY: c.edit ? 1210 : 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: c.fast ? 76 : 60, /* 2026-12-02 "larger captions" */ grade: c.edit ? EDIT_GRADE : VIRAL_WARM,
+    phrase: c.edit, speed: c.speed, full: false /* user 2026-12-04: keep black top/bottom bands + title */, tl, src: c.src, track: c.track, top: c.top, topEmoji: c.topEmoji, wordY: c.edit ? 1210 : 1230, /* below faces, on the hoodie (review r2: captions sat on chins) */ wideX: c.wideX, capSize: c.fast ? 76 : 60, /* 2026-12-02 "larger captions" */ grade: c.edit ? EDIT_GRADE : VIRAL_WARM,
     words: capWords, shots, strobes: [], tints: [], swish: [],
     capsOff: capsOffList, // v2: captions off while a diagram owns the box
     camFx: (o) => {
