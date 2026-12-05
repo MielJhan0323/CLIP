@@ -106,8 +106,8 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
       {/* captions: build word by word, key words coloured + glow */}
       {p && <div style={{position: 'absolute', left: 190, right: 190, top: 1360, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 60, lineHeight: '72px', color: 'white'}}>
         {p.words.filter(([t]) => o >= t).map(([t, w], i) => { const k = c.keys?.[w.replace(/[.?!]/g, '')];
-          return <span key={i} style={{display: 'inline-block', marginRight: 16, color: k ?? 'white', textShadow: k ? glow(k) : '0 4px 10px rgba(0,0,0,0.95), 0 0 2px #000',
-            letterSpacing: interpolate(o - t, [0, 140], [6, 0], clamp), transform: `scale(${interpolate(o - t, [0, 120], [1.15, 1], clamp)})`}}>{w}</span>; })}</div>}
+          return <span key={i} style={{display: 'inline-block', marginRight: 20, color: k ?? 'white', textShadow: k ? glow(k) : '0 4px 10px rgba(0,0,0,0.95), 0 0 2px #000',
+            letterSpacing: interpolate(o - t, [0, 140], [6, 0], clamp), transform: `scale(${interpolate(o - t, [0, 120], [1.08, 1], clamp)})`, transformOrigin: 'left center'}}>{w}</span>; })}</div>}
       {c.music && <Audio src={staticFile(`music/${c.music}`)} volume={(fr) => 1.5 * musicGain(c.music!) * Math.min(1, fr / 9, (f(total) - fr) / 24)} />}
       <SfxTrack list={(c.leaks ?? []).map((t) => sfx('mg-whoosh', t - 150, 0.12, 500))} />
       {(c.sfx ?? []).map(([t, s, v], i) => <Sequence key={i} from={Math.max(0, f(t))} durationInFrames={f(3000)}>
