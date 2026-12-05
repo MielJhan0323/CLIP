@@ -6,7 +6,7 @@ Templates: BYB `src/jorho/batch40.tsx` · Aspire `src/campaigns/aspire/clips.tsx
 ## 1. Claude Pro Quota & Anti-Loop Guardrails
 - **Single-Pass Batching:** never clip one-by-one. For N clips: one transcript scan, one read (`tail -n 60 <latest_config> && tail -n 40 <titles log>`), one config write, one `Root.tsx` write, one `render_set.sh` run.
 - **Silent & Linear:** no preamble/narration/step summaries. Track `[1✓ 2✓…]`; never revisit a step.
-- **Caveman:** ultra-terse for status/errors ONLY. Public copy (titles, captions, descriptions, on-screen hooks) = full natural high-converting copy.
+- **Caveman ALWAYS. No reply if not needed.** Ultra-terse for status/errors ONLY. Public copy (titles, captions, descriptions, on-screen hooks) = full natural high-converting copy.
 - **No transcript echo:** timestamps only (`MM:SS.s - MM:SS.s`).
 - **Quiet logs:** `scripts/render_set.sh … > /tmp/render.log 2>&1 && tail -n 5 /tmp/render.log || tail -n 25 /tmp/render.log`
 - **Circuit breaker:** max 2 attempts per failing script; then STOP + 1-line error. No test renders, no post-render tweaks.
