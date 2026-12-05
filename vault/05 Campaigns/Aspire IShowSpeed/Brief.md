@@ -1,0 +1,25 @@
+# Aspire with Emma Grede — IShowSpeed episode clips (Clipping Culture)
+Added 2026-12-05. Full text: `Original brief.txt`. Launched Dec 3, 2026. Platforms: TikTok, IG Reels, YT Shorts. Any page.
+
+## Must
+- ONLY footage from the IShowSpeed episode (Frame.io f.io/0wk6hURW → `public/aspire/speed_ep.mp4`, 1080p HLS).
+- **Aspire logo watermark on every clip, clearly visible** (`public/aspire/logos/logo1.png` white, `logo2.png` dark).
+- Captions tag: TikTok `@aspirewithemmagrede @emmagrede` + `#aspirewithemmagrede`; IG `@aspirewithemmagrede @emmagrede`; YT Shorts `@emmagrede`.
+- A different caption per clip, opening with a hook, opinion or question. Native, not promotional.
+- Rotate the CTA: (none) / "Full episode on YouTube, Apple Podcasts, Spotify or wherever you listen." / "Watch the full conversation on YouTube."
+- Music OK but the original audio must stay clearly audible. No AI voices.
+- On-screen text optional; it must match what is said. True, no made-up facts/stats/dates.
+- English, high quality, live 30 days, visible likes, ≥0.5% engagement, FTC compliant, mostly Tier 1–2 audience.
+
+## Not allowed
+Other footage, no logo, low effort, NSFW/controversial, exaggerated hooks or rage/hate bait, false claims, mislabelling,
+music over the voice, reposting, the same video on multiple accounts or more than 5 times, deleting before 30 days, hidden likes, paid promotion.
+
+## Best moments
+Provocative hooks; business/career/money advice; contrarian opinions; personal stories and failures; candid/funny/emotional exchanges;
+standalone soundbites; things that start a debate.
+
+## Refs (refs/)
+- `2026-12-05_ref_first_purchase.mp4`: the target look (see `06 Editing packs/README.md`).
+- `2026-12-05_ref_teenage_life.mp4`: white top title band, condensed bold captions, b-roll photos of young Speed, emoji.
+- `2026-12-05_ref_speed_shannon_style.mp4`: same text style on a different show (style only, NOT usable footage).
