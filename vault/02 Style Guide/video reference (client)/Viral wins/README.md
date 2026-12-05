@@ -50,3 +50,16 @@ File: `2026-12-04_effects_reference.mp4` (GOAT question re-cut, 16 s). What it d
 - Spotlight + red arrow; emoji + red *THINKING* over the head; red ring on the face + ??? 😳 while he thinks
 - Reaction tag after the answer (💀 OH NO, 😂, *HIS NBA GOAT* 😭)
 Applied as the `edit: true` look in make() (batch17) — b37 clips 4–20 re-made with it.
+
+## 2026-12-05 — user-confirmed winners (screens saved here)
+| Clip | Top line (on video) | YT title | Length | Views | Avg % viewed |
+|---|---|---|---|---|---|
+| Peyton signature | "Peyton Manning gave Trevor this **signature** advice 💀" | Peyton Manning gave him this signature advice 🖊️ | 0:18 | **6.1K** (#1 of 10, 5 d) | 108.8 % |
+| Dream golf foursome | "Trevor drafted his dream golf group like it's **2K** 💀" | Who would YOU put in your foursome? ⛳ | 0:17 | 3.4K (2.5 d) | 98.8 % |
+| 26 PS5 Pros | "This card went from **26 PS5 Pros** to this 💀" | It went from 26 PS5 Pros to this 💀 | 0:17 | 2.0K | 100.4 % |
+| Ant autograph | "Bro's autograph has lower resolution than a **PS1 game** 💀" | His autograph looks like an ant 🐜 | 0:16 | 1.9K | 86.6 % |
+Lessons:
+- All four are the boxed look (black bands, sentence-case top line, one yellow key word, 💀), one-word captions, WAIT FOR IT…, 16–18 s.
+- Funniest top lines use a **gaming / pop-culture comparison** (PS1 game, 26 PS5 Pros, like it's 2K) — use one on most clips.
+- A big famous-face cut-out next to Trevor (Peyton) = the cover frame of the #1 clip.
+- Replays push avg % viewed ≥ 100 %: keep clips ~16–18 s with a loop-friendly ending.

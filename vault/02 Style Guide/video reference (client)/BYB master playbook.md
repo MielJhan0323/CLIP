@@ -89,3 +89,4 @@ Default for new BYB edits: `edit: true` → full-screen, phrase captions, name t
   - ≤ 100 chars total incl. "@BackyardBreaks #backyardbreaks #whatnot #bbpulls #shorts" (56) → ~40 chars of hook. Front-load the strongest 3–4 words.
   - Description: first sentence is a second hook (feed shows ~1 line), then the story without the punchline spelled out in line 1, end with a comment question. 8–15 hashtags + plain keywords.
 - 2026-12-04 user: player photos / icons go **bottom-centre of the video, behind the text, a bit bigger** (660 px wide) — never small in a corner. Rest of the edit look approved ("everything is good").
+- 2026-12-05 winners (Viral wins/README): sentence-case top line with a gaming/pop-culture comparison (PS1 game, 26 PS5 Pros, like it's 2K) + one yellow word + 💀; famous-face cut-out on the cover; 16–18 s.
