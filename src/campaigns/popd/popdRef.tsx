@@ -193,7 +193,7 @@ export const PdDad = PD_DAD.Comp;
 // 8) Mr. T, "one of the villains of this sport": why his opponent's darts kept bouncing
 const VL: Seg[] = [[V, 80.9, 97.45, 1, 0.5]];
 const vl = outMap(VL);
-export const PD_VILLAIN = makePop({title: 'Meet [The Villain] Of Pop Darts', emoji: '1f608', cropY: 0, wide: true, segs: VL, music: 'funk-sigilo.mp3',
+export const PD_VILLAIN = makePop({title: 'Meet [The Villain] Of Pop Darts', emoji: '1f480', cropY: 0, wide: true, segs: VL, music: 'funk-sigilo.mp3',
   words: autoWords(VL, V, TW5 as TW[], KEY2), wait: [vl(V, 86.4), vl(V, 90.6)], reveal: [vl(V, 91.4), 'BOUNCE OUT', RD], flashes: [vl(V, 82.9), vl(V, 91.4)],
   full: true, acts: [[vl(V, 82.3), '*MR. T*', RD], [vl(V, 92.5), '*HIS SECRET: POSITION A*', Y]], extra: [[vl(V, 91.4), 'g-studio-audience-awwww-sound-fx', 0.3]], endQ: 'Hero or villain?'});
 export const PdVillain = PD_VILLAIN.Comp;
