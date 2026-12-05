@@ -9,10 +9,12 @@ const E = 0.42, S = 0.56, C = 0.45; // C = Speed close-up // Emma close-up / Spe
 const MOM: [number, number][] = [[908.3, 911.4], [867.7, 869.2], [870.1, 880.95], [883.8, 895.5], [903.2, 919.4], [928.5, 935.0], [942.1, 944.0]];
 let o = 0; const mo = MOM.map(([a, b]) => { const r = o; o += (b - a) * 1000; return r; });
 export const ASP_MOM = makeAsp({title: 'Speed Showed His Mom His [$20 AdSense] {Paycheck}', segs: MOM,
-  xs: [[860, E], [869.41, S], [873.58, E], [876.04, S], [882.63, C], [893.81, E], [894.94, S], [909.78, C], [920.0, E], [921.71, S], [924.13, C], [928.34, S], [940.94, C], [944.28, E]],
+  shots: [[859.98, 0.488, 0.318, 0.248], [869.41, 0.443, 0.416, 0.294], [873.58, 0.48, 0.379, 0.241], [876.04, 0.468, 0.355, 0.227], [882.63, 0.443, 0.48, 0.516],
+    [893.81, 0.45, 0.33, 0.25], [894.94, 0.484, 0.336, 0.302], [909.78, 0.485, 0.455, 0.5], [921.71, 0.513, 0.295, 0.307], [924.13, 0.473, 0.454, 0.506],
+    [928.34, 0.472, 0.336, 0.324], [940.94, 0.431, 0.486, 0.389]],
   keys: {MOM: Y, $20: G, ADSENSE: G, PAYCHECK: G, SECRET: RD, INTERNET: BL, SCARED: RD, DETROIT: Y, DAD: Y, LOVE: PK, CAREER: G, REASON: Y, PARENTS: Y},
   tags: [[300, '$20 PAYCHECK', G], [mo[2] + 3900, 'KEPT IT SECRET', RD], [mo[3] + 400, 'MOM FOUND OUT', Y], [mo[4] + 13700, 'MOVED TO DAD\'S', BL], [mo[5] + 5700, 'SHE MADE MY CAREER', PK]],
-  flashes: [[1700, G], [mo[3] + 400, Y], [mo[5] + 5700, PK]], leaks: [mo[1], mo[4]], punch: [[mo[6], mo[6] + 1900]],
+  flashes: [[1700, G], [mo[2] + 3900, RD], [mo[3] + 400, Y], [mo[4] + 13700, BL], [mo[5] + 5700, PK]], leaks: [mo[1], mo[3], mo[3] + 10010, mo[4] + 6580, mo[5], mo[6]], punch: [[mo[6], mo[6] + 1900]],
   sfx: [[1650, 'Cha-Ching_ Money SOUND ( HD ) THE LUCKY SOUND(1080P_HD).mp4', 0.3]], music: 'interstellar-piano.mp3', snow: true}, tw);
 
 // 2) Lonely with millions watching: "You go back to your hotel room and it's just me… I'm a human"
