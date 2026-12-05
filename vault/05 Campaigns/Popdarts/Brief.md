@@ -80,3 +80,5 @@ Built as makePop() in src/campaigns/popd/popdRef.tsx (first: PdRip).
 - In-video text smaller → full-frame footage (no white bands), 50 px stroked title on top, 58 px captions, 36 px CTA pill at y 1690.
 - New refs: refs/2026-12-05_ref_trickshots_a.mp4 / _b.mp4 (full-frame, small text, action captions "*SHOOTS*", "BAMMMM!", "*CROWD WENT NUTS*", green flash on hits).
 - Free editing pack (public/packs/free_edit_pack.mp4) is only an After Effects demo built on movie footage → used for ideas only (punch-in zoom on hits).
+- v4 (user: "stop doing that thing where there's no sound and just effect and slowed down"): NO slow-mo, freezes or muted parts; no generic whooshes/pops/cut flashes.
+  One SFX per moment that MATCHES it: win → win sound (slot-jackpot / g-correct), funny → funny sound (rizz, fahhh), near miss → audience "awww". Follow the refs.
