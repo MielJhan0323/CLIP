@@ -82,3 +82,11 @@ Built as makePop() in src/campaigns/popd/popdRef.tsx (first: PdRip).
 - Free editing pack (public/packs/free_edit_pack.mp4) is only an After Effects demo built on movie footage → used for ideas only (punch-in zoom on hits).
 - v4 (user: "stop doing that thing where there's no sound and just effect and slowed down"): NO slow-mo, freezes or muted parts; no generic whooshes/pops/cut flashes.
   One SFX per moment that MATCHES it: win → win sound (slot-jackpot / g-correct), funny → funny sound (rizz, fahhh), near miss → audience "awww". Follow the refs.
+
+## Titles used (2026-12-05 workflow batch)
+- $25,000 Waiting For One Winner
+- Dad Hit A T-Knobber On Dart One
+- He Wants His Dad In The Final
+- Meet The Villain Of Pop Darts
+- The Shot They Called Stolen
+Used WCW5 src ranges: 14.7–40.3, 45.4–80, 80.9–97.5, 99.3–117.2, 223.8–233, 268.1–277.

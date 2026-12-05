@@ -161,3 +161,47 @@ export const PD_CHAMP = makePop({title: 'Kid vs [The Villain] In The Final', emo
   words: autoWords(CH, V, TW5 as TW[], KEY), wait: [1400 + 2550 + 2150 + 400, 1400 + 2550 + 2150 + 3200], reveal: [ch(V, 265.1), 'CHAMPION', G], flashes: [chHit, ch(V, 265.1)],
   full: true, acts: [[100, '*THE FINAL THROW*', Y], [1400 + 2550 + 2150 + 3200, '*FINAL THROW*', Y], [chHit + 300, '*CROWD WENT NUTS*', G]], extra: [[chHit, 'slot-jackpot', 0.35]], endQ: 'Could you beat the villain?'});
 export const PdChamp = PD_CHAMP.Comp;
+
+// ===== batch 2026-12-05 (workflow run): 5 more from the WCW 5-min cut
+const KEY2: Record<string, string> = {...KEY, '$25': G, STAKES: Y, MONEY: G, NATIONAL: Y, TITLE: Y, DARTS: Y, TWO: Y, KIDDING: RD, STRENGTH: G, 'T-KNOBBER': G, '-KNOBBER': G,
+  VILLAINS: RD, BOUNCE: C, BEAT: Y, DAD: Y, "DAD'S": Y, PLAY: G, AVOID: RD, ABSOLUTELY: G, WINS: G, PROFESSOR: C, STUDENT: Y, STOLEN: RD, LIMPEE: G, NERVOUS: Y};
+
+// 5) $25,000 on the line → the whole crowd throws for a T-knobber
+const SK: Seg[] = [[V, 19.9, 24.2, 1, 0.5], [V, 14.7, 19.5, 1, 0.5], [V, 25.2, 40.3, 1, 0.5]];
+const sk = outMap(SK);
+export const PD_STAKES = makePop({title: '[$25,000] Waiting For One Winner', emoji: '1f633', cropY: 0, wide: true, segs: SK, music: 'Jeopardy_Think.mp3',
+  words: autoWords(SK, V, TW5 as TW[], KEY2), wait: [sk(V, 31.9), sk(V, 35.8)], flashes: [200, sk(V, 35.9)],
+  full: true, acts: [[sk(V, 26.2), '*EVERYONE GETS A POPDART*', Y], [sk(V, 35.9), '*THE WHOLE CROWD THROWS*', G]], extra: [[sk(V, 35.9), 'g-correct-sfx', 0.3]], endQ: 'Would you throw for $25K?'});
+export const PdStakes = PD_STAKES.Comp;
+
+// 6) T-knobber on the first dart: "two darts here in Vegas" → "Dad's strength is real"
+const FD: Seg[] = [[V, 45.4, 47.3, 1, 0.5], [V, 49.5, 60.0, 1, 0.5], [V, 61.9, 70.2, 1, 0.5], [V, 76.8, 80.0, 1, 0.5]];
+const fd = outMap(FD);
+export const PD_FIRST = makePop({title: 'Dad Hit A [T-Knobber] On Dart One', emoji: '1f480', cropY: 0, wide: true, segs: FD, music: 'Monkeys_Spinning_Monkeys.mp3',
+  words: autoWords(FD, V, TW5 as TW[], KEY2), wait: [fd(V, 61.9), fd(V, 63.8)], reveal: [fd(V, 63.9), "DAD'S STRENGTH", G], flashes: [fd(V, 54.9), fd(V, 63.9)],
+  full: true, acts: [[150, '*FIRST ROUND*', Y], [fd(V, 54.9), '*TWO DARTS*', G]], extra: [[fd(V, 63.9), 'slot-jackpot', 0.3]], endQ: 'Can dad do it again?'});
+export const PdFirst = PD_FIRST.Comp;
+
+// 7) Kid on his dad: "Do you want to play him or avoid him?" → professor vs student → "one of us wins"
+const DD: Seg[] = [[V, 107.3, 110.95, 1, 0.5], [V, 99.3, 106.9, 1, 0.5], [V, 111.3, 117.2, 1, 0.5]];
+const dd = outMap(DD);
+export const PD_DAD = makePop({title: 'He Wants [His Dad] In The Final', emoji: '1f440', cropY: 0, wide: true, segs: DD, music: 'kai-cenat-suspense.mp3',
+  words: autoWords(DD, V, TW5 as TW[], KEY2), wait: [dd(V, 111.3), dd(V, 112.7)], reveal: [dd(V, 112.7), 'ABSOLUTELY', G], flashes: [dd(V, 106.2), dd(V, 112.7)],
+  full: true, acts: [[dd(V, 99.3), '*PROFESSOR VS STUDENT*', C]], extra: [[dd(V, 112.7), 'rizz-sound-effect', 0.3]], endQ: 'Would you want to face your dad?'});
+export const PdDad = PD_DAD.Comp;
+
+// 8) Mr. T, "one of the villains of this sport": why his opponent's darts kept bouncing
+const VL: Seg[] = [[V, 80.9, 97.45, 1, 0.5]];
+const vl = outMap(VL);
+export const PD_VILLAIN = makePop({title: 'Meet [The Villain] Of Pop Darts', emoji: '1f608', cropY: 0, wide: true, segs: VL, music: 'funk-sigilo.mp3',
+  words: autoWords(VL, V, TW5 as TW[], KEY2), wait: [vl(V, 86.4), vl(V, 90.6)], reveal: [vl(V, 91.4), 'BOUNCE OUT', RD], flashes: [vl(V, 82.9), vl(V, 91.4)],
+  full: true, acts: [[vl(V, 82.3), '*MR. T*', RD], [vl(V, 92.5), '*HIS SECRET: POSITION A*', Y]], extra: [[vl(V, 91.4), 'g-studio-audience-awwww-sound-fx', 0.3]], endQ: 'Hero or villain?'});
+export const PdVillain = PD_VILLAIN.Comp;
+
+// 9) "It is stolen. A stolen limpee" → headed to the big show
+const ST: Seg[] = [[V, 229.0, 233.0, 1, 0.5], [V, 223.8, 229.0, 1, 0.5], [V, 268.1, 277.0, 1, 0.5]];
+const st = outMap(ST);
+export const PD_STOLEN = makePop({title: 'The Shot They Called [Stolen]', emoji: '1f631', cropY: 0, wide: true, segs: ST, music: 'Jeopardy_Think.mp3',
+  words: autoWords(ST, V, TW5 as TW[], KEY2), wait: [st(V, 223.8), st(V, 227.0)], reveal: [st(V, 269.6), 'UNBELIEVABLE', G], flashes: [300, st(V, 269.6)],
+  full: true, acts: [[st(V, 224.0), '*AN OPENING*', Y], [st(V, 270.7), '*HEADED TO THE BIG SHOW*', G]], extra: [[st(V, 269.6), 'slot-jackpot', 0.3]], endQ: 'Is a limpee a real win?'});
+export const PdStolen = PD_STOLEN.Comp;
