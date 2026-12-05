@@ -44,7 +44,8 @@ export const makePop = (c: PopCfg) => {
   const starts: number[] = []; let acc = 0;
   c.segs.forEach(([, a, b, r]) => { starts.push(acc); acc += ((b - a) * 1000) / (r ?? 1); });
   const total = acc;
-  const cuts = starts.slice(1);
+  const cuts = starts.slice(1).filter((_, i) => (c.segs[i + 1][3] ?? 1) >= 0.2); // no flash into a freeze
+  const eq = Math.max(total - 2900, (c.reveal?.[0] ?? 0) + 800);
   const Comp = () => {
     const o = (useCurrentFrame() * 1000) / FPS;
     const si = starts.findLastIndex((t) => o >= t);
@@ -76,9 +77,9 @@ export const makePop = (c: PopCfg) => {
         {c.reveal && o >= c.reveal[0] && o < c.reveal[0] + 2200 && <div style={{position: 'absolute', left: 0, right: 0, top: 330, display: 'flex', justifyContent: 'center'}}>
           <div style={{fontFamily: MONT, fontWeight: 900, fontSize: 104, color: 'white', background: c.reveal[2], padding: '6px 34px', borderRadius: 14, border: '7px solid white',
             boxShadow: '0 12px 40px rgba(0,0,0,0.55)', transform: `rotate(-6deg) scale(${Math.min(1.15, pop(o, c.reveal[0], 12, 200))})`, opacity: Math.min(1, (c.reveal[0] + 2200 - o) / 200)}}>{c.reveal[1]}</div></div>}
-        {c.endQ && <Typed o={o} a={total - 2900} b={total + 100} text={c.endQ} />}
-        {c.endQ && o >= total - 2300 && <div style={{position: 'absolute', left: 0, right: 0, top: 190, display: 'flex', justifyContent: 'center'}}>
-          <div style={{background: RD, color: 'white', fontFamily: MONT, fontWeight: 900, fontSize: 44, padding: '8px 26px', borderRadius: 10, transform: `scale(${Math.min(1, pop(o, total - 2300))})`}}>LIKE + SUBSCRIBE FOR MORE</div></div>}
+        {c.endQ && <Typed o={o} a={eq} b={total + 100} text={c.endQ} />}
+        {c.endQ && o >= eq + 600 && <div style={{position: 'absolute', left: 0, right: 0, top: 190, display: 'flex', justifyContent: 'center'}}>
+          <div style={{background: RD, color: 'white', fontFamily: MONT, fontWeight: 900, fontSize: 44, padding: '8px 26px', borderRadius: 10, transform: `scale(${Math.min(1, pop(o, eq + 600))})`}}>LIKE + SUBSCRIBE FOR MORE</div></div>}
       </div>
       {c.music && <Audio src={staticFile(`music/${c.music}`)} volume={(fr) => musicGain(c.music!) * Math.min(1, fr / 9, (f(total) - fr) / 24)} />}
       {/* top title */}
@@ -122,11 +123,11 @@ const KEY: Record<string, string> = {WIGGLE: G, KNOBBER: G, 'T': G, PURPOSE: Y, 
   INTIMIDATED: RD, BEAT: Y, BEATEN: RD, FANS: C, WIN: G, CHANCE: Y, GOOD: G, 'MR': RD, FINAL: Y, RARE: C};
 
 // 2) Wiggle knobber → "were you going for that?" → "I was definitely going for it" / "Of course you were"
-const WG: Seg[] = [[V, 118.4, 120.0, 1, 0.47], [V, 120.0, 121.2, 0.4, 0.47], [V, 121.2, 123.0, 1, 0.47], [V, 133.0, 140.7, 1, 0.52]];
+const WG: Seg[] = [[V, 118.4, 120.0, 1, 0.47], [V, 120.0, 121.2, 0.4, 0.47], [V, 121.2, 123.0, 1, 0.47], [V, 129.2, 132.3, 1, 0.52], [V, 133.0, 139.1, 1, 0.52], [V, 139.0, 139.1, 0.05, 0.52]];
 const wg = outMap(WG);
 export const PD_WIGGLE = makePop({title: 'Was This Shot [On Purpose?]', emoji: '1f914', cropY: 0, wide: true, zoom: 1.08, segs: WG, music: 'Monkeys_Spinning_Monkeys.mp3',
   words: autoWords(WG, V, TW5 as TW[], KEY), wait: [wg(V, 136.0), wg(V, 138.5)], reveal: [wg(V, 138.7), 'HE CLAIMS IT', G], flashes: [1700, wg(V, 138.7)],
-  pops: [[1900, '1f440', 760, 520, 240, 'g-anime-wow-sound-effect'], [wg(V, 140.0), '1f602', 760, 560, 260, 'vine-boom']], endQ: 'Luck or skill?'});
+  pops: [[1900, '1f440', 760, 520, 240, 'g-anime-wow-sound-effect'], [wg(V, 139.0), '1f602', 760, 560, 260, 'vine-boom']], endQ: 'Luck or skill?'});
 export const PdWiggle = PD_WIGGLE.Comp;
 
 // 3) Fans get a shot at $10,000 — he throws, it lands right next to the target (slow-mo into the landing, no replay)
@@ -138,9 +139,9 @@ export const PD_FAN = makePop({title: 'One Throw For [$10,000]', emoji: '1f633',
 export const PdFan = PD_FAN.Comp;
 
 // 4) Kid vs "Mr. T" in the final: "He's beaten me before, but I know I can beat him" → the winning throw → champion
-const CH: Seg[] = [[V, 190.9, 194.3, 1, 0.5], [V, 201.85, 204.0, 1, 0.5], [V, 232.0, 238.4, 1, 0.5], [V, 238.4, 239.7, 0.45, 0.5], [V, 239.7, 244.3, 1, 0.3], [V, 264.7, 267.7, 1, 0.5]];
-const ch = outMap(CH), chHit = 3400 + 2150 + 6400 + 1950;
-export const PD_CHAMP = makePop({title: 'Kid Takes On [The Villain] In The Final', emoji: '1f608', cropY: 0, wide: true, zoom: 1.08, segs: CH, music: 'kai-cenat-suspense.mp3',
-  words: autoWords(CH, V, TW5 as TW[], KEY), wait: [ch(V, 235.0), 11900], reveal: [chHit, 'CHAMPION', G], flashes: [chHit],
+const CH: Seg[] = [[V, 191.5, 194.3, 1, 0.5], [V, 201.85, 204.0, 1, 0.5], [V, 235.2, 238.4, 1, 0.5], [V, 238.4, 239.7, 0.45, 0.5], [V, 239.7, 243.0, 1, 0.3], [V, 264.7, 267.7, 1, 0.5]];
+const ch = outMap(CH), chHit = 2800 + 2150 + 3200 + 1890;
+export const PD_CHAMP = makePop({title: 'Kid vs [The Villain] In The Final', emoji: '1f525', cropY: 0, wide: true, zoom: 1.08, segs: CH, music: 'kai-cenat-suspense.mp3',
+  words: autoWords(CH, V, TW5 as TW[], KEY), wait: [ch(V, 235.6), 8150], reveal: [ch(V, 265.1), 'CHAMPION', G], flashes: [chHit, ch(V, 265.1)],
   pops: [[chHit + 300, '1f3c6', 760, 560, 280, 'air-horn']], extra: [[chHit, 'crowd-cheer', 0.4]], endQ: 'Could you beat the villain?'});
 export const PdChamp = PD_CHAMP.Comp;

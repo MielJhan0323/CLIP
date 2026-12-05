@@ -68,3 +68,9 @@ Clipper edit "He Wants To Face His Own Dad 👀💀" (15 s):
 - Yellow "WATCH THIS" pill over the gameplay before the throw; green tint flash on the hit
 - Meme pops (vuvuzela/horn, reaction guy cut-out) with sounds; APL watermark corner
 Built as makePop() in src/campaigns/popd/popdRef.tsx (first: PdRip).
+
+## 2026-12-05 batch (WCW 5-min cut, music added, BYB structure)
+- PdWiggle — "Was This Shot On Purpose? 🤔" (Monkeys Spinning Monkeys)
+- PdFan — "One Throw For $10,000 😳" (Jeopardy Think) — dart lands beside the target; stamped SO CLOSE (no win claimed)
+- PdChamp — "Kid vs The Villain In The Final 🔥" (kai cenat suspense)
+- PdRip — music bed added (funk sigilo)
