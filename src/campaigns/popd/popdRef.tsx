@@ -74,15 +74,15 @@ export const makePop = (c: PopCfg) => {
           <div style={{background: Y, color: '#111', fontFamily: MONT, fontWeight: 900, fontSize: 46, padding: '8px 26px', borderRadius: 8, transform: `scale(${Math.min(1, pop(o, c.watch[0]))})`}}>WATCH THIS</div></div>}
         {(c.pops ?? []).map(([t, e, x, y, s], i) => o >= t && o < t + 1100 ? <Img key={i} src={staticFile(`emoji-ios/${e}.png`)} style={{position: 'absolute', left: x, top: y, width: s, height: s,
           transform: `scale(${Math.min(1.1, pop(o, t, 12, 220))}) rotate(${Math.sin((o - t) / 90) * 6}deg)`, opacity: Math.min(1, (t + 1100 - o) / 150), filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.5))'}} /> : null)}
-        {act && <div style={{position: 'absolute', left: 40, right: 40, top: F ? 800 : 560, textAlign: 'center'}}>
+        {act && <div style={{position: 'absolute', left: 40, right: 40, top: F ? 520 : 560, textAlign: 'center'}}>
           <span style={{display: 'inline-block', fontFamily: MONT, fontWeight: 900, fontSize: F ? 58 : 70, color: act[2] ?? 'white', WebkitTextStroke: '7px #111', paintOrder: 'stroke fill',
             textShadow: '0 4px 12px rgba(0,0,0,0.6)', transform: `scale(${Math.min(1, pop(o, act[0], 12, 160))})`}}>{act[1]}</span></div>}
         {w && !act && <div style={{position: 'absolute', left: 0, right: 0, top: F ? 1250 : 940, textAlign: 'center'}}>
           <span style={{display: 'inline-block', fontFamily: MONT, fontWeight: 900, fontSize: F ? 58 : 92, color: w[2] ?? 'white', WebkitTextStroke: F ? '7px #111' : '9px #111', paintOrder: 'stroke fill',
-            textShadow: '0 6px 16px rgba(0,0,0,0.6)', transform: `scale(${Math.min(1, pop(o, w[0], 12, 180))})`}}>{w[1]}</span></div>}
+            textShadow: '0 6px 16px rgba(0,0,0,0.6)', transform: `scale(${F ? 0.85 + 0.15 * Math.min(1, pop(o, w[0], 12, 180)) : Math.min(1, pop(o, w[0], 12, 180))})`}}>{w[1]}</span></div>}
         {c.wait && <Typed o={o} a={c.wait[0]} b={c.wait[1]} text={'WAIT FOR IT\u2026 \u{1F480}'} y={F ? 330 : 60} size={F ? 52 : 66} />}
-        {c.reveal && o >= c.reveal[0] && o < c.reveal[0] + 2200 && <div style={{position: 'absolute', left: 0, right: 0, top: F ? 560 : 330, display: 'flex', justifyContent: 'center'}}>
-          <div style={{fontFamily: MONT, fontWeight: 900, fontSize: F ? 64 : 104, color: 'white', background: c.reveal[2], padding: '6px 34px', borderRadius: 14, border: '7px solid white',
+        {c.reveal && o >= c.reveal[0] && o < c.reveal[0] + 2200 && <div style={{position: 'absolute', left: 0, right: 0, top: F ? 1440 : 330, display: 'flex', justifyContent: 'center'}}>
+          <div style={{fontFamily: MONT, fontWeight: 900, fontSize: F ? 56 : 104, color: 'white', background: c.reveal[2], padding: '6px 34px', borderRadius: 14, border: '7px solid white',
             boxShadow: '0 12px 40px rgba(0,0,0,0.55)', transform: `rotate(-6deg) scale(${Math.min(1.15, pop(o, c.reveal[0], 12, 200))})`, opacity: Math.min(1, (c.reveal[0] + 2200 - o) / 200)}}>{c.reveal[1]}</div></div>}
         {c.endQ && <Typed o={o} a={eq} b={total + 100} text={c.endQ} y={F ? 330 : 60} size={F ? 52 : 66} />}
         {c.endQ && o >= eq + 600 && <div style={{position: 'absolute', left: 0, right: 0, top: F ? 410 : 190, display: 'flex', justifyContent: 'center'}}>
@@ -122,12 +122,12 @@ export const makePop = (c: PopCfg) => {
 
 // 1) reel 2: $25,000 throw → T-nobber → shirt rip. Out-time map: src s in seg0 = s·1000; replay 7600–10489; seg2 src s = 10489 + (s−7.6)·1000
 const R2 = 'popd/wcw_reel2.mp4';
-const B = (s: number) => 10489 + (s - 7.6) * 1000;
+const B = (s: number) => 7889 + (s - 7.6) * 1000;
 export const PD_RIP = makePop({title: '', emoji: '1f480', cropY: 380,
-  segs: [[R2, 0, 7.6], [R2, 5.9, 7.2, 0.45], [R2, 7.6, 14.4]],
-  flashes: [6550, B(9.25)], endQ: 'Would you rip your shirt?', words: [],
+  segs: [[R2, 2.6, 7.6], [R2, 5.9, 7.2, 0.45], [R2, 7.6, 13.0]],
+  flashes: [3950, B(9.25)], endQ: 'Would you rip your shirt?', words: [], acts: [[3000, '*THROWS*']],
   full: true,
-  extra: [[6550, 'crowd-cheer', 0.4]], music: 'funk-sigilo.mp3'});
+  extra: [[3950, 'crowd-cheer', 0.1]], music: 'funk-sigilo.mp3'});
 export const PdRip = PD_RIP.Comp;
 
 // ===== West Coast Wildcard 5-min cut (16:9): funny moments with a real story (user 2026-12-05: "prioritize the clips that are funny and have actual meat")
@@ -137,25 +137,25 @@ const KEY: Record<string, string> = {WIGGLE: G, KNOBBER: G, 'T': G, PURPOSE: Y, 
   INTIMIDATED: RD, BEAT: Y, BEATEN: RD, FANS: C, WIN: G, CHANCE: Y, GOOD: G, 'MR': RD, FINAL: Y, RARE: C};
 
 // 2) Wiggle knobber → "were you going for that?" → "I was definitely going for it" / "Of course you were"
-const WG: Seg[] = [[V, 118.4, 120.0, 1, 0.47], [V, 120.0, 121.2, 0.4, 0.47], [V, 121.2, 123.0, 1, 0.47], [V, 129.2, 132.3, 1, 0.52], [V, 133.0, 139.1, 1, 0.52], [V, 139.0, 139.1, 0.05, 0.52]];
+const WG: Seg[] = [[V, 118.4, 120.0, 1, 0.47], [V, 120.0, 121.2, 0.4, 0.47], [V, 121.2, 123.0, 1, 0.47], [V, 129.2, 132.3, 1, 0.52], [V, 133.0, 135.85, 1, 0.52], [V, 137.95, 139.1, 1, 0.52], [V, 139.0, 139.1, 0.05, 0.52]];
 const wg = outMap(WG);
 export const PD_WIGGLE = makePop({title: 'Was This Shot [On Purpose?]', emoji: '1f914', cropY: 0, wide: true, segs: WG, music: 'Monkeys_Spinning_Monkeys.mp3',
-  words: autoWords(WG, V, TW5 as TW[], KEY), wait: [wg(V, 136.0), wg(V, 138.5)], reveal: [wg(V, 138.7), 'HE CLAIMS IT', G], flashes: [1700, wg(V, 138.7)],
+  words: autoWords(WG, V, TW5 as TW[], KEY), wait: [wg(V, 134.4), wg(V, 138.5)], reveal: [wg(V, 138.7), 'HE CLAIMS IT', G], flashes: [1700, wg(V, 138.7)],
   full: true, acts: [[400, '*THROWS*'], [2300, '*WIGGLE KNOBBER*', G]], endQ: 'Luck or skill?'});
 export const PdWiggle = PD_WIGGLE.Comp;
 
 // 3) Fans get a shot at $10,000 — he throws, it lands right next to the target (slow-mo into the landing, no replay)
-const FN: Seg[] = [[V, 141.1, 145.0, 1, 0.5], [V, 207.7, 214.4, 1, 0.5], [V, 214.4, 215.4, 0.4, 0.5], [V, 215.4, 219.4, 1, 0.38]];
-const fn = outMap(FN), fnLand = 3900 + 6700 + 900;
+const FN: Seg[] = [[V, 213.3, 214.3, 1, 0.5], [V, 141.1, 144.55, 1, 0.5], [V, 207.7, 211.4, 1, 0.5], [V, 213.3, 214.4, 1, 0.5], [V, 214.4, 215.4, 0.4, 0.5], [V, 215.4, 219.4, 1, 0.38]];
+const fn = outMap(FN), fnLand = 1000 + 3450 + 3700 + 1100 + 875;
 export const PD_FAN = makePop({title: 'One Throw For [$10,000]', emoji: '1f633', cropY: 0, wide: true, segs: FN, music: 'Jeopardy_Think.mp3',
-  words: autoWords(FN, V, TW5 as TW[], KEY), wait: [fn(V, 211.6), 10600], reveal: [fnLand, 'SO CLOSE', RD], flashes: [fnLand],
-  full: true, acts: [[fn(V, 213.9), '*THROWS*'], [fn(V, 216.6), '*HIS REACTION*', Y]], extra: [[fn(V, 215.4), 'crowd-cheer', 0.3]], endQ: 'Would you take the shot?'});
+  words: autoWords(FN, V, TW5 as TW[], KEY), wait: [7650, 9250], reveal: [fnLand, 'SO CLOSE', RD], flashes: [fnLand],
+  full: true, acts: [[150, '*ONE THROW*', Y], [8700, '*THROWS*'], [fn(V, 216.6), '*HIS REACTION*', Y]], extra: [[fn(V, 215.4), 'crowd-cheer', 0.3]], endQ: 'Would you take the shot?'});
 export const PdFan = PD_FAN.Comp;
 
 // 4) Kid vs "Mr. T" in the final: "He's beaten me before, but I know I can beat him" → the winning throw → champion
-const CH: Seg[] = [[V, 191.5, 194.3, 1, 0.5], [V, 201.85, 204.0, 1, 0.5], [V, 235.2, 238.4, 1, 0.5], [V, 238.4, 239.7, 0.45, 0.5], [V, 239.7, 243.0, 1, 0.3], [V, 264.7, 267.7, 1, 0.5]];
-const ch = outMap(CH), chHit = 2800 + 2150 + 3200 + 1890;
+const CH: Seg[] = [[V, 237.0, 238.4, 1, 0.5], [V, 191.75, 194.3, 1, 0.5], [V, 201.85, 204.0, 1, 0.5], [V, 235.2, 238.4, 1, 0.5], [V, 238.4, 239.7, 0.6, 0.5], [V, 239.7, 240.0, 1, 0.5], [V, 244.0, 247.0, 1, 0.5], [V, 264.7, 267.7, 1, 0.5]];
+const ch = outMap(CH), chHit = 1400 + 2550 + 2150 + 3200 + 1417;
 export const PD_CHAMP = makePop({title: 'Kid vs [The Villain] In The Final', emoji: '1f525', cropY: 0, wide: true, segs: CH, music: 'kai-cenat-suspense.mp3',
-  words: autoWords(CH, V, TW5 as TW[], KEY), wait: [ch(V, 235.6), 8150], reveal: [ch(V, 265.1), 'CHAMPION', G], flashes: [chHit, ch(V, 265.1)],
-  full: true, acts: [[8150, '*FINAL THROW*', Y], [chHit + 300, '*CROWD WENT NUTS*', G]], extra: [[chHit, 'crowd-cheer', 0.4]], endQ: 'Could you beat the villain?'});
+  words: autoWords(CH, V, TW5 as TW[], KEY), wait: [1400 + 2550 + 2150 + 400, 1400 + 2550 + 2150 + 3200], reveal: [ch(V, 265.1), 'CHAMPION', G], flashes: [chHit, ch(V, 265.1)],
+  full: true, acts: [[100, '*THE FINAL THROW*', Y], [1400 + 2550 + 2150 + 3200, '*FINAL THROW*', Y], [chHit + 300, '*CROWD WENT NUTS*', G]], extra: [[chHit, 'crowd-cheer', 0.4]], endQ: 'Could you beat the villain?'});
 export const PdChamp = PD_CHAMP.Comp;
