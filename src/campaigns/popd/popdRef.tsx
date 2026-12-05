@@ -94,6 +94,8 @@ export const makePop = (c: PopCfg) => {
           WebkitTextStroke: '8px #111', paintOrder: 'stroke fill', textShadow: '0 4px 14px rgba(0,0,0,0.7)', textTransform: 'uppercase'}}>
           {c.title.split(/(\[[^\]]+\])/g).filter(Boolean).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: G}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>)}
           <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 50, height: 50, marginLeft: 8, verticalAlign: '-6px'}} /></div>}
+        <div style={{position: 'absolute', right: 30, top: 66, fontFamily: MONT, fontWeight: 900, fontSize: 26, color: 'white', background: 'rgba(22,163,74,0.85)', padding: '4px 12px', borderRadius: 6}}>
+          GIVE THE GIFT OF POPDARTS <Img src={staticFile('emoji-ios/1f3af.png')} style={{width: 26, height: 26, verticalAlign: '-5px'}} /></div>
         <div style={{position: 'absolute', left: 0, right: 0, top: 1690, display: 'flex', justifyContent: 'center'}}>
           <div style={{fontFamily: MONT, fontWeight: 900, fontSize: 36, color: 'white', background: 'rgba(0,0,0,0.55)', padding: '6px 20px', borderRadius: 8, whiteSpace: 'nowrap'}}>
             GET <span style={{color: '#FF3B3B'}}>POPDARTS</span> FOR <span style={{color: '#3BE06A'}}>CHRISTMAS</span>
@@ -122,12 +124,12 @@ export const makePop = (c: PopCfg) => {
 
 // 1) reel 2: $25,000 throw → T-nobber → shirt rip. Out-time map: src s in seg0 = s·1000; replay 7600–10489; seg2 src s = 10489 + (s−7.6)·1000
 const R2 = 'popd/wcw_reel2.mp4';
-const B = (s: number) => (s - 2.6) * 1000;
+const B = (s: number) => (s - 4.6) * 1000;
 export const PD_RIP = makePop({title: '', emoji: '1f480', cropY: 380,
-  segs: [[R2, 2.6, 11.6]],
-  flashes: [3950, B(9.25)], endQ: 'Would you rip your shirt?', words: [], acts: [[3000, '*THROWS*']],
+  segs: [[R2, 4.6, 11.6]],
+  flashes: [B(6.55), B(9.25)], endQ: 'Would you rip your shirt?', words: [], acts: [[B(5.6), '*THROWS*']],
   full: true,
-  extra: [[3950, 'g-correct-sfx', 0.35], [B(9.3), 'fahhh', 0.4]], music: 'funk-sigilo.mp3'});
+  extra: [[B(6.55), 'g-correct-sfx', 0.35], [B(9.3), 'fahhh', 0.4]], music: 'funk-sigilo.mp3'});
 export const PdRip = PD_RIP.Comp;
 
 // ===== West Coast Wildcard 5-min cut (16:9): funny moments with a real story (user 2026-12-05: "prioritize the clips that are funny and have actual meat")
@@ -145,11 +147,11 @@ export const PD_WIGGLE = makePop({title: 'Was This Shot [On Purpose?]', emoji: '
 export const PdWiggle = PD_WIGGLE.Comp;
 
 // 3) Fans get a shot at $10,000 — he throws, it lands right next to the target (slow-mo into the landing, no replay)
-const FN: Seg[] = [[V, 213.3, 214.3, 1, 0.5], [V, 141.1, 144.55, 1, 0.5], [V, 207.7, 211.4, 1, 0.5], [V, 213.3, 215.4, 1, 0.5], [V, 215.4, 219.4, 1, 0.38]];
-const fn = outMap(FN), fnLand = 1000 + 3450 + 3700 + 1450;
+const FN: Seg[] = [[V, 213.3, 214.3, 1, 0.5], [V, 143.0, 144.55, 1, 0.5], [V, 207.7, 211.4, 1, 0.5], [V, 213.3, 215.4, 1, 0.5], [V, 215.4, 219.4, 1, 0.38]];
+const fn = outMap(FN), fnLand = 1000 + 1550 + 3700 + 1450;
 export const PD_FAN = makePop({title: 'One Throw For [$10,000]', emoji: '1f633', cropY: 0, wide: true, segs: FN, music: 'Jeopardy_Think.mp3',
-  words: autoWords(FN, V, TW5 as TW[], KEY), wait: [7650, 9250], reveal: [fnLand, 'SO CLOSE', RD],
-  full: true, acts: [[150, '*ONE THROW*', Y], [8700, '*THROWS*'], [fn(V, 216.6), '*HIS REACTION*', Y]], extra: [[fnLand, 'g-studio-audience-awwww-sound-fx', 0.4]], endQ: 'Would you take the shot?'});
+  words: autoWords(FN, V, TW5 as TW[], KEY), wait: [5750, 7350], reveal: [fnLand, 'SO CLOSE', RD],
+  full: true, acts: [[150, '*ONE THROW*', Y], [6800, '*THROWS*'], [fn(V, 216.6), '*HIS REACTION*', Y]], extra: [[fnLand, 'g-studio-audience-awwww-sound-fx', 0.4]], endQ: 'Would you take the shot?'});
 export const PdFan = PD_FAN.Comp;
 
 // 4) Kid vs "Mr. T" in the final: "He's beaten me before, but I know I can beat him" → the winning throw → champion
