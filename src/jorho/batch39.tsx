@@ -23,7 +23,7 @@ const C15 = {
   Redemp: re("He Pulled A Big Hit. The Card Wasn't Even Inside", 'The hit was real. The card was [missing]', {raw: keep(RIP_C.raw, [[140340, 142400]]),
     segs: [[86420, 90380], [91280, 94180], [95580, 98300], [133640, 136180], [136460, 139620], [140340, 142400]]}),
   // ≥ 15 s: the whole bit, incl. the silent "Ew" beat and the table's laugh after the roast
-  Mills: re('This Roast Hit Harder Than A Madden Hit Stick', 'One name made the whole table [lose it]', {raw: MILLS_C.raw, segs: [[1700, 9160], [9160, 16700]]}),
+  Mills: re('This Roast Hit Harder Than A Madden Hit Stick', 'One name made the whole table [lose it]', {raw: MILLS_C.raw, segs: [[0, 9160], [9160, 16860]]}),
   Celly: re('They Invented His New TD Celebration On The Spot', 'They built his TD celly like a [2K] create-a-move'),
   Playbook: re('Guess How Many Plays An NFL QB Has To Learn', 'Learning an NFL playbook is harder than any [Madden] tutorial',
     {segs: [[0, 2520], [8300, 10000], [11260, 14000], [14260, 18100], [18420, 19400], [23040, 24350]]}), // finish "installing just everything." (>=15 s)
