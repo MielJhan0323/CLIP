@@ -10,16 +10,16 @@ import {musicGain} from '../../jorho/clips';
 type W = [atMs: number, text: string, color?: string];
 type PopCfg = {title: string; emoji: string; segs: Seg[]; cropY: number; words: W[]; watch?: [number, number]; flashes?: number[];
   pops?: [atMs: number, emoji: string, x: number, y: number, size: number, sound: string][]; extra?: [number, string, number][];
-  wide?: boolean; zoom?: number; music?: string; wait?: [number, number]; reveal?: [number, string, string]; endQ?: string};
+  wide?: boolean; zoom?: number; full?: boolean; acts?: [atMs: number, text: string, color?: string][]; music?: string; wait?: [number, number]; reveal?: [number, string, string]; endQ?: string};
 
 const TOP = 240, VH = 1440; // white band | 1080×1440 footage | white band
 const G = '#58EE28', C = '#21F5E6', Y = '#F9FC35', RD = '#FF3B3B';
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 
-const Typed = ({o, a, b, text}: {o: number; a: number; b: number; text: string}) => {
+const Typed = ({o, a, b, text, y = 60, size = 66}: {o: number; a: number; b: number; text: string; y?: number; size?: number}) => {
   if (o < a || o >= b) return null;
   const chars = [...text], n = Math.min(chars.length, Math.ceil((o - a) / 45));
-  return <div style={{position: 'absolute', left: 30, right: 30, top: 60, textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontStyle: 'italic', fontSize: 66, color: 'white',
+  return <div style={{position: 'absolute', left: 30, right: 30, top: y, textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontStyle: 'italic', fontSize: size, color: 'white',
     textShadow: '0 0 16px rgba(255,255,255,0.5), 0 4px 10px rgba(0,0,0,0.85)', opacity: Math.min(1, (b - o) / 140)}}>{chars.slice(0, n).join('')}</div>;
 };
 // source-time → out-time for a seg list (first normal-speed seg holding the time)
@@ -53,35 +53,52 @@ export const makePop = (c: PopCfg) => {
     const fl = (c.flashes ?? []).find((t) => o >= t && o < t + 420);
     const wf = cuts.find((t) => o >= t - 60 && o < t + 140); // white flash on every cut
     const scale = 1 + 0.05 * Math.max(0, 1 - inSeg / 220) + 0.035 * Math.min(1, inSeg / 4000);
+    // v2 (user 2026-12-05 refs): full-frame footage, small text, SFX only supporting; punch-in zoom on the hits
+    const F = !!c.full, BT = F ? 0 : TOP, BH = F ? 1920 : VH, K = F ? 0.4 : 1;
+    const ph = (c.flashes ?? []).reduce((m, t) => o >= t && o < t + 500 ? Math.max(m, 0.12 * (1 - (o - t) / 500) ** 2) : m, 0);
+    const act = (c.acts ?? []).find(([t], i, A) => o >= t && o < Math.min(t + 1400, A[i + 1]?.[0] ?? Infinity));
     const wi = c.words.findLastIndex(([t]) => o >= t);
     const w = wi >= 0 && o < (c.words[wi + 1]?.[0] ?? Infinity) && o < c.words[wi][0] + 700 ? c.words[wi] : undefined;
     return <AbsoluteFill style={{background: 'white'}}>
-      <div style={{position: 'absolute', left: 0, top: TOP, width: 1080, height: VH, overflow: 'hidden', background: '#000'}}>
-        <AbsoluteFill style={{transform: `scale(${scale * (c.zoom ?? 1)})`, transformOrigin: '50% 55%'}}>
+      <div style={{position: 'absolute', left: 0, top: BT, width: 1080, height: BH, overflow: 'hidden', background: '#000'}}>
+        <AbsoluteFill style={{transform: `scale(${(scale + ph) * (c.zoom ?? 1)})`, transformOrigin: '50% 55%'}}>
           {c.segs.map(([file, a, b, r], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={Math.max(1, f(starts[i] + ((b - a) * 1000) / (r ?? 1)) - f(starts[i]))}>
-            <div style={c.wide ? {position: 'absolute', top: 0, height: VH, width: 2560, left: Math.max(1080 - 2560, Math.min(0, 540 - (c.segs[i][4] ?? 0.5) * 2560))}
-              : {position: 'absolute', left: 0, top: -c.cropY, width: 1080, height: 1920}}>
+            <div style={c.wide ? {position: 'absolute', top: 0, height: BH, width: BH * 16 / 9, left: Math.max(1080 - BH * 16 / 9, Math.min(0, 540 - (c.segs[i][4] ?? 0.5) * BH * 16 / 9))}
+              : {position: 'absolute', left: 0, top: F ? 0 : -c.cropY, width: 1080, height: 1920}}>
               <OffthreadVideo src={staticFile(file)} trimBefore={Math.round(a * FPS)} playbackRate={r ?? 1} muted={(r ?? 1) < 1} style={{width: '100%', height: '100%'}} /></div>
           </Sequence>)}
         </AbsoluteFill>
         {fl !== undefined && <AbsoluteFill style={{background: 'rgba(80,255,60,0.55)', mixBlendMode: 'color', opacity: interpolate(o - fl, [0, 80, 420], [1, 1, 0], clamp)}} />}
-        {wf !== undefined && <AbsoluteFill style={{background: 'white', opacity: interpolate(Math.abs(o - wf), [0, 140], [0.85, 0], clamp)}} />}
+        {wf !== undefined && <AbsoluteFill style={{background: 'white', opacity: interpolate(Math.abs(o - wf), [0, 140], [F ? 0.5 : 0.85, 0], clamp)}} />}
         {c.watch && o >= c.watch[0] && o < c.watch[1] && <div style={{position: 'absolute', left: 0, right: 0, top: 40, display: 'flex', justifyContent: 'center'}}>
           <div style={{background: Y, color: '#111', fontFamily: MONT, fontWeight: 900, fontSize: 46, padding: '8px 26px', borderRadius: 8, transform: `scale(${Math.min(1, pop(o, c.watch[0]))})`}}>WATCH THIS</div></div>}
         {(c.pops ?? []).map(([t, e, x, y, s], i) => o >= t && o < t + 1100 ? <Img key={i} src={staticFile(`emoji-ios/${e}.png`)} style={{position: 'absolute', left: x, top: y, width: s, height: s,
           transform: `scale(${Math.min(1.1, pop(o, t, 12, 220))}) rotate(${Math.sin((o - t) / 90) * 6}deg)`, opacity: Math.min(1, (t + 1100 - o) / 150), filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.5))'}} /> : null)}
-        {w && <div style={{position: 'absolute', left: 0, right: 0, top: 940, textAlign: 'center'}}>
-          <span style={{display: 'inline-block', fontFamily: MONT, fontWeight: 900, fontSize: 92, color: w[2] ?? 'white', WebkitTextStroke: '9px #111', paintOrder: 'stroke fill',
+        {act && <div style={{position: 'absolute', left: 40, right: 40, top: F ? 800 : 560, textAlign: 'center'}}>
+          <span style={{display: 'inline-block', fontFamily: MONT, fontWeight: 900, fontSize: F ? 58 : 70, color: act[2] ?? 'white', WebkitTextStroke: '7px #111', paintOrder: 'stroke fill',
+            textShadow: '0 4px 12px rgba(0,0,0,0.6)', transform: `scale(${Math.min(1, pop(o, act[0], 12, 160))})`}}>{act[1]}</span></div>}
+        {w && !act && <div style={{position: 'absolute', left: 0, right: 0, top: F ? 1250 : 940, textAlign: 'center'}}>
+          <span style={{display: 'inline-block', fontFamily: MONT, fontWeight: 900, fontSize: F ? 58 : 92, color: w[2] ?? 'white', WebkitTextStroke: F ? '7px #111' : '9px #111', paintOrder: 'stroke fill',
             textShadow: '0 6px 16px rgba(0,0,0,0.6)', transform: `scale(${Math.min(1, pop(o, w[0], 12, 180))})`}}>{w[1]}</span></div>}
-        {c.wait && <Typed o={o} a={c.wait[0]} b={c.wait[1]} text={'WAIT FOR IT\u2026 \u{1F480}'} />}
-        {c.reveal && o >= c.reveal[0] && o < c.reveal[0] + 2200 && <div style={{position: 'absolute', left: 0, right: 0, top: 330, display: 'flex', justifyContent: 'center'}}>
-          <div style={{fontFamily: MONT, fontWeight: 900, fontSize: 104, color: 'white', background: c.reveal[2], padding: '6px 34px', borderRadius: 14, border: '7px solid white',
+        {c.wait && <Typed o={o} a={c.wait[0]} b={c.wait[1]} text={'WAIT FOR IT\u2026 \u{1F480}'} y={F ? 330 : 60} size={F ? 52 : 66} />}
+        {c.reveal && o >= c.reveal[0] && o < c.reveal[0] + 2200 && <div style={{position: 'absolute', left: 0, right: 0, top: F ? 560 : 330, display: 'flex', justifyContent: 'center'}}>
+          <div style={{fontFamily: MONT, fontWeight: 900, fontSize: F ? 64 : 104, color: 'white', background: c.reveal[2], padding: '6px 34px', borderRadius: 14, border: '7px solid white',
             boxShadow: '0 12px 40px rgba(0,0,0,0.55)', transform: `rotate(-6deg) scale(${Math.min(1.15, pop(o, c.reveal[0], 12, 200))})`, opacity: Math.min(1, (c.reveal[0] + 2200 - o) / 200)}}>{c.reveal[1]}</div></div>}
-        {c.endQ && <Typed o={o} a={eq} b={total + 100} text={c.endQ} />}
-        {c.endQ && o >= eq + 600 && <div style={{position: 'absolute', left: 0, right: 0, top: 190, display: 'flex', justifyContent: 'center'}}>
-          <div style={{background: RD, color: 'white', fontFamily: MONT, fontWeight: 900, fontSize: 44, padding: '8px 26px', borderRadius: 10, transform: `scale(${Math.min(1, pop(o, eq + 600))})`}}>LIKE + SUBSCRIBE FOR MORE</div></div>}
+        {c.endQ && <Typed o={o} a={eq} b={total + 100} text={c.endQ} y={F ? 330 : 60} size={F ? 52 : 66} />}
+        {c.endQ && o >= eq + 600 && <div style={{position: 'absolute', left: 0, right: 0, top: F ? 410 : 190, display: 'flex', justifyContent: 'center'}}>
+          <div style={{background: RD, color: 'white', fontFamily: MONT, fontWeight: 900, fontSize: F ? 34 : 44, padding: '8px 26px', borderRadius: 10, transform: `scale(${Math.min(1, pop(o, eq + 600))})`}}>LIKE + SUBSCRIBE FOR MORE</div></div>}
       </div>
       {c.music && <Audio src={staticFile(`music/${c.music}`)} volume={(fr) => musicGain(c.music!) * Math.min(1, fr / 9, (f(total) - fr) / 24)} />}
+      {F ? <>
+        {c.title && <div style={{position: 'absolute', left: 40, right: 40, top: 150, textAlign: 'center', fontFamily: MONT, fontWeight: 900, fontSize: 50, lineHeight: '60px', color: 'white',
+          WebkitTextStroke: '8px #111', paintOrder: 'stroke fill', textShadow: '0 4px 14px rgba(0,0,0,0.7)', textTransform: 'uppercase'}}>
+          {c.title.split(/(\[[^\]]+\])/g).filter(Boolean).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: G}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>)}
+          <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 50, height: 50, marginLeft: 8, verticalAlign: '-6px'}} /></div>}
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1690, display: 'flex', justifyContent: 'center'}}>
+          <div style={{fontFamily: MONT, fontWeight: 900, fontSize: 36, color: 'white', background: 'rgba(0,0,0,0.55)', padding: '6px 20px', borderRadius: 8, whiteSpace: 'nowrap'}}>
+            GET <span style={{color: '#FF3B3B'}}>POPDARTS</span> FOR <span style={{color: '#3BE06A'}}>CHRISTMAS</span>
+            <Img src={staticFile('emoji-ios/1f381.png')} style={{width: 38, height: 38, marginLeft: 8, verticalAlign: '-6px'}} /></div></div>
+      </> : <>
       {/* top title */}
       <div style={{position: 'absolute', left: 30, right: 30, top: 0, height: TOP, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
         <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 62, lineHeight: '72px', color: '#111', textAlign: 'center'}}>
@@ -92,11 +109,12 @@ export const makePop = (c: PopCfg) => {
         <div style={{fontFamily: MONT, fontWeight: 900, fontSize: 54, color: '#111', letterSpacing: 0.5, whiteSpace: 'nowrap', transform: `scale(${1 + 0.03 * Math.max(0, Math.sin((o / 2000) * Math.PI * 2)) ** 6})`}}>
           GET <span style={{color: '#E3161B'}}>POPDARTS</span> FOR <span style={{color: '#16A34A'}}>CHRISTMAS</span>
           <Img src={staticFile('emoji-ios/1f381.png')} style={{width: 56, height: 56, marginLeft: 10, verticalAlign: '-8px'}} /></div></div>
-      <div style={{position: 'absolute', left: 0, top: TOP + VH - 8, width: 1080 * Math.min(1, o / total), height: 8, background: Y}} />
-      <SfxTrack list={[sfx('fast-whoosh', 0, 0.35, 400), ...cuts.map((t) => sfx('mg-whoosh', t - 120, 0.3, 450)),
-        ...(c.pops ?? []).map(([t, , , , , s]) => sfx(s, t, 0.45, 1500)), ...(c.extra ?? []).map(([t, s, v]) => sfx(s, t, v, 1800)),
-        ...(c.watch ? [sfx('jv2-pop-button', c.watch[0], 0.3, 300)] : []), ...(c.wait ? [sfx('jv2-pop-button', c.wait[0], 0.25, 300)] : []),
-        ...(c.reveal ? [sfx('vine-boom', c.reveal[0], 0.45, 1500)] : [])]} />
+      </>}
+      <div style={{position: 'absolute', left: 0, top: BT + BH - 8, width: 1080 * Math.min(1, o / total), height: 8, background: Y}} />
+      <SfxTrack list={[sfx('fast-whoosh', 0, 0.35 * K, 400), ...cuts.map((t) => sfx('mg-whoosh', t - 120, 0.3 * K, 450)),
+        ...(c.pops ?? []).map(([t, , , , , s]) => sfx(s, t, 0.45 * K, 1500)), ...(c.extra ?? []).map(([t, s, v]) => sfx(s, t, v * K, 1800)),
+        ...(c.watch ? [sfx('jv2-pop-button', c.watch[0], 0.3 * K, 300)] : []), ...(c.wait ? [sfx('jv2-pop-button', c.wait[0], 0.25 * K, 300)] : []),
+        ...(c.reveal ? [sfx(F ? 'ding' : 'vine-boom', c.reveal[0], 0.45 * K, 1500)] : [])]} />
     </AbsoluteFill>;
   };
   return {Comp, total};
@@ -105,14 +123,10 @@ export const makePop = (c: PopCfg) => {
 // 1) reel 2: $25,000 throw → T-nobber → shirt rip. Out-time map: src s in seg0 = s·1000; replay 7600–10489; seg2 src s = 10489 + (s−7.6)·1000
 const R2 = 'popd/wcw_reel2.mp4';
 const B = (s: number) => 10489 + (s - 7.6) * 1000;
-export const PD_RIP = makePop({title: 'One Throw Made Him [Rip His Shirt]', emoji: '1f480', cropY: 380,
+export const PD_RIP = makePop({title: '', emoji: '1f480', cropY: 380,
   segs: [[R2, 0, 7.6], [R2, 5.9, 7.2, 0.45], [R2, 7.6, 14.4]],
-  watch: [2600, 6300], flashes: [6550, B(9.25)],
-  words: [[250, 'ONE'], [550, 'THROW'], [850, 'FOR'], [1150, '$25,000', G], [2700, 'WATCH'], [3000, 'HIS', 'white'], [3300, 'AIM', Y],
-    [5000, 'LOCKED'], [5350, 'IN', C], [6550, 'T-NOBBER!', G], [7000, '+10', C], [7700, 'AGAIN', Y], [8300, 'SLOW', 'white'], [8650, 'MO', C],
-    [10600, 'THE'], [10900, 'CROWD', G], [11250, 'WENT'], [11550, 'CRAZY', Y], [B(9.3), 'NO'], [B(9.6), 'WAY', RD], [B(11.2), 'POPDARTS', G], [B(11.7), 'HYPE', Y],
-    [B(13.0), 'WOULD'], [B(13.3), 'YOU?', Y]],
-  pops: [[6600, '1f4e3', 700, 700, 300, 'air-horn'], [B(9.35), '1f631', 80, 560, 280, 'vine-boom']],
+  flashes: [6550, B(9.25)], endQ: 'Would you rip your shirt?', words: [],
+  full: true,
   extra: [[6550, 'crowd-cheer', 0.4]], music: 'funk-sigilo.mp3'});
 export const PdRip = PD_RIP.Comp;
 
@@ -125,23 +139,23 @@ const KEY: Record<string, string> = {WIGGLE: G, KNOBBER: G, 'T': G, PURPOSE: Y, 
 // 2) Wiggle knobber → "were you going for that?" → "I was definitely going for it" / "Of course you were"
 const WG: Seg[] = [[V, 118.4, 120.0, 1, 0.47], [V, 120.0, 121.2, 0.4, 0.47], [V, 121.2, 123.0, 1, 0.47], [V, 129.2, 132.3, 1, 0.52], [V, 133.0, 139.1, 1, 0.52], [V, 139.0, 139.1, 0.05, 0.52]];
 const wg = outMap(WG);
-export const PD_WIGGLE = makePop({title: 'Was This Shot [On Purpose?]', emoji: '1f914', cropY: 0, wide: true, zoom: 1.08, segs: WG, music: 'Monkeys_Spinning_Monkeys.mp3',
+export const PD_WIGGLE = makePop({title: 'Was This Shot [On Purpose?]', emoji: '1f914', cropY: 0, wide: true, segs: WG, music: 'Monkeys_Spinning_Monkeys.mp3',
   words: autoWords(WG, V, TW5 as TW[], KEY), wait: [wg(V, 136.0), wg(V, 138.5)], reveal: [wg(V, 138.7), 'HE CLAIMS IT', G], flashes: [1700, wg(V, 138.7)],
-  pops: [[1900, '1f440', 760, 520, 240, 'g-anime-wow-sound-effect'], [wg(V, 139.0), '1f602', 760, 560, 260, 'vine-boom']], endQ: 'Luck or skill?'});
+  full: true, acts: [[400, '*THROWS*'], [2300, '*WIGGLE KNOBBER*', G]], endQ: 'Luck or skill?'});
 export const PdWiggle = PD_WIGGLE.Comp;
 
 // 3) Fans get a shot at $10,000 — he throws, it lands right next to the target (slow-mo into the landing, no replay)
 const FN: Seg[] = [[V, 141.1, 145.0, 1, 0.5], [V, 207.7, 214.4, 1, 0.5], [V, 214.4, 215.4, 0.4, 0.5], [V, 215.4, 219.4, 1, 0.38]];
 const fn = outMap(FN), fnLand = 3900 + 6700 + 900;
-export const PD_FAN = makePop({title: 'One Throw For [$10,000]', emoji: '1f633', cropY: 0, wide: true, zoom: 1.08, segs: FN, music: 'Jeopardy_Think.mp3',
+export const PD_FAN = makePop({title: 'One Throw For [$10,000]', emoji: '1f633', cropY: 0, wide: true, segs: FN, music: 'Jeopardy_Think.mp3',
   words: autoWords(FN, V, TW5 as TW[], KEY), wait: [fn(V, 211.6), 10600], reveal: [fnLand, 'SO CLOSE', RD], flashes: [fnLand],
-  pops: [[fn(V, 215.6), '1f631', 90, 560, 280, 'g-fahhh-sfx']], extra: [[fn(V, 215.4), 'crowd-cheer', 0.3]], endQ: 'Would you take the shot?'});
+  full: true, acts: [[fn(V, 213.9), '*THROWS*'], [fn(V, 216.6), '*HIS REACTION*', Y]], extra: [[fn(V, 215.4), 'crowd-cheer', 0.3]], endQ: 'Would you take the shot?'});
 export const PdFan = PD_FAN.Comp;
 
 // 4) Kid vs "Mr. T" in the final: "He's beaten me before, but I know I can beat him" → the winning throw → champion
 const CH: Seg[] = [[V, 191.5, 194.3, 1, 0.5], [V, 201.85, 204.0, 1, 0.5], [V, 235.2, 238.4, 1, 0.5], [V, 238.4, 239.7, 0.45, 0.5], [V, 239.7, 243.0, 1, 0.3], [V, 264.7, 267.7, 1, 0.5]];
 const ch = outMap(CH), chHit = 2800 + 2150 + 3200 + 1890;
-export const PD_CHAMP = makePop({title: 'Kid vs [The Villain] In The Final', emoji: '1f525', cropY: 0, wide: true, zoom: 1.08, segs: CH, music: 'kai-cenat-suspense.mp3',
+export const PD_CHAMP = makePop({title: 'Kid vs [The Villain] In The Final', emoji: '1f525', cropY: 0, wide: true, segs: CH, music: 'kai-cenat-suspense.mp3',
   words: autoWords(CH, V, TW5 as TW[], KEY), wait: [ch(V, 235.6), 8150], reveal: [ch(V, 265.1), 'CHAMPION', G], flashes: [chHit, ch(V, 265.1)],
-  pops: [[chHit + 300, '1f3c6', 760, 560, 280, 'air-horn']], extra: [[chHit, 'crowd-cheer', 0.4]], endQ: 'Could you beat the villain?'});
+  full: true, acts: [[8150, '*FINAL THROW*', Y], [chHit + 300, '*CROWD WENT NUTS*', G]], extra: [[chHit, 'crowd-cheer', 0.4]], endQ: 'Could you beat the villain?'});
 export const PdChamp = PD_CHAMP.Comp;

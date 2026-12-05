@@ -74,3 +74,9 @@ Built as makePop() in src/campaigns/popd/popdRef.tsx (first: PdRip).
 - PdFan — "One Throw For $10,000 😳" (Jeopardy Think) — dart lands beside the target; stamped SO CLOSE (no win claimed)
 - PdChamp — "Kid vs The Villain In The Final 🔥" (kai cenat suspense)
 - PdRip — music bed added (funk sigilo)
+
+## 2026-12-05 v2 feedback ("its ass")
+- SFX must only support the footage, never be the point → all SFX ×0.4, meme emoji pops/air-horns removed, reveal = soft ding.
+- In-video text smaller → full-frame footage (no white bands), 50 px stroked title on top, 58 px captions, 36 px CTA pill at y 1690.
+- New refs: refs/2026-12-05_ref_trickshots_a.mp4 / _b.mp4 (full-frame, small text, action captions "*SHOOTS*", "BAMMMM!", "*CROWD WENT NUTS*", green flash on hits).
+- Free editing pack (public/packs/free_edit_pack.mp4) is only an After Effects demo built on movie footage → used for ideas only (punch-in zoom on hits).
