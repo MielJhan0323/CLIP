@@ -247,7 +247,7 @@ const sn = outMap(SN);
 export const PD_SOUND = makePop({title: 'The Most Satisfying [Sound] In Sports', emoji: '1f525', cropY: 0, wide: true, segs: SN, music: 'Monkeys_Spinning_Monkeys.mp3',
   words: autoWords(SN, V, TW5 as TW[], KEY2), wait: [sn(V, 186.4), sn(V, 189.0)], reveal: [sn(V, 189.1), 'T-KNOBBER?', Y],
   full: true, hook: 'TURN YOUR SOUND ON 🔊', pan: [[0, 0.5], [43.4, 0.5], [182.3, 0.45], [187.9, 0.45], [188.0, 0.66], [191.7, 0.66]],
-  acts: [[sn(V, 182.5), '*THE GUN SHOW* 💪', Y], [sn(V, 185.3), '*NO PUSH-UPS NEEDED*', G]], flashes: [sn(V, 182.6), sn(V, 185.3)], extra: [[sn(V, 182.6), 'g-rizz-sfx', 0.3], [sn(V, 184.0), 'g-studio-audience-awwww', 0.3], [sn(V, 185.3), 'bruh', 0.3]], endQ: 'Best sound in sports?'});
+  acts: [[sn(V, 182.5), '*THE GUN SHOW* 💪', Y], [sn(V, 185.3), '*NO PUSH-UPS NEEDED*', G]], flashes: [sn(V, 182.6), sn(V, 185.3)], extra: [[sn(V, 182.6), 'g-rizz-sfx', 0.3], [sn(V, 184.0), 'g-studio-audience-awwww-sound-fx', 0.3], [sn(V, 185.3), 'bruh', 0.3]], endQ: 'Best sound in sports?'});
 export const PdSound = PD_SOUND.Comp;
 
 const NX: Seg[] = [[V, 283.0, 298.0, 1, 0.5]];
