@@ -21,6 +21,7 @@ gameplay** + **Christmas gifting CTA**. Should feel like a sports/entertainment 
 - **Caption must include #PopDartsChristmas #ClipHouse and mention @popdartsgame** (user 2026-12-06).
 - Client list also says: creator face on camera, no explicit content, well-lit footage, clear speech audio, read SOP. **User 2026-12-05: disregard the facecam — just the caption stuff.**
 - User edit rules (2026-12-05): SFX only supporting · small text · NO slow-mo / freezes / muted sections · one SFX per moment that MATCHES it (win → win sound, funny → funny sound) · follow the reference.
+- User 2026-12-06 "make stuff entertaining": 2–3 ref-style action captions per clip (*SHOOTS*, BAMMMM!, *CROWD WENT NUTS*) + flash/punch + one matched SFX each.
 - User 2026-12-06: no progress bar, no slanted pop-up text · crop on the game (board centred, red circle on the dart target) or on whoever is talking (interview / on-screen commentators), never the gap between people.
 
 ## Still TBC by ClipHouse (ask a moderator)

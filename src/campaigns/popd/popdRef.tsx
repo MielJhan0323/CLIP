@@ -223,15 +223,15 @@ const ld = outMap(LD);
 export const PD_LADY = makePop({title: 'She Got One Throw At [$10,000]', emoji: '1f633', cropY: 0, wide: true, segs: LD, music: 'Jeopardy_Think.mp3',
   words: autoWords(LD, V, TW5 as TW[], KEY2), wait: [ld(V, 154.2), ld(V, 157.0)], flashes: [ld(V, 144.2)],
   full: true, hook: 'ONE THROW. $10,000. 😳', pan: [[143, 0.64], [146.45, 0.64], [146.5, 0.5], [161.85, 0.5], [161.9, 0.55]], ring: [[154.0, 161.8, 0.52, 0.65]],
-  acts: [[ld(V, 157.2), '*THE THROW*', Y]], extra: [[ld(V, 144.2), 'cha-ching', 0.3]], endQ: 'Would you take this throw?'});
+  acts: [[ld(V, 149.8), '*$10,000 ON THE LINE*', G], [ld(V, 157.2), '*SHE THROWS*', Y], [ld(V, 162.0), '*RESPECT*', Y]], extra: [[ld(V, 144.2), 'cha-ching', 0.3], [ld(V, 149.8), 'g-shock-sfx', 0.25]], endQ: 'Would you take this throw?'});
 export const PdLady = PD_LADY.Comp;
 
 const RH: Seg[] = [[V, 171.7, 176.5, 1, 0.5], [V, 164.8, 171.6, 1, 0.5], [V, 177.0, 179.2, 1, 0.5], [V, 179.3, 181.9, 1, 0.5]];
 const rh = outMap(RH);
 export const PD_RHYTHM = makePop({title: 'He Said Nobody Can [Touch Him]', emoji: '1f525', cropY: 0, wide: true, segs: RH, music: 'kai-cenat-suspense.mp3',
-  words: autoWords(RH, V, TW5 as TW[], KEY2), wait: [rh(V, 168.0), rh(V, 171.5)], reveal: [rh(V, 178.5), 'OUT THE WINDOW', RD], flashes: [rh(V, 178.5)],
+  words: autoWords(RH, V, TW5 as TW[], KEY2), wait: [rh(V, 168.0), rh(V, 171.5)], reveal: [rh(V, 178.5), 'OUT THE WINDOW', RD],
   full: true, hook: '"THEY CAN\'T TOUCH ME" 😤', pan: [[171.7, 0.53], [176.5, 0.53], [164.8, 0.5], [171.6, 0.5], [177.0, 0.45], [181.9, 0.45]], ring: [[166.0, 171.6, 0.52, 0.66]],
-  acts: [[rh(V, 165.6), '*SEMIFINAL*', Y]], extra: [[rh(V, 178.5), 'g-fahhh-sfx', 0.3]], endQ: 'Was he right?'});
+  acts: [[rh(V, 174.1), '*TOO CONFIDENT?*', RD], [rh(V, 165.6), '*SEMIFINAL*', Y], [rh(V, 167.5), '*FOR HIS TOURNAMENT LIFE*', RD]], flashes: [rh(V, 175.8), rh(V, 178.5)], extra: [[rh(V, 175.8), 'g-mogged-bp-sfx', 0.25], [rh(V, 178.5), 'g-fahhh-sfx', 0.3]], endQ: 'Was he right?'});
 export const PdRhythm = PD_RHYTHM.Comp;
 
 const CP: Seg[] = [[V, 240.2, 243.9, 1, 0.5], [V, 248.0, 251.9, 1, 0.5], [V, 252.6, 257.0, 1, 0.5], [V, 261.5, 268.1, 1, 0.5]];
@@ -239,21 +239,21 @@ const cp = outMap(CP);
 export const PD_CHAMPION = makePop({title: 'The Throw That Made Him [Champion]', emoji: '1f3c6', cropY: 0, wide: true, segs: CP, music: 'funk-sigilo.mp3',
   words: autoWords(CP, V, TW5 as TW[], KEY2), wait: [cp(V, 248.2), cp(V, 251.8)], reveal: [cp(V, 265.2), 'CHAMPION', G], flashes: [cp(V, 252.7), cp(V, 265.2)],
   full: true, hook: 'WATCH THE WINNING THROW 👀', pan: [[240.2, 0.63], [243.9, 0.63], [248.0, 0.5], [257.0, 0.5], [261.5, 0.51], [268.1, 0.51]], ring: [[240.2, 243.9, 0.65, 0.45]],
-  acts: [[cp(V, 252.7), '*IT\'S IN*', G]], extra: [[cp(V, 252.7), 'g-correct-sfx', 0.3], [cp(V, 265.2), 'slot-jackpot', 0.3]], endQ: 'Clutch or lucky?'});
+  acts: [[cp(V, 240.3), '*CHAMPIONSHIP THROW*', Y], [cp(V, 252.7), 'BAMMMM!', G], [cp(V, 255.0), '*CROWD WENT NUTS*', Y]], extra: [[cp(V, 252.7), 'g-correct-sfx', 0.3], [cp(V, 255.0), 'crowd-cheer', 0.25], [cp(V, 265.2), 'slot-jackpot', 0.3]], endQ: 'Clutch or lucky?'});
 export const PdChampion = PD_CHAMPION.Comp;
 
 const SN: Seg[] = [[V, 0.0, 4.3, 1, 0.5], [V, 40.4, 43.4, 1, 0.5], [V, 182.3, 190.0, 1, 0.5], [V, 190.9, 191.7, 1, 0.5]];
 const sn = outMap(SN);
 export const PD_SOUND = makePop({title: 'The Most Satisfying [Sound] In Sports', emoji: '1f525', cropY: 0, wide: true, segs: SN, music: 'Monkeys_Spinning_Monkeys.mp3',
-  words: autoWords(SN, V, TW5 as TW[], KEY2), wait: [sn(V, 186.4), sn(V, 189.0)], reveal: [sn(V, 189.1), 'T-KNOBBER?', Y], flashes: [sn(V, 184.0)],
+  words: autoWords(SN, V, TW5 as TW[], KEY2), wait: [sn(V, 186.4), sn(V, 189.0)], reveal: [sn(V, 189.1), 'T-KNOBBER?', Y],
   full: true, hook: 'TURN YOUR SOUND ON 🔊', pan: [[0, 0.5], [43.4, 0.5], [182.3, 0.45], [187.9, 0.45], [188.0, 0.66], [191.7, 0.66]],
-  acts: [[sn(V, 182.5), '*THE GUN SHOW*', Y]], extra: [[sn(V, 184.0), 'g-studio-audience-awwww', 0.3]], endQ: 'Best sound in sports?'});
+  acts: [[sn(V, 182.5), '*THE GUN SHOW* 💪', Y], [sn(V, 185.3), '*NO PUSH-UPS NEEDED*', G]], flashes: [sn(V, 182.6), sn(V, 185.3)], extra: [[sn(V, 182.6), 'g-rizz-sfx', 0.3], [sn(V, 184.0), 'g-studio-audience-awwww', 0.3], [sn(V, 185.3), 'bruh', 0.3]], endQ: 'Best sound in sports?'});
 export const PdSound = PD_SOUND.Comp;
 
 const NX: Seg[] = [[V, 283.0, 298.0, 1, 0.5]];
 const nx = outMap(NX);
 export const PD_NEXT = makePop({title: 'The East Coast Champ Is [Waiting]', emoji: '1f440', cropY: 0, wide: true, segs: NX, music: 'kai-cenat-suspense.mp3',
-  words: autoWords(NX, V, TW5 as TW[], KEY2), wait: [nx(V, 286.3), nx(V, 289.3)], reveal: [nx(V, 290.5), 'EAST COAST CHAMP', RD], flashes: [nx(V, 290.5)],
+  words: autoWords(NX, V, TW5 as TW[], KEY2), wait: [nx(V, 286.3), nx(V, 289.3)], reveal: [nx(V, 290.5), 'EAST COAST CHAMP', RD],
   full: true, hook: 'WHO DOES HE FACE NEXT? 👀', pan: [[283, 0.5], [287.9, 0.5], [288.0, 0.55], [291.5, 0.55], [291.6, 0.55], [298, 0.55]],
-  acts: [[nx(V, 294.4), '*TIME TO CELEBRATE*', G]], extra: [[nx(V, 294.4), 'crowd-cheer', 0.25]], endQ: 'Who wins that matchup?'});
+  acts: [[nx(V, 285.2), '*THE YOUNG GUNS*', Y], [nx(V, 288.1), 'BAMMMM!', G], [nx(V, 294.4), '*CROWD WENT NUTS*', G]], flashes: [nx(V, 288.1), nx(V, 290.5)], extra: [[nx(V, 288.1), 'g-correct-sfx', 0.3], [nx(V, 294.4), 'crowd-cheer', 0.25]], endQ: 'Who wins that matchup?'});
 export const PdNext = PD_NEXT.Comp;
