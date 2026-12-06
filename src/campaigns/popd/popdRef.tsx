@@ -123,9 +123,7 @@ export const makePop = (c: PopCfg) => {
           <Img src={staticFile('emoji-ios/1f381.png')} style={{width: 56, height: 56, marginLeft: 10, verticalAlign: '-8px'}} /></div></div>
       </>}
       {/* progress bar removed 2026-12-06 (user: looks AI) */}
-      <SfxTrack list={F ? [sfx('fast-whoosh', 0, 0.3, 400), ...(c.hook ? [sfx('g-typing-sfx', 60, 0.25, 1500)] : []), ...cuts.map((t) => sfx('mg-whoosh', t - 120, 0.18, 450)),
-        ...(c.wait ? [sfx('g-riser-sfx', c.wait[0], 0.25, Math.max(400, (c.reveal?.[0] ?? c.wait[1]) - c.wait[0]))] : []), ...(c.reveal ? [sfx('jv2-sudden-suspense-boom', c.reveal[0], 0.4, 1500)] : []),
-        ...(c.endQ ? [sfx('jv2-pop-button', eq, 0.25, 300)] : []), ...(c.extra ?? []).map(([t, s, v]) => sfx(s, t, v, 2500))] : [sfx('fast-whoosh', 0, 0.35 * K, 400), ...cuts.map((t) => sfx('mg-whoosh', t - 120, 0.3 * K, 450)),
+      <SfxTrack list={F ? (c.extra ?? []).map(([t, s, v]) => sfx(s, t, v, 2500)) : [sfx('fast-whoosh', 0, 0.35 * K, 400), ...cuts.map((t) => sfx('mg-whoosh', t - 120, 0.3 * K, 450)),
         ...(c.pops ?? []).map(([t, , , , , s]) => sfx(s, t, 0.45 * K, 1500)), ...(c.extra ?? []).map(([t, s, v]) => sfx(s, t, v * K, 1800)),
         ...(c.watch ? [sfx('jv2-pop-button', c.watch[0], 0.3 * K, 300)] : []), ...(c.wait ? [sfx('jv2-pop-button', c.wait[0], 0.25 * K, 300)] : []),
         ...(c.reveal ? [sfx(F ? 'ding' : 'vine-boom', c.reveal[0], 0.45 * K, 1500)] : [])]} />
