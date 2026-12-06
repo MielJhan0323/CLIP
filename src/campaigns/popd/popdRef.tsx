@@ -19,7 +19,7 @@ const f = (ms: number) => Math.round((ms / 1000) * FPS);
 const Typed = ({o, a, b, text, y = 60, size = 66}: {o: number; a: number; b: number; text: string; y?: number; size?: number}) => {
   if (o < a || o >= b) return null;
   const chars = [...text], n = Math.min(chars.length, Math.ceil((o - a) / 45));
-  return <div style={{position: 'absolute', left: 30, right: 30, top: y, textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontStyle: 'italic', fontSize: size, color: 'white',
+  return <div style={{position: 'absolute', left: 30, right: 30, top: y, textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontStyle: 'normal', fontSize: size, color: 'white',
     textShadow: '0 0 16px rgba(255,255,255,0.5), 0 4px 10px rgba(0,0,0,0.85)', opacity: Math.min(1, (b - o) / 140)}}>{chars.slice(0, n).join('')}</div>;
 };
 // source-time → out-time for a seg list (first normal-speed seg holding the time)

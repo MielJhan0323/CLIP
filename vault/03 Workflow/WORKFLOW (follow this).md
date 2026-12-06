@@ -7,7 +7,7 @@ updated: 2026-12-05
 Do the steps in order, once each. Don't go back. Don't re-read files, re-view renders or re-render to "check".
 **Caveman mode ON at all times. Don't think too much — just run the steps.** (user 2026-12-05)
 User directive 2026-12-05: retention map for step 3 = 0–3 s hook (stake/question, never laugh/filler) · 3–12 s build · 12–16 s thinking pause · 16–22 s payoff.
-Step 5 SFX: whoosh/pop on text + diagram entry, riser before reveal, impact on reveal. Step 8: when asked to resend, send in order (BYB batch first, then Speed).
+No AI tells (user 2026-12-06): no progress bar, no slanted/italic pop-up text, no *tag* popups. Step 5 SFX: whoosh/pop on text + diagram entry, riser before reveal, impact on reveal. Step 8: when asked to resend, send in order (BYB batch first, then Speed).
 
 1. **Setup** (new container only, run once):
    ```bash

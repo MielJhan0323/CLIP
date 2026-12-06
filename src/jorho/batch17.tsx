@@ -297,7 +297,7 @@ const NameTag = ({o, x, y, k}: {o: number; x: number; y: number; k: number}) => 
   const ty = Math.max(BOX_TOP + 20, y - 150 * k - 150);
   const cx = Math.min(Math.max(x, 300), 780);
   return <div style={{position: 'absolute', left: cx - 400, width: 800, top: ty, textAlign: 'center', opacity: fade * p, transform: `translateY(${(1 - p) * -30}px)`}}>
-    <div style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: 62, letterSpacing: 3, color: '#FFE14D', WebkitTextStroke: '4px #111', paintOrder: 'stroke fill',
+    <div style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'normal', fontSize: 62, letterSpacing: 3, color: '#FFE14D', WebkitTextStroke: '4px #111', paintOrder: 'stroke fill',
       textShadow: '0 0 18px rgba(255,225,77,0.55), 0 4px 0 rgba(0,0,0,0.6)'}}>TREVOR LAWRENCE</div>
     <svg width={50} height={34} style={{marginTop: 4, transform: `translateY(${Math.sin(o / 90) * 5}px)`}}><path d="M2 2 L48 2 L25 32 Z" fill="#E8261F" stroke="#111" strokeWidth={3} /></svg>
   </div>;
@@ -312,7 +312,7 @@ const FaceTag = ({o, a, b, x, y, k, emoji, label, ring, color = '#FF2A2A'}: {o: 
       strokeDasharray={2 * Math.PI * r} strokeDashoffset={2 * Math.PI * r * (1 - Math.min(1, (o - a) / 220))} transform={`rotate(-90 ${x} ${y - 10})`} style={{filter: 'drop-shadow(0 0 8px rgba(255,30,30,0.7))'}} /></svg>}
     <div style={{position: 'absolute', left: cx - 300, width: 600, top, textAlign: 'center', transform: `scale(${p})`, transformOrigin: '50% 100%'}}>
       <Img src={staticFile(`emoji-ios/${emoji}.png`)} style={{width: 96, height: 96, transform: `translateY(${Math.sin((o - a) / 110) * 6}px)`}} />
-      {label && <div style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: 54, letterSpacing: 3, color, WebkitTextStroke: '3px #111', paintOrder: 'stroke fill',
+      {label && <div style={{fontFamily: MONT, fontWeight: 900, fontStyle: 'normal', fontSize: 54, letterSpacing: 3, color, WebkitTextStroke: '3px #111', paintOrder: 'stroke fill',
         textShadow: `0 0 16px ${color}88`}}>{label === '???' ? '???' : `*${label}*`}</div>}
     </div>
   </div>;
@@ -327,7 +327,7 @@ const ArrowName = ({o, x, y}: {o: number; x: number; y: number}) => {
         strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
       {p > 0.95 && <path d={`M ${x - 152} ${y + 120} L ${x - 106} ${y + 132} L ${x - 132} ${y + 172}`} fill="none" stroke="#E8261F" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />}
     </svg>
-    <div style={{position: 'absolute', left: ax - 120, top: ay + 160, fontFamily: MONT, fontWeight: 900, fontStyle: 'italic', fontSize: 50, color: '#E8261F',
+    <div style={{position: 'absolute', left: ax - 120, top: ay + 160, fontFamily: MONT, fontWeight: 900, fontStyle: 'normal', fontSize: 50, color: '#E8261F',
       WebkitTextStroke: '6px white', paintOrder: 'stroke fill', opacity: p, whiteSpace: 'nowrap'}}>*Trevor Lawrence*</div>
   </div>;
 };
@@ -536,7 +536,7 @@ export const B17_SWEAT_MS = SWEAT.total;
 // so viewers see how little is left (retention). Icons are the iOS emoji PNGs in public/emoji-ios.
 const EndCta = ({o, total, text, a}: {o: number; total: number; text: string; a: number}) => {
   return <>
-    <div style={{position: 'absolute', left: 0, bottom: 0, width: 1080 * Math.min(1, o / total), height: 12, background: '#FFD400'}} />
+    {/* progress bar removed 2026-12-06 (user: looks AI) */}
     {o >= a && <Typed o={o} a={a} text={text} y={1560} />}
     {o >= a + 300 + text.length * 24 && <Typed o={o} a={a + 300 + text.length * 24} text="LIKE + SUBSCRIBE FOR MORE" color="#FFD400" y={1700} size={46} skull={false} />}
   </>;
