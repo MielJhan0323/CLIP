@@ -108,3 +108,8 @@ Add every new title here when it is written.
 - Their offseason invite ended with a plot twist
 - This pack would break every FIFA pack rule
 - Ask him who taught him to sign like this
+
+## b41 (2026-12-06, set 1 of 6)
+- This break rivalry just got Fight Night serious
+- His NBA GOAT pick is a 2K bench guy
+- Tiger's real shirt inside one card
