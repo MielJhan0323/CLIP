@@ -10,7 +10,8 @@ import {musicGain} from '../../jorho/clips';
 type W = [atMs: number, text: string, color?: string];
 type PopCfg = {title: string; emoji: string; segs: Seg[]; cropY: number; words: W[]; watch?: [number, number]; flashes?: number[];
   pops?: [atMs: number, emoji: string, x: number, y: number, size: number, sound: string][]; extra?: [number, string, number][];
-  wide?: boolean; zoom?: number; full?: boolean; acts?: [atMs: number, text: string, color?: string][]; music?: string; wait?: [number, number]; reveal?: [number, string, string]; endQ?: string};
+  wide?: boolean; zoom?: number; full?: boolean; acts?: [atMs: number, text: string, color?: string][]; music?: string; wait?: [number, number]; reveal?: [number, string, string]; endQ?: string;
+  pan?: [srcS: number, cx: number][]; ring?: [srcA: number, srcB: number, x: number, y: number][]}; // pan: crop centre keyframes by source time (gameplay → board, talk → speakers); ring: red circle on the dart target
 
 const TOP = 240, VH = 1440; // white band | 1080×1440 footage | white band
 const G = '#58EE28', C = '#21F5E6', Y = '#F9FC35', RD = '#FF3B3B';
@@ -59,14 +60,22 @@ export const makePop = (c: PopCfg) => {
     const act = (c.acts ?? []).find(([t], i, A) => o >= t && o < Math.min(t + 1400, A[i + 1]?.[0] ?? Infinity));
     const wi = c.words.findLastIndex(([t]) => o >= t);
     const w = wi >= 0 && o < (c.words[wi + 1]?.[0] ?? Infinity) && o < c.words[wi][0] + 700 ? c.words[wi] : undefined;
+    const srcAt = (i: number) => c.segs[i][1] + ((o - starts[i]) * (c.segs[i][3] ?? 1)) / 1000;
+    const cxAt = (i: number) => { const P = c.pan, t = srcAt(i); if (!P?.length) return c.segs[i][4] ?? 0.5;
+      const k = P.findLastIndex(([s]) => s <= t); if (k < 0) return P[0][1]; if (k >= P.length - 1) return P[k][1];
+      const [s0, x0] = P[k], [s1, x1] = P[k + 1]; return s1 - s0 < 0.05 ? x0 : x0 + (x1 - x0) * Math.min(1, (t - s0) / (s1 - s0)); };
+    const cropL = (cx: number) => Math.max(1080 - BH * 16 / 9, Math.min(0, 540 - cx * BH * 16 / 9));
+    const sx = Math.max(0, starts.findLastIndex((t) => o >= t)), rg = (c.ring ?? []).find(([a, b]) => srcAt(sx) >= a && srcAt(sx) < b);
     return <AbsoluteFill style={{background: 'white'}}>
       <div style={{position: 'absolute', left: 0, top: BT, width: 1080, height: BH, overflow: 'hidden', background: '#000'}}>
         <AbsoluteFill style={{transform: `scale(${(scale + ph) * (c.zoom ?? 1)})`, transformOrigin: '50% 55%'}}>
           {c.segs.map(([file, a, b, r], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={Math.max(1, f(starts[i] + ((b - a) * 1000) / (r ?? 1)) - f(starts[i]))}>
-            <div style={c.wide ? {position: 'absolute', top: 0, height: BH, width: BH * 16 / 9, left: Math.max(1080 - BH * 16 / 9, Math.min(0, 540 - (c.segs[i][4] ?? 0.5) * BH * 16 / 9))}
+            <div style={c.wide ? {position: 'absolute', top: 0, height: BH, width: BH * 16 / 9, left: cropL(cxAt(i))}
               : {position: 'absolute', left: 0, top: F ? 0 : -c.cropY, width: 1080, height: 1920}}>
               <OffthreadVideo src={staticFile(file)} trimBefore={Math.round(a * FPS)} playbackRate={r ?? 1} muted={(r ?? 1) < 1} style={{width: '100%', height: '100%'}} /></div>
           </Sequence>)}
+          {rg && <div style={{position: 'absolute', left: cropL(cxAt(sx)) + rg[2] * BH * 16 / 9 - 90, top: rg[3] * BH - 90, width: 180, height: 180, borderRadius: '50%', border: '9px solid #E8261F',
+            boxShadow: '0 0 18px rgba(232,38,31,0.8)', transform: `scale(${Math.min(1, 0.4 + (srcAt(sx) - rg[0]) * 4)})`}} />}
         </AbsoluteFill>
         {fl !== undefined && <AbsoluteFill style={{background: 'rgba(80,255,60,0.55)', mixBlendMode: 'color', opacity: interpolate(o - fl, [0, 80, 420], [1, 1, 0], clamp)}} />}
         {wf !== undefined && !F && <AbsoluteFill style={{background: 'white', opacity: interpolate(Math.abs(o - wf), [0, 140], [F ? 0.5 : 0.85, 0], clamp)}} />}
@@ -179,7 +188,8 @@ const FD: Seg[] = [[V, 45.4, 47.3, 1, 0.634], [V, 49.5, 60.0, 1, 0.609], [V, 61.
 const fd = outMap(FD);
 export const PD_FIRST = makePop({title: 'Dad Hit A [T-Knobber] On Dart One', emoji: '1f480', cropY: 0, wide: true, segs: FD, music: 'Monkeys_Spinning_Monkeys.mp3',
   words: autoWords(FD, V, TW5 as TW[], KEY2), wait: [fd(V, 61.9), fd(V, 63.8)], reveal: [fd(V, 63.9), "DAD'S STRENGTH", G], flashes: [fd(V, 54.9), fd(V, 63.9)],
-  full: true, acts: [[150, '*FIRST ROUND*', Y], [fd(V, 54.9), '*TWO DARTS*', G]], extra: [[fd(V, 63.9), 'slot-jackpot', 0.3]], endQ: 'Can dad do it again?'});
+  full: true, pan: [[45.4, 0.5], [47.3, 0.5], [49.5, 0.35], [50, 0.25], [51, 0.2], [52, 0.32], [53, 0.32], [54, 0.4], [55, 0.55], [56, 0.47], [58, 0.5], [60, 0.5], [66.6, 0.5], [66.7, 0.44], [70.2, 0.44], [76.8, 0.43]],
+  ring: [[45.4, 47.3, 0.52, 0.66], [61.9, 65.8, 0.52, 0.66]], acts: [[150, '*FIRST ROUND*', Y], [fd(V, 54.9), '*TWO DARTS*', G]], extra: [[fd(V, 63.9), 'slot-jackpot', 0.3]], endQ: 'Can dad do it again?'});
 export const PdFirst = PD_FIRST.Comp;
 
 // 7) Kid on his dad: "Do you want to play him or avoid him?" → professor vs student → "one of us wins"
