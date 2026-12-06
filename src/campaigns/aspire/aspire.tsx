@@ -8,7 +8,6 @@ import {FPS, SfxTrack, clamp, sfx} from '../../e3/kit';
 import {musicGain} from '../../jorho/clips';
 
 const LM = 'LemonMilk';
-const SHOW_TAGS: boolean = false; // *tag* popups off (user 2026-12-06: looks AI)
 loadFont({family: LM, url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700', style: 'italic'});
 
 export const V = 'aspire/speed_ep.mp4';
@@ -100,7 +99,7 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
       </AbsoluteFill>
       {/* intro outline trick: word behind him, cut-out with white outline + glow on top */}
       {ol && si === 0 && o < ol.until && sh && <>
-        <AbsoluteFill style={{opacity: olK}}><div style={{position: 'absolute', left: 0, right: 0, top: 0.06 * VH, textAlign: 'center', fontFamily: LM, fontStyle: 'normal', fontWeight: 700,
+        <AbsoluteFill style={{opacity: olK}}><div style={{position: 'absolute', left: 0, right: 0, top: 0.06 * VH, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700,
           fontSize: ol.size ?? 400, lineHeight: `${(ol.size ?? 400) * 1.05}px`, color: ol.color, textShadow: glow(ol.color), transform: `scale(${interpolate(o, [0, 220], [1.35, 1], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)})})`}}>{ol.behind}</div></AbsoluteFill>
         <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: '50% 38%', filter: 'contrast(1.14) saturate(1.28) brightness(1.03)'}}>
           <div style={{position: 'absolute', ...faceBox(sh, mult)}}>
@@ -122,7 +121,7 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
         opacity: interpolate(o - card[0] - card[1], [-180, 0], [1, 0], clamp)}}>
         <div style={{width: 436, height: 245, overflow: 'hidden', borderRadius: 6}}>
           <Sequence from={f(card[0])} layout="none"><OffthreadVideo src={staticFile(V)} muted trimBefore={Math.round(card[2] * FPS)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence></div>
-        {card[3] && <div style={{position: 'absolute', left: 0, right: 0, bottom: -52, textAlign: 'center', fontFamily: LM, fontStyle: 'normal', fontWeight: 700, fontSize: 30, color: Y, textShadow: glow(Y)}}>{card[3]}</div>}
+        {card[3] && <div style={{position: 'absolute', left: 0, right: 0, bottom: -52, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 30, color: Y, textShadow: glow(Y)}}>{card[3]}</div>}
       </div>}
       {/* payment card: what he's talking about */}
       {mon && <div style={{position: 'absolute', left: 34, top: VT + 46, width: 456, padding: '26px 30px', background: 'white', borderRadius: 18, boxShadow: '0 14px 34px rgba(0,0,0,0.6)', fontFamily: 'Montserrat, sans-serif',
@@ -131,7 +130,7 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
         <div style={{fontSize: mon[2].length > 7 ? 74 : 96, fontWeight: 900, color: '#1e8e3e', lineHeight: '110px', transform: `scale(${interpolate(o - mon[0], [200, 360], [1.3, 1], clamp)})`, transformOrigin: 'left center'}}>{mon[2]}</div>
         <div style={{fontSize: 24, fontWeight: 700, color: '#5f6368'}}>{mon[4] ?? 'PAYMENT ✓'}</div></div>}
       {/* title (top black bar) */}
-      <div style={{position: 'absolute', left: 70, right: 70, top: VT - 30, transform: 'translateY(-100%)', textAlign: 'center', fontFamily: LM, fontStyle: 'normal', fontWeight: 700, fontSize: 56, lineHeight: '70px',
+      <div style={{position: 'absolute', left: 70, right: 70, top: VT - 30, transform: 'translateY(-100%)', textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 56, lineHeight: '70px',
         color: 'white', textShadow: '0 3px 10px rgba(0,0,0,0.9)'}}>
         {c.title.split(/(\[[^\]]+\]|\{[^}]+\})/g).filter(Boolean).map((s, i) => s[0] === '[' ? <span key={i} style={{color: Y, textShadow: glow(Y)}}>{s.slice(1, -1)}</span>
           : s[0] === '{' ? <span key={i} style={{color: RD, textShadow: glow(RD)}}>{s.slice(1, -1)}</span> : <span key={i}>{s}</span>)}</div>
@@ -139,14 +138,14 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
       <Img src={staticFile('aspire/logos/logo1.png')} style={{position: 'absolute', right: 36, top: VT + 30, width: 260, opacity: 1, filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.7))'}} />
       {/* text hook (cold open, 0–2.6 s) */}
       {c.hook && o < 2600 && <div style={{position: 'absolute', left: 60, right: 60, top: 1170, display: 'flex', justifyContent: 'center', opacity: interpolate(o, [0, 80, 2450, 2600], [0, 1, 1, 0], clamp)}}>
-        <div style={{background: 'rgba(0,0,0,0.78)', borderRadius: 16, padding: '10px 26px', fontFamily: LM, fontStyle: 'normal', fontWeight: 700, fontSize: 50, lineHeight: '62px', color: 'white', textAlign: 'center',
+        <div style={{background: 'rgba(0,0,0,0.78)', borderRadius: 16, padding: '10px 26px', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 50, lineHeight: '62px', color: 'white', textAlign: 'center',
           transform: `scale(${interpolate(o, [0, 140], [1.2, 1], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)})})`}}>
           {c.hook.split(/(\[[^\]]+\])/g).filter(Boolean).map((x, i) => x[0] === '[' ? <span key={i} style={{color: Y, textShadow: glow(Y)}}>{x.slice(1, -1)}</span> : <span key={i}>{x}</span>)}</div></div>}
       {/* key-phrase tag */}
-      {tag && SHOW_TAGS && <div style={{position: 'absolute', left: 160, right: 160, top: 1300, textAlign: 'center', fontFamily: LM, fontStyle: 'normal', fontWeight: 700, fontSize: 36, color: tag[2],
+      {tag && <div style={{position: 'absolute', left: 160, right: 160, top: 1300, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 36, color: tag[2],
         textShadow: glow(tag[2]), transform: `scale(${interpolate(o - tag[0], [0, 120], [1.25, 1], clamp)})`, opacity: interpolate(o - tag[0], [0, 80], [0, 1], clamp)}}>*{tag[1]}*</div>}
       {/* captions: build word by word, key words coloured + glow */}
-      {p && <div style={{position: 'absolute', left: 190, right: 190, top: 1360, textAlign: 'center', fontFamily: LM, fontStyle: 'normal', fontWeight: 700, fontSize: 60, lineHeight: '72px', color: 'white'}}>
+      {p && <div style={{position: 'absolute', left: 190, right: 190, top: 1360, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 60, lineHeight: '72px', color: 'white'}}>
         {p.words.filter(([t]) => o >= t).map(([t, w], i) => { const k = c.keys?.[w.replace(/[.?!]/g, '')];
           return <span key={i} style={{display: 'inline-block', marginRight: 20, color: k ?? 'white', textShadow: k ? glow(k) : '0 4px 10px rgba(0,0,0,0.95), 0 0 2px #000',
             letterSpacing: interpolate(o - t, [0, 140], [6, 0], clamp), transform: `scale(${interpolate(o - t, [0, 120], [1.08, 1], clamp)})`, transformOrigin: 'left center'}}>{w}</span>; })}</div>}

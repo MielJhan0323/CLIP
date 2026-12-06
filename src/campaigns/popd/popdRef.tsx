@@ -83,7 +83,7 @@ export const makePop = (c: PopCfg) => {
         {c.wait && <Typed o={o} a={c.wait[0]} b={c.wait[1]} text={'WAIT FOR IT\u2026 \u{1F480}'} y={F ? 330 : 60} size={F ? 52 : 66} />}
         {c.reveal && o >= c.reveal[0] && o < c.reveal[0] + 2200 && <div style={{position: 'absolute', left: 0, right: 0, top: F ? 1440 : 330, display: 'flex', justifyContent: 'center'}}>
           <div style={{fontFamily: MONT, fontWeight: 900, fontSize: F ? 56 : 104, color: 'white', background: c.reveal[2], padding: '6px 34px', borderRadius: 14, border: '7px solid white',
-            boxShadow: '0 12px 40px rgba(0,0,0,0.55)', transform: `rotate(-6deg) scale(${Math.min(1.15, pop(o, c.reveal[0], 12, 200))})`, opacity: Math.min(1, (c.reveal[0] + 2200 - o) / 200)}}>{c.reveal[1]}</div></div>}
+            boxShadow: '0 12px 40px rgba(0,0,0,0.55)', transform: `scale(${Math.min(1.15, pop(o, c.reveal[0], 12, 200))})`, opacity: Math.min(1, (c.reveal[0] + 2200 - o) / 200)}}>{c.reveal[1]}</div></div>}
         {c.endQ && <Typed o={o} a={eq} b={total + 100} text={c.endQ} y={F ? 330 : 60} size={F ? 52 : 66} />}
         {c.endQ && o >= eq + 600 && <div style={{position: 'absolute', left: 0, right: 0, top: F ? 410 : 190, display: 'flex', justifyContent: 'center'}}>
           <div style={{background: RD, color: 'white', fontFamily: MONT, fontWeight: 900, fontSize: F ? 34 : 44, padding: '8px 26px', borderRadius: 10, transform: `scale(${Math.min(1, pop(o, eq + 600))})`}}>LIKE + SUBSCRIBE FOR MORE</div></div>}
@@ -112,7 +112,7 @@ export const makePop = (c: PopCfg) => {
           GET <span style={{color: '#E3161B'}}>POPDARTS</span> FOR <span style={{color: '#16A34A'}}>CHRISTMAS</span>
           <Img src={staticFile('emoji-ios/1f381.png')} style={{width: 56, height: 56, marginLeft: 10, verticalAlign: '-8px'}} /></div></div>
       </>}
-      <div style={{position: 'absolute', left: 0, top: BT + BH - 8, width: 1080 * Math.min(1, o / total), height: 8, background: Y}} />
+      {/* progress bar removed 2026-12-06 (user: looks AI) */}
       <SfxTrack list={F ? (c.extra ?? []).map(([t, s, v]) => sfx(s, t, v, 2500)) : [sfx('fast-whoosh', 0, 0.35 * K, 400), ...cuts.map((t) => sfx('mg-whoosh', t - 120, 0.3 * K, 450)),
         ...(c.pops ?? []).map(([t, , , , , s]) => sfx(s, t, 0.45 * K, 1500)), ...(c.extra ?? []).map(([t, s, v]) => sfx(s, t, v * K, 1800)),
         ...(c.watch ? [sfx('jv2-pop-button', c.watch[0], 0.3 * K, 300)] : []), ...(c.wait ? [sfx('jv2-pop-button', c.wait[0], 0.25 * K, 300)] : []),

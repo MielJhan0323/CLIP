@@ -21,7 +21,7 @@ const EchoText = ({o, a, b, text}: {o: number; a: number; b: number; text: strin
   const t = o - a;
   return <AbsoluteFill style={{pointerEvents: 'none'}}>
     {[2, 1, 0].map((i) => { const k = Math.max(0, t - i * 110); const sc = 1 + (i ? 0.18 * i + 0.25 * Math.min(1, k / 500) : 0) ; const op = i ? 0.42 / i * Math.max(0, 1 - k / 700) : Math.min(1, t / 60);
-      return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 1130, textAlign: 'center', fontFamily: 'LemonMilkBold', fontStyle: 'normal', fontWeight: 700, fontSize: 104,
+      return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 1130, textAlign: 'center', fontFamily: 'LemonMilkBold', fontStyle: 'italic', fontWeight: 700, fontSize: 104,
         color: '#fdf418', opacity: op, transform: `scale(${sc})`, textShadow: '0 0 14px #fdf418, 0 0 34px #fdf418aa, 6px 6px 9px rgba(0,0,0,0.9)'}}>{text}</div>; })}
   </AbsoluteFill>;
 };
