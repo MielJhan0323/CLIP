@@ -536,7 +536,7 @@ export const B17_SWEAT_MS = SWEAT.total;
 // so viewers see how little is left (retention). Icons are the iOS emoji PNGs in public/emoji-ios.
 const EndCta = ({o, total, text, a}: {o: number; total: number; text: string; a: number}) => {
   return <>
-    <div style={{position: 'absolute', left: 0, bottom: 0, width: 1080 * Math.min(1, o / total), height: 12, background: '#FFD400'}} />
+    {/* progress bar removed 2026-12-06 (user) */}
     {o >= a && <Typed o={o} a={a} text={text} y={1560} />}
     {o >= a + 300 + text.length * 24 && <Typed o={o} a={a + 300 + text.length * 24} text="LIKE + SUBSCRIBE FOR MORE" color="#FFD400" y={1700} size={46} skull={false} />}
   </>;
@@ -554,4 +554,4 @@ const Typed = ({o, a, text, color = 'white', y = 1590, size = 56, skull = true}:
 // payoff stamp (2026-12-02): centred over the video box, pops in on the reveal and holds ~1 s
 const RevealStamp = ({o, a, text}: {o: number; a: number; text: string}) => <div style={{position: 'absolute', left: 40, right: 40, top: 820, textAlign: 'center',
   fontFamily: MONT, fontWeight: 900, fontSize: text.length > 12 ? 92 : 128, lineHeight: 1.05, color: '#FFD400', WebkitTextStroke: '10px #111', paintOrder: 'stroke fill',
-  textShadow: '0 8px 24px rgba(0,0,0,0.6)', transform: `scale(${Math.min(1, pop(o, a, 10, 260))}) rotate(-3deg)`, opacity: Math.min(1, (a + 1100 - o) / 180)}}>{text}</div>;
+  textShadow: '0 8px 24px rgba(0,0,0,0.6)', transform: `scale(${Math.min(1, pop(o, a, 10, 260))})`, opacity: Math.min(1, (a + 1100 - o) / 180)}}>{text}</div>;
