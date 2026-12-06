@@ -18,9 +18,11 @@ gameplay** + **Christmas gifting CTA**. Should feel like a sports/entertainment 
 - Posting account: **≥ 50 % US audience**.
 - Ad disclosures per the final campaign instructions + platform rules.
 - The old Target campaign's hashtags/tags/submission rules do NOT apply.
+- **Caption must include #PopDartsChristmas #ClipHouse and mention @popdartsgame** (user 2026-12-06).
+- **Creator shows their face on camera** (user 2026-12-06) → needs a face-cam clip from the user per video.
 
 ## Still TBC by ClipHouse (ask a moderator)
-Budget, campaign dates, CPM / payout caps, eligible platforms, tagging + hashtags, disclosure wording, retailer details,
+Budget, campaign dates, CPM / payout caps, eligible platforms, disclosure wording, retailer details,
 analytics proof.
 
 ## What to clip (priority)
