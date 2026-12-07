@@ -42,6 +42,7 @@ Where the CapCut spec clashed with an earlier user rule, the user rule wins (mar
 - Reveal stamp: big, upright, at 70–85 %, after a "WAIT FOR IT" beat and the speaker's natural pause.
 
 ## 5. Overlays (one job each)
+- ⭐ 2026-12-07 viral winners (see [[Viral formula - 3 BYB winners (2026-12-07)]]): the 0–4 s diagram must SHOW the spoken number/claim (value graph crashing $20K→$500, autograph checklist ✓, video card / stat board). Keep config boards in BYB (`sp()` must NOT clear `boards`); never a dead second.
 - Early diagram in every clip (graph / newspaper / blank slot, Jorho v2 style, never numbered-people rows). ⟵ user 12-07 "continue the diagrams"
 - Early diagram (0–4 s): newspaper word-lock / metric graph / blank slot — one only.
 - Cut-out photo of the person named (≈1.4–1.6 s), real image, clean edge + shadow.
