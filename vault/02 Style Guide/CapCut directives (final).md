@@ -23,7 +23,7 @@ Where the CapCut spec clashed with an earlier user rule, the user rule wins (mar
 - Hard cuts by default. Where one sentence runs across a cut, let the audio lead/trail the picture 0.2–0.4 s (J/L-cut).
 - ~25 ms audio fade at every cut so nothing clicks (add to the engines when touched; never a new hack prop).
 - Dialogue first (~−14 LUFS). Music ≈ 14 dB under the voice — present but never on top. ⟵ user (not −28 dB)
-- BYB: whole clip at 1.2× with pitch up (`SPEED=1.2`); plan 20–26 s of speech so it lands ≥ 16 s. ⟵ user
+- BYB: normal speed, no speed-up or pitch (`SPEED` off) ⟵ user 12-07 (replaces 1.2×). Every clip in every campaign ≥ 15 s final. ⟵ user 12-07
 - SFX: one hit per moment, matching what happens (riser → impact on the reveal, awkward on the cringe line, cha-ching on money,
   crowd on a win). Pop Darts: matched only, no generic whooshes/risers. ⟵ user
 
@@ -42,6 +42,7 @@ Where the CapCut spec clashed with an earlier user rule, the user rule wins (mar
 - Reveal stamp: big, upright, at 70–85 %, after a "WAIT FOR IT" beat and the speaker's natural pause.
 
 ## 5. Overlays (one job each)
+- Early diagram in every clip (graph / newspaper / blank slot, Jorho v2 style, never numbered-people rows). ⟵ user 12-07 "continue the diagrams"
 - Early diagram (0–4 s): newspaper word-lock / metric graph / blank slot — one only.
 - Cut-out photo of the person named (≈1.4–1.6 s), real image, clean edge + shadow.
 - Cards/b-roll: real files, ~12 px radius, subtle shadow, 1.8–2.8 s, never over the face or captions.
@@ -54,6 +55,6 @@ Where the CapCut spec clashed with an earlier user rule, the user rule wins (mar
 - Deliver 4K + title / caption / description code blocks per clip with each campaign's required tags.
 
 ## Reference: what BYB b41 set 1 did (approved)
-1.2× speed+pitch · clean look + intro bars/push-in · typed hook question · newspaper word-lock early · cut-out on the name ·
+(was 1.2× — now normal speed) · clean look + intro bars/push-in · typed hook question · newspaper word-lock early · cut-out on the name ·
 shot zoom steps + 1.06–1.1 punches · riser → vine boom / awkward / anime-wow matched SFX · WAIT FOR IT → upright reveal stamp + colour flash ·
 pointer ring + label on the reaction · typed end question + LIKE + SUBSCRIBE · no progress bar · no slanted text.

@@ -113,3 +113,4 @@ Default for new BYB edits: `edit: true` → full-screen, phrase captions, name t
 
 - 2026-12-05 user: **ALWAYS give the caption + description with EVERY edit sent** (batches and single clips, every campaign), each in its own copyable code block, right with the files.
 - 2026-12-05 user ref `Viral wins/2026-12-05_ref_speedup_pitch.mp4` ("speed up and pitch up… byb future edits like this"): every BYB clip is sped up + pitched up ×1.2 (`SPEED=1.2 scripts/render_set.sh …`), cuts planned at 20–26 s speech so it ends ≥16 s. Ref also: two-colour top title ("True RPA To 500$? That's Tuff 💀"), small single-word captions, NFL game-footage cutaway of the player named.
+- 2026-12-07 user: "byb should go back to non sped up" → NO SPEED / pitch from now on (overrides the 12-05 speed-up rule above). All clips ≥ 15 s. Keep the early diagrams.

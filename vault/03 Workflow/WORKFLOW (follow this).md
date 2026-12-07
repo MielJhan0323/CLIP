@@ -9,6 +9,7 @@ Do the steps in order, once each. Don't go back. Don't re-read files, re-view re
 User directive 2026-12-05: retention map for step 3 = 0–3 s hook (stake/question, never laugh/filler) · 3–12 s build · 12–16 s thinking pause · 16–22 s payoff.
 **Edit style: follow `02 Style Guide/CapCut directives (final).md` on every clip (human CapCut feel + constant stimulation; BYB b41 set 1 = reference).**
 Pop Darts no AI tells (user 2026-12-06): no progress bar, no slanted/rotated pop-up text. Step 5 SFX: whoosh/pop on text + diagram entry, riser before reveal, impact on reveal. Step 8: when asked to resend, send in order (BYB batch first, then Speed).
+2026-12-07 user: all videos ≥ 15 s; BYB back to normal speed (no SPEED); keep early diagrams in every clip.
 
 1. **Setup** (new container only, run once):
    ```bash

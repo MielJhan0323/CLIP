@@ -110,3 +110,4 @@ Used WCW5 src ranges (2026-12-06 gameplay batch): 0–4.3, 40.4–43.4, 143–16
 - The Last Throw Of The Final
 - Two Matches, One Bracket
 - Fans Throwing For $10,000
+- 2026-12-07 user: every clip ≥ 15 s final.

@@ -4,7 +4,7 @@
 - Caveman ALWAYS. No reply if not needed.
 - Templates: BYB `src/jorho/batch40.tsx` · Aspire `src/campaigns/aspire/clips.tsx` (last block) · Pop Darts `src/campaigns/popd/popdRef.tsx` (last block).
 - References: BYB `vault/02 Style Guide/video reference (client)/BYB master playbook.md` + `BYB titles log.md` · Aspire `vault/05 Campaigns/Aspire IShowSpeed/Brief.md` · Pop Darts `vault/05 Campaigns/Popdarts/Brief.md`.
-- Render: `scripts/render_set.sh <Prefix> <out> <Keys…>`. **BYB: `SPEED=1.2`** (speed + pitch up) → plan BYB cuts 20–26 s speech so final ≥ 16 s.
+- Render: `scripts/render_set.sh <Prefix> <out> <Keys…>`. **BYB: normal speed, NO `SPEED` (user 12-07, replaces 1.2×).** **Every clip ≥ 15 s final (all campaigns).** Keep early diagrams (graph/newspaper/blank slot) in every clip.
 - Aspire outline intro: `python3 scripts/person_cutout.py public/aspire/speed_ep.mp4 <start_s> 2.2 public/aspire/fx/<name> ~/selfie.tflite 7`.
 - Edit style: `vault/02 Style Guide/CapCut directives (final).md` (every clip).
 - Setup (fresh container): see `vault/03 Workflow/WORKFLOW (follow this).md` step 1. Never bypass YouTube bot check.
@@ -79,7 +79,7 @@ Doomscrolling viewers decide within **0–2 seconds** whether a Short is worth w
 
 **Step 2: Select All Hooks in One Scan** — Read the transcript **once**, extract all needed unused clips (check `titles.log` tail) in priority: 1) Money / Hard Numbers → 2) Counterintuitive Q&A → 3) Status / Famous Name → 4) Visceral One-Liner. Apply the Organic Cold-Open Hook rule.
 
-**Step 3: Map Cut Timestamps (17–22s Speech Target; BYB 20–26s before ×1.2)** — 0–2s hook + frame-1 value signal · 2–12s build, 1 visual beat every ~2s · 12–16s tension hold (natural pause) · 16–22s payoff at 70–85%, finished sentence.
+**Step 3: Map Cut Timestamps (17–22s Speech Target, never under 15 s final; BYB normal speed)** — 0–2s hook + frame-1 value signal · 2–12s build, 1 visual beat every ~2s · 12–16s tension hold (natural pause) · 16–22s payoff at 70–85%, finished sentence.
 
 **Step 4: Run Face-Tracking** — `face_track.py` across all ranges in the batch.
 
@@ -94,7 +94,7 @@ Doomscrolling viewers decide within **0–2 seconds** whether a Short is worth w
 
 **Step 6: Register Clips in `Root.tsx`** — all N entries in **one edit**.
 
-**Step 7: Batch-Render in 4K** — `render_set.sh` once, quiet log redirection (BYB with `SPEED=1.2`).
+**Step 7: Batch-Render in 4K** — `render_set.sh` once, quiet log redirection (BYB normal speed, no SPEED).
 
 **Step 8: Deliver Files & Publishing Metadata** — 4K files (BYB sets of 3) + **3 code blocks per clip**:
   1. Title (batch-append all new titles to the titles log in one write).
