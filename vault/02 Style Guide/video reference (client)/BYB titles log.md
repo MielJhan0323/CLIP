@@ -135,3 +135,11 @@ Add every new title here when it is written.
 - A $15K patch vs a napkin
 - They told Trevor: the Colts
 - Who Trevor called as a rookie
+
+## b44 (2026-12-07, sets 2–3, normal speed)
+- Every card in this pack is Trevor
+- Trevor put Jesus in his foursome
+- The call behind his signature
+- Davis Mills got roasted instantly
+- Gold or teal? Trevor checks
+- The coach who taught Trevor most
