@@ -42,6 +42,7 @@ import {B38, B38_MS} from './jorho/batch38';
 import {B39, B39_MS} from './jorho/batch39';
 import {B40, B40_MS} from './jorho/batch40';
 import {B41, B41_MS} from './jorho/batch41';
+import {B43, B43_MS} from './jorho/batch43';
 import {B42, B42_MS} from './jorho/batch42';
 import {B29Goat, B29Mills, B29Jesus, B29Whack, B29Lefty, B29Peyton, B29Coen, B29Playbook, B29Presnap, B29Rogers, B29_MS} from './jorho/batch29';
 import {B28Lefty, B28Peyton, B28Rogers, B28Colts, B28Closet, B28Playbook, B28Coen, B28_MS} from './jorho/batch28';
@@ -395,6 +396,9 @@ export const RemotionRoot = () => (
   <Composition id="B41Rogers" component={B41.Rogers} fps={30} width={1080} height={1920} durationInFrames={Math.round((B41_MS.Rogers / 1000) * 30)} />
   <Composition id="B41Goat" component={B41.Goat} fps={30} width={1080} height={1920} durationInFrames={Math.round((B41_MS.Goat / 1000) * 30)} />
   <Composition id="B41Tiger" component={B41.Tiger} fps={30} width={1080} height={1920} durationInFrames={Math.round((B41_MS.Tiger / 1000) * 30)} />
+  <Composition id="B43Patch" component={B43.Patch} fps={30} width={1080} height={1920} durationInFrames={Math.round((B43_MS.Patch / 1000) * 30)} />
+  <Composition id="B43Colts" component={B43.Colts} fps={30} width={1080} height={1920} durationInFrames={Math.round((B43_MS.Colts / 1000) * 30)} />
+  <Composition id="B43Peyton" component={B43.Peyton} fps={30} width={1080} height={1920} durationInFrames={Math.round((B43_MS.Peyton / 1000) * 30)} />
   <Composition id="B40Patch" component={B40.Patch} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Patch / 1000) * 30)} />
   <Composition id="B40Peyton" component={B40.Peyton} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Peyton / 1000) * 30)} />
   <Composition id="B40Colts" component={B40.Colts} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Colts / 1000) * 30)} />
