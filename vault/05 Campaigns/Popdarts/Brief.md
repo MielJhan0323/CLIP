@@ -102,3 +102,9 @@ Used WCW5 src ranges: 14.7–40.3, 45.4–80, 80.9–97.5, 99.3–117.2, 223.8�
 - The Most Satisfying Sound In Sports
 - The East Coast Champ Is Waiting
 Used WCW5 src ranges (2026-12-06 gameplay batch): 0–4.3, 40.4–43.4, 143–164.2, 164.8–181.9, 182.3–191.7, 240.2–243.9, 248–257, 261.5–268.1, 283–298.
+## Titles used (2026-12-07 gameplay remixes)
+- Watch Where This Dart Lands
+- Semifinal Throws Under Pressure
+- The Last Throw Of The Final
+- Two Matches, One Bracket
+- Fans Throwing For $10,000
