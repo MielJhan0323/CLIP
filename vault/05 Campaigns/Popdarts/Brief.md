@@ -119,3 +119,9 @@ Used WCW5 src ranges (2026-12-06 gameplay batch): 0–4.3, 40.4–43.4, 143–16
 - Open = the throw itself with a whip/motion blur; RED full-frame tint flash on the release (~1 s in), GREEN full-frame tint flash on the stick/win (~4.5 s).
 - Then the celebration plays out with the live commentary audio (no voice-over, no word captions). Our version must still be ≥ 15 s → add the replay/build + crowd + handshake.
 - Source in the ref = 2025 National Championship arena (blue/green jerseys, semifinal) → needs the National ESPN view file (Drive quota blocked 12-07 → user to send "Make a copy" links).
+
+## 2026-12-07 National Championship batch (ref v3 POV style) — src popd/nat_espn.mov (copy id 1UieFt94hUkk044TKVEOaN2ZwFs8tIdSP, 2848 s)
+Map: semi 1 Kyle Stevenson (SC) d. Michael Joyce (NY) ~11:00–20:10 · semi 2 Colton Davis (13, IL) d. dad Mr. T (CA) 21-18 ~21:00–30:30 · final Colton d. Kyle ~33:40–43:56. Layout: split-screen (faces col cx .22 | stage cx .74), wide box-cam shots = tiny players (avoid).
+Used (src s): Kyle 1168.5–1179.8 + 1202–1210 · Fender 1006.9–1024 · Steal 1426.7–1445.2 · Flip 1539–1551.3 + 1561–1573.7 · Triple 1583–1610.3 · Son 1789.5–1825 · Wall 2225.5–2245.8 · Back 2351.2–2375.8 · Mm 2465.6–2484.6 · Champ 2606–2636.2
+Titles: One Dart From The Final · The Darts Kept Crashing · Dad Stole His Son's Point · First T-Nobber, Table Flipped · One Dart For The Triple · 13-Year-Old Beats His Dad · He Built A Wall · Stolen, Then Stolen Back · This Dart Had To Be Perfect · 13 Years Old, National Champ
+Lesson: our CTA bar at y 1690 partly covers the broadcast scorebug (bottom-right) in split-screen shots → next time move CTA left/up or zoom so the scorebug stays clear (SOP: never cover scores).
