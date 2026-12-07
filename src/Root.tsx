@@ -42,6 +42,7 @@ import {B38, B38_MS} from './jorho/batch38';
 import {B39, B39_MS} from './jorho/batch39';
 import {B40, B40_MS} from './jorho/batch40';
 import {B41, B41_MS} from './jorho/batch41';
+import {B42, B42_MS} from './jorho/batch42';
 import {B29Goat, B29Mills, B29Jesus, B29Whack, B29Lefty, B29Peyton, B29Coen, B29Playbook, B29Presnap, B29Rogers, B29_MS} from './jorho/batch29';
 import {B28Lefty, B28Peyton, B28Rogers, B28Colts, B28Closet, B28Playbook, B28Coen, B28_MS} from './jorho/batch28';
 import {B27Jesus, B27Gift, B27Whack, B27Celly, B27Fields, B27Ew, B27_MS} from './jorho/batch27';
@@ -376,6 +377,21 @@ export const RemotionRoot = () => (
   <Composition id="B39Handle" component={B39.Handle} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Handle / 1000) * 30)} />
   <Composition id="B39Fields" component={B39.Fields} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Fields / 1000) * 30)} />
   <Composition id="B39Flip" component={B39.Flip} fps={30} width={1080} height={1920} durationInFrames={Math.round((B39_MS.Flip / 1000) * 30)} />
+  <Composition id="B42Rpa" component={B42.Rpa} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Rpa / 1000) * 30)} />
+  <Composition id="B42Ant" component={B42.Ant} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Ant / 1000) * 30)} />
+  <Composition id="B42Marino" component={B42.Marino} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Marino / 1000) * 30)} />
+  <Composition id="B42Fields" component={B42.Fields} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Fields / 1000) * 30)} />
+  <Composition id="B42Playbook" component={B42.Playbook} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Playbook / 1000) * 30)} />
+  <Composition id="B42Exmate" component={B42.Exmate} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Exmate / 1000) * 30)} />
+  <Composition id="B42Redeem" component={B42.Redeem} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Redeem / 1000) * 30)} />
+  <Composition id="B42Ew" component={B42.Ew} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Ew / 1000) * 30)} />
+  <Composition id="B42Gift" component={B42.Gift} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Gift / 1000) * 30)} />
+  <Composition id="B42Closet" component={B42.Closet} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Closet / 1000) * 30)} />
+  <Composition id="B42Lefty" component={B42.Lefty} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Lefty / 1000) * 30)} />
+  <Composition id="B42Celly" component={B42.Celly} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Celly / 1000) * 30)} />
+  <Composition id="B42Flip" component={B42.Flip} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Flip / 1000) * 30)} />
+  <Composition id="B42Rip" component={B42.Rip} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Rip / 1000) * 30)} />
+  <Composition id="B42Whack" component={B42.Whack} fps={30} width={1080} height={1920} durationInFrames={Math.round((B42_MS.Whack / 1000) * 30)} />
   <Composition id="B41Rogers" component={B41.Rogers} fps={30} width={1080} height={1920} durationInFrames={Math.round((B41_MS.Rogers / 1000) * 30)} />
   <Composition id="B41Goat" component={B41.Goat} fps={30} width={1080} height={1920} durationInFrames={Math.round((B41_MS.Goat / 1000) * 30)} />
   <Composition id="B41Tiger" component={B41.Tiger} fps={30} width={1080} height={1920} durationInFrames={Math.round((B41_MS.Tiger / 1000) * 30)} />
