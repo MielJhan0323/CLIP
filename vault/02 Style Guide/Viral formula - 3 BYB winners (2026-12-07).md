@@ -29,4 +29,4 @@ User: "the graph pulls people in on what the video is about… pairing visual in
 
 ## FIX for our current recipe (b41–b44 lost this!)
 - The `sp()` wrapper in batch41–44 sets `boards: []` → the clips kept only the newspaper and LOST the graph/checklist/stat boards that made these 3 go viral.
-- From now on: keep the config's boards (graphs, checklists, stat boards, guess carousels, video cards) — only drop numbered-people rows (`Rw` 1-2-3-4 lists). Diagram in 0–4 s tied to the spoken number/claim, plus 1 more board mid/late. Newspaper is a filler, not the main diagram.
+- From now on: keep the config's boards (graphs, checklists, stat boards, guess carousels, video cards) — only drop rows of PEOPLE images (`Rw` with `img`, the numbered-people list the user banned); text checklists like "AUTOGRAPH CHECK 1 ✓ 2 ✓" are fine (they were in winner v2). Diagram in 0–4 s tied to the spoken number/claim, plus 1 more board mid/late. Newspaper is a filler, not the main diagram.
