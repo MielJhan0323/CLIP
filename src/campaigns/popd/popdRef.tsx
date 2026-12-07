@@ -257,3 +257,50 @@ export const PD_NEXT = makePop({title: 'The East Coast Champ Is [Waiting]', emoj
   full: true, hook: 'WHO DOES HE FACE NEXT? 👀', pan: [[283, 0.5], [287.9, 0.5], [288.0, 0.55], [291.5, 0.55], [291.6, 0.55], [298, 0.55]],
   acts: [[nx(V, 285.2), '*THE YOUNG GUNS*', Y], [nx(V, 288.1), 'BAMMMM!', G], [nx(V, 294.4), '*CROWD WENT NUTS*', G]], flashes: [nx(V, 288.1), nx(V, 290.5)], extra: [[nx(V, 288.1), 'g-correct-sfx', 0.3], [nx(V, 294.4), 'crowd-cheer', 0.25]], endQ: 'Who wins that matchup?'});
 export const PdNext = PD_NEXT.Comp;
+
+// 2026-12-07 GAMEPLAY batch (user: "make sure its gameplay footage like the reference" + "use the footage you downloaded before"):
+// ref recipe — hook = the throw itself, then the build/replay, then the reaction; board centred + red ring on the target; ref action captions; matched SFX only
+const G1: Seg[] = [[V, 62.8, 65.8, 1, 0.5], [V, 45.4, 47.3, 1, 0.5], [V, 49.5, 56.0, 1, 0.5], [V, 76.8, 80.0, 1, 0.5]];
+const g1 = outMap(G1);
+export const PD_G_KNOB = makePop({title: 'Watch Where This [Dart] Lands', emoji: '1f3af', cropY: 0, wide: true, segs: G1, music: 'Monkeys_Spinning_Monkeys.mp3',
+  words: autoWords(G1, V, TW5 as TW[], KEY2), reveal: [g1(V, 63.9), 'T-KNOBBER', G], flashes: [g1(V, 63.9), g1(V, 49.6)],
+  full: true, hook: 'WATCH THE DART 🎯', pan: [[45.4, 0.5], [47.3, 0.5], [49.5, 0.35], [50, 0.25], [51, 0.2], [52, 0.32], [53, 0.32], [54, 0.4], [55, 0.55], [56, 0.47], [62.8, 0.5], [65.8, 0.5], [76.8, 0.43]],
+  ring: [[62.8, 65.8, 0.52, 0.66], [45.4, 47.3, 0.52, 0.66]], acts: [[g1(V, 64.6), 'BAMMMM!', G], [g1(V, 49.6), '*CROWD WENT NUTS*', Y]],
+  extra: [[g1(V, 63.9), 'g-correct-sfx', 0.3], [g1(V, 49.6), 'crowd-cheer', 0.25]], endQ: 'Could you hit this?'});
+export const PdGKnob = PD_G_KNOB.Comp;
+
+const G2: Seg[] = [[V, 166.0, 171.6, 1, 0.5], [V, 180.0, 190.0, 1, 0.5], [V, 171.7, 173.9, 1, 0.5]];
+const g2 = outMap(G2);
+export const PD_G_SEMI = makePop({title: 'Semifinal Throws Under [Pressure]', emoji: '1f525', cropY: 0, wide: true, segs: G2, music: 'Jeopardy_Think.mp3',
+  words: autoWords(G2, V, TW5 as TW[], KEY2), wait: [g2(V, 186.4), g2(V, 189.0)], flashes: [g2(V, 184.0)],
+  full: true, hook: 'ONE MISS AND HE\'S OUT 😬', pan: [[166, 0.5], [171.6, 0.5], [180, 0.45], [190, 0.45], [171.7, 0.53]], ring: [[166.0, 171.6, 0.52, 0.66]],
+  acts: [[g2(V, 167.5), '*FOR HIS TOURNAMENT LIFE*', RD], [g2(V, 182.5), '*THROWS*', Y], [g2(V, 184.0), '*MISSES*', RD]],
+  extra: [[g2(V, 184.0), 'g-studio-audience-awwww-sound-fx', 0.3]], endQ: 'Who are you rooting for?'});
+export const PdGSemi = PD_G_SEMI.Comp;
+
+const G3: Seg[] = [[V, 252.6, 255.0, 1, 0.5], [V, 223.8, 227.0, 1, 0.5], [V, 240.2, 243.9, 1, 0.5], [V, 248.0, 251.9, 1, 0.5], [V, 255.0, 257.0, 1, 0.5], [V, 264.8, 266.9, 1, 0.5]];
+const g3 = outMap(G3);
+export const PD_G_FINAL = makePop({title: 'The Last Throw Of The [Final]', emoji: '1f3c6', cropY: 0, wide: true, segs: G3, music: 'funk-sigilo.mp3',
+  words: autoWords(G3, V, TW5 as TW[], KEY2), wait: [g3(V, 248.1), g3(V, 251.8)], reveal: [g3(V, 265.2), 'CHAMPION', G], flashes: [300, g3(V, 255.1), g3(V, 265.2)],
+  full: true, hook: 'THIS THROW WON IT ALL 🏆', pan: [[223.8, 0.62], [227, 0.62], [240.2, 0.63], [243.9, 0.63], [248, 0.5], [257, 0.5], [264.8, 0.51]],
+  ring: [[223.8, 227.0, 0.62, 0.44], [240.2, 243.9, 0.65, 0.45]], acts: [[300, 'BAMMMM!', G], [g3(V, 240.3), '*THE WINNING THROW*', Y], [g3(V, 255.1), '*CROWD WENT NUTS*', Y]],
+  extra: [[300, 'g-correct-sfx', 0.3], [g3(V, 255.1), 'crowd-cheer', 0.25], [g3(V, 265.2), 'slot-jackpot', 0.3]], endQ: 'Clutch or lucky?'});
+export const PdGFinal = PD_G_FINAL.Comp;
+
+const G4: Seg[] = [[V, 84.9, 91.0, 1, 0.5], [V, 100.7, 106.0, 1, 0.5], [V, 93.0, 97.0, 1, 0.5]];
+const g4 = outMap(G4);
+export const PD_G_DUEL = makePop({title: 'Two Matches, [One] Bracket', emoji: '1f3af', cropY: 0, wide: true, segs: G4, music: 'kai-cenat-suspense.mp3',
+  words: autoWords(G4, V, TW5 as TW[], KEY2), flashes: [g4(V, 86.4), g4(V, 101.2)],
+  full: true, hook: 'WHO SURVIVES THE BRACKET? 👀', pan: [[84.9, 0.66], [91, 0.66], [100.7, 0.66], [106, 0.66], [93, 0.6]],
+  acts: [[g4(V, 85.2), '*MR. T THROWS*', Y], [g4(V, 101.2), '*THE KID THROWS*', G], [g4(V, 93.2), '*POST-MATCH*', Y]],
+  extra: [[g4(V, 86.4), 'g-shock-sfx', 0.25]], endQ: 'Who wins the final?'});
+export const PdGDuel = PD_G_DUEL.Comp;
+
+const G5: Seg[] = [[V, 213.3, 215.4, 1, 0.5], [V, 154.0, 161.8, 1, 0.5], [V, 215.4, 219.4, 1, 0.38], [V, 32.0, 36.0, 1, 0.5]];
+const g5 = outMap(G5);
+export const PD_G_FANS = makePop({title: 'Fans Throwing For [$10,000]', emoji: '1f633', cropY: 0, wide: true, segs: G5, music: 'Jeopardy_Think.mp3',
+  words: autoWords(G5, V, TW5 as TW[], KEY2), wait: [g5(V, 155.0), g5(V, 157.0)], flashes: [g5(V, 215.5), g5(V, 32.1)],
+  full: true, hook: 'FANS GET ONE THROW 😳', pan: [[213.3, 0.5], [215.4, 0.5], [154, 0.5], [161.8, 0.5], [215.41, 0.38], [219.4, 0.38], [32, 0.5]],
+  ring: [[154.0, 161.8, 0.52, 0.65]], acts: [[g5(V, 157.2), '*SHE THROWS*', Y], [g5(V, 215.5), '*SO CLOSE*', RD], [g5(V, 32.1), '*EVERYONE THROWS*', G]],
+  extra: [[g5(V, 215.5), 'g-studio-audience-awwww-sound-fx', 0.3], [g5(V, 32.1), 'crowd-cheer', 0.25]], endQ: 'Would you take the $10K throw?'});
+export const PdGFans = PD_G_FANS.Comp;
