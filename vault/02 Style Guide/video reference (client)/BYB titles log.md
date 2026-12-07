@@ -143,3 +143,8 @@ Add every new title here when it is written.
 - Davis Mills got roasted instantly
 - Gold or teal? Trevor checks
 - The coach who taught Trevor most
+
+## b45 (2026-12-07, set 4, fresh moments + boards)
+- How Trevor reads the defense early
+- Trevor found them on Instagram
+- Trevor's favorite artist for golf
