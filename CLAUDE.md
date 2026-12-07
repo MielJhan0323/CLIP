@@ -6,6 +6,7 @@
 - References: BYB `vault/02 Style Guide/video reference (client)/BYB master playbook.md` + `BYB titles log.md` · Aspire `vault/05 Campaigns/Aspire IShowSpeed/Brief.md` · Pop Darts `vault/05 Campaigns/Popdarts/Brief.md`.
 - Render: `scripts/render_set.sh <Prefix> <out> <Keys…>`. **BYB: `SPEED=1.2`** (speed + pitch up) → plan BYB cuts 20–26 s speech so final ≥ 16 s.
 - Aspire outline intro: `python3 scripts/person_cutout.py public/aspire/speed_ep.mp4 <start_s> 2.2 public/aspire/fx/<name> ~/selfie.tflite 7`.
+- Edit style: `vault/02 Style Guide/CapCut directives (final).md` (every clip).
 - Setup (fresh container): see `vault/03 Workflow/WORKFLOW (follow this).md` step 1. Never bypass YouTube bot check.
 
 ---
