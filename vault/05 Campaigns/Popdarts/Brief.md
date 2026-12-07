@@ -62,6 +62,7 @@ the whole clip. Gameplay audio first, music ≈ −14 dB under it. Captions per 
 
 ## Log
 - 2026-12-07: quota had reset; ESPN 48-min = file 1g3LjAld9301J3o6iKVd43o13onnCMG8K (6.09 GB, 48:18, moov at start). Seeking it with many small range requests burned the quota again within minutes → next time download ONE contiguous byte range (e.g. a 600 MB slice for a ~5 min window) instead of many seeks. Main Cam 1 = 1om0c08OrxIhR7XwW2MI106oEtuuTo5LN (6.5 GB .MOV, moov at end).
+- 2026-12-07 (later): 1 MB test OK, but the next 1.18 GB slice request got the 2040-byte quota page at once → the quota for this file was still spent. Wait about 24 h after a quota hit before any request; the user can also upload a ≤1 GB gameplay cut (360–900 s) as a new file.
 - 2026-12-04: Drive "Quota exceeded" on the big files (highlight reels, ESPN view, IMG_0442). Files that still download: West Coast Wildcard → 6. Jhay Edit Deliverables → Reel 1 (1VMg_-Mnoia0qSOq_z4L9By4c3-2zYQRz), Reel 2 (1bLJ15UR64rQARkyFQXVN4Eh-_ay9x5nL). Test a 5 MB range first; 2040-byte reply = quota page → stop.
 - Batch 1 (src/campaigns/popd/popd.tsx): Pd25k, PdShirt, PdTnob — brand line held, slow-mo replays, chronological order, no added music.
 
