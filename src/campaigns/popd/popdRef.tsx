@@ -310,3 +310,34 @@ export const PD_G_FANS = makePop({title: 'Fans Throwing For [$10,000]', emoji: '
   ring: [[154.0, 161.8, 0.52, 0.65]], acts: [[g5(V, 157.2), '*SHE THROWS*', Y], [g5(V, 215.5), '*SO CLOSE*', RD], [g5(V, 32.1), '*EVERYONE THROWS*', G]],
   extra: [[g5(V, 215.5), 'g-studio-audience-awwww-sound-fx', 0.3], [g5(V, 32.1), 'crowd-cheer', 0.25]], endQ: 'Would you take the $10K throw?'});
 export const PdGFans = PD_G_FANS.Comp;
+
+// 2026-12-07 NATIONAL CHAMPIONSHIP batch — ref v3 (refs/2026-12-07_popd_ref2.mp4): POV title all clip, RED tint on the release, GREEN on the result,
+// live commentary only (no captions/music), stage tag, CTA; split-screen stage panel cx .74, faces column cx .22, close-ups ~.5. Every clip ≥ 15 s.
+const N = 'popd/nat_espn.mov';
+const nat = (key: string, pov: string, tag: string, segs: [number, number, number][], red: number[], green: number[], extra: [number, string, number][], endQ: string) => {
+  const S: Seg[] = segs.map(([a, b, cx]) => [N, a, b, 1, cx]); const m = outMap(S);
+  return makePop({title: pov, emoji: '1f3c6', cropY: 0, wide: true, full: true, zoom: 1.12, segs: S, words: [], pov, tag,
+    red: red.map((s) => m(N, s)), flashes: green.map((s) => m(N, s)), extra: extra.map(([s, n, v]) => [m(N, s), n, v] as [number, string, number]), endQ});
+};
+export const PD_N_KYLE = nat('Kyle', 'POV: one dart away from [the final]', 'SEMIFINAL', [[1168.5, 1175.9, 0.74], [1175.95, 1179.8, 0.52], [1202.0, 1210.0, 0.55]],
+  [1169.8], [1171.3], [[1171.3, 'crowd-cheer', 0.25]], 'Who are you rooting for?');
+export const PD_N_FENDER = nat('Fender', 'POV: the darts keep [crashing]', 'SEMIFINAL', [[1006.9, 1024.0, 0.74]],
+  [1007.3], [1011.6], [[1011.6, 'g-fahhh-sfx', 0.3]], 'Ever seen a dart do that?');
+export const PD_N_STEAL = nat('Steal', 'POV: your dad [steals] your point', 'SEMIFINAL', [[1426.7, 1445.2, 0.74]],
+  [1431.5], [1434.0], [[1434.0, 'g-correct-sfx', 0.3]], 'Would you go easy on your kid?');
+export const PD_N_FLIP = nat('Flip', 'POV: you hit the first [T-nobber] of the night', 'SEMIFINAL', [[1539.0, 1543.7, 0.4], [1545.1, 1551.3, 0.35], [1561.0, 1573.7, 0.52]],
+  [1539.3], [1540.0], [[1540.0, 'slot-jackpot', 0.3], [1545.2, 'crowd-cheer', 0.25]], 'Ever hit a T-nobber?');
+export const PD_N_TRIPLE = nat('Triple', 'POV: one more dart for [the triple]', 'SEMIFINAL', [[1598.5, 1602.5, 0.55], [1583.0, 1592.3, 0.74], [1604.0, 1608.5, 0.5], [1608.7, 1610.3, 0.55]],
+  [1599.3], [1600.0], [[1600.0, 'g-correct-sfx', 0.3]], 'Could you make that throw?');
+export const PD_N_SON = nat('Son', 'POV: you beat your [dad] in the semis', 'SEMIFINAL', [[1789.5, 1798.6, 0.74], [1801.8, 1806.0, 0.45], [1809.8, 1814.0, 0.5], [1817.9, 1825.0, 0.55]],
+  [1790.6], [1805.8], [[1805.8, 'crowd-cheer', 0.25]], 'Who wins: you or your dad?');
+export const PD_N_WALL = nat('Wall', 'POV: you build a [wall] around the target', 'FINAL', [[2225.5, 2233.1, 0.74], [2233.3, 2237.5, 0.55], [2241.2, 2245.8, 0.5]],
+  [2226.6], [2229.4], [[2229.4, 'g-correct-sfx', 0.3]], 'Smart play or lucky?');
+export const PD_N_BACK = nat('Back', 'POV: you steal it [right back]', 'FINAL', [[2351.2, 2366.2, 0.74], [2370.0, 2375.8, 0.55]],
+  [2356.8], [2357.6], [[2357.6, 'g-correct-sfx', 0.3]], 'Best steal of the night?');
+export const PD_N_MM = nat('Mm', 'POV: this dart has to be [perfect]', 'FINAL', [[2465.6, 2484.6, 0.74]],
+  [2469.0], [2470.2], [[2470.2, 'crowd-cheer', 0.25]], 'Touching or not?');
+export const PD_N_CHAMP = nat('Champ', "POV: you're 13 and win the [national title]", 'FINAL', [[2606.0, 2610.5, 0.72], [2610.55, 2617.3, 0.22], [2617.4, 2619.3, 0.5], [2620.8, 2636.2, 0.45]],
+  [2608.9], [2612.6], [[2612.6, 'slot-jackpot', 0.3], [2620.9, 'crowd-cheer', 0.25]], 'Could you beat a 13-year-old?');
+export const PdNKyle = PD_N_KYLE.Comp, PdNFender = PD_N_FENDER.Comp, PdNSteal = PD_N_STEAL.Comp, PdNFlip = PD_N_FLIP.Comp, PdNTriple = PD_N_TRIPLE.Comp,
+  PdNSon = PD_N_SON.Comp, PdNWall = PD_N_WALL.Comp, PdNBack = PD_N_BACK.Comp, PdNMm = PD_N_MM.Comp, PdNChamp = PD_N_CHAMP.Comp;

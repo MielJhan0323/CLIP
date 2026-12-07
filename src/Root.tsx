@@ -16,7 +16,7 @@ import {SegaDemo, SEGA_DEMO, SegaSonic, SEGA_SONIC, SegaJrpg, SEGA_JRPG, SegaStr
 import {WaHeat, WA_HEAT, WaLegend, WA_LEGEND, WaVinyl, WA_VINYL, WaMatthew, WA_MATTHEW} from './campaigns/wa/wa';
 import {YlaAura, YLA_AURA, YlaBank, YLA_BANK, YlaJohnny, YLA_JOHNNY, YlaCheck, YLA_CHECK, YlaLate, YLA_LATE, YlaMarlin, YLA_MARLIN, YlaJay, YLA_JAY} from './campaigns/yla/yla';
 import {JoJoseph, JO_JOSEPH, JoFred, JO_FRED, JoBlue, JO_BLUE, JoDeer, JO_DEER, JoTitle, JO_TITLE, JoNuggets, JO_NUGGETS, JoLie, JO_LIE, JoMom, JO_MOM, JoTeeth, JO_TEETH, JoShelter, JO_SHELTER, JoPay, JO_PAY, JoRunaway, JO_RUNAWAY, JoMix, JO_MIX, JoBurger, JO_BURGER, JoHardlove, JO_HARDLOVE, JO_S, JoS} from './campaigns/jo/jo';
-import {PdRip, PD_RIP, PdWiggle, PD_WIGGLE, PdFan, PD_FAN, PdChamp, PdStakes, PD_STAKES, PdFirst, PD_FIRST, PdDad, PD_DAD, PdVillain, PD_VILLAIN, PdStolen, PD_STOLEN, PD_CHAMP, PdLady, PD_LADY, PdRhythm, PD_RHYTHM, PdChampion, PD_CHAMPION, PdSound, PD_SOUND, PdNext, PD_NEXT, PdGKnob, PD_G_KNOB, PdGSemi, PD_G_SEMI, PdGFinal, PD_G_FINAL, PdGDuel, PD_G_DUEL, PdGFans, PD_G_FANS} from './campaigns/popd/popdRef';
+import {PdRip, PD_RIP, PdWiggle, PD_WIGGLE, PdFan, PD_FAN, PdChamp, PdStakes, PD_STAKES, PdFirst, PD_FIRST, PdDad, PD_DAD, PdVillain, PD_VILLAIN, PdStolen, PD_STOLEN, PD_CHAMP, PdLady, PD_LADY, PdRhythm, PD_RHYTHM, PdChampion, PD_CHAMPION, PdSound, PD_SOUND, PdNext, PD_NEXT, PdGKnob, PD_G_KNOB, PdGSemi, PD_G_SEMI, PdGFinal, PD_G_FINAL, PdGDuel, PD_G_DUEL, PdGFans, PD_G_FANS, PdNKyle, PD_N_KYLE, PdNFender, PD_N_FENDER, PdNSteal, PD_N_STEAL, PdNFlip, PD_N_FLIP, PdNTriple, PD_N_TRIPLE, PdNSon, PD_N_SON, PdNWall, PD_N_WALL, PdNBack, PD_N_BACK, PdNMm, PD_N_MM, PdNChamp, PD_N_CHAMP} from './campaigns/popd/popdRef';
 import {PdTk, PD_25K, PdShirt, PD_SHIRT, PdTnob, PD_TNOB} from './campaigns/popd/popd';
 import {KitTax, KIT_TAX, KitMom, KIT_MOM, KitLast, KIT_LAST, KitCgo, KIT_CGO, KitCute, KIT_CUTE, KitJeep, KIT_JEEP, KitTax2, KIT_TAX2, KitWhy, KIT_WHY, KitJeepT, KIT_JEEP_T} from './campaigns/kit/kits';
 import {KcScooter, KC_SCOOTER, KcSeaplane, KC_SEAPLANE, KcSwamp, KC_SWAMP, KcAlert, KC_ALERT, KcCountdown, KC_COUNTDOWN, KcAtv, KC_ATV, KcTiktok, KC_TIKTOK, KcBanned, KC_BANNED, KcSteal, KC_STEAL, KcDog, KC_DOG, KcLucia, KC_LUCIA, KcShark, KC_SHARK, KcDog2, KC_DOG2, KcShoe, KC_SHOE, KcDonate, KC_DONATE, KcNarr, KC_NARR, KcRob, KC_ROB, KcBath, KC_BATH, KcClub, KC_CLUB, KcDudes, KC_DUDES, KcNakedw, KC_NAKEDW, KcWife, KC_WIFE, KcBanned2, KC_BANNED2} from './campaigns/gaming/kc';
@@ -262,6 +262,16 @@ export const RemotionRoot = () => (
   <Composition id="PdGFinal" component={PdGFinal} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_G_FINAL.total / 1000) * 30)} />
   <Composition id="PdGDuel" component={PdGDuel} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_G_DUEL.total / 1000) * 30)} />
   <Composition id="PdGFans" component={PdGFans} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_G_FANS.total / 1000) * 30)} />
+  <Composition id="PdNKyle" component={PdNKyle} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_N_KYLE.total / 1000) * 30)} />
+  <Composition id="PdNFender" component={PdNFender} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_N_FENDER.total / 1000) * 30)} />
+  <Composition id="PdNSteal" component={PdNSteal} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_N_STEAL.total / 1000) * 30)} />
+  <Composition id="PdNFlip" component={PdNFlip} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_N_FLIP.total / 1000) * 30)} />
+  <Composition id="PdNTriple" component={PdNTriple} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_N_TRIPLE.total / 1000) * 30)} />
+  <Composition id="PdNSon" component={PdNSon} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_N_SON.total / 1000) * 30)} />
+  <Composition id="PdNWall" component={PdNWall} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_N_WALL.total / 1000) * 30)} />
+  <Composition id="PdNBack" component={PdNBack} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_N_BACK.total / 1000) * 30)} />
+  <Composition id="PdNMm" component={PdNMm} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_N_MM.total / 1000) * 30)} />
+  <Composition id="PdNChamp" component={PdNChamp} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_N_CHAMP.total / 1000) * 30)} />
   <Composition id="PdLady" component={PdLady} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_LADY.total / 1000) * 30)} />
   <Composition id="PdRhythm" component={PdRhythm} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_RHYTHM.total / 1000) * 30)} />
   <Composition id="PdChampion" component={PdChampion} fps={30} width={1080} height={1920} durationInFrames={Math.round((PD_CHAMPION.total / 1000) * 30)} />
