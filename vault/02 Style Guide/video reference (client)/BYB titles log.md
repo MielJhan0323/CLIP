@@ -130,3 +130,8 @@ Add every new title here when it is written.
 - Are cards the new stocks?
 - Opening a box with zero mistakes
 - Trevor called them whacked at first
+
+## b43 (2026-12-07, set 1, normal speed)
+- A $15K patch vs a napkin
+- They told Trevor: the Colts
+- Who Trevor called as a rookie
