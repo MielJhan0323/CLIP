@@ -111,3 +111,11 @@ Used WCW5 src ranges (2026-12-06 gameplay batch): 0–4.3, 40.4–43.4, 143–16
 - Two Matches, One Bracket
 - Fans Throwing For $10,000
 - 2026-12-07 user: every clip ≥ 15 s final.
+
+## REF STYLE v3 (user 2026-12-07 "make pop darts like this") — refs/2026-12-07_popd_ref2.mp4 (9.3 s, 1080×1920)
+- Full-frame 9:16 crop on the stage, both players + the board/targets visible the whole time (no bands, no captions).
+- Top: "POV: YOUR LAST DART DECIDES THE SEMIFINAL" — 2-line POV title, bold caps, cyan/green with dark outline, held the whole clip (keep it upright: no-slant rule).
+- Bottom: "GET POPDARTS FOR CHRISTMAS" white on the white stage edge, held all clip; small dark stage tag bottom-right ("SEMIFINAL").
+- Open = the throw itself with a whip/motion blur; RED full-frame tint flash on the release (~1 s in), GREEN full-frame tint flash on the stick/win (~4.5 s).
+- Then the celebration plays out with the live commentary audio (no voice-over, no word captions). Our version must still be ≥ 15 s → add the replay/build + crowd + handshake.
+- Source in the ref = 2025 National Championship arena (blue/green jerseys, semifinal) → needs the National ESPN view file (Drive quota blocked 12-07 → user to send "Make a copy" links).
