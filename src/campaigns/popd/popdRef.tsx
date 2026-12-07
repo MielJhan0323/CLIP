@@ -11,7 +11,8 @@ type W = [atMs: number, text: string, color?: string];
 type PopCfg = {title: string; emoji: string; segs: Seg[]; cropY: number; words: W[]; watch?: [number, number]; flashes?: number[];
   pops?: [atMs: number, emoji: string, x: number, y: number, size: number, sound: string][]; extra?: [number, string, number][];
   wide?: boolean; zoom?: number; full?: boolean; acts?: [atMs: number, text: string, color?: string][]; music?: string; wait?: [number, number]; reveal?: [number, string, string]; endQ?: string; hook?: string;
-  pan?: [srcS: number, cx: number][]; ring?: [srcA: number, srcB: number, x: number, y: number][]}; // pan: crop centre keyframes by source time (gameplay → board, talk → speakers); ring: red circle on the dart target
+  pan?: [srcS: number, cx: number][]; ring?: [srcA: number, srcB: number, x: number, y: number][];
+  pov?: string; red?: number[]; tag?: string}; // v3 ref (user 12-07): POV title held all clip, RED tint on the release, GREEN (flashes) on the stick, stage tag bottom-right // pan: crop centre keyframes by source time (gameplay → board, talk → speakers); ring: red circle on the dart target
 
 const TOP = 240, VH = 1440; // white band | 1080×1440 footage | white band
 const G = '#58EE28', C = '#21F5E6', Y = '#F9FC35', RD = '#FF3B3B';
@@ -78,6 +79,7 @@ export const makePop = (c: PopCfg) => {
             boxShadow: '0 0 18px rgba(232,38,31,0.8)', transform: `scale(${Math.min(1, 0.4 + (srcAt(sx) - rg[0]) * 4)})`}} />}
         </AbsoluteFill>
         {fl !== undefined && <AbsoluteFill style={{background: 'rgba(80,255,60,0.55)', mixBlendMode: 'color', opacity: interpolate(o - fl, [0, 80, 420], [1, 1, 0], clamp)}} />}
+        {(c.red ?? []).map((t, i) => o >= t && o < t + 420 ? <AbsoluteFill key={'r' + i} style={{background: 'rgba(255,40,40,0.6)', mixBlendMode: 'color', opacity: interpolate(o - t, [0, 80, 420], [1, 1, 0], clamp)}} /> : null)}
         {wf !== undefined && !F && <AbsoluteFill style={{background: 'white', opacity: interpolate(Math.abs(o - wf), [0, 140], [F ? 0.5 : 0.85, 0], clamp)}} />}
         {c.watch && o >= c.watch[0] && o < c.watch[1] && <div style={{position: 'absolute', left: 0, right: 0, top: 40, display: 'flex', justifyContent: 'center'}}>
           <div style={{background: Y, color: '#111', fontFamily: MONT, fontWeight: 900, fontSize: 46, padding: '8px 26px', borderRadius: 8, transform: `scale(${Math.min(1, pop(o, c.watch[0]))})`}}>WATCH THIS</div></div>}
@@ -100,7 +102,11 @@ export const makePop = (c: PopCfg) => {
       </div>
       {c.music && <Audio src={staticFile(`music/${c.music}`)} volume={(fr) => musicGain(c.music!) * Math.min(1, fr / 9, (f(total) - fr) / 24)} />}
       {F ? <>
-        {c.title && <div style={{position: 'absolute', left: 40, right: 40, top: 150, textAlign: 'center', fontFamily: MONT, fontWeight: 900, fontSize: 50, lineHeight: '60px', color: 'white',
+        {c.pov && <div style={{position: 'absolute', left: 40, right: 40, top: 130, textAlign: 'center', fontFamily: MONT, fontWeight: 900, fontSize: 54, lineHeight: '62px', color: C,
+          WebkitTextStroke: '8px #0B1A2A', paintOrder: 'stroke fill', textShadow: '0 4px 14px rgba(0,0,0,0.7)', textTransform: 'uppercase'}}>
+          {c.pov.split(/(\[[^\]]+\])/g).filter(Boolean).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: G}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>)}</div>}
+        {c.tag && <div style={{position: 'absolute', right: 34, top: 1770, fontFamily: MONT, fontWeight: 900, fontSize: 26, color: 'white', background: 'rgba(20,20,20,0.85)', padding: '4px 14px', borderRadius: 4}}>{c.tag}</div>}
+        {!c.pov && c.title && <div style={{position: 'absolute', left: 40, right: 40, top: 150, textAlign: 'center', fontFamily: MONT, fontWeight: 900, fontSize: 50, lineHeight: '60px', color: 'white',
           WebkitTextStroke: '8px #111', paintOrder: 'stroke fill', textShadow: '0 4px 14px rgba(0,0,0,0.7)', textTransform: 'uppercase'}}>
           {c.title.split(/(\[[^\]]+\])/g).filter(Boolean).map((p, i) => p.startsWith('[') ? <span key={i} style={{color: G}}>{p.slice(1, -1)}</span> : <span key={i}>{p}</span>)}
           <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 50, height: 50, marginLeft: 8, verticalAlign: '-6px'}} /></div>}
