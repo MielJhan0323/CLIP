@@ -113,3 +113,20 @@ Add every new title here when it is written.
 - This break rivalry just got Fight Night serious
 - His NBA GOAT pick is a 2K bench guy
 - Tiger's real shirt inside one card
+
+## b42 (2026-12-07, sets 2–6)
+- Everyone chases this $20K card
+- Worst autograph in the hobby?
+- He pulled a Hall of Famer mid-break
+- A $20K card, now worth this
+- An NFL playbook vs Madden mode
+- He pulled his old teammate
+- Your best pull is an IOU
+- Trevor's one-word card review
+- He brought Trevor a gift
+- Where he keeps a $1M card
+- Why he throws better going left
+- A PSA 10 touchdown celly
+- Are cards the new stocks?
+- Opening a box with zero mistakes
+- Trevor called them whacked at first
