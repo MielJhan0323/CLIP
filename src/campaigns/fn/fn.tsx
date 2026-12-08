@@ -21,7 +21,7 @@ const SEAM = 700;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 type W = {text: string; startMs: number; endMs: number};
 type Cfg = {
-  src: string; segs: [number, number][]; // source seconds
+  src: string; segs: ([number, number] | [number, number, number])[]; // source seconds [a, b, rate?] — rate < 1 = slow-mo + pitch-down audio (public/fn/<src>_slow_<a>.wav)
   title: string; emoji: string; words: W[]; hi: string[]; fix?: Record<string, string>;
   gameX: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
@@ -31,8 +31,8 @@ type Cfg = {
 
 const plan = (c: Cfg) => {
   let t = 0;
-  const pieces = c.segs.map(([a, b]) => { const p = {a, b, o: t}; t += b - a; return p; });
-  const at = (s: number) => { const p = pieces.find((q) => s >= q.a && s < q.b); return p ? p.o + s - p.a : -1; };
+  const pieces = c.segs.map(([a, b, r = 1]) => { const p = {a, b, r, d: (b - a) / r, o: t}; t += p.d; return p; });
+  const at = (s: number) => { const p = pieces.find((q) => s >= q.a && s < q.b); return p ? p.o + (s - p.a) / p.r : -1; };
   return {pieces, total: t, at};
 };
 
@@ -70,29 +70,30 @@ const Clip = ({c}: {c: Cfg}) => {
   const [tA, tHi, tB] = (() => { const m = c.title.match(/^(.*)\[(.*)\](.*)$/); return m ? [m[1], m[2], m[3]] : [c.title, '', '']; })();
   const out = {WebkitTextStroke: '10px black', paintOrder: 'stroke fill'} as const;
   return <AbsoluteFill style={{background: '#000', fontFamily: 'Montserrat', fontWeight: 800}}>
-    {pieces.map((p, i) => <Sequence key={i} from={Math.round(p.o * FPS)} durationInFrames={Math.round((p.b - p.a) * FPS)}>
+    {pieces.map((p, i) => <Sequence key={i} from={Math.round(p.o * FPS)} durationInFrames={Math.round(p.d * FPS)}>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, transform: `scale(${camZ})`, transformOrigin: '50% 40%'}}>
-        <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} muted
+        <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} muted playbackRate={p.r}
           style={{position: 'absolute', width: SW * cScale, height: SH * cScale, left: -camX * cScale + shake[0], top: -camY * cScale + shake[1], maxWidth: 'none'}} />
         </div>
       </div>
-      {c.camB && (() => { const B = c.camB; const st = p.a + o - p.o; if (!B.on.some(([x, y]) => st >= x && st < y)) return null; const k = 1080 / B.camW;
+      {c.camB && (() => { const B = c.camB; const st = p.a + (o - p.o) * p.r; if (!B.on.some(([x, y]) => st >= x && st < y)) return null; const k = 1080 / B.camW;
         return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
-          <OffthreadVideo src={staticFile(B.src)} startFrom={Math.round((p.a + B.off) * FPS)} muted
+          <OffthreadVideo src={staticFile(B.src)} startFrom={Math.round((p.a + B.off) * FPS)} muted playbackRate={p.r}
             style={{position: 'absolute', width: B.srcW * k, height: B.srcH * k, left: -B.camX * k + shake[0], top: -B.camY * k + shake[1], maxWidth: 'none'}} /></div>; })()}
       <div style={{position: 'absolute', left: 0, top: SEAM, width: 1080, height: 1920 - SEAM, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, transform: `translate(${shake[0]}px, ${shake[1]}px) scale(${gk})`, transformOrigin: '50% 45%'}}>
-          <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)}
+          <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} playbackRate={p.r} muted={p.r !== 1}
             style={{position: 'absolute', width: SW * gScale, height: SH * gScale, left: -(c.gameX - cropW / 2) * gScale, top: 0, maxWidth: 'none'}} />
         </div>
       </div>
+      {p.r !== 1 && <Audio src={staticFile(`${c.src.replace('.mp4', '')}_slow_${p.a}.wav`)} />}
     </Sequence>)}
     {ssjK > 0 && (() => { const fl = random(`fl${Math.floor(f / 2)}`); const w = 1550 * (0.94 + 0.12 * fl); // user 12-08: aura on the FACECAM (bigger per user), not gameplay
       return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
         <Img src={staticFile('img/fn_ssj_green.png')} style={{position: 'absolute', left: ax - w / 2 + shake[0], top: ay - w * 0.6 + shake[1], width: w, height: w * 132 / 223,
           mixBlendMode: 'screen', opacity: ssjK * (0.8 + 0.2 * fl), filter: 'blur(1.5px)', transform: `scaleY(${1 + 0.08 * Math.sin(f * 1.3)})`, transformOrigin: '50% 100%'}} />
-        {c.ssjCut && (() => { const pc = pieces.find((q) => o >= q.o && o < q.o + q.b - q.a); if (!pc) return null; const i = Math.round((pc.a + o - pc.o - c.ssjCut.from) * 30);
+        {c.ssjCut && (() => { const pc = pieces.find((q) => o >= q.o && o < q.o + q.d); if (!pc) return null; const i = Math.round((pc.a + (o - pc.o) * pc.r - c.ssjCut.from) * 30);
           if (i < 0 || i >= c.ssjCut.n) return null; const n3 = String(i).padStart(3, '0'), box = {position: 'absolute' as const, left: shake[0], top: -camY * cScale + shake[1], width: 350 * cScale, height: 400 * cScale};
           return <>
             <Img src={staticFile(`${c.ssjCut.dir}/line_${n3}.png`)} style={{...box, opacity: ssjK, filter: 'drop-shadow(0 0 18px #39FF14) drop-shadow(0 0 36px #39FF14) drop-shadow(0 0 60px #2BD10F)'}} />
@@ -188,7 +189,7 @@ const ONASTY: Cfg = {...OHNE, src: 'fn/o_nasty.mp4', segs: [[14.3, 18.8], [21.0,
 
 // ── SET 4 (user 12-08: hype + funny Ohne×Caedrel, clone ⭐ Thor recipe: riser in the setup pause, comedy SFX per beat, no white flashes) ──
 // 10 · "One more one more" endgame fight → riser → double knock → Ohne dies, Caedrel dies (#11) → "almost almost… I swear we almost had it"
-const OALMOST: Cfg = {...OHNE, src: 'fn/o_almost.mp4', segs: [[44.8, 55.6], [59.6, 63.6], [66.3, 70.9]], gameX: 1280,
+const OALMOST: Cfg = {...OHNE, src: 'fn/o_almost.mp4', segs: [[44.8, 55.6], [60.2, 61.75], [61.75, 63.6, 0.75], [66.3, 70.9]] /* user 12-08: "almost almost" slowed + pitched down */, gameX: 1280,
   title: 'OhnePixel [almost] had it', emoji: '1f62d', words: oAlmostW as W[], fix: {that: 'more'},
   hi: ['almost', 'one', 'more', 'top', 'good', 'game'], punch: [46.7, 49.9, 61.8], camZoom: [[61.7, 63.6]], nameTag: {at: 44.8, name: 'OhnePixel', x: 470, y: 320},
   sfx: [[44.8, 'jorho-flash.mp3', 0.22], [45.3, 'g-riser-thor.mp3', 0.28], [46.7, 'jv2-smash-bros-hit.mp3', 0.3], [49.9, 'spongebob-boowomp.mp3', 0.3], [61.8, 'vine-boom.mp3', 0.16], [62.9, 'g-studio-audience-awwww-sound-fx.mp3', 0.22]]};

@@ -60,3 +60,4 @@ Config: `THOR` in `src/campaigns/fn/fn.tsx`. Recipe:
 
 - fn4 (12-08): OAlmost = Ohne VOD 11284–11311 (endgame fight, #11, "almost almost") · OKick = VOD 8800–8833 (120k V-Bucks, pirate token, "host removed you as a guest"). Titles: "OhnePixel [almost] had it 😭" · "Caedrel [kicked] OhnePixel 😭". Skipped: username leak (Discord window on screen), pirate console (low hype). Cut swear words (brand-safe). Titles ≤ 1 line on seam (~30 chars).
 - 12-08 user: facecam zoom on the key reaction line (`camZoom`, 1→1.15) + soft vine boom (0.16) = good. Use the BYB/Speed red curved arrow + red italic *Name* tag at frame 0 (`nameTag`, tip beside the face, 1.3 s) on every Fortnite clip.
+- 12-08 user: slow-mo + pitch-down on the payoff word (segs [a,b,0.75] → needs public/fn/<src>_slow_<a>.wav: ffmpeg -ss a -to b -af "asetrate=48000*0.75,aresample=48000"). Cut dead air right before the payoff line.
