@@ -70,7 +70,7 @@ const Clip = ({c}: {c: Cfg}) => {
         </div>
       </div>
     </Sequence>)}
-    {ssjK > 0 && (() => { const fl = random(`fl${Math.floor(f / 2)}`); const w = 1000 * (0.94 + 0.12 * fl); // user 12-08: aura on the FACECAM, not gameplay
+    {ssjK > 0 && (() => { const fl = random(`fl${Math.floor(f / 2)}`); const w = 1550 * (0.94 + 0.12 * fl); // user 12-08: aura on the FACECAM (bigger per user), not gameplay
       return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
         <Img src={staticFile('img/fn_ssj_green.png')} style={{position: 'absolute', left: ax - w / 2 + shake[0], top: ay - w * 0.6 + shake[1], width: w, height: w * 132 / 223,
           mixBlendMode: 'screen', opacity: ssjK * (0.8 + 0.2 * fl), filter: 'blur(1.5px)', transform: `scaleY(${1 + 0.08 * Math.sin(f * 1.3)})`, transformOrigin: '50% 100%'}} />
@@ -87,7 +87,7 @@ const Clip = ({c}: {c: Cfg}) => {
         {cur.t.map((w, i) => <span key={i} style={{color: c.hi.includes(clean(w)) ? '#FFE01A' : w.startsWith('*') ? '#7CFF4F' : '#fff'}}>{i ? ' ' : ''}{w.replace(/[.,!?]+$/, '')}</span>)}
       </div>; })()}
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
-    {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={60}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence>; })}
+    {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={150}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence>; })}
   </AbsoluteFill>;
 };
 
@@ -96,7 +96,7 @@ const THOR: Cfg = {src: 'fn/thor.mp4', segs: [[10.2, 23.0], [27.5, 30.3], [35.0,
   title: 'Bro thought he was [worthy]', emoji: '1f480', words: thorW as W[], fix: {'Hush!': '*GRUNT*', 'Push!': '*GRUNT*'},
   hi: ['worthy', 'random', 'cant', 'watch'], punch: [10.3, 28.0],
   ssj: [[35.3, 37.6]], ssjXY: [540, 640], ssjCut: {dir: 'fn/cut_thor', from: 35.2, n: 78}, // user 12-08: SSJ only on the LAST grunt, green flame aura (their image), slight shake, NO tint, keep the grunt audible
-  sfx: [[10.3, 'jorho-flash.mp3', 0.25], [17.1, 'g-anime-ahh.mp3', 0.22], [27.7, 'bass-boosted-vine-boom.mp3', 0.3], [35.3, 'ssj-powerup.mp3', 0.16], [35.4, 'g-anime-ahh.mp3', 0.22]] /* augh moan SFX on grunts: user 12-08 keep it */};
+  sfx: [[10.3, 'jorho-flash.mp3', 0.25], [17.1, 'g-anime-ahh.mp3', 0.22], [27.7, 'bass-boosted-vine-boom.mp3', 0.3], [18.4, 'spongebob-disappointed.mp3', 0.3], [35.3, 'ssj-powerup.mp3', 0.3], [35.4, 'g-anime-ahh.mp3', 0.22], [35.6, 'ssj-aura.mp3', 0.2]] /* augh moan SFX on grunts: user 12-08 keep it */};
 // 2 · OG locker: "Is this from season one?" → classics → Skull Trooper, full season 2
 const LOCK: Cfg = {src: 'fn/lock.mp4', segs: [[14.6, 25.9], [97.0, 109.9]], gameX: 900,
   title: 'Caedrel thinks he is [OG]', emoji: '1f633', words: lockW as W[],
