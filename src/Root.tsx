@@ -46,6 +46,7 @@ import {B43, B43_MS} from './jorho/batch43';
 import {B44, B44_MS} from './jorho/batch44';
 import {B45, B45_MS} from './jorho/batch45';
 import {B46, B46_MS, B47, B47_MS} from './jorho/batch46';
+import {FN, FN_MS} from './campaigns/fn/fn';
 import {B42, B42_MS} from './jorho/batch42';
 import {B29Goat, B29Mills, B29Jesus, B29Whack, B29Lefty, B29Peyton, B29Coen, B29Playbook, B29Presnap, B29Rogers, B29_MS} from './jorho/batch29';
 import {B28Lefty, B28Peyton, B28Rogers, B28Colts, B28Closet, B28Playbook, B28Coen, B28_MS} from './jorho/batch28';
@@ -430,6 +431,9 @@ export const RemotionRoot = () => (
   <Composition id="B47Gift" component={B47.Gift} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Gift / 1000) * 30)} />
   <Composition id="B47Pen" component={B47.Pen} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Pen / 1000) * 30)} />
   <Composition id="B47Fields" component={B47.Fields} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Fields / 1000) * 30)} />
+  <Composition id="FnThor" component={FN.Thor} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.Thor / 1000) * 30)} />
+  <Composition id="FnLock" component={FN.Lock} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.Lock / 1000) * 30)} />
+  <Composition id="FnBoss" component={FN.Boss} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.Boss / 1000) * 30)} />
   <Composition id="B40Patch" component={B40.Patch} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Patch / 1000) * 30)} />
   <Composition id="B40Peyton" component={B40.Peyton} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Peyton / 1000) * 30)} />
   <Composition id="B40Colts" component={B40.Colts} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Colts / 1000) * 30)} />

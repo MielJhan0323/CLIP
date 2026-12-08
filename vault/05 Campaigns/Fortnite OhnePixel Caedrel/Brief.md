@@ -21,3 +21,17 @@ Payout: approved + ≥ 10,000 views. Every rule must pass.
 ## Edit notes (our system)
 - All standing rules apply: ≥ 15 s, normal speed, no reveal stamp / progress bar / slanted text, 3 blocks per clip.
 - Overlays only from stream footage itself (zoom/punch-ins on gameplay or facecam, captions, text, colour flashes, SFX OK). No cutouts/money rain/meme clips.
+
+## Reference shorts (user 2026-12-08, refs/fn/f1–f6; Drive folders 1mRJw21ot5_qEUSVNc2GNrxehtOOhc8rW, 1x2rAMZFc8DNcIAXOrfAqOYpTA_eNr5Ho)
+f1 "Most insane Fortnite skin 😳" 16 s · f2 "OhnePixel thought he was worthy of Thor's hammer 💀" 14 s · f3 "insane new fortnite map 😳" 22 s · f4 "Bro thinks he's OG 💀💀💀" 29 s · f5 "ONE chest away from a Pirate Coin 😭" 31 s · f6 "CS2 player tries Fortnite 💀" 21 s
+- Layout: STACKED split — facecam crop top ~40 %, gameplay crop bottom ~60 %, no black bands.
+- Title pinned on the seam between cams: short, white bold w/ 1 yellow word + emoji ("Rarest Fortnite skin 😳", "New Fortnite Map is insane 😳", "CS2 Pros playing Fortnite 😭").
+- Captions on gameplay half: 1–3 words, heavy black outline, yellow/green key word, *action* captions ("*GRUNT*").
+- Moments: first reactions (map, rare skin, mythic item), funny fails, near-miss loot, Victory Royale. Ends on the reaction, no end card.
+- 14–31 s. Light edit: punch-ins + captions; payoff = the in-game event (Victory screen, item found).
+
+## Batch log
+- Source used: Caedrel VOD v2951862789 (Dec 7), Fortnite chapter 25369–34279 s; OhnePixel (StaleStork661) on comms. OhnePixel VOD v2952001871 Fortnite 7804–16860 s — Audio_Only section download returned empty twice (2-strike) → not used yet.
+- Template: `src/campaigns/fn/fn.tsx` (stacked cam 0–700 / game 700–1920, facecam crop x0–350 y45+, game crop 956 px wide at gameX). Words via faster_whisper small.en word_timestamps → `src/campaigns/fn/<name>.words.json`.
+- fn1 (2026-12-08): Thor = VOD 27400–27428 · Lock = 25413–25509 · Boss = 29470–29514. Whisper "Victory royale" at 31876 was FALSE (no win on screen) — always verify on frames.
+- Titles: Bro thought he was worthy 💀 · Caedrel thinks he is OG 😳 · Caedrel & OhnePixel found the boss hammer 🔥
