@@ -29,7 +29,7 @@ type Cfg = {
   gameX: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
-  ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean}; camZoom?: [number, number][]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number}; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
+  ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean}; camZoom?: [number, number][]; music?: [string, number]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number}; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
 
 const plan = (c: Cfg) => {
@@ -137,6 +137,8 @@ const Clip = ({c}: {c: Cfg}) => {
         <Img src={staticFile(`emoji-ios/${E.emoji}.png`)} style={{position: 'absolute', left: 540 - 85, top: 1040, width: 170, height: 170, transform: `scale(${interpolate(t, [0.2, 0.4, 0.5], [0, 1.15, 1], clamp)})`}} />
         <div style={{position: 'absolute', left: 0, right: 0, top: 1230}}>{t >= 0.35 && <DeagText st={DEAG[E.text.includes('*') ? 'aura_crimson' : 'ending_gold']} words={E.text.split(' ')} t={t - 0.35} life={99} />}</div>
       </AbsoluteFill>; })()}
+    {/* user 12-08: bg music bed like ref gm3_thor_v4 (low under speech, swell over the last 2.5 s); Thor stays stream-only */}
+    {c.music && <Audio src={staticFile(`music/${c.music[0]}`)} volume={(fr) => { const x = fr / FPS; return c.music![1] * interpolate(x, [0, 0.4, total - 2.5, total - 0.6, total], [0, 1, 1, 2.2, 0], clamp); }} />}
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
     {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={150}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence>; })}
   </AbsoluteFill>;
@@ -166,12 +168,12 @@ const THOR: Cfg = {src: 'fn/thor.mp4', gameX: 960, // user 12-08: tighter silenc
   endTag: {from: 38.6, text: '*NOT YET WORTHY*', emoji: '1f62d', cx: 217, cy: 642, b: true} /* full-screen = OhnePixel (the one who tried), like the user ref */, ssj: [[35.3, 37.6]], ssjXY: [540, 640], ssjCut: {dir: 'fn/cut_thor', from: 35.2, n: 78}, // user 12-08: SSJ only on the LAST grunt, green flame aura (their image), slight shake, NO tint, keep the grunt audible
   sfx: [[10.3, 'jorho-flash.mp3', 0.25], [15.76, 'g-riser-thor.mp3', 0.3] /* user 12-08: riser in the gap "do it" → 1st grunt */, [17.1, 'g-anime-ahh.mp3', 0.22], [27.7, 'bass-boosted-vine-boom.mp3', 0.3], [18.4, 'spongebob-disappointed.mp3', 0.3], [35.3, 'ssj-powerup.mp3', 0.3], [35.4, 'g-anime-ahh.mp3', 0.22], [35.6, 'ssj-aura.mp3', 0.2]] /* augh moan SFX on grunts: user 12-08 keep it */};
 // 2 · OG locker: "Is this from season one?" → classics → Skull Trooper, full season 2
-const LOCK: Cfg = {src: 'fn/lock.mp4', segs: [[14.6, 25.9], [97.0, 109.9]], gameX: 900,
+const LOCK: Cfg = {music: ['interstellar-piano.mp3', 0.1], src: 'fn/lock.mp4', segs: [[14.6, 25.9], [97.0, 109.9]], gameX: 900,
   title: 'Caedrel thinks he is [OG]', emoji: '1f633', words: lockW as W[],
   hi: ['season', 'one', 'two', 'locker', 'giga', 'og', 'holy', 'aura'], punch: [20.7, 102.1], flash: [[108.2, '#7CFF4F']],
   sfx: [[15.5, 'jorho-ting.mp3', 0.22], [20.7, 'g-anime-wow-sound-effect.mp3', 0.3], [102.1, 'mg-swoosh.mp3', 0.2], [108.2, 'jv2-smash-bros-hit.mp3', 0.25]]};
 // 3 · Boss hammer fight: "He's one" → picked up the hammer → threw it → "done, dead … nice KJ"
-const BOSS: Cfg = {src: 'fn/boss.mp4', segs: [[10.2, 22.3], [27.7, 32.5], [44.6, 53.6]], gameX: 960,
+const BOSS: Cfg = {music: ['montagem-pegadora.mp3', 0.07], src: 'fn/boss.mp4', segs: [[10.2, 22.3], [27.7, 32.5], [44.6, 53.6]], gameX: 960,
   title: 'Caedrel & OhnePixel found the [boss hammer]', emoji: '1f525', words: bossW as W[],
   hi: ['hammer', 'massive', 'down', 'dead', 'threw', 'nice'], punch: [14.2, 31.5, 45.4], flash: [[31.5, '#FFD400'], [45.4, '#FF3B3B']],
   sfx: [[14.2, 'jorho-ting.mp3', 0.22], [17.0, 'g-anime-wow-sound-effect.mp3', 0.28], [31.5, 'mg-boom.mp3', 0.28], [45.4, 'bass-boosted-vine-boom.mp3', 0.3], [53.0, 'g-correct-sfx.mp3', 0.2]]};
@@ -179,46 +181,46 @@ const BOSS: Cfg = {src: 'fn/boss.mp4', segs: [[10.2, 22.3], [27.7, 32.5], [44.6,
 // ── SET 2: OhnePixel POV (his VOD v2952001871, 1440p; facecam x0–600 y414–820) — user 12-08 "prioritize OhnePixel" ──
 const OHNE = {srcW: 2560, srcH: 1440, camX: 0, camW: 600, camY: 420, gameX: 1600};
 // 4 · Hammer throw: "Massive, I picked up the hammer" → 3-2-1 threw it → it came back → "oh my god" clear
-const OHAM: Cfg = {...OHNE, src: 'fn/o_ham.mp4', segs: [[13.0, 22.0], [24.9, 34.0], [40.8, 42.2]], gameX: 1500,
+const OHAM: Cfg = {music: ['montagem-uranium.mp3', 0.07], ...OHNE, src: 'fn/o_ham.mp4', segs: [[13.0, 22.0], [24.9, 34.0], [40.8, 42.2]], gameX: 1500,
   title: 'OhnePixel got the [boss hammer]', emoji: '1f525', words: oHamW as W[],
   hi: ['hammer', 'massive', 'threw', 'back', 'god', 'clear', 'dead'], punch: [13.2, 27.3, 29.0], flash: [[29.0, '#FFD400']],
   sfx: [[13.2, 'g-anime-wow-sound-effect.mp3', 0.28], [27.3, 'fast-whoosh.mp3', 0.25], [29.0, 'mg-boom.mp3', 0.28], [41.1, 'bass-boosted-vine-boom.mp3', 0.3]]};
 // 5 · Ground slam: "That's me" → slam the ground, BANG → "twitch, clip that" → infinity tower, purple he's never seen
-const OSLAM: Cfg = {...OHNE, src: 'fn/o_ham.mp4', segs: [[74.7, 88.0], [88.5, 96.0]], gameX: 1450,
+const OSLAM: Cfg = {music: ['funk-do-balkan.mp3', 0.07], ...OHNE, src: 'fn/o_ham.mp4', segs: [[74.7, 88.0], [88.5, 96.0]], gameX: 1450,
   title: 'OhnePixel discovered a [new move]', emoji: '1f633', words: oHamW as W[],
   hi: ['slam', 'ground', 'bang', 'clip', 'feature', 'gold', 'purple', 'never'], punch: [77.7, 84.6, 95.0], flash: [[77.7, '#FFFFFF']],
   sfx: [[76.3, 'jorho-ting.mp3', 0.2], [77.7, '808-boom.mp3', 0.3], [84.6, 'camera-shutter.mp3', 0.25], [93.0, 'mg-shimmer.mp3', 0.22], [95.0, 'g-anime-wow-sound-effect.mp3', 0.26]]};
 // 6 · Mustang GT → rollercoaster to the city: "Look at this car" → Mustang GT → rollercoaster 3-2-1 → "they're also doing it"
-const OCAR: Cfg = {...OHNE, src: 'fn/o_car.mp4', segs: [[10.4, 22.0], [32.3, 43.0], [59.8, 62.9]], gameX: 1600,
+const OCAR: Cfg = {music: ['montagem-alquimia.mp3', 0.07], ...OHNE, src: 'fn/o_car.mp4', segs: [[10.4, 22.0], [32.3, 43.0], [59.8, 62.9]], gameX: 1600,
   title: 'OhnePixel found a [rollercoaster]', emoji: '1f602', words: oCarW as W[],
   hi: ['mustang', 'gt', 'car', 'roller', 'coaster', 'city', 'lets', 'go'], punch: [19.0, 35.7, 38.7], flash: [[38.7, '#00E5FF']],
   sfx: [[11.1, 'jorho-ting.mp3', 0.2], [19.0, 'g-anime-wow-sound-effect.mp3', 0.26], [35.7, 'mg-swoosh.mp3', 0.22], [38.7, 'crowd-cheer.mp3', 0.16], [61.2, 'bruh.mp3', 0.25]]};
 
 // ── SET 3 (user 12-08: funny / relatable / viral first, OhnePixel POV) ──
 // 7 · "Skull" pronunciation: Caedrel's accent → "please get that pronunciation right, it triggers me" → skull ×5 → "Kajro, please"
-const OSKULL: Cfg = {...OHNE, src: 'fn/o_skull.mp4', segs: [[22.1, 34.4], [35.0, 39.8], [41.4, 42.4]], gameX: 1300,
+const OSKULL: Cfg = {music: ['Fluffing_a_Duck.mp3', 0.09], ...OHNE, src: 'fn/o_skull.mp4', segs: [[22.1, 34.4], [35.0, 39.8], [41.4, 42.4]], gameX: 1300,
   title: 'Caedrel can’t say [skull]', emoji: '1f480', words: oSkullW as W[],
   hi: ['skull', 'skull?', 'pronunciation', 'triggers', 'right', 'please'], punch: [30.3, 34.0, 38.2],
   sfx: [[26.9, 'g-ceeday-huh-sound-effect-1.mp3', 0.25], [32.8, 'bruh.mp3', 0.25], [34.0, 'bass-boosted-vine-boom.mp3', 0.28], [41.5, 'g-akward-sfx.mp3', 0.25]]};
 // 8 · One tap: "open that chest… 3-2-1 boom" → "you got one tap, Jesus" → "sit down buddy, holy macaroni" → emote
-const OTAP: Cfg = {...OHNE, src: 'fn/o_tap.mp4', segs: [[24.4, 42.2]], gameX: 1300,
+const OTAP: Cfg = {music: ['Monkeys_Spinning_Monkeys.mp3', 0.09], ...OHNE, src: 'fn/o_tap.mp4', segs: [[24.4, 42.2]], gameX: 1300,
   title: 'Bro hit a one tap and [emoted]', emoji: '1f62d', words: oTapW as W[],
   hi: ['tap', 'jesus', 'buddy', 'macaroni', 'boom', 'emoji', 'holy'], punch: [29.1, 35.6, 39.6],
   sfx: [[29.1, 'mg-boom.mp3', 0.25], [35.6, 'g-anime-wow-sound-effect.mp3', 0.28], [39.6, 'bass-boosted-vine-boom.mp3', 0.28]]};
 // 9 · "Who does this guy think he is?": tree fight → "in the back" → "you're actually insane… Caedrel you're actually nasty"
-const ONASTY: Cfg = {...OHNE, src: 'fn/o_nasty.mp4', segs: [[14.3, 18.8], [21.0, 27.4], [29.3, 34.0]], gameX: 1300,
+const ONASTY: Cfg = {music: ['spooky-phonk-fennecxx.mp3', 0.07], ...OHNE, src: 'fn/o_nasty.mp4', segs: [[14.3, 18.8], [21.0, 27.4], [29.3, 34.0]], gameX: 1300,
   title: 'OhnePixel can’t believe [Caedrel]', emoji: '1f633', words: oNastyW as W[],
   hi: ['insane', 'nasty', 'back', 'tree', 'gun'], punch: [21.5, 30.4, 33.7],
   sfx: [[21.5, 'mg-swoosh.mp3', 0.2], [30.1, 'g-anime-wow-sound-effect.mp3', 0.28], [33.7, 'g-rizz-sfx.mp3', 0.25]]};
 
 // ── SET 4 (user 12-08: hype + funny Ohne×Caedrel, clone ⭐ Thor recipe: riser in the setup pause, comedy SFX per beat, no white flashes) ──
 // 10 · "One more one more" endgame fight → riser → double knock → Ohne dies, Caedrel dies (#11) → "almost almost… I swear we almost had it"
-const OALMOST: Cfg = {...OHNE, src: 'fn/o_almost.mp4', segs: [[61.75, 63.6, 0.75], [44.8, 53.2], [66.3, 70.9]] /* user 12-08: slowed "almost almost" moved to the OPEN (flash-forward), then the fight, then "good game… almost had it" */, gameX: 1280,
+const OALMOST: Cfg = {music: ['say-goodbye-lodoni.mp3', 0.1], ...OHNE, src: 'fn/o_almost.mp4', segs: [[61.75, 63.6, 0.75], [44.8, 53.2], [66.3, 70.9]] /* user 12-08: slowed "almost almost" moved to the OPEN (flash-forward), then the fight, then "good game… almost had it" */, gameX: 1280,
   title: 'OhnePixel [almost] had it', emoji: '1f62d', words: oAlmostW as W[], fix: {that: 'more'},
   hi: ['almost', 'one', 'more', 'top', 'good', 'game'], punch: [46.7, 49.9, 61.8], camZoom: [[61.7, 63.6]], nameTag: {at: 44.8, name: 'OhnePixel', x: 470, y: 320},
   sfx: [[44.8, 'jorho-flash.mp3', 0.22], [45.3, 'g-riser-thor.mp3', 0.28], [46.7, 'jv2-smash-bros-hit.mp3', 0.3], [49.9, 'spongebob-boowomp.mp3', 0.3], [61.8, 'vine-boom.mp3', 0.16], [70.4, 'g-studio-audience-awwww-sound-fx.mp3', 0.2]]};
 // 11 · "You have 120k V-Bucks?" → "We are the pirate token" → stream together closes → "The host has removed you as a guest" → "You kicked me"
-const OKICK: Cfg = {...OHNE, src: 'fn/o_kick.mp4', segs: [[0.0, 2.8], [5.4, 9.4], [15.3, 18.3], [19.6, 21.9], [22.9, 32.4]], gameX: 1450, // 18.3–19.6 cut: swear word (brand-safe)
+const OKICK: Cfg = {music: ['Sneaky_Snitch.mp3', 0.09], ...OHNE, src: 'fn/o_kick.mp4', segs: [[0.0, 2.8], [5.4, 9.4], [15.3, 18.3], [19.6, 21.9], [22.9, 32.4]], gameX: 1450, // 18.3–19.6 cut: swear word (brand-safe)
   title: 'Caedrel [kicked] OhnePixel', emoji: '1f62d', words: oKickW as W[],
   hi: ['120k', 'v', 'bucks', 'pirate', 'token', 'removed', 'guest', 'kicked', 'cooked'], punch: [0.3, 8.5, 23.1, 28.9], nameTag: {at: 0.0, name: 'OhnePixel', x: 580, y: 350},
   sfx: [[0.3, 'cha-ching.mp3', 0.25], [8.5, 'g-anime-wow-sound-effect.mp3', 0.26], [15.4, 'record-scratch.mp3', 0.22], [20.7, 'g-riser-thor.mp3', 0.28], [23.1, 'error.mp3', 0.3], [28.9, 'bass-boosted-vine-boom.mp3', 0.28]]};
