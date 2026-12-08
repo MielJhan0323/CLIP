@@ -7,6 +7,8 @@ import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random,
 import thorW from './thor.words.json';
 import lockW from './lock.words.json';
 import bossW from './boss.words.json';
+import oCarW from './o_car.words.json';
+import oHamW from './o_ham.words.json';
 
 loadFont({family: 'Montserrat', url: staticFile('Montserrat-Black.woff2'), weight: '800'});
 const FPS = 30;
@@ -16,7 +18,7 @@ type W = {text: string; startMs: number; endMs: number};
 type Cfg = {
   src: string; segs: [number, number][]; // source seconds
   title: string; emoji: string; words: W[]; hi: string[]; fix?: Record<string, string>;
-  gameX: number; camY?: number; // gameplay crop centre x (source px), facecam crop top y
+  gameX: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
   ssj?: [number, number][]; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number}; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
@@ -52,19 +54,19 @@ const Clip = ({c}: {c: Cfg}) => {
   const shake = ssjK > 0 ? [Math.sin(f * 2.3) * 5 * ssjK, Math.cos(f * 3.1) * 4 * ssjK] : [0, 0];
   const [ax, ay] = c.ssjXY ?? [540, 1400];
   const flash = (c.flash ?? []).map(([s, col]) => ({p: at(s), col})).find((x) => x.p >= 0 && o >= x.p && o < x.p + 0.35);
-  const gScale = 1080 / 956, cScale = 1080 / 350, camY = c.camY ?? 45;
+  const SW = c.srcW ?? 1920, SH = c.srcH ?? 1080, gScale = (1920 - SEAM) / SH, cropW = 1080 / gScale, cScale = 1080 / (c.camW ?? 350), camY = c.camY ?? 45, camX = c.camX ?? 0;
   const [tA, tHi, tB] = (() => { const m = c.title.match(/^(.*)\[(.*)\](.*)$/); return m ? [m[1], m[2], m[3]] : [c.title, '', '']; })();
   const out = {WebkitTextStroke: '10px black', paintOrder: 'stroke fill'} as const;
   return <AbsoluteFill style={{background: '#000', fontFamily: 'Montserrat', fontWeight: 800}}>
     {pieces.map((p, i) => <Sequence key={i} from={Math.round(p.o * FPS)} durationInFrames={Math.round((p.b - p.a) * FPS)}>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
         <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} muted
-          style={{position: 'absolute', width: 1920 * cScale, height: 1080 * cScale, left: shake[0], top: -camY * cScale + shake[1], maxWidth: 'none'}} />
+          style={{position: 'absolute', width: SW * cScale, height: SH * cScale, left: -camX * cScale + shake[0], top: -camY * cScale + shake[1], maxWidth: 'none'}} />
       </div>
       <div style={{position: 'absolute', left: 0, top: SEAM, width: 1080, height: 1920 - SEAM, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, transform: `translate(${shake[0]}px, ${shake[1]}px) scale(${gk})`, transformOrigin: '50% 45%'}}>
           <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)}
-            style={{position: 'absolute', width: 1920 * gScale, height: 1080 * gScale, left: -(c.gameX - 478) * gScale, top: 0, maxWidth: 'none'}} />
+            style={{position: 'absolute', width: SW * gScale, height: SH * gScale, left: -(c.gameX - cropW / 2) * gScale, top: 0, maxWidth: 'none'}} />
         </div>
       </div>
     </Sequence>)}
@@ -106,6 +108,24 @@ const BOSS: Cfg = {src: 'fn/boss.mp4', segs: [[10.2, 22.3], [27.7, 32.5], [44.6,
   hi: ['hammer', 'massive', 'down', 'dead', 'threw', 'nice'], punch: [14.2, 31.5, 45.4], flash: [[31.5, '#FFD400'], [45.4, '#FF3B3B']],
   sfx: [[14.2, 'jorho-ting.mp3', 0.22], [17.0, 'g-anime-wow-sound-effect.mp3', 0.28], [31.5, 'mg-boom.mp3', 0.28], [45.4, 'bass-boosted-vine-boom.mp3', 0.3], [53.0, 'g-correct-sfx.mp3', 0.2]]};
 
-const C = {Thor: THOR, Lock: LOCK, Boss: BOSS};
+// ── SET 2: OhnePixel POV (his VOD v2952001871, 1440p; facecam x0–600 y414–820) — user 12-08 "prioritize OhnePixel" ──
+const OHNE = {srcW: 2560, srcH: 1440, camX: 0, camW: 600, camY: 420, gameX: 1600};
+// 4 · Hammer throw: "Massive, I picked up the hammer" → 3-2-1 threw it → it came back → "oh my god" clear
+const OHAM: Cfg = {...OHNE, src: 'fn/o_ham.mp4', segs: [[13.0, 22.0], [24.9, 34.0], [40.8, 42.2]], gameX: 1500,
+  title: 'OhnePixel got the [boss hammer]', emoji: '1f525', words: oHamW as W[],
+  hi: ['hammer', 'massive', 'threw', 'back', 'god', 'clear', 'dead'], punch: [13.2, 27.3, 29.0], flash: [[29.0, '#FFD400']],
+  sfx: [[13.2, 'g-anime-wow-sound-effect.mp3', 0.28], [27.3, 'fast-whoosh.mp3', 0.25], [29.0, 'mg-boom.mp3', 0.28], [41.1, 'bass-boosted-vine-boom.mp3', 0.3]]};
+// 5 · Ground slam: "That's me" → slam the ground, BANG → "twitch, clip that" → infinity tower, purple he's never seen
+const OSLAM: Cfg = {...OHNE, src: 'fn/o_ham.mp4', segs: [[74.7, 88.0], [88.5, 96.0]], gameX: 1450,
+  title: 'OhnePixel discovered a [new move]', emoji: '1f633', words: oHamW as W[],
+  hi: ['slam', 'ground', 'bang', 'clip', 'feature', 'gold', 'purple', 'never'], punch: [77.7, 84.6, 95.0], flash: [[77.7, '#FFFFFF']],
+  sfx: [[76.3, 'jorho-ting.mp3', 0.2], [77.7, '808-boom.mp3', 0.3], [84.6, 'camera-shutter.mp3', 0.25], [93.0, 'mg-shimmer.mp3', 0.22], [95.0, 'g-anime-wow-sound-effect.mp3', 0.26]]};
+// 6 · Mustang GT → rollercoaster to the city: "Look at this car" → Mustang GT → rollercoaster 3-2-1 → "they're also doing it"
+const OCAR: Cfg = {...OHNE, src: 'fn/o_car.mp4', segs: [[10.4, 22.0], [32.3, 43.0], [59.8, 62.9]], gameX: 1600,
+  title: 'OhnePixel found a [rollercoaster]', emoji: '1f602', words: oCarW as W[],
+  hi: ['mustang', 'gt', 'car', 'roller', 'coaster', 'city', 'lets', 'go'], punch: [19.0, 35.7, 38.7], flash: [[38.7, '#00E5FF']],
+  sfx: [[11.1, 'jorho-ting.mp3', 0.2], [19.0, 'g-anime-wow-sound-effect.mp3', 0.26], [35.7, 'mg-swoosh.mp3', 0.22], [38.7, 'crowd-cheer.mp3', 0.16], [61.2, 'bruh.mp3', 0.25]]};
+
+const C = {Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;

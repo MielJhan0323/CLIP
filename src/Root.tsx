@@ -434,6 +434,9 @@ export const RemotionRoot = () => (
   <Composition id="FnThor" component={FN.Thor} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.Thor / 1000) * 30)} />
   <Composition id="FnLock" component={FN.Lock} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.Lock / 1000) * 30)} />
   <Composition id="FnBoss" component={FN.Boss} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.Boss / 1000) * 30)} />
+  <Composition id="FnOHam" component={FN.OHam} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.OHam / 1000) * 30)} />
+  <Composition id="FnOSlam" component={FN.OSlam} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.OSlam / 1000) * 30)} />
+  <Composition id="FnOCar" component={FN.OCar} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.OCar / 1000) * 30)} />
   <Composition id="B40Patch" component={B40.Patch} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Patch / 1000) * 30)} />
   <Composition id="B40Peyton" component={B40.Peyton} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Peyton / 1000) * 30)} />
   <Composition id="B40Colts" component={B40.Colts} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Colts / 1000) * 30)} />
