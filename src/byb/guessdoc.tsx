@@ -55,8 +55,9 @@ const Clip = ({c}: {c: Cfg}) => {
   const sub = cur.kind === 'clip' ? subs.find((s) => o >= s.a && o < s.b) : undefined;
   const inF = o >= fz.o && o < fz.o + fz.d, fo = o - fz.o;
   const ansO = at(c.answerAt);
-  const showOpts = inF || (ansO >= 0 && o >= fz.o + fz.d && o < ansO + 1.6);
-  const optFade = inF ? 1 : interpolate(o, [ansO + 1.0, ansO + 1.6], [1, 0], clamp);
+  const endK0 = interpolate(o, [total - 2.2, total - 1.8], [0, 1], clamp);
+  const showOpts = (inF || (ansO >= 0 && o >= fz.o + fz.d && o < ansO + 1.6)) && endK0 < 1;
+  const optFade = (inF ? 1 : interpolate(o, [ansO + 1.0, ansO + 1.6], [1, 0], clamp)) * (1 - endK0);
   const firstClip = ps.find((p) => p.kind === 'clip')!;
   const nameK = interpolate(o - firstClip.o, [0.2, 0.6, 2.6, 3.0], [0, 1, 1, 0], clamp);
   const tc = cur.kind === 'intro' ? c.still : cur.kind === 'freeze' ? cur.a : cur.a + (o - cur.o) * 1000;
