@@ -117,7 +117,7 @@ const THOR: Cfg = {src: 'fn/thor.mp4', gameX: 960, // user 12-08: tighter silenc
   title: 'Bro thought he was [worthy]', emoji: '1f480', words: thorW as W[], fix: {'Hush!': '*GRUNT*', 'Push!': '*GRUNT*'},
   hi: ['worthy', 'random', 'cant', 'watch'], punch: [10.3, 28.0],
   ssj: [[35.3, 37.6]], ssjXY: [540, 640], ssjCut: {dir: 'fn/cut_thor', from: 35.2, n: 78}, // user 12-08: SSJ only on the LAST grunt, green flame aura (their image), slight shake, NO tint, keep the grunt audible
-  sfx: [[10.3, 'jorho-flash.mp3', 0.25], [17.1, 'g-anime-ahh.mp3', 0.22], [27.7, 'bass-boosted-vine-boom.mp3', 0.3], [18.4, 'spongebob-disappointed.mp3', 0.3], [35.3, 'ssj-powerup.mp3', 0.3], [35.4, 'g-anime-ahh.mp3', 0.22], [35.6, 'ssj-aura.mp3', 0.2]] /* augh moan SFX on grunts: user 12-08 keep it */};
+  sfx: [[10.3, 'jorho-flash.mp3', 0.25], [15.76, 'g-riser-thor.mp3', 0.3] /* user 12-08: riser in the gap "do it" → 1st grunt */, [17.1, 'g-anime-ahh.mp3', 0.22], [27.7, 'bass-boosted-vine-boom.mp3', 0.3], [18.4, 'spongebob-disappointed.mp3', 0.3], [35.3, 'ssj-powerup.mp3', 0.3], [35.4, 'g-anime-ahh.mp3', 0.22], [35.6, 'ssj-aura.mp3', 0.2]] /* augh moan SFX on grunts: user 12-08 keep it */};
 // 2 · OG locker: "Is this from season one?" → classics → Skull Trooper, full season 2
 const LOCK: Cfg = {src: 'fn/lock.mp4', segs: [[14.6, 25.9], [97.0, 109.9]], gameX: 900,
   title: 'Caedrel thinks he is [OG]', emoji: '1f633', words: lockW as W[],
