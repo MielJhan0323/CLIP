@@ -49,7 +49,7 @@ const Clip = ({c}: {c: Cfg}) => {
   const keyP = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [0, 0.12, 0.9, 1.2], [0, 0.08, 0.08, 0], clamp)), 0);
   const ssjK = (c.ssj ?? []).reduce((m, [a, b]) => { const pa = at(a), pb = at(b - 0.01); return pa < 0 || pb < 0 ? m : Math.max(m, interpolate(o, [pa, pa + 0.3, pb - 0.1, pb + 0.3], [0, 1, 1, 0], clamp)); }, 0);
   const gk = step + keyP + ssjK * 0.04;
-  const shake = ssjK > 0 ? [Math.sin(f * 2.3) * 9 * ssjK, Math.cos(f * 3.1) * 7 * ssjK] : [0, 0];
+  const shake = ssjK > 0 ? [Math.sin(f * 2.3) * 5 * ssjK, Math.cos(f * 3.1) * 4 * ssjK] : [0, 0];
   const [ax, ay] = c.ssjXY ?? [540, 1400];
   const flash = (c.flash ?? []).map(([s, col]) => ({p: at(s), col})).find((x) => x.p >= 0 && o >= x.p && o < x.p + 0.35);
   const gScale = 1080 / 956, cScale = 1080 / 350, camY = c.camY ?? 45;
@@ -68,17 +68,9 @@ const Clip = ({c}: {c: Cfg}) => {
         </div>
       </div>
     </Sequence>)}
-    {ssjK > 0 && <AbsoluteFill style={{opacity: ssjK}}>
-      <AbsoluteFill style={{background: 'rgba(255,200,30,0.55)', mixBlendMode: 'overlay', opacity: 0.6 + 0.4 * Math.abs(Math.sin(f * 0.9))}} />
-      <AbsoluteFill style={{background: `radial-gradient(ellipse 300px 420px at ${ax}px ${ay}px, rgba(255,235,90,0.85) 0%, rgba(255,190,20,0.45) 45%, rgba(255,170,0,0) 100%)`, mixBlendMode: 'screen', transform: `scale(${1 + 0.06 * Math.sin(f * 1.7)})`, transformOrigin: `${ax}px ${ay}px`}} />
-      <AbsoluteFill style={{top: 0, height: SEAM, boxShadow: 'inset 0 0 120px 30px rgba(255,200,40,0.75)'}} />
-      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, filter: 'drop-shadow(0 0 12px #9FF) drop-shadow(0 0 4px #fff)'}}>
-        {[0, 1, 2].map((i) => { const seed = Math.floor(f / 3) * 7 + i * 13; const r = (k: number) => random(`ssj${seed}-${k}`);
-          if (r(0) < 0.35) return null; const ang = r(1) * Math.PI * 2, len = 160 + r(2) * 140;
-          const pts = [0, 1, 2, 3, 4].map((k) => { const d = 90 + (len * k) / 4; return `${ax + Math.cos(ang) * d + (r(3 + k) - 0.5) * 60},${ay + Math.sin(ang) * d * 1.3 + (r(9 + k) - 0.5) * 60}`; }).join(' ');
-          return <polyline key={i} points={pts} fill="none" stroke="#E8FFFF" strokeWidth={6} strokeLinejoin="bevel" />; })}
-      </svg>
-    </AbsoluteFill>}
+    {ssjK > 0 && (() => { const fl = random(`fl${Math.floor(f / 2)}`); const w = 760 * (0.94 + 0.12 * fl);
+      return <Img src={staticFile('img/fn_ssj_green.png')} style={{position: 'absolute', left: ax - w / 2, top: ay - w * 0.62, width: w, height: w * 132 / 223,
+        mixBlendMode: 'screen', opacity: ssjK * (0.8 + 0.2 * fl), filter: 'blur(1.5px)', transform: `scaleY(${1 + 0.08 * Math.sin(f * 1.3)})`, transformOrigin: '50% 100%'}} />; })()}
     {flash && <AbsoluteFill style={{background: flash.col, mixBlendMode: 'color', opacity: interpolate(o - flash.p, [0, 0.1, 0.35], [0.85, 0.85, 0], clamp)}} />}
     <div style={{position: 'absolute', left: 30, right: 30, top: SEAM - 62, textAlign: 'center', fontSize: 62, lineHeight: 1.05, color: '#fff', ...out}}>
       {tA}<span style={{color: '#FFE01A'}}>{tHi}</span>{tB}
@@ -96,9 +88,9 @@ const Clip = ({c}: {c: Cfg}) => {
 // 1 · Thor's hammer (OhnePixel tries to lift it): "You're not yet worthy" first frame → grunts → "I can't do it"
 const THOR: Cfg = {src: 'fn/thor.mp4', segs: [[10.2, 23.0], [27.5, 30.3], [35.0, 37.6]], gameX: 960,
   title: 'Bro thought he was [worthy]', emoji: '1f480', words: thorW as W[], fix: {'Hush!': '*GRUNT*', 'Push!': '*GRUNT*'},
-  hi: ['worthy', 'random', 'cant', 'watch'], punch: [10.3, 28.0], flash: [[27.6, '#FFD400']],
-  ssj: [[17.0, 23.0], [35.3, 37.6]], ssjXY: [540, 1420],
-  sfx: [[10.3, 'jorho-flash.mp3', 0.25], [17.0, 'ssj-powerup.mp3', 0.32], [19.2, 'ssj-aura.mp3', 0.22], [27.7, 'bass-boosted-vine-boom.mp3', 0.3], [35.3, 'ssj-powerup.mp3', 0.3]]};
+  hi: ['worthy', 'random', 'cant', 'watch'], punch: [10.3, 28.0],
+  ssj: [[35.3, 37.6]], ssjXY: [540, 1480], // user 12-08: SSJ only on the LAST grunt, green flame aura (their image), slight shake, NO tint, keep the grunt audible
+  sfx: [[10.3, 'jorho-flash.mp3', 0.25], [27.7, 'bass-boosted-vine-boom.mp3', 0.3], [35.3, 'ssj-powerup.mp3', 0.16]]};
 // 2 · OG locker: "Is this from season one?" → classics → Skull Trooper, full season 2
 const LOCK: Cfg = {src: 'fn/lock.mp4', segs: [[14.6, 25.9], [97.0, 109.9]], gameX: 900,
   title: 'Caedrel thinks he is [OG]', emoji: '1f633', words: lockW as W[],

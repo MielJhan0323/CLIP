@@ -35,3 +35,6 @@ f1 "Most insane Fortnite skin 😳" 16 s · f2 "OhnePixel thought he was worthy 
 - Template: `src/campaigns/fn/fn.tsx` (stacked cam 0–700 / game 700–1920, facecam crop x0–350 y45+, game crop 956 px wide at gameX). Words via faster_whisper small.en word_timestamps → `src/campaigns/fn/<name>.words.json`.
 - fn1 (2026-12-08): Thor = VOD 27400–27428 · Lock = 25413–25509 · Boss = 29470–29514. Whisper "Victory royale" at 31876 was FALSE (no win on screen) — always verify on frames.
 - Titles: Bro thought he was worthy 💀 · Caedrel thinks he is OG 😳 · Caedrel & OhnePixel found the boss hammer 🔥
+- User 12-08 on Thor: Super Saiyan ONLY on the last grunt, using THEIR green flame aura image (`public/img/fn_ssj_green.png`, screen blend, flicker) + slight shake (≤5 px). NO hue/tint change, no lightning, no gold glow. Never cover/remove the grunt ("moan") audio — SSJ SFX quiet (0.16).
+- User 12-08: "prioritize OhnePixel" → next sets from OhnePixel's own VOD (his facecam on top). His VOD: yt-dlp fails (fMP4 HLS) → use scratchpad hls.py style segment fetch from the VOD m3u8 (audio_only / chunked variants).
+- User 12-08: "render faster" → transcode sources to 30 fps before rendering; render only changed clips.
