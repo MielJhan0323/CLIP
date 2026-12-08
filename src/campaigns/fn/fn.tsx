@@ -57,7 +57,7 @@ const Clip = ({c}: {c: Cfg}) => {
   const keyP = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [0, 0.12, 0.9, 1.2], [0, 0.08, 0.08, 0], clamp)), 0);
   const ssjK = (c.ssj ?? []).reduce((m, [a, b]) => { const pa = at(a), pb = at(b - 0.01); return pa < 0 || pb < 0 ? m : Math.max(m, interpolate(o, [pa, pa + 0.3, pb - 0.1, pb + 0.3], [0, 1, 1, 0], clamp)); }, 0);
   // user 12-08: white cut/SSJ flashes = plain, don't fit → cuts get a smooth zoom-settle (1.07→1 over 0.3 s), no white
-  const cutK = pieces.slice(1).filter((p, i) => p.a - pieces[i].b > 0.3).reduce((m, p) => Math.max(m, interpolate(o - p.o, [-0.01, 0, 0.3], [0, 0.07, 0], {...clamp, easing: Easing.out(Easing.cubic)})), 0);
+  const cutK = pieces.slice(1).filter((p, i) => Math.abs(p.a - pieces[i].b) > 0.3).reduce((m, p) => Math.max(m, interpolate(o - p.o, [-0.01, 0, 0.3], [0, 0.07, 0], {...clamp, easing: Easing.out(Easing.cubic)})), 0);
   // facecam zoom-in on a line (user 12-08: Almost "ahh almost"): eases 1→1.15, holds, eases back
   const camZ = 1 + (c.camZoom ?? []).reduce((m, [a, b]) => { const pa = at(a), pb = at(b - 0.01); return pa < 0 || pb < 0 ? m : Math.max(m, interpolate(o, [pa - 0.01, pa, pa + 0.25, pb, pb + 0.3], [0, 0, 0.15, 0.15, 0], {...clamp, easing: Easing.out(Easing.cubic)})); }, 0);
   const gk = step + keyP + ssjK * 0.04 + cutK;
@@ -189,10 +189,10 @@ const ONASTY: Cfg = {...OHNE, src: 'fn/o_nasty.mp4', segs: [[14.3, 18.8], [21.0,
 
 // ── SET 4 (user 12-08: hype + funny Ohne×Caedrel, clone ⭐ Thor recipe: riser in the setup pause, comedy SFX per beat, no white flashes) ──
 // 10 · "One more one more" endgame fight → riser → double knock → Ohne dies, Caedrel dies (#11) → "almost almost… I swear we almost had it"
-const OALMOST: Cfg = {...OHNE, src: 'fn/o_almost.mp4', segs: [[44.8, 55.6], [60.2, 61.75], [61.75, 63.6, 0.75], [66.3, 70.9]] /* user 12-08: "almost almost" slowed + pitched down */, gameX: 1280,
+const OALMOST: Cfg = {...OHNE, src: 'fn/o_almost.mp4', segs: [[61.75, 63.6, 0.75], [44.8, 55.6], [66.3, 70.9]] /* user 12-08: slowed "almost almost" moved to the OPEN (flash-forward), then the fight, then "good game… almost had it" */, gameX: 1280,
   title: 'OhnePixel [almost] had it', emoji: '1f62d', words: oAlmostW as W[], fix: {that: 'more'},
   hi: ['almost', 'one', 'more', 'top', 'good', 'game'], punch: [46.7, 49.9, 61.8], camZoom: [[61.7, 63.6]], nameTag: {at: 44.8, name: 'OhnePixel', x: 470, y: 320},
-  sfx: [[44.8, 'jorho-flash.mp3', 0.22], [45.3, 'g-riser-thor.mp3', 0.28], [46.7, 'jv2-smash-bros-hit.mp3', 0.3], [49.9, 'spongebob-boowomp.mp3', 0.3], [61.8, 'vine-boom.mp3', 0.16], [62.9, 'g-studio-audience-awwww-sound-fx.mp3', 0.22]]};
+  sfx: [[44.8, 'jorho-flash.mp3', 0.22], [45.3, 'g-riser-thor.mp3', 0.28], [46.7, 'jv2-smash-bros-hit.mp3', 0.3], [49.9, 'spongebob-boowomp.mp3', 0.3], [61.8, 'vine-boom.mp3', 0.16], [70.4, 'g-studio-audience-awwww-sound-fx.mp3', 0.2]]};
 // 11 · "You have 120k V-Bucks?" → "We are the pirate token" → stream together closes → "The host has removed you as a guest" → "You kicked me"
 const OKICK: Cfg = {...OHNE, src: 'fn/o_kick.mp4', segs: [[0.0, 2.8], [5.4, 9.4], [15.3, 18.3], [19.6, 21.9], [22.9, 32.4]], gameX: 1450, // 18.3–19.6 cut: swear word (brand-safe)
   title: 'Caedrel [kicked] OhnePixel', emoji: '1f62d', words: oKickW as W[],
