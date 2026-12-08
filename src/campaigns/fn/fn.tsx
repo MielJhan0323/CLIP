@@ -12,6 +12,8 @@ import oSkullW from './o_skull.words.json';
 import oTapW from './o_tap.words.json';
 import oNastyW from './o_nasty.words.json';
 import oHamW from './o_ham.words.json';
+import oAlmostW from './o_almost.words.json';
+import oKickW from './o_kick.words.json';
 
 loadFont({family: 'Montserrat', url: staticFile('Montserrat-Black.woff2'), weight: '800'});
 const FPS = 30;
@@ -164,6 +166,18 @@ const ONASTY: Cfg = {...OHNE, src: 'fn/o_nasty.mp4', segs: [[14.3, 18.8], [21.0,
   hi: ['insane', 'nasty', 'back', 'tree', 'gun'], punch: [21.5, 30.4, 33.7],
   sfx: [[21.5, 'mg-swoosh.mp3', 0.2], [30.1, 'g-anime-wow-sound-effect.mp3', 0.28], [33.7, 'g-rizz-sfx.mp3', 0.25]]};
 
-const C = {Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY};
+// ── SET 4 (user 12-08: hype + funny Ohne×Caedrel, clone ⭐ Thor recipe: riser in the setup pause, comedy SFX per beat, no white flashes) ──
+// 10 · "One more one more" endgame fight → riser → double knock → Ohne dies, Caedrel dies (#11) → "almost almost… I swear we almost had it"
+const OALMOST: Cfg = {...OHNE, src: 'fn/o_almost.mp4', segs: [[44.8, 55.6], [59.6, 63.6], [66.3, 70.9]], gameX: 1280,
+  title: 'OhnePixel [almost] had it', emoji: '1f62d', words: oAlmostW as W[], fix: {that: 'more'},
+  hi: ['almost', 'one', 'more', 'top', 'good', 'game'], punch: [46.7, 49.9, 61.8],
+  sfx: [[44.8, 'jorho-flash.mp3', 0.22], [45.3, 'g-riser-thor.mp3', 0.28], [46.7, 'jv2-smash-bros-hit.mp3', 0.3], [49.9, 'spongebob-boowomp.mp3', 0.3], [62.9, 'g-studio-audience-awwww-sound-fx.mp3', 0.22]]};
+// 11 · "You have 120k V-Bucks?" → "We are the pirate token" → stream together closes → "The host has removed you as a guest" → "You kicked me"
+const OKICK: Cfg = {...OHNE, src: 'fn/o_kick.mp4', segs: [[0.0, 2.8], [5.4, 9.4], [15.3, 18.3], [19.6, 21.9], [22.9, 32.4]], gameX: 1450, // 18.3–19.6 cut: swear word (brand-safe)
+  title: 'Caedrel [kicked] OhnePixel', emoji: '1f62d', words: oKickW as W[],
+  hi: ['120k', 'v', 'bucks', 'pirate', 'token', 'removed', 'guest', 'kicked', 'cooked'], punch: [0.3, 8.5, 23.1, 28.9],
+  sfx: [[0.3, 'cha-ching.mp3', 0.25], [8.5, 'g-anime-wow-sound-effect.mp3', 0.26], [15.4, 'record-scratch.mp3', 0.22], [20.7, 'g-riser-thor.mp3', 0.28], [23.1, 'error.mp3', 0.3], [28.9, 'bass-boosted-vine-boom.mp3', 0.28]]};
+
+const C = {Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;

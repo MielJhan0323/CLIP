@@ -57,3 +57,5 @@ Config: `THOR` in `src/campaigns/fn/fn.tsx`. Recipe:
 5. Escalation peak (last attempt) = one big signature VFX on the facecam: green Super Saiyan aura + cutout outline + rising streaks + slight shake + SSJ SFX. No hue change.
 6. NO white flashes, no reveal text, no progress bar. Cuts = smooth zoom-settle (1.07→1). Shake max 6 px.
 7. End on the complete funny line ("like faster or something"), ~20 s.
+
+- fn4 (12-08): OAlmost = Ohne VOD 11284–11311 (endgame fight, #11, "almost almost") · OKick = VOD 8800–8833 (120k V-Bucks, pirate token, "host removed you as a guest"). Titles: "OhnePixel [almost] had it 😭" · "Caedrel [kicked] OhnePixel 😭". Skipped: username leak (Discord window on screen), pirate console (low hype). Cut swear words (brand-safe). Titles ≤ 1 line on seam (~30 chars).
