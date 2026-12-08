@@ -100,7 +100,7 @@ Doomscrolling viewers decide within **0–2 seconds** whether a Short is worth w
 
 **Step 8: Deliver Files & Publishing Metadata** — 4K files (BYB sets of 3) + **3 code blocks per clip**:
   1. Title (batch-append all new titles to the titles log in one write).
-  2. Caption: hook + campaign tags (BYB `<100` chars + `@BackyardBreaks #backyardbreaks #whatnot #bbpulls #shorts`; Aspire + `#ad @aspirewithemmagrede @emmagrede #aspirewithemmagrede`).
+  2. Caption: hook + campaign tags (BYB ≤ 100 chars TOTAL incl. spaces, emoji + tags — count with python before sending + `@BackyardBreaks #backyardbreaks #whatnot #bbpulls #shorts`; Aspire + `#ad @aspirewithemmagrede @emmagrede #aspirewithemmagrede`).
   3. Description: 3–5 sentences, 2nd hook, zero spoilers, comment-bait question + 8–15 hashtags/keywords + rotated campaign CTA.
 
 **Step 9: Persist Learnings & Push** — 1-line new rules in the matching section, log winners, `git commit`, `push`, remind `/clear`.
