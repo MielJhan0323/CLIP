@@ -148,3 +148,5 @@ Add every new title here when it is written.
 - How Trevor reads the defense early
 - Trevor found them on Instagram
 - Trevor's favorite artist for golf
+- b46 (set 4 redo): He reads the defense first · Bro found his superfans online · His 4th golfer is a singer
+- b47 (sets 5–6): 6 words: who's your NBA GOAT? · Bro has 0 chill · Trevor vs Rogers Realm incoming · Gifting Trevor… Trevor · Peyton's advice on his signature · Imagine pulling this for $20K

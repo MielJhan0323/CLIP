@@ -52,7 +52,7 @@ const ROGERS = sp(ROGERS_C, {top: 'Trevor vs [Rogers Realm] incoming', topEmoji:
 const GIFT = sp(GIFT_C, {top: 'Gifting Trevor… [Trevor]', topEmoji: '1f480', flash: [31860, 'green'], cta: 'Would you gift a player his own auto?'});
 const PEN = sp(PEN_C, {top: "Peyton's advice on his [signature]", topEmoji: '1f480', flash: [31360, 'yellow'], cta: 'Rate this signature 1 to 10'});
 const FIELDS = sp(FIELDS_C, {top: 'Imagine pulling this for [$20,000]', topEmoji: '1f480', hookText: 'WHAT IS IT [NOW]?',
-  segs: [[124480, 129400], [119440, 123700], [124480, 132600]], v3: {...V, money: [127840]}, flash: [131440, 'red'], cta: 'Sell at $20K or hold?'});
+  segs: [[124480, 129400], [119440, 123700], [124480, 132600]], flash: [131440, 'red'], cta: 'Sell at $20K or hold?'});
 
 const C4 = {Tells: TELLS, Fans: FANS, Stap: STAP};
 const C56 = {Goat: GOAT, Mills: MILLS, Rogers: ROGERS, Gift: GIFT, Pen: PEN, Fields: FIELDS};

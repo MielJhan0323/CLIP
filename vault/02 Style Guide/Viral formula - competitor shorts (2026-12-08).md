@@ -13,4 +13,4 @@ Source: user Drive links (refs/viral2/r01–r19). Same podcast footage as ours (
 - Full-frame 9:16 (no bands) — we KEEP bands (user 12-04 rule) until told otherwise.
 
 ## Our mapping (engine)
-`v3: {arrowStart, green, push}` + one `flash` + `cutout` or `v3.money` + `top` ≤ 6 words + `topEmoji: '1f480'` + `cta` = debate question. Boards kept (text rows only). Batches 46/47.
+`v3: {arrowStart, green, push}` + one `flash` + `cutout` (`v3.money` asset byb/ov/ov-money_cash_falling.mp4 MISSING in container — do not use) + `top` ≤ 6 words + `topEmoji: '1f480'` + `cta` = debate question. Boards kept (text rows only). Batches 46/47.
