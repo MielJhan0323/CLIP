@@ -18,7 +18,7 @@ type Cfg = {
   title: string; emoji: string; words: W[]; hi: string[]; fix?: Record<string, string>;
   gameX: number; camY?: number; // gameplay crop centre x (source px), facecam crop top y
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
-  ssj?: [number, number][]; ssjXY?: [number, number]; // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
+  ssj?: [number, number][]; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number}; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
 
 const plan = (c: Cfg) => {
@@ -59,7 +59,7 @@ const Clip = ({c}: {c: Cfg}) => {
     {pieces.map((p, i) => <Sequence key={i} from={Math.round(p.o * FPS)} durationInFrames={Math.round((p.b - p.a) * FPS)}>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
         <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} muted
-          style={{position: 'absolute', width: 1920 * cScale, height: 1080 * cScale, left: 0, top: -camY * cScale, maxWidth: 'none'}} />
+          style={{position: 'absolute', width: 1920 * cScale, height: 1080 * cScale, left: shake[0], top: -camY * cScale + shake[1], maxWidth: 'none'}} />
       </div>
       <div style={{position: 'absolute', left: 0, top: SEAM, width: 1080, height: 1920 - SEAM, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, transform: `translate(${shake[0]}px, ${shake[1]}px) scale(${gk})`, transformOrigin: '50% 45%'}}>
@@ -68,9 +68,13 @@ const Clip = ({c}: {c: Cfg}) => {
         </div>
       </div>
     </Sequence>)}
-    {ssjK > 0 && (() => { const fl = random(`fl${Math.floor(f / 2)}`); const w = 760 * (0.94 + 0.12 * fl);
-      return <Img src={staticFile('img/fn_ssj_green.png')} style={{position: 'absolute', left: ax - w / 2, top: ay - w * 0.62, width: w, height: w * 132 / 223,
-        mixBlendMode: 'screen', opacity: ssjK * (0.8 + 0.2 * fl), filter: 'blur(1.5px)', transform: `scaleY(${1 + 0.08 * Math.sin(f * 1.3)})`, transformOrigin: '50% 100%'}} />; })()}
+    {ssjK > 0 && (() => { const fl = random(`fl${Math.floor(f / 2)}`); const w = 1000 * (0.94 + 0.12 * fl); // user 12-08: aura on the FACECAM, not gameplay
+      return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
+        <Img src={staticFile('img/fn_ssj_green.png')} style={{position: 'absolute', left: ax - w / 2 + shake[0], top: ay - w * 0.6 + shake[1], width: w, height: w * 132 / 223,
+          mixBlendMode: 'screen', opacity: ssjK * (0.8 + 0.2 * fl), filter: 'blur(1.5px)', transform: `scaleY(${1 + 0.08 * Math.sin(f * 1.3)})`, transformOrigin: '50% 100%'}} />
+        {c.ssjCut && (() => { const pc = pieces.find((q) => o >= q.o && o < q.o + q.b - q.a); if (!pc) return null; const i = Math.round((pc.a + o - pc.o - c.ssjCut.from) * 30);
+          return i >= 0 && i < c.ssjCut.n ? <Img src={staticFile(`${c.ssjCut.dir}/cut_${String(i).padStart(3, '0')}.png`)} style={{position: 'absolute', left: shake[0], top: -camY * cScale + shake[1], width: 350 * cScale, height: 400 * cScale}} /> : null; })()}
+      </div>; })()}
     {flash && <AbsoluteFill style={{background: flash.col, mixBlendMode: 'color', opacity: interpolate(o - flash.p, [0, 0.1, 0.35], [0.85, 0.85, 0], clamp)}} />}
     <div style={{position: 'absolute', left: 30, right: 30, top: SEAM - 62, textAlign: 'center', fontSize: 62, lineHeight: 1.05, color: '#fff', ...out}}>
       {tA}<span style={{color: '#FFE01A'}}>{tHi}</span>{tB}
@@ -89,8 +93,8 @@ const Clip = ({c}: {c: Cfg}) => {
 const THOR: Cfg = {src: 'fn/thor.mp4', segs: [[10.2, 23.0], [27.5, 30.3], [35.0, 37.6]], gameX: 960,
   title: 'Bro thought he was [worthy]', emoji: '1f480', words: thorW as W[], fix: {'Hush!': '*GRUNT*', 'Push!': '*GRUNT*'},
   hi: ['worthy', 'random', 'cant', 'watch'], punch: [10.3, 28.0],
-  ssj: [[35.3, 37.6]], ssjXY: [540, 1480], // user 12-08: SSJ only on the LAST grunt, green flame aura (their image), slight shake, NO tint, keep the grunt audible
-  sfx: [[10.3, 'jorho-flash.mp3', 0.25], [27.7, 'bass-boosted-vine-boom.mp3', 0.3], [35.3, 'ssj-powerup.mp3', 0.16]]};
+  ssj: [[35.3, 37.6]], ssjXY: [540, 640], ssjCut: {dir: 'fn/cut_thor', from: 35.2, n: 78}, // user 12-08: SSJ only on the LAST grunt, green flame aura (their image), slight shake, NO tint, keep the grunt audible
+  sfx: [[10.3, 'jorho-flash.mp3', 0.25], [17.1, 'g-anime-ahh.mp3', 0.22], [27.7, 'bass-boosted-vine-boom.mp3', 0.3], [35.3, 'ssj-powerup.mp3', 0.16], [35.4, 'g-anime-ahh.mp3', 0.22]] /* augh moan SFX on grunts: user 12-08 keep it */};
 // 2 · OG locker: "Is this from season one?" → classics → Skull Trooper, full season 2
 const LOCK: Cfg = {src: 'fn/lock.mp4', segs: [[14.6, 25.9], [97.0, 109.9]], gameX: 900,
   title: 'Caedrel thinks he is [OG]', emoji: '1f633', words: lockW as W[],
