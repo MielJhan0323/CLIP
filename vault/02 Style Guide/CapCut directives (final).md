@@ -59,3 +59,5 @@ Where the CapCut spec clashed with an earlier user rule, the user rule wins (mar
 (was 1.2× — now normal speed) · clean look + intro bars/push-in · typed hook question · newspaper word-lock early · cut-out on the name ·
 shot zoom steps + 1.06–1.1 punches · riser → vine boom / awkward / anime-wow matched SFX · WAIT FOR IT → upright reveal stamp + colour flash ·
 pointer ring + label on the reaction · typed end question + LIKE + SUBSCRIBE · no progress bar · no slanted text.
+
+- 2026-12-08 competitor refs (vault "Viral formula - competitor shorts"): BYB frame 0 = lime flash + red-arrow TREVOR LAWRENCE; top title ≤ 6 words + 💀; one tint flash on the key word; cutout or money rain on the name/money line; end on a debate question; aim 15–19 s.

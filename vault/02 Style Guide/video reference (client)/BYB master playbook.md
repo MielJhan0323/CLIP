@@ -115,3 +115,5 @@ Default for new BYB edits: `edit: true` → full-screen, phrase captions, name t
 - 2026-12-05 user ref `Viral wins/2026-12-05_ref_speedup_pitch.mp4` ("speed up and pitch up… byb future edits like this"): every BYB clip is sped up + pitched up ×1.2 (`SPEED=1.2 scripts/render_set.sh …`), cuts planned at 20–26 s speech so it ends ≥16 s. Ref also: two-colour top title ("True RPA To 500$? That's Tuff 💀"), small single-word captions, NFL game-footage cutaway of the player named.
 - 2026-12-07 user: "byb should go back to non sped up" → NO SPEED / pitch from now on (overrides the 12-05 speed-up rule above). All clips ≥ 15 s. Keep the early diagrams.
 - 2026-12-07 user viral refs (refs/viral/*.mp4): our 3 winners all had a diagram that SHOWS the spoken stake in 0–4 s (value graph, checklist, video card → stat board) + a new layer every ~2 s. b41–b44 sp() cleared boards → stop doing that; keep boards (not Rw rows). See [[Viral formula - 3 BYB winners (2026-12-07)]].
+
+- 2026-12-08: competitor-viral recipe (19 refs) → arrowStart + green open, short 💀 title, 1 flash, cutout/money, debate-question end, 15–19 s. See "Viral formula - competitor shorts (2026-12-08)".
