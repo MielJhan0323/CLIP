@@ -16,6 +16,7 @@ import oAlmostW from './o_almost.words.json';
 import oKickW from './o_kick.words.json';
 
 loadFont({family: 'Montserrat', url: staticFile('Montserrat-Black.woff2'), weight: '800'});
+loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 const FPS = 30;
 const SEAM = 700;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -26,7 +27,7 @@ type Cfg = {
   gameX: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
-  ssj?: [number, number][]; camZoom?: [number, number][]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number}; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
+  ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number}; camZoom?: [number, number][]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number}; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
 
 const plan = (c: Cfg) => {
@@ -105,14 +106,33 @@ const Clip = ({c}: {c: Cfg}) => {
       </div>; })()}
     {c.nameTag && (() => { const a = at(c.nameTag.at); return a >= 0 && o >= a && o < a + 1.3 ? <ArrowName o={o - a} x={c.nameTag.x} y={c.nameTag.y} name={c.nameTag.name} /> : null; })()}
     {flash && <AbsoluteFill style={{background: flash.col, mixBlendMode: 'color', opacity: interpolate(o - flash.p, [0, 0.1, 0.35], [0.85, 0.85, 0], clamp)}} />}
-    <div style={{position: 'absolute', left: 30, right: 30, top: SEAM - 62, textAlign: 'center', fontSize: 62, lineHeight: 1.05, color: '#fff', ...out}}>
-      {tA}<span style={{color: '#FFE01A'}}>{tHi}</span>{tB}
-      <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 62, height: 62, marginLeft: 10, verticalAlign: '-8px'}} />
+    {/* user ref 12-08 (gm3_thor_v4): thin white seam, yellow glowing title at the very top, 1–2-word LEMON MILK captions ON the seam, a new bright colour per chunk, white outline */}
+    <div style={{position: 'absolute', left: 0, right: 0, top: SEAM - 3, height: 6, background: '#fff'}} />
+    <div style={{position: 'absolute', left: 30, right: 30, top: 34, textAlign: 'center', fontFamily: 'LemonMilk', fontWeight: 700, fontSize: 40, letterSpacing: 1.5, color: '#F8F25A', textTransform: 'uppercase',
+      textShadow: '0 0 14px rgba(248,242,90,0.75), 0 3px 0 #000, 0 0 4px #000'}}>
+      {tA}{tHi}{tB}
+      <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 50, height: 50, marginLeft: 12, verticalAlign: '-10px'}} />
     </div>
-    {cur && (() => { const k = interpolate(o - cur.a, [0, 0.08, 0.16], [0.7, 1.08, 1], clamp);
-      return <div style={{position: 'absolute', left: 40, right: 40, top: 1300, textAlign: 'center', fontSize: cur.t[0].startsWith('*') ? 84 : 96, transform: `scale(${k})`, ...out, WebkitTextStroke: '14px black', textTransform: 'uppercase'}}>
-        {cur.t.map((w, i) => <span key={i} style={{color: c.hi.includes(clean(w)) ? '#FFE01A' : w.startsWith('*') ? '#7CFF4F' : '#fff'}}>{i ? ' ' : ''}{w.replace(/[.,!?]+$/, '')}</span>)}
+    {cur && (() => { const k = interpolate(o - cur.a, [0, 0.08, 0.16], [0.7, 1.08, 1], clamp); const PAL = ['#FF4D5E', '#7CFF4F', '#40E0FF', '#FF3FD0', '#FFE14D', '#FFFFFF'];
+      const col = cur.t[0].startsWith('*') ? '#7CFF4F' : PAL[chunks.indexOf(cur) % PAL.length];
+      return <div style={{position: 'absolute', left: 30, right: 30, top: SEAM - 58, textAlign: 'center', fontFamily: 'LemonMilk', fontWeight: 700, fontSize: 88, lineHeight: 1, letterSpacing: 2, color: col,
+        transform: `scale(${k})`, WebkitTextStroke: '6px #fff', paintOrder: 'stroke fill', textTransform: 'uppercase', textShadow: '0 8px 16px rgba(0,0,0,0.55)'}}>
+        {cur.t.map((w) => w.replace(/[.,]+$/, '')).join(' ')}
       </div>; })()}
+    {c.endTag && (() => { const E = c.endTag; const a = at(E.from); if (a < 0 || o < a) return null; const t = o - a; const sh = SEAM * (c.camW ?? 350) / 1080, s2 = 1920 / sh;
+      const k = interpolate(t, [0, 0.3], [0, 1], clamp);
+      return <AbsoluteFill style={{background: '#000', opacity: k}}>
+        <Sequence from={Math.round(a * FPS)} durationInFrames={9999}>
+          <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(E.from * FPS)} muted
+            style={{position: 'absolute', width: SW * s2 * (1 + 0.05 * t), height: SH * s2 * (1 + 0.05 * t), left: 540 - E.cx * s2 * (1 + 0.05 * t), top: 960 - E.cy * s2 * (1 + 0.05 * t), maxWidth: 'none',
+              filter: 'grayscale(0.55) sepia(0.35) contrast(1.1) brightness(0.85) blur(0.6px)'}} />
+        </Sequence>
+        <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%)'}} />
+        {Array.from({length: 40}).map((_, i) => { const r = (q: number) => random(`d${i}-${q}`); return <div key={i} style={{position: 'absolute', left: r(1) * 1080, top: ((r(2) * 1920 + t * (20 + r(3) * 40)) % 1920), width: 3 + r(4) * 4, height: 3 + r(4) * 4, borderRadius: 9, background: '#fff', opacity: 0.25 + r(5) * 0.4}} />; })}
+        <Img src={staticFile(`emoji-ios/${E.emoji}.png`)} style={{position: 'absolute', left: 540 - 85, top: 1040, width: 170, height: 170, transform: `scale(${interpolate(t, [0.2, 0.4, 0.5], [0, 1.15, 1], clamp)})`}} />
+        <div style={{position: 'absolute', left: 20, right: 20, top: 1240, textAlign: 'center', fontFamily: 'LemonMilk', fontWeight: 700, fontSize: 74, letterSpacing: 2, color: '#FFD34D',
+          textShadow: '0 0 14px #FF2A00, 0 0 34px #FF2A00, 0 0 60px rgba(255,42,0,0.7)', opacity: interpolate(t, [0.35, 0.55], [0, 1], clamp)}}>{E.text}</div>
+      </AbsoluteFill>; })()}
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
     {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={150}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence>; })}
   </AbsoluteFill>;
@@ -139,7 +159,7 @@ const THOR: Cfg = {src: 'fn/thor.mp4', gameX: 960, // user 12-08: tighter silenc
   camB: {src: 'fn/o_thor.mp4', off: 26.0, srcW: 2560, srcH: 1440, camX: 0, camY: 420, camW: 600, on: [[11.3, 28.7], [37.9, 40.3]]},
   title: 'Bro thought he was [worthy]', emoji: '1f480', words: thorW as W[], fix: {'Hush!': '*GRUNT*', 'Push!': '*GRUNT*'},
   hi: ['worthy', 'random', 'cant', 'watch'], punch: [10.3, 28.0],
-  ssj: [[35.3, 37.6]], ssjXY: [540, 640], ssjCut: {dir: 'fn/cut_thor', from: 35.2, n: 78}, // user 12-08: SSJ only on the LAST grunt, green flame aura (their image), slight shake, NO tint, keep the grunt audible
+  endTag: {from: 38.6, text: '*NOT YET WORTHY*', emoji: '1f62d', cx: 175, cy: 140}, ssj: [[35.3, 37.6]], ssjXY: [540, 640], ssjCut: {dir: 'fn/cut_thor', from: 35.2, n: 78}, // user 12-08: SSJ only on the LAST grunt, green flame aura (their image), slight shake, NO tint, keep the grunt audible
   sfx: [[10.3, 'jorho-flash.mp3', 0.25], [15.76, 'g-riser-thor.mp3', 0.3] /* user 12-08: riser in the gap "do it" → 1st grunt */, [17.1, 'g-anime-ahh.mp3', 0.22], [27.7, 'bass-boosted-vine-boom.mp3', 0.3], [18.4, 'spongebob-disappointed.mp3', 0.3], [35.3, 'ssj-powerup.mp3', 0.3], [35.4, 'g-anime-ahh.mp3', 0.22], [35.6, 'ssj-aura.mp3', 0.2]] /* augh moan SFX on grunts: user 12-08 keep it */};
 // 2 · OG locker: "Is this from season one?" → classics → Skull Trooper, full season 2
 const LOCK: Cfg = {src: 'fn/lock.mp4', segs: [[14.6, 25.9], [97.0, 109.9]], gameX: 900,
