@@ -26,7 +26,7 @@ type Cfg = {
   gameX: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
-  ssj?: [number, number][]; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number}; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
+  ssj?: [number, number][]; camZoom?: [number, number][]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number}; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
 
 const plan = (c: Cfg) => {
@@ -58,6 +58,8 @@ const Clip = ({c}: {c: Cfg}) => {
   const ssjK = (c.ssj ?? []).reduce((m, [a, b]) => { const pa = at(a), pb = at(b - 0.01); return pa < 0 || pb < 0 ? m : Math.max(m, interpolate(o, [pa, pa + 0.3, pb - 0.1, pb + 0.3], [0, 1, 1, 0], clamp)); }, 0);
   // user 12-08: white cut/SSJ flashes = plain, don't fit → cuts get a smooth zoom-settle (1.07→1 over 0.3 s), no white
   const cutK = pieces.slice(1).filter((p, i) => p.a - pieces[i].b > 0.3).reduce((m, p) => Math.max(m, interpolate(o - p.o, [-0.01, 0, 0.3], [0, 0.07, 0], {...clamp, easing: Easing.out(Easing.cubic)})), 0);
+  // facecam zoom-in on a line (user 12-08: Almost "ahh almost"): eases 1→1.15, holds, eases back
+  const camZ = 1 + (c.camZoom ?? []).reduce((m, [a, b]) => { const pa = at(a), pb = at(b - 0.01); return pa < 0 || pb < 0 ? m : Math.max(m, interpolate(o, [pa - 0.01, pa, pa + 0.25, pb, pb + 0.3], [0, 0, 0.15, 0.15, 0], {...clamp, easing: Easing.out(Easing.cubic)})); }, 0);
   const gk = step + keyP + ssjK * 0.04 + cutK;
   // refs (refs/fn f1–f6): impact shake on each key punch (decays 0.35 s) + white flash frame on every cut
   const hit = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [-0.01, 0, 0.35], [0, 1, 0], clamp)), 0); // [-0.01→0] guard: before the hit = 0 (clamp-left bug sent white/shaking clips 12-08)
@@ -70,8 +72,10 @@ const Clip = ({c}: {c: Cfg}) => {
   return <AbsoluteFill style={{background: '#000', fontFamily: 'Montserrat', fontWeight: 800}}>
     {pieces.map((p, i) => <Sequence key={i} from={Math.round(p.o * FPS)} durationInFrames={Math.round((p.b - p.a) * FPS)}>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', inset: 0, transform: `scale(${camZ})`, transformOrigin: '50% 40%'}}>
         <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} muted
           style={{position: 'absolute', width: SW * cScale, height: SH * cScale, left: -camX * cScale + shake[0], top: -camY * cScale + shake[1], maxWidth: 'none'}} />
+        </div>
       </div>
       {c.camB && (() => { const B = c.camB; const st = p.a + o - p.o; if (!B.on.some(([x, y]) => st >= x && st < y)) return null; const k = 1080 / B.camW;
         return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
@@ -98,6 +102,7 @@ const Clip = ({c}: {c: Cfg}) => {
           return <div key={k} style={{position: 'absolute', left: ax + (r(3) - 0.5) * 900, top: SEAM - t * (SEAM + 80), width: 8 + r(4) * 10, height: 28 + r(5) * 40, borderRadius: 10,
             background: '#B6FF8F', boxShadow: '0 0 16px 6px #39FF14', opacity: ssjK * (1 - t) * 0.9}} />; })}
       </div>; })()}
+    {c.nameTag && (() => { const a = at(c.nameTag.at); return a >= 0 && o >= a && o < a + 1.3 ? <ArrowName o={o - a} x={c.nameTag.x} y={c.nameTag.y} name={c.nameTag.name} /> : null; })()}
     {flash && <AbsoluteFill style={{background: flash.col, mixBlendMode: 'color', opacity: interpolate(o - flash.p, [0, 0.1, 0.35], [0.85, 0.85, 0], clamp)}} />}
     <div style={{position: 'absolute', left: 30, right: 30, top: SEAM - 62, textAlign: 'center', fontSize: 62, lineHeight: 1.05, color: '#fff', ...out}}>
       {tA}<span style={{color: '#FFE01A'}}>{tHi}</span>{tB}
@@ -110,6 +115,21 @@ const Clip = ({c}: {c: Cfg}) => {
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
     {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={150}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence>; })}
   </AbsoluteFill>;
+};
+
+// red curved arrow + red italic *Name* (white stroke) once at the start — BYB arrowStart / Speed name-tag look (user 12-08 "cool text thing"), tip stops BESIDE the face
+const ArrowName = ({o, x, y, name}: {o: number; x: number; y: number; name: string}) => {
+  const p = interpolate(o, [0, 0.22], [0, 1], clamp), fade = interpolate(o, [1.1, 1.3], [1, 0], clamp);
+  const tx = x - 200, ty = y + 60, sx = 170, sy = 545;
+  return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, opacity: fade}}>
+    <svg width={1080} height={SEAM} style={{position: 'absolute', inset: 0}}>
+      <path d={`M ${sx} ${sy} C ${sx - 60} ${sy - 110}, ${tx - 120} ${ty + 40}, ${tx} ${ty}`} fill="none" stroke="#E8261F" strokeWidth={14}
+        strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} style={{filter: 'drop-shadow(0 0 2px white)'}} />
+      {p > 0.95 && <path d={`M ${tx - 44} ${ty - 14} L ${tx} ${ty} L ${tx - 30} ${ty + 36}`} fill="none" stroke="#E8261F" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />}
+    </svg>
+    <div style={{position: 'absolute', left: 40, top: sy + 4, fontFamily: 'Montserrat', fontWeight: 800, fontStyle: 'italic', fontSize: 58, color: '#E8261F',
+      WebkitTextStroke: '6px white', paintOrder: 'stroke fill', opacity: p, whiteSpace: 'nowrap'}}>*{name}*</div>
+  </div>;
 };
 
 // 1 · Thor's hammer (OhnePixel tries to lift it): "You're not yet worthy" first frame → grunts → "I can't do it"
@@ -170,12 +190,12 @@ const ONASTY: Cfg = {...OHNE, src: 'fn/o_nasty.mp4', segs: [[14.3, 18.8], [21.0,
 // 10 · "One more one more" endgame fight → riser → double knock → Ohne dies, Caedrel dies (#11) → "almost almost… I swear we almost had it"
 const OALMOST: Cfg = {...OHNE, src: 'fn/o_almost.mp4', segs: [[44.8, 55.6], [59.6, 63.6], [66.3, 70.9]], gameX: 1280,
   title: 'OhnePixel [almost] had it', emoji: '1f62d', words: oAlmostW as W[], fix: {that: 'more'},
-  hi: ['almost', 'one', 'more', 'top', 'good', 'game'], punch: [46.7, 49.9, 61.8],
-  sfx: [[44.8, 'jorho-flash.mp3', 0.22], [45.3, 'g-riser-thor.mp3', 0.28], [46.7, 'jv2-smash-bros-hit.mp3', 0.3], [49.9, 'spongebob-boowomp.mp3', 0.3], [62.9, 'g-studio-audience-awwww-sound-fx.mp3', 0.22]]};
+  hi: ['almost', 'one', 'more', 'top', 'good', 'game'], punch: [46.7, 49.9, 61.8], camZoom: [[61.7, 63.6]], nameTag: {at: 44.8, name: 'OhnePixel', x: 470, y: 320},
+  sfx: [[44.8, 'jorho-flash.mp3', 0.22], [45.3, 'g-riser-thor.mp3', 0.28], [46.7, 'jv2-smash-bros-hit.mp3', 0.3], [49.9, 'spongebob-boowomp.mp3', 0.3], [61.8, 'vine-boom.mp3', 0.16], [62.9, 'g-studio-audience-awwww-sound-fx.mp3', 0.22]]};
 // 11 · "You have 120k V-Bucks?" → "We are the pirate token" → stream together closes → "The host has removed you as a guest" → "You kicked me"
 const OKICK: Cfg = {...OHNE, src: 'fn/o_kick.mp4', segs: [[0.0, 2.8], [5.4, 9.4], [15.3, 18.3], [19.6, 21.9], [22.9, 32.4]], gameX: 1450, // 18.3–19.6 cut: swear word (brand-safe)
   title: 'Caedrel [kicked] OhnePixel', emoji: '1f62d', words: oKickW as W[],
-  hi: ['120k', 'v', 'bucks', 'pirate', 'token', 'removed', 'guest', 'kicked', 'cooked'], punch: [0.3, 8.5, 23.1, 28.9],
+  hi: ['120k', 'v', 'bucks', 'pirate', 'token', 'removed', 'guest', 'kicked', 'cooked'], punch: [0.3, 8.5, 23.1, 28.9], nameTag: {at: 0.0, name: 'OhnePixel', x: 580, y: 350},
   sfx: [[0.3, 'cha-ching.mp3', 0.25], [8.5, 'g-anime-wow-sound-effect.mp3', 0.26], [15.4, 'record-scratch.mp3', 0.22], [20.7, 'g-riser-thor.mp3', 0.28], [23.1, 'error.mp3', 0.3], [28.9, 'bass-boosted-vine-boom.mp3', 0.28]]};
 
 const C = {Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
