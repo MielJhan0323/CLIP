@@ -8,6 +8,9 @@ import thorW from './thor.words.json';
 import lockW from './lock.words.json';
 import bossW from './boss.words.json';
 import oCarW from './o_car.words.json';
+import oSkullW from './o_skull.words.json';
+import oTapW from './o_tap.words.json';
+import oNastyW from './o_nasty.words.json';
 import oHamW from './o_ham.words.json';
 
 loadFont({family: 'Montserrat', url: staticFile('Montserrat-Black.woff2'), weight: '800'});
@@ -146,6 +149,23 @@ const OCAR: Cfg = {...OHNE, src: 'fn/o_car.mp4', segs: [[10.4, 22.0], [32.3, 43.
   hi: ['mustang', 'gt', 'car', 'roller', 'coaster', 'city', 'lets', 'go'], punch: [19.0, 35.7, 38.7], flash: [[38.7, '#00E5FF']],
   sfx: [[11.1, 'jorho-ting.mp3', 0.2], [19.0, 'g-anime-wow-sound-effect.mp3', 0.26], [35.7, 'mg-swoosh.mp3', 0.22], [38.7, 'crowd-cheer.mp3', 0.16], [61.2, 'bruh.mp3', 0.25]]};
 
-const C = {Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR};
+// ── SET 3 (user 12-08: funny / relatable / viral first, OhnePixel POV) ──
+// 7 · "Skull" pronunciation: Caedrel's accent → "please get that pronunciation right, it triggers me" → skull ×5 → "Kajro, please"
+const OSKULL: Cfg = {...OHNE, src: 'fn/o_skull.mp4', segs: [[22.1, 34.4], [35.0, 39.8], [41.4, 42.4]], gameX: 1300,
+  title: 'Caedrel can’t say [skull]', emoji: '1f480', words: oSkullW as W[],
+  hi: ['skull', 'skull?', 'pronunciation', 'triggers', 'right', 'please'], punch: [30.3, 34.0, 38.2],
+  sfx: [[26.9, 'g-ceeday-huh-sound-effect-1.mp3', 0.25], [32.8, 'bruh.mp3', 0.25], [34.0, 'bass-boosted-vine-boom.mp3', 0.28], [41.5, 'g-akward-sfx.mp3', 0.25]]};
+// 8 · One tap: "open that chest… 3-2-1 boom" → "you got one tap, Jesus" → "sit down buddy, holy macaroni" → emote
+const OTAP: Cfg = {...OHNE, src: 'fn/o_tap.mp4', segs: [[24.4, 42.2]], gameX: 1300,
+  title: 'Bro hit a one tap and [emoted]', emoji: '1f62d', words: oTapW as W[],
+  hi: ['tap', 'jesus', 'buddy', 'macaroni', 'boom', 'emoji', 'holy'], punch: [29.1, 35.6, 39.6],
+  sfx: [[29.1, 'mg-boom.mp3', 0.25], [35.6, 'g-anime-wow-sound-effect.mp3', 0.28], [39.6, 'bass-boosted-vine-boom.mp3', 0.28]]};
+// 9 · "Who does this guy think he is?": tree fight → "in the back" → "you're actually insane… Caedrel you're actually nasty"
+const ONASTY: Cfg = {...OHNE, src: 'fn/o_nasty.mp4', segs: [[14.3, 18.8], [21.0, 27.4], [29.3, 34.0]], gameX: 1300,
+  title: 'OhnePixel can’t believe [Caedrel]', emoji: '1f633', words: oNastyW as W[],
+  hi: ['insane', 'nasty', 'back', 'tree', 'gun'], punch: [21.5, 30.4, 33.7],
+  sfx: [[21.5, 'mg-swoosh.mp3', 0.2], [30.1, 'g-anime-wow-sound-effect.mp3', 0.28], [33.7, 'g-rizz-sfx.mp3', 0.25]]};
+
+const C = {Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
