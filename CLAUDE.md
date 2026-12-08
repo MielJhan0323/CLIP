@@ -5,7 +5,7 @@
 - **SESSION START: read EVERY .md in `vault/` (all of them, every session) + `vault/01 References/Drive references (all links).md` before any edit. User sent them all; forgetting = failure.**
 - **NO pop-up reveal stamp / yellow payoff text (`revealText`) — AI tell, banned 12-08. Also banned: progress bar, slanted pop-up text.**
 - Templates: BYB `src/jorho/batch40.tsx` · Aspire `src/campaigns/aspire/clips.tsx` (last block) · Pop Darts `src/campaigns/popd/popdRef.tsx` (last block).
-- References: BYB `vault/02 Style Guide/video reference (client)/BYB master playbook.md` + `BYB titles log.md` · Aspire `vault/05 Campaigns/Aspire IShowSpeed/Brief.md` · Pop Darts `vault/05 Campaigns/Popdarts/Brief.md`.
+- References: BYB `vault/02 Style Guide/video reference (client)/BYB master playbook.md` + `BYB titles log.md` · Aspire `vault/05 Campaigns/Aspire IShowSpeed/Brief.md` · Pop Darts `vault/05 Campaigns/Popdarts/Brief.md` · Fortnite (OhnePixel×Caedrel) `vault/05 Campaigns/Fortnite OhnePixel Caedrel/Brief.md`.
 - Render: `scripts/render_set.sh <Prefix> <out> <Keys…>`. **BYB: normal speed, NO `SPEED` (user 12-07, replaces 1.2×).** **Every clip ≥ 15 s final (all campaigns).** Keep early diagrams in every clip: the 0–4 s diagram must SHOW the spoken number/claim (value graph, checklist, stat board — see `vault/02 Style Guide/Viral formula - 3 BYB winners (2026-12-07).md`); BYB keep config boards (never `boards: []`).
 - Aspire outline intro: `python3 scripts/person_cutout.py public/aspire/speed_ep.mp4 <start_s> 2.2 public/aspire/fx/<name> ~/selfie.tflite 7`.
 - Edit style: `vault/02 Style Guide/CapCut directives (final).md` (every clip).
