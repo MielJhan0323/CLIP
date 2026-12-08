@@ -7,7 +7,8 @@ import {sfx} from '../e3/kit';
 import {DT, Rw, GOAT_C, MILLS_C} from './batch26';
 import {JESUS_C, GIFT_C} from './batch27';
 import {COEN_C, LEFTY_C, ROGERS_C} from './batch28';
-import {PEN_C, FIELDS_C} from './batch31';
+import {PEN_C, FIELDS_C as FIELDS31_C, TIGER_C, JOSH_C, MARINO_C, RPA_C, REDEEM_C} from './batch31';
+import {CLOSET_C} from './batch28';
 import {Foursome} from './batch20';
 
 type At = (s: number) => number;
@@ -51,7 +52,7 @@ const ROGERS = sp(ROGERS_C, {top: 'Trevor vs [Rogers Realm] incoming', topEmoji:
 // ── SET 6 ──
 const GIFT = sp(GIFT_C, {top: 'Gifting Trevor… [Trevor]', topEmoji: '1f480', flash: [31860, 'green'], cta: 'Would you gift a player his own auto?'});
 const PEN = sp(PEN_C, {top: "Peyton's advice on his [signature]", topEmoji: '1f480', flash: [31360, 'yellow'], cta: 'Rate this signature 1 to 10'});
-const FIELDS = sp(FIELDS_C, {top: 'Imagine pulling this for [$20,000]', topEmoji: '1f480', hookText: 'WHAT IS IT [NOW]?',
+const FIELDS = sp(FIELDS31_C, {top: 'Imagine pulling this for [$20,000]', topEmoji: '1f480', hookText: 'WHAT IS IT [NOW]?',
   segs: [[124480, 129400], [119440, 123700], [124480, 132600]], flash: [131440, 'red'], cta: 'Sell at $20K or hold?'});
 
 const C4 = {Tells: TELLS, Fans: FANS, Stap: STAP};
@@ -60,3 +61,14 @@ export const B46 = Object.fromEntries(Object.entries(C4).map(([k, v]) => [k, () 
 export const B46_MS = Object.fromEntries(Object.entries(C4).map(([k, v]) => [k, v.total])) as Record<keyof typeof C4, number>;
 export const B47 = Object.fromEntries(Object.entries(C56).map(([k, v]) => [k, () => <Jorho s={v.spec} />])) as Record<keyof typeof C56, () => React.ReactElement>;
 export const B47_MS = Object.fromEntries(Object.entries(C56).map(([k, v]) => [k, v.total])) as Record<keyof typeof C56, number>;
+
+// ── SETS 7–8 (B48, 2026-12-08, same competitor-viral style as B47; boards kept) ──
+const CLOSET = sp(CLOSET_C, {top: 'His 1-of-1 is worth [$1M]?', topEmoji: '1f480', flash: [80420, 'green'], cta: 'Would you sell it for a million?'});
+const TIGER = sp(TIGER_C, {top: "Tiger's real [shirt] in a card", topEmoji: '1f480', flash: [91060, 'green'], cta: 'Would you give this card away?'});
+const JOSH = sp(JOSH_C, {top: 'Wrong [Josh Allen] bro', topEmoji: '1f480', flash: [22800, 'yellow'], cta: 'Did you know he changed his name?'});
+const MARINO = sp(MARINO_C, {top: 'Is Marino [top 10] all time?', topEmoji: '1f480', flash: [70480, 'red'], cta: 'Is Marino top 10 all time?'});
+const RPA = sp(RPA_C, {top: '1 card everyone [chases]', topEmoji: '1f480', flash: [122120, 'yellow'], cta: 'Who did you think it was?'});
+const REDEEM = sp(REDEEM_C, {top: 'Your big hit is an [IOU]', topEmoji: '1f480', flash: [31920, 'green'], cta: 'Ever waited months on a redemption?'});
+const C78 = {Closet: CLOSET, Tiger: TIGER, Josh: JOSH, Marino: MARINO, Rpa: RPA, Redeem: REDEEM};
+export const B48 = Object.fromEntries(Object.entries(C78).map(([k, v]) => [k, () => <Jorho s={v.spec} />])) as Record<keyof typeof C78, () => React.ReactElement>;
+export const B48_MS = Object.fromEntries(Object.entries(C78).map(([k, v]) => [k, v.total])) as Record<keyof typeof C78, number>;
