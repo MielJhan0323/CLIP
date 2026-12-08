@@ -14,9 +14,11 @@ import oNastyW from './o_nasty.words.json';
 import oHamW from './o_ham.words.json';
 import oAlmostW from './o_almost.words.json';
 import oKickW from './o_kick.words.json';
+import {DEAG, CAPTION_ROT, DeagText} from './deag';
 
 loadFont({family: 'Montserrat', url: staticFile('Montserrat-Black.woff2'), weight: '800'});
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
+loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
 const FPS = 30;
 const SEAM = 700;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -113,11 +115,13 @@ const Clip = ({c}: {c: Cfg}) => {
       {tA}{tHi}{tB}
       <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 50, height: 50, marginLeft: 12, verticalAlign: '-10px'}} />
     </div>
-    {cur && (() => { const k = interpolate(o - cur.a, [0, 0.08, 0.16], [0.7, 1.08, 1], clamp); const PAL = ['#FF4D5E', '#7CFF4F', '#40E0FF', '#FF3FD0', '#FFE14D', '#FFFFFF'];
-      const col = cur.t[0].startsWith('*') ? '#7CFF4F' : PAL[chunks.indexOf(cur) % PAL.length];
-      return <div style={{position: 'absolute', left: 30, right: 30, top: SEAM - 58, textAlign: 'center', fontFamily: 'LemonMilk', fontWeight: 700, fontSize: 88, lineHeight: 1, letterSpacing: 2, color: col,
-        transform: `scale(${k})`, WebkitTextStroke: '6px #fff', paintOrder: 'stroke fill', textTransform: 'uppercase', textShadow: '0 8px 16px rgba(0,0,0,0.55)'}}>
-        {cur.t.map((w) => w.replace(/[.,]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t')).join(' ')}
+    {/* user 12-08: deagzzz text styles — captions rotate yellow_shine/pink_italic/cyan_italic/white_yellow_accent; *actions* = money_lime / checking_orange */}
+    {cur && (() => { const idx = chunks.indexOf(cur); const act = cur.t[0].startsWith('*');
+      const st = act ? DEAG[idx % 2 ? 'checking_orange' : 'money_lime'] : DEAG[CAPTION_ROT[idx % CAPTION_ROT.length]];
+      const words = cur.t.map((w) => w.replace(/[.,]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t'));
+      const hiI = words.findIndex((w) => c.hi.includes(clean(w)));
+      return <div style={{position: 'absolute', left: 0, right: 0, top: (act ? SEAM - 140 : SEAM) - 36}}>
+        <DeagText st={st} words={words} t={o - cur.a} life={cur.b - cur.a} sizeMul={1.3} acc={(i) => i === (hiI >= 0 ? hiI : words.length - 1)} />
       </div>; })()}
     {c.endTag && (() => { const E = c.endTag; const a = at(E.from); if (a < 0 || o < a) return null; const t = o - a; const EB = E.b && c.camB ? c.camB : undefined; const eSrc = EB ? EB.src : c.src, eOff = EB ? EB.off : 0, eW = EB ? EB.srcW : SW, eH = EB ? EB.srcH : SH;
       const sh = SEAM * (EB ? EB.camW : c.camW ?? 350) / 1080, s2 = 1920 / sh;
@@ -131,8 +135,7 @@ const Clip = ({c}: {c: Cfg}) => {
         <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%)'}} />
         {Array.from({length: 40}).map((_, i) => { const r = (q: number) => random(`d${i}-${q}`); return <div key={i} style={{position: 'absolute', left: r(1) * 1080, top: ((r(2) * 1920 + t * (20 + r(3) * 40)) % 1920), width: 3 + r(4) * 4, height: 3 + r(4) * 4, borderRadius: 9, background: '#fff', opacity: 0.25 + r(5) * 0.4}} />; })}
         <Img src={staticFile(`emoji-ios/${E.emoji}.png`)} style={{position: 'absolute', left: 540 - 85, top: 1040, width: 170, height: 170, transform: `scale(${interpolate(t, [0.2, 0.4, 0.5], [0, 1.15, 1], clamp)})`}} />
-        <div style={{position: 'absolute', left: 20, right: 20, top: 1240, textAlign: 'center', fontFamily: 'LemonMilk', fontWeight: 700, fontSize: 74, letterSpacing: 2, color: '#FFD34D',
-          textShadow: '0 0 14px #FF2A00, 0 0 34px #FF2A00, 0 0 60px rgba(255,42,0,0.7)', opacity: interpolate(t, [0.35, 0.55], [0, 1], clamp)}}>{E.text}</div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1230}}>{t >= 0.35 && <DeagText st={DEAG[E.text.includes('*') ? 'aura_crimson' : 'ending_gold']} words={E.text.split(' ')} t={t - 0.35} life={99} />}</div>
       </AbsoluteFill>; })()}
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
     {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={150}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence>; })}
