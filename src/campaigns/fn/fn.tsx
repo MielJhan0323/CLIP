@@ -20,6 +20,7 @@ type Cfg = {
   title: string; emoji: string; words: W[]; hi: string[]; fix?: Record<string, string>;
   gameX: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
+  camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
   ssj?: [number, number][]; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number}; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
 
@@ -54,7 +55,7 @@ const Clip = ({c}: {c: Cfg}) => {
   // refs (refs/fn f1–f6): impact shake on each key punch (decays 0.35 s) + white flash frame on every cut
   const hit = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [0, 0.35], [1, 0], clamp)), 0);
   const shake = [Math.sin(f * 2.3) * (5 * ssjK + 12 * hit), Math.cos(f * 3.1) * (4 * ssjK + 9 * hit)];
-  const cutFlash = pieces.slice(1).reduce((m, p) => Math.max(m, interpolate(o - p.o, [0, 0.05, 0.18], [0.85, 0.85, 0], clamp)), 0);
+  const cutFlash = pieces.slice(1).filter((p, i) => p.a - pieces[i].b > 2).reduce((m, p) => Math.max(m, interpolate(o - p.o, [0, 0.05, 0.18], [0.85, 0.85, 0], clamp)), 0);
   const ssjOn = (c.ssj ?? []).map(([a]) => at(a)).find((pa) => pa >= 0 && o >= pa && o < pa + 0.25);
   const [ax, ay] = c.ssjXY ?? [540, 1400];
   const flash = (c.flash ?? []).map(([s, col]) => ({p: at(s), col})).find((x) => x.p >= 0 && o >= x.p && o < x.p + 0.35);
@@ -67,6 +68,10 @@ const Clip = ({c}: {c: Cfg}) => {
         <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} muted
           style={{position: 'absolute', width: SW * cScale, height: SH * cScale, left: -camX * cScale + shake[0], top: -camY * cScale + shake[1], maxWidth: 'none'}} />
       </div>
+      {c.camB && (() => { const B = c.camB; const st = p.a + o - p.o; if (!B.on.some(([x, y]) => st >= x && st < y)) return null; const k = 1080 / B.camW;
+        return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
+          <OffthreadVideo src={staticFile(B.src)} startFrom={Math.round((p.a + B.off) * FPS)} muted
+            style={{position: 'absolute', width: B.srcW * k, height: B.srcH * k, left: -B.camX * k + shake[0], top: -B.camY * k + shake[1], maxWidth: 'none'}} /></div>; })()}
       <div style={{position: 'absolute', left: 0, top: SEAM, width: 1080, height: 1920 - SEAM, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, transform: `translate(${shake[0]}px, ${shake[1]}px) scale(${gk})`, transformOrigin: '50% 45%'}}>
           <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)}
@@ -105,7 +110,9 @@ const Clip = ({c}: {c: Cfg}) => {
 };
 
 // 1 · Thor's hammer (OhnePixel tries to lift it): "You're not yet worthy" first frame → grunts → "I can't do it"
-const THOR: Cfg = {src: 'fn/thor.mp4', segs: [[10.2, 23.0], [27.5, 30.3], [35.0, 37.6]], gameX: 960,
+const THOR: Cfg = {src: 'fn/thor.mp4', gameX: 960, // user 12-08: tighter silences (auto from word gaps) + cam switches OhnePixel ⇄ Caedrel by who talks (mic-energy per word)
+  segs: [[10.2, 16.11], [16.92, 17.49], [18.2, 18.91], [20.2, 23.0], [27.5, 30.3], [35.0, 35.99], [36.56, 40.2]],
+  camB: {src: 'fn/o_thor.mp4', off: 26.0, srcW: 2560, srcH: 1440, camX: 0, camY: 420, camW: 600, on: [[11.3, 14.3], [15.0, 28.7], [37.9, 40.3]]},
   title: 'Bro thought he was [worthy]', emoji: '1f480', words: thorW as W[], fix: {'Hush!': '*GRUNT*', 'Push!': '*GRUNT*'},
   hi: ['worthy', 'random', 'cant', 'watch'], punch: [10.3, 28.0],
   ssj: [[35.3, 37.6]], ssjXY: [540, 640], ssjCut: {dir: 'fn/cut_thor', from: 35.2, n: 78}, // user 12-08: SSJ only on the LAST grunt, green flame aura (their image), slight shake, NO tint, keep the grunt audible
