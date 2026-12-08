@@ -56,9 +56,9 @@ const Clip = ({c}: {c: Cfg}) => {
   const ssjK = (c.ssj ?? []).reduce((m, [a, b]) => { const pa = at(a), pb = at(b - 0.01); return pa < 0 || pb < 0 ? m : Math.max(m, interpolate(o, [pa, pa + 0.3, pb - 0.1, pb + 0.3], [0, 1, 1, 0], clamp)); }, 0);
   const gk = step + keyP + ssjK * 0.04;
   // refs (refs/fn f1–f6): impact shake on each key punch (decays 0.35 s) + white flash frame on every cut
-  const hit = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [0, 0.35], [1, 0], clamp)), 0);
+  const hit = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [-0.01, 0, 0.35], [0, 1, 0], clamp)), 0); // [-0.01→0] guard: before the hit = 0 (clamp-left bug sent white/shaking clips 12-08)
   const shake = [Math.sin(f * 2.3) * (5 * ssjK + 12 * hit), Math.cos(f * 3.1) * (4 * ssjK + 9 * hit)];
-  const cutFlash = pieces.slice(1).filter((p, i) => p.a - pieces[i].b > 2).reduce((m, p) => Math.max(m, interpolate(o - p.o, [0, 0.05, 0.18], [0.85, 0.85, 0], clamp)), 0);
+  const cutFlash = pieces.slice(1).filter((p, i) => p.a - pieces[i].b > 2).reduce((m, p) => Math.max(m, interpolate(o - p.o, [-0.01, 0, 0.05, 0.18], [0, 0.85, 0.85, 0], clamp)), 0);
   const ssjOn = (c.ssj ?? []).map(([a]) => at(a)).find((pa) => pa >= 0 && o >= pa && o < pa + 0.25);
   const [ax, ay] = c.ssjXY ?? [540, 1400];
   const flash = (c.flash ?? []).map(([s, col]) => ({p: at(s), col})).find((x) => x.p >= 0 && o >= x.p && o < x.p + 0.35);

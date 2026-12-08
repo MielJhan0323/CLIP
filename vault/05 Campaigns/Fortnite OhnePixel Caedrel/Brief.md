@@ -44,3 +44,4 @@ f1 "Most insane Fortnite skin 😳" 16 s · f2 "OhnePixel thought he was worthy 
 - User 12-08: top webcam SWITCHES to whoever is talking (OhnePixel ⇄ Caedrel), gameplay stays one POV. Sync: audio xcorr + word matching (Thor: ohne_t = caed_t + 26.0 in clip files). Speaker per word = log RMS ratio of the two streams (own mic louder). Hold ≥ ~1 s per cam. `camB` in fn.tsx.
 - User 12-08: tighten silence between lines — auto segs from word gaps (pad 0.2 s before / 0.35 s after, merge gaps < 0.45 s); white cut-flash only on big jumps (> 2 s source gap). Keep ≥ 15 s.
 - Thor last grunts ("Push!") = CAEDREL (purple Skull Trooper at the hammer) → SSJ stays on Caedrel cam.
+- 12-08 BUG lesson: interpolate with clamp holds the FIRST output value before the input range → any 'flash/shake from p' must start [-0.01, 0, …] → [0, peak, …]. Always contact-sheet every render before sending (white-screen clips went out once).
