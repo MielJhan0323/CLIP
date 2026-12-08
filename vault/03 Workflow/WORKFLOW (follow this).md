@@ -40,7 +40,7 @@ Pop Darts no AI tells (user 2026-12-06): no progress bar, no slanted/rotated pop
    | `top` / `title` | sentence case, 1 [yellow] word; a number ("Watch a $20,000 card lose 97%…") or a gaming comparison |
    | `hookText` | the stake as a question, never the answer |
    | 1 diagram, early | money → graph (green before, red after); claim → newspaper `paper`; blank → empty-slot board. Never numbered-people rows |
-   | `tension` + `revealText` | WAIT FOR IT → flash + stamp at 70–85 % |
+   | `tension` (NO `revealText`) | typed WAIT FOR IT → flash at 70–85 %, no stamp (banned 12-08) |
    | `cta` | end question |
    | Aspire only | `outline` (run `python3 scripts/person_cutout.py public/aspire/speed_ep.mp4 <seg1_start> 2.2 public/aspire/fx/<name> ~/selfie.tflite 7` first; `until` < first shot change), 1–3 `cards` from episode b-roll (396–404 s early streams, 228–234, 650–667 Africa, 676–680 pyramids, 681–683 Indonesia, 1852–1869 gaming/crowds), 1 `money` stat card |
 

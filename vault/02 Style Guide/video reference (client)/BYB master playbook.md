@@ -13,7 +13,7 @@ from feedback goes here too**, with the date. Details live in `Virality Formula.
 3. **Tension:** typed "WAIT FOR IT… 💀" in the bottom band, 2.6 s push-in + dark heartbeat vignette, music drop,
    heartbeat + riser.
 4. **Reveal at ~70–85 % of the clip, at peak tension**, before interest drops: one colour flash (green/yellow/red),
-   boom, meme SFX (wow / fahhh / awkward / vine boom), and a **big yellow REVEAL STAMP** (e.g. JESUS, $1 MILLION) for ~1 s.
+   boom, meme SFX (wow / fahhh / awkward / vine boom), ~~big yellow REVEAL STAMP~~ — BANNED 12-08 (AI tell).
 5. **Short reaction / punchline**, then the typed end prompt: the clip's own comment question + "LIKE + SUBSCRIBE FOR MORE"
    (never typed before the reveal). Thin yellow progress bar the whole clip. End on a face, not a board; end on a finished
    sentence (hold the last frame if needed).
@@ -117,3 +117,5 @@ Default for new BYB edits: `edit: true` → full-screen, phrase captions, name t
 - 2026-12-07 user viral refs (refs/viral/*.mp4): our 3 winners all had a diagram that SHOWS the spoken stake in 0–4 s (value graph, checklist, video card → stat board) + a new layer every ~2 s. b41–b44 sp() cleared boards → stop doing that; keep boards (not Rw rows). See [[Viral formula - 3 BYB winners (2026-12-07)]].
 
 - 2026-12-08: competitor-viral recipe (19 refs) → arrowStart + green open, short 💀 title, 1 flash, cutout/money, debate-question end, 15–19 s. See "Viral formula - competitor shorts (2026-12-08)".
+
+- **BANNED (user 12-08, AI tell): pop-up reveal stamp / big yellow payoff text (e.g. "THE SEAM", "JESUS"). Never set `revealText`. Reveal = colour flash + SFX + caption only. "WAIT FOR IT" only as typed text top/bottom.**

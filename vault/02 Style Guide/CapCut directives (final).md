@@ -9,6 +9,7 @@ Goal: every clip should look hand-cut in CapCut by a good editor — tight, rhyt
 Where the CapCut spec clashed with an earlier user rule, the user rule wins (marked ⟵ user).
 
 ## 1. Bans (zero AI tells)
+- **BANNED (user 12-08, AI tell): pop-up reveal stamp / big yellow payoff text (e.g. "THE SEAM", "JESUS"). Never set `revealText`. Reveal = colour flash + SFX + caption only. "WAIT FOR IT" only as typed text top/bottom.**
 - Real footage, photos, SFX and music from the repo only. No generated images, video, avatars, faces or voices.
 - Text always at 0deg: no `rotate()`, no skew, no italic slant on pop-up/reveal text. ⟵ user 12-06
 - No progress bars, retention HUDs, countdown timers. ⟵ user 12-06
@@ -39,7 +40,7 @@ Where the CapCut spec clashed with an earlier user rule, the user rule wins (mar
   2–4 words per chunk, perfectly in sync, lower-third safe zone, never covering the face. One highlighted keyword per phrase.
 - Hook text typed over the cold open (0–2.6 s): the stake as a question, never the answer.
 - Title line on top: one plain sentence of context, one yellow word.
-- Reveal stamp: big, upright, at 70–85 %, after a "WAIT FOR IT" beat and the speaker's natural pause.
+- Reveal at 70–85 %: colour flash + SFX after the speaker's natural pause — NO reveal stamp (banned 12-08).
 
 ## 5. Overlays (one job each)
 - ⭐ 2026-12-07 viral winners (see [[Viral formula - 3 BYB winners (2026-12-07)]]): the 0–4 s diagram must SHOW the spoken number/claim (value graph crashing $20K→$500, autograph checklist ✓, video card / stat board). Keep config boards in BYB (`sp()` must NOT clear `boards`); never a dead second.
@@ -57,7 +58,7 @@ Where the CapCut spec clashed with an earlier user rule, the user rule wins (mar
 
 ## Reference: what BYB b41 set 1 did (approved)
 (was 1.2× — now normal speed) · clean look + intro bars/push-in · typed hook question · newspaper word-lock early · cut-out on the name ·
-shot zoom steps + 1.06–1.1 punches · riser → vine boom / awkward / anime-wow matched SFX · WAIT FOR IT → upright reveal stamp + colour flash ·
+shot zoom steps + 1.06–1.1 punches · riser → vine boom / awkward / anime-wow matched SFX · typed WAIT FOR IT → colour flash (no stamp) ·
 pointer ring + label on the reaction · typed end question + LIKE + SUBSCRIBE · no progress bar · no slanted text.
 
 - 2026-12-08 competitor refs (vault "Viral formula - competitor shorts"): BYB frame 0 = lime flash + red-arrow TREVOR LAWRENCE; top title ≤ 6 words + 💀; one tint flash on the key word; cutout or money rain on the name/money line; end on a debate question; aim 15–19 s.
