@@ -47,3 +47,13 @@ f1 "Most insane Fortnite skin 😳" 16 s · f2 "OhnePixel thought he was worthy 
 - 12-08 BUG lesson: interpolate with clamp holds the FIRST output value before the input range → any 'flash/shake from p' must start [-0.01, 0, …] → [0, peak, …]. Always contact-sheet every render before sending (white-screen clips went out once).
 
 - 12-08 user: "glitchy, flashes plain/don't fit" → NO white flashes (cut or SSJ). Cuts = smooth zoom-settle 1.07→1 (0.3 s). Pieces ≥ ~2.8 s (no micro-cuts). Cam switch holds ≥ 2 s. Hit shake max 6 px.
+
+## ⭐ WINNER REFERENCE — Thor (fn_thor, 12-08, user: "this is good, you know how to make things interesting") — CLONE THIS RECIPE EVERY CLIP
+Config: `THOR` in `src/campaigns/fn/fn.tsx`. Recipe:
+1. Frame 1 = the stake line ("You're not yet worthy") + title on seam w/ 1 yellow word + 💀, whoosh + jorho-flash SFX, key punch + small shake.
+2. Cam switches to whoever is talking (camB, OhnePixel ⇄ Caedrel), each hold ≥ 2 s. No micro-cuts: pieces ≥ ~2.8 s, dead air trimmed only at phrase gaps.
+3. Comedy SFX on each beat: anime "augh" moan on grunt 1, SpongeBob disappointed on grunt 2, vine boom on the fail line ("I can't do it").
+4. **Tension build: riser in the pause before the action** ("do it" → 1st grunt; `g-riser-thor.mp3` = last 1.36 s of g-riser-sfx, fades in, lands exactly on the grunt). Use a riser in every natural setup → action pause.
+5. Escalation peak (last attempt) = one big signature VFX on the facecam: green Super Saiyan aura + cutout outline + rising streaks + slight shake + SSJ SFX. No hue change.
+6. NO white flashes, no reveal text, no progress bar. Cuts = smooth zoom-settle (1.07→1). Shake max 6 px.
+7. End on the complete funny line ("like faster or something"), ~20 s.
