@@ -45,3 +45,5 @@ f1 "Most insane Fortnite skin 😳" 16 s · f2 "OhnePixel thought he was worthy 
 - User 12-08: tighten silence between lines — auto segs from word gaps (pad 0.2 s before / 0.35 s after, merge gaps < 0.45 s); white cut-flash only on big jumps (> 2 s source gap). Keep ≥ 15 s.
 - Thor last grunts ("Push!") = CAEDREL (purple Skull Trooper at the hammer) → SSJ stays on Caedrel cam.
 - 12-08 BUG lesson: interpolate with clamp holds the FIRST output value before the input range → any 'flash/shake from p' must start [-0.01, 0, …] → [0, peak, …]. Always contact-sheet every render before sending (white-screen clips went out once).
+
+- 12-08 user: "glitchy, flashes plain/don't fit" → NO white flashes (cut or SSJ). Cuts = smooth zoom-settle 1.07→1 (0.3 s). Pieces ≥ ~2.8 s (no micro-cuts). Cam switch holds ≥ 2 s. Hit shake max 6 px.

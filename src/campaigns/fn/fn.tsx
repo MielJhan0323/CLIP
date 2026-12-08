@@ -3,7 +3,7 @@
 // gameplay half, *action* captions, punch-ins every ~2 s, one colour flash per key moment, matched single-hit SFX. Stream footage only, no logos,
 // no reveal stamp / progress bar / slanted text.
 import {loadFont} from '@remotion/fonts';
-import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, Easing, random, staticFile, useCurrentFrame} from 'remotion';
 import thorW from './thor.words.json';
 import lockW from './lock.words.json';
 import bossW from './boss.words.json';
@@ -54,12 +54,12 @@ const Clip = ({c}: {c: Cfg}) => {
   const step = Math.floor(o / 2.2) % 2 === 1 ? 1.05 : 1;
   const keyP = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [0, 0.12, 0.9, 1.2], [0, 0.08, 0.08, 0], clamp)), 0);
   const ssjK = (c.ssj ?? []).reduce((m, [a, b]) => { const pa = at(a), pb = at(b - 0.01); return pa < 0 || pb < 0 ? m : Math.max(m, interpolate(o, [pa, pa + 0.3, pb - 0.1, pb + 0.3], [0, 1, 1, 0], clamp)); }, 0);
-  const gk = step + keyP + ssjK * 0.04;
+  // user 12-08: white cut/SSJ flashes = plain, don't fit → cuts get a smooth zoom-settle (1.07→1 over 0.3 s), no white
+  const cutK = pieces.slice(1).filter((p, i) => p.a - pieces[i].b > 0.3).reduce((m, p) => Math.max(m, interpolate(o - p.o, [-0.01, 0, 0.3], [0, 0.07, 0], {...clamp, easing: Easing.out(Easing.cubic)})), 0);
+  const gk = step + keyP + ssjK * 0.04 + cutK;
   // refs (refs/fn f1–f6): impact shake on each key punch (decays 0.35 s) + white flash frame on every cut
   const hit = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [-0.01, 0, 0.35], [0, 1, 0], clamp)), 0); // [-0.01→0] guard: before the hit = 0 (clamp-left bug sent white/shaking clips 12-08)
-  const shake = [Math.sin(f * 2.3) * (5 * ssjK + 12 * hit), Math.cos(f * 3.1) * (4 * ssjK + 9 * hit)];
-  const cutFlash = pieces.slice(1).filter((p, i) => p.a - pieces[i].b > 2).reduce((m, p) => Math.max(m, interpolate(o - p.o, [-0.01, 0, 0.05, 0.18], [0, 0.85, 0.85, 0], clamp)), 0);
-  const ssjOn = (c.ssj ?? []).map(([a]) => at(a)).find((pa) => pa >= 0 && o >= pa && o < pa + 0.25);
+  const shake = [Math.sin(f * 2.3) * (5 * ssjK + 6 * hit), Math.cos(f * 3.1) * (4 * ssjK + 4 * hit)];
   const [ax, ay] = c.ssjXY ?? [540, 1400];
   const flash = (c.flash ?? []).map(([s, col]) => ({p: at(s), col})).find((x) => x.p >= 0 && o >= x.p && o < x.p + 0.35);
   const SW = c.srcW ?? 1920, SH = c.srcH ?? 1080, gScale = (1920 - SEAM) / SH, cropW = 1080 / gScale, cScale = 1080 / (c.camW ?? 350), camY = c.camY ?? 45, camX = c.camX ?? 0;
@@ -96,8 +96,6 @@ const Clip = ({c}: {c: Cfg}) => {
           return <div key={k} style={{position: 'absolute', left: ax + (r(3) - 0.5) * 900, top: SEAM - t * (SEAM + 80), width: 8 + r(4) * 10, height: 28 + r(5) * 40, borderRadius: 10,
             background: '#B6FF8F', boxShadow: '0 0 16px 6px #39FF14', opacity: ssjK * (1 - t) * 0.9}} />; })}
       </div>; })()}
-    {cutFlash > 0 && <AbsoluteFill style={{background: '#fff', opacity: cutFlash}} />}
-    {ssjOn !== undefined && <AbsoluteFill style={{background: '#fff', opacity: interpolate(o - ssjOn, [0, 0.06, 0.25], [0.9, 0.9, 0], clamp)}} />}
     {flash && <AbsoluteFill style={{background: flash.col, mixBlendMode: 'color', opacity: interpolate(o - flash.p, [0, 0.1, 0.35], [0.85, 0.85, 0], clamp)}} />}
     <div style={{position: 'absolute', left: 30, right: 30, top: SEAM - 62, textAlign: 'center', fontSize: 62, lineHeight: 1.05, color: '#fff', ...out}}>
       {tA}<span style={{color: '#FFE01A'}}>{tHi}</span>{tB}
@@ -114,8 +112,8 @@ const Clip = ({c}: {c: Cfg}) => {
 
 // 1 · Thor's hammer (OhnePixel tries to lift it): "You're not yet worthy" first frame → grunts → "I can't do it"
 const THOR: Cfg = {src: 'fn/thor.mp4', gameX: 960, // user 12-08: tighter silences (auto from word gaps) + cam switches OhnePixel ⇄ Caedrel by who talks (mic-energy per word)
-  segs: [[10.2, 16.11], [16.92, 17.49], [18.2, 18.91], [20.2, 23.0], [27.5, 30.3], [35.0, 35.99], [36.56, 40.2]],
-  camB: {src: 'fn/o_thor.mp4', off: 26.0, srcW: 2560, srcH: 1440, camX: 0, camY: 420, camW: 600, on: [[11.3, 14.3], [15.0, 28.7], [37.9, 40.3]]},
+  segs: [[10.2, 17.49], [18.2, 23.0], [27.5, 30.3], [35.0, 40.2]], // user 12-08: micro-cuts read glitchy → ≥2.8 s pieces
+  camB: {src: 'fn/o_thor.mp4', off: 26.0, srcW: 2560, srcH: 1440, camX: 0, camY: 420, camW: 600, on: [[11.3, 28.7], [37.9, 40.3]]},
   title: 'Bro thought he was [worthy]', emoji: '1f480', words: thorW as W[], fix: {'Hush!': '*GRUNT*', 'Push!': '*GRUNT*'},
   hi: ['worthy', 'random', 'cant', 'watch'], punch: [10.3, 28.0],
   ssj: [[35.3, 37.6]], ssjXY: [540, 640], ssjCut: {dir: 'fn/cut_thor', from: 35.2, n: 78}, // user 12-08: SSJ only on the LAST grunt, green flame aura (their image), slight shake, NO tint, keep the grunt audible
