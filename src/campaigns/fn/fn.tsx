@@ -51,7 +51,11 @@ const Clip = ({c}: {c: Cfg}) => {
   const keyP = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [0, 0.12, 0.9, 1.2], [0, 0.08, 0.08, 0], clamp)), 0);
   const ssjK = (c.ssj ?? []).reduce((m, [a, b]) => { const pa = at(a), pb = at(b - 0.01); return pa < 0 || pb < 0 ? m : Math.max(m, interpolate(o, [pa, pa + 0.3, pb - 0.1, pb + 0.3], [0, 1, 1, 0], clamp)); }, 0);
   const gk = step + keyP + ssjK * 0.04;
-  const shake = ssjK > 0 ? [Math.sin(f * 2.3) * 5 * ssjK, Math.cos(f * 3.1) * 4 * ssjK] : [0, 0];
+  // refs (refs/fn f1–f6): impact shake on each key punch (decays 0.35 s) + white flash frame on every cut
+  const hit = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [0, 0.35], [1, 0], clamp)), 0);
+  const shake = [Math.sin(f * 2.3) * (5 * ssjK + 12 * hit), Math.cos(f * 3.1) * (4 * ssjK + 9 * hit)];
+  const cutFlash = pieces.slice(1).reduce((m, p) => Math.max(m, interpolate(o - p.o, [0, 0.05, 0.18], [0.85, 0.85, 0], clamp)), 0);
+  const ssjOn = (c.ssj ?? []).map(([a]) => at(a)).find((pa) => pa >= 0 && o >= pa && o < pa + 0.25);
   const [ax, ay] = c.ssjXY ?? [540, 1400];
   const flash = (c.flash ?? []).map(([s, col]) => ({p: at(s), col})).find((x) => x.p >= 0 && o >= x.p && o < x.p + 0.35);
   const SW = c.srcW ?? 1920, SH = c.srcH ?? 1080, gScale = (1920 - SEAM) / SH, cropW = 1080 / gScale, cScale = 1080 / (c.camW ?? 350), camY = c.camY ?? 45, camX = c.camX ?? 0;
@@ -75,8 +79,17 @@ const Clip = ({c}: {c: Cfg}) => {
         <Img src={staticFile('img/fn_ssj_green.png')} style={{position: 'absolute', left: ax - w / 2 + shake[0], top: ay - w * 0.6 + shake[1], width: w, height: w * 132 / 223,
           mixBlendMode: 'screen', opacity: ssjK * (0.8 + 0.2 * fl), filter: 'blur(1.5px)', transform: `scaleY(${1 + 0.08 * Math.sin(f * 1.3)})`, transformOrigin: '50% 100%'}} />
         {c.ssjCut && (() => { const pc = pieces.find((q) => o >= q.o && o < q.o + q.b - q.a); if (!pc) return null; const i = Math.round((pc.a + o - pc.o - c.ssjCut.from) * 30);
-          return i >= 0 && i < c.ssjCut.n ? <Img src={staticFile(`${c.ssjCut.dir}/cut_${String(i).padStart(3, '0')}.png`)} style={{position: 'absolute', left: shake[0], top: -camY * cScale + shake[1], width: 350 * cScale, height: 400 * cScale}} /> : null; })()}
+          if (i < 0 || i >= c.ssjCut.n) return null; const n3 = String(i).padStart(3, '0'), box = {position: 'absolute' as const, left: shake[0], top: -camY * cScale + shake[1], width: 350 * cScale, height: 400 * cScale};
+          return <>
+            <Img src={staticFile(`${c.ssjCut.dir}/line_${n3}.png`)} style={{...box, opacity: ssjK, filter: 'drop-shadow(0 0 18px #39FF14) drop-shadow(0 0 36px #39FF14) drop-shadow(0 0 60px #2BD10F)'}} />
+            <Img src={staticFile(`${c.ssjCut.dir}/cut_${n3}.png`)} style={box} />
+          </>; })()}
+        {Array.from({length: 26}).map((_, k) => { const r = (q: number) => random(`sp${k}-${q}`); const life = 0.9 + r(1) * 0.6; const t = ((o + r(2) * 3) % life) / life;
+          return <div key={k} style={{position: 'absolute', left: ax + (r(3) - 0.5) * 900, top: SEAM - t * (SEAM + 80), width: 8 + r(4) * 10, height: 28 + r(5) * 40, borderRadius: 10,
+            background: '#B6FF8F', boxShadow: '0 0 16px 6px #39FF14', opacity: ssjK * (1 - t) * 0.9}} />; })}
       </div>; })()}
+    {cutFlash > 0 && <AbsoluteFill style={{background: '#fff', opacity: cutFlash}} />}
+    {ssjOn !== undefined && <AbsoluteFill style={{background: '#fff', opacity: interpolate(o - ssjOn, [0, 0.06, 0.25], [0.9, 0.9, 0], clamp)}} />}
     {flash && <AbsoluteFill style={{background: flash.col, mixBlendMode: 'color', opacity: interpolate(o - flash.p, [0, 0.1, 0.35], [0.85, 0.85, 0], clamp)}} />}
     <div style={{position: 'absolute', left: 30, right: 30, top: SEAM - 62, textAlign: 'center', fontSize: 62, lineHeight: 1.05, color: '#fff', ...out}}>
       {tA}<span style={{color: '#FFE01A'}}>{tHi}</span>{tB}
