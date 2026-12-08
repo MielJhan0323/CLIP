@@ -189,7 +189,7 @@ const ONASTY: Cfg = {...OHNE, src: 'fn/o_nasty.mp4', segs: [[14.3, 18.8], [21.0,
 
 // ── SET 4 (user 12-08: hype + funny Ohne×Caedrel, clone ⭐ Thor recipe: riser in the setup pause, comedy SFX per beat, no white flashes) ──
 // 10 · "One more one more" endgame fight → riser → double knock → Ohne dies, Caedrel dies (#11) → "almost almost… I swear we almost had it"
-const OALMOST: Cfg = {...OHNE, src: 'fn/o_almost.mp4', segs: [[61.75, 63.6, 0.75], [44.8, 55.6], [66.3, 70.9]] /* user 12-08: slowed "almost almost" moved to the OPEN (flash-forward), then the fight, then "good game… almost had it" */, gameX: 1280,
+const OALMOST: Cfg = {...OHNE, src: 'fn/o_almost.mp4', segs: [[61.75, 63.6, 0.75], [44.8, 53.2], [66.3, 70.9]] /* user 12-08: slowed "almost almost" moved to the OPEN (flash-forward), then the fight, then "good game… almost had it" */, gameX: 1280,
   title: 'OhnePixel [almost] had it', emoji: '1f62d', words: oAlmostW as W[], fix: {that: 'more'},
   hi: ['almost', 'one', 'more', 'top', 'good', 'game'], punch: [46.7, 49.9, 61.8], camZoom: [[61.7, 63.6]], nameTag: {at: 44.8, name: 'OhnePixel', x: 470, y: 320},
   sfx: [[44.8, 'jorho-flash.mp3', 0.22], [45.3, 'g-riser-thor.mp3', 0.28], [46.7, 'jv2-smash-bros-hit.mp3', 0.3], [49.9, 'spongebob-boowomp.mp3', 0.3], [61.8, 'vine-boom.mp3', 0.16], [70.4, 'g-studio-audience-awwww-sound-fx.mp3', 0.2]]};
