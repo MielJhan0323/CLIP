@@ -11,6 +11,7 @@
 - Edit style: `vault/02 Style Guide/CapCut directives (final).md` (every clip).
 - **⭐ GOLDEN RULE — HOOK (user 12-13, all campaigns unless told otherwise):** build each clip around ONE strong, surprising FIRST SENTENCE. Clip opens on it (no rewind/backstory first). The title (text hook) must match that first sentence in meaning AND be entertaining/attention-grabbing (curiosity tail, e.g. "…then says his name", "…wait for the sub count"). Clean captions. Then cut EVERYTHING after it that is slow, uninteresting or not relevant to that first sentence — every second must pay off the hook. If a moment has no strong first sentence or can't stay relevant → drop it and pick a different clip. Trust instinct on what's surprising/viral.
 - **Cuts: every segment must end after the last word finishes (+0.2 s) — never chop a sentence (user 12-13).**
+- **SFX = whop ai resource kit only (`public/sfx/g-*`) + user-supplied files. No generated-sounding SFX. Every clip opens with a flash-in + awkward or ding (vary). Flash on every money/ding/awkward hit.**
 - **TEXTPRO = the deagzzz colour text system** (`src/campaigns/fn/deag.tsx`, spec `vault/02 Style Guide/DEAGZZZ_TEXT_STYLES_PROMPT.md` + user ref pic). ALWAYS ON for every clip: rotating colour captions, typed *action* lines w/ typing SFX, slam ending. Never swap for plain text.
 - Setup (fresh container): see `vault/03 Workflow/WORKFLOW (follow this).md` step 1. Never bypass YouTube bot check.
 
