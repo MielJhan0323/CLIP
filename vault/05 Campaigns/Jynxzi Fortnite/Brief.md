@@ -4,3 +4,4 @@
 - Caption: #Fortnite #Jynxzi + #PostMalone (page requires #PostMalone & #Jynxzi). English text. No AI-generated content.
 - Layout: FN template (src/campaigns/fn/fn.tsx), facecam bottom-left of 1920×1080 (x 0–560, y ~650–1080).
 - Fetch: `yt-dlp -f 1080p60 --download-sections "*A-B"` works (m3u8 TS, not fMP4).
+jx · Post Malone skin goes crazy (JxPosty, 12-13)

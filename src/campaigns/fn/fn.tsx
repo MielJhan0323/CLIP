@@ -14,6 +14,7 @@ import oNastyW from './o_nasty.words.json';
 import oHamW from './o_ham.words.json';
 import oAlmostW from './o_almost.words.json';
 import oKickW from './o_kick.words.json';
+import jxPostyW from './jx_posty.words.json';
 import {DEAG, CAPTION_ROT, DeagText} from './deag';
 
 loadFont({family: 'Montserrat', url: staticFile('Montserrat-Black.woff2'), weight: '800'});
@@ -26,7 +27,7 @@ type W = {text: string; startMs: number; endMs: number};
 type Cfg = {
   src: string; segs: ([number, number] | [number, number, number])[]; // source seconds [a, b, rate?] — rate < 1 = slow-mo + pitch-down audio (public/fn/<src>_slow_<a>.wav)
   title: string; emoji: string; words: W[]; hi: string[]; fix?: Record<string, string>;
-  gameX: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
+  gameX: number; gameXs?: number[]; gameH?: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
   ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean}; camZoom?: [number, number][]; music?: [string, number]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number}; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
@@ -69,7 +70,7 @@ const Clip = ({c}: {c: Cfg}) => {
   const shake = [Math.sin(f * 2.3) * (5 * ssjK + 6 * hit), Math.cos(f * 3.1) * (4 * ssjK + 4 * hit)];
   const [ax, ay] = c.ssjXY ?? [540, 1400];
   const flash = (c.flash ?? []).map(([s, col]) => ({p: at(s), col})).find((x) => x.p >= 0 && o >= x.p && o < x.p + 0.35);
-  const SW = c.srcW ?? 1920, SH = c.srcH ?? 1080, gScale = (1920 - SEAM) / SH, cropW = 1080 / gScale, cScale = 1080 / (c.camW ?? 350), camY = c.camY ?? 45, camX = c.camX ?? 0;
+  const SW = c.srcW ?? 1920, SH = c.srcH ?? 1080, gScale = (1920 - SEAM) / (c.gameH ?? SH), cropW = 1080 / gScale, cScale = 1080 / (c.camW ?? 350), camY = c.camY ?? 45, camX = c.camX ?? 0;
   const [tA, tHi, tB] = (() => { const m = c.title.match(/^(.*)\[(.*)\](.*)$/); return m ? [m[1], m[2], m[3]] : [c.title, '', '']; })();
   const out = {WebkitTextStroke: '10px black', paintOrder: 'stroke fill'} as const;
   return <AbsoluteFill style={{background: '#000', fontFamily: 'Montserrat', fontWeight: 800}}>
@@ -87,7 +88,7 @@ const Clip = ({c}: {c: Cfg}) => {
       <div style={{position: 'absolute', left: 0, top: SEAM, width: 1080, height: 1920 - SEAM, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, transform: `translate(${shake[0]}px, ${shake[1]}px) scale(${gk})`, transformOrigin: '50% 45%'}}>
           <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} playbackRate={p.r} muted={p.r !== 1}
-            style={{position: 'absolute', width: SW * gScale, height: SH * gScale, left: -(c.gameX - cropW / 2) * gScale, top: 0, maxWidth: 'none'}} />
+            style={{position: 'absolute', width: SW * gScale, height: SH * gScale, left: -((c.gameXs?.[i] ?? c.gameX) - cropW / 2) * gScale, top: 0, maxWidth: 'none'}} />
         </div>
       </div>
       {p.r !== 1 && <Audio src={staticFile(`${c.src.replace('.mp4', '')}_slow_${p.a}.wav`)} />}
@@ -224,7 +225,13 @@ const OKICK: Cfg = {music: ['Sneaky_Snitch.mp3', 0.09], ...OHNE, src: 'fn/o_kick
   title: 'Caedrel [kicked] OhnePixel', emoji: '1f62d', words: oKickW as W[],
   hi: ['120k', 'v', 'bucks', 'pirate', 'token', 'removed', 'guest', 'kicked', 'cooked'], punch: [0.3, 8.5, 23.1, 28.9], nameTag: {at: 0.0, name: 'OhnePixel', x: 580, y: 350},
   sfx: [[0.3, 'cha-ching.mp3', 0.25], [8.5, 'g-anime-wow-sound-effect.mp3', 0.26], [15.4, 'record-scratch.mp3', 0.22], [20.7, 'g-riser-thor.mp3', 0.28], [23.1, 'error.mp3', 0.3], [28.9, 'bass-boosted-vine-boom.mp3', 0.28]]};
+// JYNXZI campaign (Reach, Dec 11 stream) · Post Malone skin customizing: "this is really customizable" → "there's a lot of these" → "change the number on the tee" → "it says Posty" → "come on Post Malone, you cutie pie"
+const JXPOSTY: Cfg = {music: ['Monkeys_Spinning_Monkeys.mp3', 0.08], src: 'jx/jx_posty.mp4', srcW: 1920, srcH: 1080, camX: 20, camY: 625, camW: 480, gameH: 640,
+  segs: [[28.7, 31.5], [7.7, 14.6], [38.9, 45.6], [69.4, 74.0], [83.0, 84.7]], gameX: 520, gameXs: [1200, 520, 1200, 540, 940],
+  title: 'Post Malone skin goes [crazy]', emoji: '1f525', words: jxPostyW as W[], fix: {your: 'you'},
+  hi: ['customizable', 'lot', 'many', 'number', 'posty', 'malone', 'cutie', 'pie'], punch: [28.8, 7.8, 43.3, 70.2, 83.2], camZoom: [[69.4, 71.0]],
+  sfx: [[28.8, 'jorho-flash.mp3', 0.22], [7.8, 'record-scratch.mp3', 0.2], [38.9, 'mg-swoosh.mp3', 0.2], [43.3, 'jorho-ting.mp3', 0.25], [68.8, 'g-riser-thor.mp3', 0.25], [70.2, 'g-anime-wow-sound-effect.mp3', 0.26], [83.2, 'g-rizz-sfx.mp3', 0.25]]};
 
-const C = {Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+const C = {JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
