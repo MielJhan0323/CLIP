@@ -19,6 +19,7 @@ import jxClutchW from './jx_clutch.words.json';
 import jxJumpW from './jx_jump.words.json';
 import jxDadW from './jx_dad.words.json';
 import jxYtW from './jx_yt.words.json';
+import jxJonesyW from './jx_jonesy.words.json';
 import jxChestW from './jx_chest.words.json';
 import {DEAG, CAPTION_ROT, DeagText} from './deag';
 
@@ -314,6 +315,13 @@ const JXYT: Cfg = {...JX, music: ['joyful-chess-guide.mp3', 0.032], src: 'jx/jx_
   punch: [1.3, 2.8, 4.3, 43.4, 44.9, 47.7, 49.0, 54.1, 55.6, 95.3, 96.8, 133.0, 134.8, 136.9, 138.6, 140.3, 144.0], camZoom: [[143.9, 147.5]],
   endTag: {from: 146.2, text: '*JUST A LITTLE*', emoji: '1f602', cx: 275, cy: 830, hype: true, z: 0.85},
   sfx: [[1.2, 'g-akward-sfx.mp3', 0.22], [4.3, 'g-anime-wow-sound-effect.mp3', 0.22], [49.6, 'g-ceeday-huh-sound-effect-1.mp3', 0.2], [55.1, 'g-ding-sfx.mp3', 0.2], [96.8, 'g-akward-sfx.mp3', 0.22], [138.6, 'g-money-sfx.mp3', 0.2], [142.0, 'g-riser-sfx.mp3', 0.2], [144.6, 'g-money-sfx.mp3', 0.2], [146.3, 'g-shock-sfx.mp3', 0.2]]};
-const C = {JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+// FIRST PERSON (user Drive refs 1sm1Udzi…): "Yo, is that Jonesy?" → statue of Jonesy → dies → "long live Jonesy"
+const JXJONESY: Cfg = {...JX, music: ['Sneaky_Snitch.mp3', 0.11], src: 'jx/jx_jonesy.mp4', segs: [[3.8, 8.95], [10.3, 16.2], [38.9, 42.8], [47.5, 48.9]] /* 49+ = lobby layout; 43–47 = first-person warning menu → skipped */,
+  acts: [[4.0, '*SEES THE STATUE*', 1.8], [12.0, '*IS THAT JONESY?*', 1.6], [38.9, '*GETS JUMPED*', 1.2], [40.3, '*PLACED #17*', 1.4]],
+  title: 'Jynxzi found a [Jonesy] statue in first person…', emoji: '1f62d', words: jxJonesyW as W[], hi: ['jonesy', 'statue', 'long', 'live', 'god'],
+  punch: [3.9, 5.9, 7.3, 10.4, 12.0, 13.3, 14.6, 38.9, 40.3, 41.9, 47.6, 49.3],
+  endTag: {from: 47.5, text: '*LONG LIVE JONESY*', emoji: '1f62d', cx: 205, cy: 880, z: 0.85} /* cam drops lower after the match */,
+  sfx: [[3.8, 'g-ding-sfx.mp3', 0.22], [7.4, 'g-anime-wow-sound-effect.mp3', 0.22], [12.1, 'g-akward-sfx.mp3', 0.22], [13.8, 'g-correct-sfx.mp3', 0.2], [38.9, 'g-shock-sfx.mp3', 0.2], [41.9, 'g-fahhh-sfx.mp3', 0.22], [47.6, 'g-studio-audience-awwww-sound-fx.mp3', 0.18]]};
+const C = {JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
