@@ -31,3 +31,4 @@ jx · Post Malone skin goes crazy (JxPosty, 12-13)
 - User 12-13: MUSIC from whop ai Drive BGSONGS (EDITING RESOURCES/BGSONGS) — meme-hype beds: Subway Surfers, X-COOL 2!, joyful chess (slowed) = 'chess sauce', Get Out trap remix, Ogryzek AURA → public/music/whop-*.mp3, loudness-matched (~0.025–0.05). No Rat Dance in the drive. Everything else in the edits = good.
 - User 12-13: whop beds too quiet at ~0.03 → doubled (+6 dB): subway 0.075, chess 0.072, x-cool 0.05, getout 0.1.
 - User 12-13: MUSIC = Rat Dance (myinstants dance-rat-music → public/music/rat-dance.mp3, 20 s, looped, 0.108) on all Jynxzi clips; joyful chess (slowed) on Jonesy + Dad.
+- User 12-13: Rat Dance must start from the SONG START → use public/music/rat-dance-full.mp3 (myinstants the-whole-rat-dance-song, 150 s) not the 20 s mid-song excerpt (rat-dance.mp3).

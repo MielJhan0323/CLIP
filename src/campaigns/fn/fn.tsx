@@ -302,7 +302,7 @@ const JXDAD: Cfg = {...JX, music: ['whop-joyful---chess.mp3', 0.072], src: 'jx/j
   endTag: {from: 100.4, text: '*RYAN FOUNDED FORTNITE*', emoji: '1f480', cx: 275, cy: 830, z: 0.85},
   sfx: [[62.7, 'g-ding-sfx.mp3', 0.22], [65.9, 'g-correct-sfx.mp3', 0.2], [67.8, 'g-money-sfx.mp3', 0.2], [79.0, 'whoosh-wind.mp3', 0.2], [84.4, 'g-akward-sfx.mp3', 0.22], [91.0, 'g-riser-sfx.mp3', 0.2], [98.1, 'g-fahhh-sfx.mp3', 0.22], [100.4, 'g-studio-audience-awwww-sound-fx.mp3', 0.18]]};
 // FUNNY: fan tells THE Darth Vader joke → "that joke needs to stay in 2026" → people ask him in real life
-const JXDARTH: Cfg = {...JX, music: ['rat-dance.mp3', 0.108], src: 'jx/jx_dad.mp4', segs: [[3.6, 6.6], [15.8, 28.25]], // cold open must NOT contain endTag.from (at() = first occurrence → end screen fired at 2 s = 'stuck zooming' bug)
+const JXDARTH: Cfg = {...JX, music: ['rat-dance-full.mp3', 0.061], src: 'jx/jx_dad.mp4', segs: [[3.6, 6.6], [15.8, 28.25]], // cold open must NOT contain endTag.from (at() = first occurrence → end screen fired at 2 s = 'stuck zooming' bug)
   acts: [[3.7, '*ASKS THE DARTH VADER JOKE*', 2.0], [16.2, '*BEGS FOR 2027*', 1.8], [23.2, '*IT FOLLOWS HIM IRL*', 1.8]],
   title: 'Jynxzi can\'t escape the [Darth Vader] joke', emoji: '1f480', words: jxDadW as W[], hi: ['darth', 'vader', 'joke', '2026', '2027', 'real', 'world'],
   punch: [18.1, 19.8, 1.1, 2.8, 4.9, 6.2, 16.2, 17.4, 21.6, 23.2, 24.7, 25.6], camZoom: [[24.7, 26.4]],
