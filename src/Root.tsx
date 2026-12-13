@@ -455,6 +455,9 @@ export const RemotionRoot = () => (
   <Composition id="FnJxPosty" component={FN.JxPosty} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxPosty / 1000) * 30)} />
   <Composition id="FnJxClutch" component={FN.JxClutch} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxClutch / 1000) * 30)} />
   <Composition id="FnJxJump" component={FN.JxJump} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxJump / 1000) * 30)} />
+  <Composition id="FnJxDad" component={FN.JxDad} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxDad / 1000) * 30)} />
+  <Composition id="FnJxDarth" component={FN.JxDarth} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxDarth / 1000) * 30)} />
+  <Composition id="FnJxYt" component={FN.JxYt} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxYt / 1000) * 30)} />
   <Composition id="FnJxChest" component={FN.JxChest} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxChest / 1000) * 30)} />
   <Composition id="B40Patch" component={B40.Patch} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Patch / 1000) * 30)} />
   <Composition id="B40Peyton" component={B40.Peyton} fps={30} width={1080} height={1920} durationInFrames={Math.round((B40_MS.Peyton / 1000) * 30)} />

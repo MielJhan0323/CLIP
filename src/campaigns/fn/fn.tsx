@@ -17,6 +17,8 @@ import oKickW from './o_kick.words.json';
 import jxPostyW from './jx_posty.words.json';
 import jxClutchW from './jx_clutch.words.json';
 import jxJumpW from './jx_jump.words.json';
+import jxDadW from './jx_dad.words.json';
+import jxYtW from './jx_yt.words.json';
 import jxChestW from './jx_chest.words.json';
 import {DEAG, CAPTION_ROT, DeagText} from './deag';
 
@@ -290,6 +292,27 @@ const JXCHEST: Cfg = {...JX, music: ['montagem-pegadora.mp3', 0.018], src: 'jx/j
   endTag: {from: 24.1, text: '*TO INFINITY AND BEYOND*', emoji: '1f680', cx: 275, cy: 830, hype: true, z: 0.85},
   sfx: [[7.3, 'ssj-aura.mp3', 0.2], [2.1, 'record-scratch.mp3', 0.22], [4.4, 'g-anime-wow-sound-effect.mp3', 0.25], [11.8, 'cha-ching.mp3', 0.22], [16.5, 'whoosh-wind.mp3', 0.2], [17.2, 'ding.mp3', 0.2], [21.5, 'whoosh-wind.mp3', 0.22], [22.8, 'g-riser-thor.mp3', 0.25], [24.1, 'bass-boosted-vine-boom.mp3', 0.2]]};
 
-const C = {JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+// FUNNY (12-13): 13-yo teammate says his dad FOUNDED Fortnite → "what's his name?" → "Ryan"
+const JXDAD: Cfg = {...JX, music: ['eclipser.mp3', 0.018], src: 'jx/jx_dad.mp4', segs: [[96.6, 100.0], [62.7, 70.4], [75.7, 79.0], [84.0, 92.6], [95.8, 104.0]],
+  acts: [[62.8, '*DAD FOUNDED FORTNITE?*', 2.0], [75.8, '*ASKS FOR THE NAME*', 1.8], [84.4, '*FRACTAL HUNTER*', 1.6], [90.4, '*IT\'S RYAN*', 1.4]],
+  title: 'His dad [founded] Fortnite?', emoji: '1f62d', words: jxDadW as W[], hi: ['founder', 'founded', 'ryan', 'fortnite', 'royale', 'name', 'fractal', 'hunter'],
+  punch: [96.7, 62.8, 66.5, 75.8, 84.4, 90.4, 97.9], camZoom: [[96.6, 99.9]],
+  endTag: {from: 100.0, text: '*RYAN FOUNDED FORTNITE*', emoji: '1f480', cx: 275, cy: 830, z: 0.85},
+  sfx: [[62.7, 'record-scratch.mp3', 0.22], [66.0, 'ding.mp3', 0.2], [79.0, 'whoosh-wind.mp3', 0.2], [91.0, 'g-riser-thor.mp3', 0.22], [97.9, 'bass-boosted-vine-boom.mp3', 0.22], [100.2, 'spongebob-boowomp.mp3', 0.22]]};
+// FUNNY: fan tells THE Darth Vader joke → "that joke needs to stay in 2026" → people ask him in real life
+const JXDARTH: Cfg = {...JX, music: ['midnight-club.mp3', 0.018], src: 'jx/jx_dad.mp4', segs: [[24.7, 28.1], [1.0, 7.0], [15.8, 28.1]],
+  acts: [[3.7, '*ASKS THE DARTH VADER JOKE*', 2.0], [16.2, '*BEGS FOR 2027*', 1.8], [23.2, '*IT FOLLOWS HIM IRL*', 1.8]],
+  title: 'The [Darth Vader] joke again', emoji: '1f480', words: jxDadW as W[], hi: ['darth', 'vader', 'joke', '2026', '2027', 'real', 'world'],
+  punch: [24.8, 1.1, 4.9, 16.2, 19.8, 21.6, 25.6], camZoom: [[24.7, 28.0]],
+  endTag: {from: 26.5, text: '*NOT THE VADER JOKE*', emoji: '1f62d', cx: 275, cy: 830, z: 0.85},
+  sfx: [[1.0, 'record-scratch.mp3', 0.22], [5.6, 'crickets.mp3', 0.2], [19.8, 'ding.mp3', 0.2], [24.0, 'whoosh-wind.mp3', 0.2], [26.5, 'bass-boosted-vine-boom.mp3', 0.2]]};
+// FUNNY: random says he's a full-time Fortnite YouTuber "built for these streets" → "I'm a bot" → sub count
+const JXYT: Cfg = {...JX, music: ['versatile.mp3', 0.018], src: 'jx/jx_yt.mp4', segs: [[1.2, 5.4], [43.3, 46.0], [47.6, 50.0], [54.0, 56.9], [95.2, 98.4], [132.9, 141.0], [143.9, 147.6]],
+  acts: [[1.3, '*FULL-TIME YOUTUBER*', 2.0], [43.4, '*ASKS FOR THE CHANNEL*', 1.8], [95.3, '*ADMITS HE\'S A BOT*', 1.6], [133.0, '*THE SUB COUNT*', 1.6]],
+  title: 'Random says he\'s a [YouTuber]', emoji: '1f602', words: jxYtW as W[], hi: ['youtuber', 'full-time', 'streets', 'channel', 'promo', 'bot', '50k', '500k', '450,000', 'little'],
+  punch: [1.3, 4.3, 43.4, 47.7, 54.1, 96.8, 133.0, 138.6, 144.0], camZoom: [[143.9, 147.5]],
+  endTag: {from: 146.2, text: '*JUST A LITTLE*', emoji: '1f602', cx: 275, cy: 830, hype: true, z: 0.85},
+  sfx: [[4.3, 'g-anime-wow-sound-effect.mp3', 0.24], [55.1, 'ding.mp3', 0.2], [96.8, 'spongebob-boowomp.mp3', 0.22], [138.6, 'cha-ching.mp3', 0.2], [142.6, 'g-riser-thor.mp3', 0.2], [146.3, 'bass-boosted-vine-boom.mp3', 0.2]]};
+const C = {JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;

@@ -20,3 +20,4 @@ jx · Post Malone skin goes crazy (JxPosty, 12-13)
 - User 12-13: every flash = a sound (auto from sfx in jx clips): cha-ching → GREEN, ding/ting → WHITE (screen 0.45), awkward (boowomp/aww/crickets/bruh) → RED. 0.35 s each. SSJ aura 1 s, no scream (ssj-powerup dropped). Glow ref https://www.youtube.com/shorts/iGIEnPuIhvk blocked by bot check — need upload.
 - User 12-13: NO whip spam (removed from typed lines). Awkward boowomp + red flash only sometimes (1 per clip). TEXTPRO: extra wide glow layer (2.2× radius) on all text.
 - User 12-13: music still too loud → 0.018.
+- User 12-13: hype music, NOT only Brazilian phonk (rotate eclipser / midnight-club / versatile / pixy-legacy etc.). YT ref audio DbknXY-Mp5Y blocked (403) — need upload. New clips: JxDad (founder kid), JxDarth (Vader joke), JxYt (full-time YouTuber).
