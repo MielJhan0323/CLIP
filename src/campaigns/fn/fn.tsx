@@ -255,7 +255,7 @@ const OKICK: Cfg = {music: ['Sneaky_Snitch.mp3', 0.09], ...OHNE, src: 'fn/o_kick
   hi: ['120k', 'v', 'bucks', 'pirate', 'token', 'removed', 'guest', 'kicked', 'cooked'], punch: [0.3, 8.5, 23.1, 28.9], nameTag: {at: 0.0, name: 'OhnePixel', x: 580, y: 350},
   sfx: [[0.3, 'cha-ching.mp3', 0.25], [8.5, 'g-anime-wow-sound-effect.mp3', 0.26], [15.4, 'record-scratch.mp3', 0.22], [20.7, 'g-riser-thor.mp3', 0.28], [23.1, 'error.mp3', 0.3], [28.9, 'bass-boosted-vine-boom.mp3', 0.28]]};
 // JYNXZI campaign (Reach, Dec 11 stream) · Post Malone skin customizing: "this is really customizable" → "there's a lot of these" → "change the number on the tee" → "it says Posty" → "come on Post Malone, you cutie pie"
-const JXPOSTY: Cfg = {titleSeam: true, txt: 'capcut', ssjXY: [540, 640], ssj: [[69.4, 71.0]], ssjCut: {dir: 'jx/cut_posty', from: 69.3, n: 57, crop: [0, 600, 560, 480]},music: ['montagem-uranium.mp3', 0.03], src: 'jx/jx_posty.mp4', srcW: 1920, srcH: 1080, camX: 20, camY: 625, camW: 480, gameH: 640,
+const JXPOSTY: Cfg = {titleSeam: true, ssjXY: [540, 640], ssj: [[69.4, 71.0]], ssjCut: {dir: 'jx/cut_posty', from: 69.3, n: 57, crop: [0, 600, 560, 480]},music: ['montagem-uranium.mp3', 0.03], src: 'jx/jx_posty.mp4', srcW: 1920, srcH: 1080, camX: 20, camY: 625, camW: 480, gameH: 640,
   segs: [[28.7, 31.5], [7.7, 14.6], [38.9, 45.6], [69.4, 74.0], [83.0, 86.6]], gameX: 520, gameXs: [1200, 1150, 1200, 540, 940],
   acts: [[7.8, '*OPENS THE POSTY SKIN*', 2.0], [28.9, '*CUSTOMIZES EVERYTHING*', 2.0], [39.0, '*CHANGES THE NUMBER*', 2.0], [83.0, '*EQUIPS POSTY*', 1.4]],
   title: 'Post Malone skin goes [crazy]', emoji: '1f525', words: jxPostyW as W[], fix: {your: 'you'},
@@ -263,7 +263,7 @@ const JXPOSTY: Cfg = {titleSeam: true, txt: 'capcut', ssjXY: [540, 640], ssj: [[
  
   endTag: {from: 84.6, text: '*POSTY MODE ON*', emoji: '1f525', cx: 275, cy: 830, hype: true, z: 0.85},
   sfx: [[28.8, 'jorho-flash.mp3', 0.22], [7.8, 'record-scratch.mp3', 0.2], [38.9, 'mg-swoosh.mp3', 0.2], [43.3, 'jorho-ting.mp3', 0.25], [68.8, 'g-riser-thor.mp3', 0.25], [70.2, 'g-anime-wow-sound-effect.mp3', 0.26], [69.5, 'ssj-powerup.mp3', 0.28], [83.2, 'g-rizz-sfx.mp3', 0.25], [84.6, 'bass-boosted-vine-boom.mp3', 0.22], [10.7, 'cha-ching.mp3', 0.18]]};
-const JX = {titleSeam: true, txt: 'capcut' as const, srcW: 1920, srcH: 1080, camX: 20, camY: 625, camW: 480, gameH: 900, gameX: 960, ssjXY: [540, 640] as [number, number]};
+const JX = {titleSeam: true, srcW: 1920, srcH: 1080, camX: 20, camY: 625, camW: 480, gameH: 900, gameX: 960, ssjXY: [540, 640] as [number, number]};
 // HYPE (user 12-13 "prioritize hype"): final-circle 1v4 → screams → placed #2 → "would you have clutched that?"
 const JXCLUTCH: Cfg = {...JX, music: ['montagem-alquimia.mp3', 0.03], src: 'jx/jx_clutch.mp4', segs: [[37.4, 39.6], [28.0, 38.9], [38.9, 40.3, 0.75], [40.3, 46.9]], // 47+ = stream scene changes (post-game overlay) → end on the #2 screen
   acts: [[28.2, '*FINAL CIRCLE*', 1.8], [31.6, '*1V4 FOR THE DUB*', 2.0], [35.1, '*BUILD FIGHT*', 1.6], [40.5, '*GETS ELIMINATED*', 1.8], [43.4, '*PLACED #2*', 1.5]],

@@ -1,3 +1,4 @@
+// TEXTPRO = the deagzzz colour text system (user name, 12-13). Always on for every clip.
 // deagzzz text styles (user spec 12-08, DEAGZZZ_TEXT_STYLES_PROMPT.md) — CSS approximation, all px ×0.75 (1440 → 1080 wide)
 import React from 'react';
 import {interpolate} from 'remotion';
@@ -75,3 +76,4 @@ export const DeagText: React.FC<{st: DS; words: string[]; t: number; life: numbe
     {(['back', 'fill', 'bevel', 'turb'] as const).map((k) => <div key={k} style={box}>{layer(k)}</div>)}
   </div>;
 };
+export const TEXTPRO = DEAG;
