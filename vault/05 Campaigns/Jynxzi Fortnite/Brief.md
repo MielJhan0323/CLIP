@@ -5,3 +5,4 @@
 - Layout: FN template (src/campaigns/fn/fn.tsx), facecam bottom-left of 1920×1080 (x 0–560, y ~650–1080).
 - Fetch: `yt-dlp -f 1080p60 --download-sections "*A-B"` works (m3u8 TS, not fMP4).
 jx · Post Malone skin goes crazy (JxPosty, 12-13)
+- v2 hype (user 12-13 "more interesting, music hype, our text system"): montagem-uranium 0.12, deagzzz captions, `acts` *action* callouts (money_lime/checking_orange) above seam, Jynxzi name arrow, more punches, hype endTag (`hype: true, z: 0.85` = no sepia, full-screen face + POSTY MODE ON 🔥). Clone this for every Jynxzi clip.
