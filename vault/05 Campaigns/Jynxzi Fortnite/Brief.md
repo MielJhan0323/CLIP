@@ -14,3 +14,4 @@ jx · Post Malone skin goes crazy (JxPosty, 12-13)
 - User 12-13: wants the TYPED explainer text (*FINDS A NEW CHEST*, *GETS ELIMINATED*…) — `acts` typed letter-by-letter (deagzzz checking_orange/cyan/lime/pink rotating, typing SFX) on his chest above the seam, 3–5 per clip narrating each beat.
 - User 12-13: video title ON the seam (`titleSeam`: white LEMON MILK 46 px, black stroke, yellow key word + emoji, pop-in) → captions move to gameplay (SEAM+110), typed acts on his chest; whoosh with every typed line.
 - User 12-13: music too loud → Jynxzi beds 0.05 (was 0.12). Seam title = white rounded box, black LEMON MILK 40 px, yellow-highlighted key word + emoji.
+- User 12-13: CapCut look, less AI → `txt: 'capcut'` (plain Montserrat white/black stroke, yellow key word, plain typed acts, plain seam line). Jynxzi arrow removed. Typing SFX louder (0.65). Music bed 0.03 (still too loud at 0.05).
