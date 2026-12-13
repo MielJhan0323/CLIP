@@ -112,7 +112,7 @@ const Clip = ({c}: {c: Cfg}) => {
       </div>; })()}
     {/* Jynxzi 12-13: editor *action* callouts (deagzzz money_lime / checking_orange) above the seam, independent of speech captions */}
     {(c.acts ?? []).map(([s0, txt, d], i) => { const a = at(s0); if (a < 0 || o < a || o >= a + d) return null;
-      return <div key={`act${i}`} style={{position: 'absolute', left: 0, right: 0, top: SEAM - 175}}><DeagText st={DEAG[i % 2 ? 'checking_orange' : 'money_lime']} words={txt.split(' ')} t={o - a} life={d} sizeMul={1.05} /></div>; })}
+      return <div key={`act${i}`} style={{position: 'absolute', left: 0, right: 0, top: SEAM - 175}}><DeagText st={{...DEAG[['checking_orange', 'cyan_italic', 'money_lime', 'pink_italic'][i % 4]], anim: 'type', stag: 0.045, fade: 0.06, exit: 0.15}} words={txt.split(' ')} t={o - a} life={d} sizeMul={0.95} /></div>; })}
     {c.nameTag && (() => { const a = at(c.nameTag.at); return a >= 0 && o >= a && o < a + 1.3 ? <ArrowName o={o - a} x={c.nameTag.x} y={c.nameTag.y} name={c.nameTag.name} /> : null; })()}
     {flash && <AbsoluteFill style={{background: flash.col, mixBlendMode: 'color', opacity: interpolate(o - flash.p, [0, 0.1, 0.35], [0.85, 0.85, 0], clamp)}} />}
     {/* user ref 12-08 (gm3_thor_v4): thin white seam, yellow glowing title at the very top, 1–2-word LEMON MILK captions ON the seam, a new bright colour per chunk, white outline */}
@@ -157,7 +157,7 @@ const Clip = ({c}: {c: Cfg}) => {
     {c.music && <Audio src={staticFile(`music/${c.music[0]}`)} volume={(fr) => { const x = fr / FPS; return c.music![1] * interpolate(x, [0, 0.4, total - 2.5, total - 0.6, total], [0, 1, 1, 2.2, 0], clamp); }} />}
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
     {c.src.startsWith('jx/') && pieces.slice(1).map((p, i) => <Sequence key={`cw${i}`} from={Math.max(0, Math.round(p.o * FPS) - 3)} durationInFrames={30}><Audio src={staticFile('sfx/mg-swoosh2.mp3')} volume={0.16} /></Sequence>)}
-    {(c.acts ?? []).map(([s0, txt], i) => { const a = at(s0); return a < 0 ? null : <Sequence key={`as${i}`} from={Math.round(a * FPS)} durationInFrames={Math.round(Math.max(0.6, txt.length * 0.06) * FPS)}><Audio src={staticFile(i % 2 ? 'sfx/g-typing-sfx.mp3' : 'sfx/jv2-pop-button.mp3')} volume={0.3} /></Sequence>; })}
+    {(c.acts ?? []).map(([s0, txt], i) => { const a = at(s0); return a < 0 ? null : <Sequence key={`as${i}`} from={Math.round(a * FPS)} durationInFrames={Math.round(Math.max(0.5, txt.length * 0.045) * FPS)}><Audio src={staticFile('sfx/g-typing-sfx.mp3')} volume={0.32} /></Sequence>; })}
     {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={150}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence>; })}
   </AbsoluteFill>;
 };
@@ -245,6 +245,7 @@ const OKICK: Cfg = {music: ['Sneaky_Snitch.mp3', 0.09], ...OHNE, src: 'fn/o_kick
 // JYNXZI campaign (Reach, Dec 11 stream) · Post Malone skin customizing: "this is really customizable" → "there's a lot of these" → "change the number on the tee" → "it says Posty" → "come on Post Malone, you cutie pie"
 const JXPOSTY: Cfg = {seam: 'rgba(255,255,255,0.55)', ssjXY: [540, 640], ssj: [[69.4, 71.0]], ssjCut: {dir: 'jx/cut_posty', from: 69.3, n: 57, crop: [0, 600, 560, 480]},music: ['montagem-uranium.mp3', 0.12], src: 'jx/jx_posty.mp4', srcW: 1920, srcH: 1080, camX: 20, camY: 625, camW: 480, gameH: 640,
   segs: [[28.7, 31.5], [7.7, 14.6], [38.9, 45.6], [69.4, 74.0], [83.0, 86.6]], gameX: 520, gameXs: [1200, 1150, 1200, 540, 940],
+  acts: [[7.8, '*OPENS THE POSTY SKIN*', 2.0], [28.9, '*CUSTOMIZES EVERYTHING*', 2.0], [39.0, '*CHANGES THE NUMBER*', 2.0], [83.0, '*EQUIPS POSTY*', 1.4]],
   title: 'Post Malone skin goes [crazy]', emoji: '1f525', words: jxPostyW as W[], fix: {your: 'you'},
   hi: ['customizable', 'lot', 'many', 'number', 'posty', 'malone', 'cutie', 'pie'], punch: [28.8, 30.4, 7.8, 10.7, 13.3, 39.5, 43.3, 70.2, 73.3, 83.2], camZoom: [[69.4, 71.0]],
   nameTag: {at: 28.7, name: 'Jynxzi', x: 760, y: 230},
@@ -253,12 +254,14 @@ const JXPOSTY: Cfg = {seam: 'rgba(255,255,255,0.55)', ssjXY: [540, 640], ssj: [[
 const JX = {srcW: 1920, srcH: 1080, camX: 20, camY: 625, camW: 480, gameH: 900, gameX: 960, seam: 'rgba(255,255,255,0.55)', ssjXY: [540, 640] as [number, number]};
 // HYPE (user 12-13 "prioritize hype"): final-circle 1v4 → screams → placed #2 → "would you have clutched that?"
 const JXCLUTCH: Cfg = {...JX, music: ['montagem-alquimia.mp3', 0.12], src: 'jx/jx_clutch.mp4', segs: [[37.4, 39.6], [28.0, 38.9], [38.9, 40.3, 0.75], [40.3, 46.9]], // 47+ = stream scene changes (post-game overlay) → end on the #2 screen
+  acts: [[28.2, '*FINAL CIRCLE*', 1.8], [31.6, '*1V4 FOR THE DUB*', 2.0], [35.1, '*BUILD FIGHT*', 1.6], [40.5, '*GETS ELIMINATED*', 1.8], [43.4, '*PLACED #2*', 1.5]],
   title: 'Final circle [1v4] in Posty', emoji: '1f631', words: jxClutchW as W[], hi: ['1v4', 'clutch', 'done', 'placed'],
   punch: [37.5, 28.1, 31.5, 35.0, 39.6, 43.0], camZoom: [[39.6, 41.2]], nameTag: {at: 37.4, name: 'Jynxzi', x: 760, y: 230}, flash: [[39.65, '#FF3B3B']],
   endTag: {from: 45.0, text: '*WOULD YOU CLUTCH THAT?*', emoji: '1f62d', cx: 275, cy: 830, z: 0.85},
   sfx: [[37.5, 'jorho-flash.mp3', 0.2], [28.0, 'record-scratch.mp3', 0.25], [36.4, 'g-riser-thor.mp3', 0.25], [39.65, 'bass-boosted-vine-boom.mp3', 0.22], [43.6, 'spongebob-boowomp.mp3', 0.22], [45.0, 'g-studio-audience-awwww-sound-fx.mp3', 0.2]]};
 // HYPE: new double-jump mobility → "insane movement… you can break stuff" → "pros are gonna use this"
 const JXJUMP: Cfg = {...JX, music: ['funk-do-balkan.mp3', 0.12], src: 'jx/jx_jump.mp4', segs: [[15.2, 17.4], [1.6, 7.6], [19.8, 25.8], [30.0, 35.0], [42.6, 45.0]],
+  acts: [[1.7, '*TRIES THE DOUBLE JUMP*', 2.0], [20.0, '*TESTS THE MOVEMENT*', 2.0], [30.2, '*THINKS LIKE A PRO*', 2.0], [42.7, '*TOP 14 ALREADY*', 1.4]],
   title: 'This [double jump] is insane', emoji: '1f525', words: jxJumpW as W[], hi: ['double', 'jump', 'insane', 'movement', 'break', 'comp', 'pros', 'win'],
   punch: [15.3, 1.8, 7.1, 22.8, 25.0, 33.3, 42.8], camZoom: [[15.2, 17.2]], nameTag: {at: 15.2, name: 'Jynxzi', x: 760, y: 230},
   ssj: [[15.3, 17.2]], ssjCut: {dir: 'jx/cut_jump', from: 15.1, n: 69, crop: [0, 600, 560, 480]},
@@ -266,6 +269,7 @@ const JXJUMP: Cfg = {...JX, music: ['funk-do-balkan.mp3', 0.12], src: 'jx/jx_jum
   sfx: [[15.3, 'ssj-powerup.mp3', 0.3], [15.5, 'ssj-aura.mp3', 0.2], [1.8, 'record-scratch.mp3', 0.22], [5.7, 'g-riser-thor.mp3', 0.25], [7.1, 'g-anime-wow-sound-effect.mp3', 0.26], [22.8, 'mg-swoosh.mp3', 0.2], [25.0, 'jv2-smash-bros-hit.mp3', 0.25], [33.3, 'cha-ching.mp3', 0.2], [43.4, 'bass-boosted-vine-boom.mp3', 0.2]]};
 // HYPE: infinite chest → "Brian check this out" → Chili Chug Splash super speed → "to infinity and beyond"
 const JXCHEST: Cfg = {...JX, music: ['montagem-pegadora.mp3', 0.12], src: 'jx/jx_chest.mp4', segs: [[7.0, 8.7], [2.0, 13.5], [16.4, 18.3], [20.5, 26.6]],
+  acts: [[2.1, '*FINDS A NEW CHEST*', 1.9], [9.9, '*CALLS BRIAN OVER*', 1.8], [16.5, '*GRABS CHUG SPLASH*', 1.8], [20.6, '*TESTS SUPER SPEED*', 1.8]],
   title: 'Fortnite added [infinite] chests', emoji: '1f631', words: jxChestW as W[], fix: {chili: 'Chili', chug: 'Chug', splash: 'Splash.'}, hi: ['infinite', 'chest', 'new', 'speed', 'infinity', 'beyond'],
   punch: [7.1, 2.1, 4.4, 11.8, 16.5, 21.5, 24.1], camZoom: [[7.0, 8.6]], nameTag: {at: 7.0, name: 'Jynxzi', x: 760, y: 230}, flash: [[11.8, '#7CFF4F']],
   ssj: [[7.0, 8.6]], ssjCut: {dir: 'jx/cut_chest', from: 6.9, n: 57, crop: [0, 600, 560, 480]},
