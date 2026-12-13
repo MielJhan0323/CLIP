@@ -172,7 +172,7 @@ const Clip = ({c}: {c: Cfg}) => {
           : <DeagText st={DEAG[E.text.includes('*') ? 'aura_crimson' : 'ending_gold']} words={E.text.split(' ')} t={t - 0.35} life={99} />)}</div>
       </AbsoluteFill>; })()}
     {/* user 12-08: bg music bed like ref gm3_thor_v4 (low under speech, swell over the last 2.5 s); Thor stays stream-only */}
-    {c.music && <Audio src={staticFile(`music/${c.music[0]}`)} volume={(fr) => { const x = fr / FPS; return c.music![1] * interpolate(x, [0, 0.4, total - 2.5, total - 0.6, total], [0, 1, 1, 2.2, 0], clamp); }} />}
+    {c.music && <Audio loop src={staticFile(`music/${c.music[0]}`)} volume={(fr) => { const x = fr / FPS; return c.music![1] * interpolate(x, [0, 0.4, total - 2.5, total - 0.6, total], [0, 1, 1, 2.2, 0], clamp); }} />}
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
     {c.src.startsWith('jx/') && pieces.slice(1).map((p, i) => i % 2 ? null : <Sequence key={`cw${i}`} from={Math.max(0, Math.round(p.o * FPS) - 3)} durationInFrames={30}><Audio src={staticFile('sfx/whoosh-wind.mp3')} volume={0.16} /></Sequence>)}
     {(c.acts ?? []).map(([s0, txt], i) => { const a = at(s0); return a < 0 ? null : <Sequence key={`as${i}`} from={Math.round(a * FPS)} durationInFrames={Math.round(Math.max(0.5, txt.length * 0.045) * FPS)}><Audio src={staticFile('sfx/g-typing-sfx.mp3')} volume={0.65} /></Sequence>; })}
@@ -261,7 +261,7 @@ const OKICK: Cfg = {music: ['Sneaky_Snitch.mp3', 0.09], ...OHNE, src: 'fn/o_kick
   hi: ['120k', 'v', 'bucks', 'pirate', 'token', 'removed', 'guest', 'kicked', 'cooked'], punch: [0.3, 8.5, 23.1, 28.9], nameTag: {at: 0.0, name: 'OhnePixel', x: 580, y: 350},
   sfx: [[0.3, 'cha-ching.mp3', 0.25], [8.5, 'g-anime-wow-sound-effect.mp3', 0.26], [15.4, 'record-scratch.mp3', 0.22], [20.7, 'g-riser-thor.mp3', 0.28], [23.1, 'error.mp3', 0.3], [28.9, 'bass-boosted-vine-boom.mp3', 0.28]]};
 // JYNXZI campaign (Reach, Dec 11 stream) · Post Malone skin customizing: "this is really customizable" → "there's a lot of these" → "change the number on the tee" → "it says Posty" → "come on Post Malone, you cutie pie"
-const JXPOSTY: Cfg = {titleSeam: true, ssjXY: [540, 640], ssj: [[69.4, 70.4]], ssjCut: {dir: 'jx/cut_posty', from: 69.3, n: 57, crop: [0, 600, 560, 480]},music: ['whop-x-cool.mp3', 0.05], src: 'jx/jx_posty.mp4', srcW: 1920, srcH: 1080, camX: 20, camY: 625, camW: 480, gameH: 640,
+const JXPOSTY: Cfg = {titleSeam: true, ssjXY: [540, 640], ssj: [[69.4, 70.4]], ssjCut: {dir: 'jx/cut_posty', from: 69.3, n: 57, crop: [0, 600, 560, 480]},music: ['rat-dance.mp3', 0.108], src: 'jx/jx_posty.mp4', srcW: 1920, srcH: 1080, camX: 20, camY: 625, camW: 480, gameH: 640,
   segs: [[28.7, 31.5], [7.7, 14.6], [38.9, 45.6], [69.4, 74.0], [83.0, 86.6]], gameX: 520, gameXs: [1200, 1150, 1200, 540, 940],
   acts: [[7.8, '*OPENS THE POSTY SKIN*', 2.0], [28.9, '*CUSTOMIZES EVERYTHING*', 2.0], [39.0, '*CHANGES THE NUMBER*', 2.0], [83.0, '*EQUIPS POSTY*', 1.4]],
   title: 'Jynxzi said the Post Malone skin goes [crazy]', emoji: '1f525', words: jxPostyW as W[], fix: {your: 'you'},
@@ -271,14 +271,14 @@ const JXPOSTY: Cfg = {titleSeam: true, ssjXY: [540, 640], ssj: [[69.4, 70.4]], s
   sfx: [[28.8, 'jorho-flash.mp3', 0.22], [7.8, 'record-scratch.mp3', 0.2], [38.9, 'whoosh-wind.mp3', 0.2], [43.3, 'jorho-ting.mp3', 0.25], [68.8, 'g-riser-thor.mp3', 0.25], [70.2, 'g-anime-wow-sound-effect.mp3', 0.26], [69.5, 'ssj-aura.mp3', 0.2], [83.2, 'g-rizz-sfx.mp3', 0.25], [84.6, 'bass-boosted-vine-boom.mp3', 0.22], [10.7, 'cha-ching.mp3', 0.18]]};
 const JX = {titleSeam: true, srcW: 1920, srcH: 1080, camX: 20, camY: 625, camW: 480, gameH: 900, gameX: 960, ssjXY: [540, 640] as [number, number]};
 // HYPE (user 12-13 "prioritize hype"): final-circle 1v4 → screams → placed #2 → "would you have clutched that?"
-const JXCLUTCH: Cfg = {...JX, music: ['whop-aura.mp3', 0.069], src: 'jx/jx_clutch.mp4', segs: [[37.4, 39.6], [28.0, 38.9], [38.9, 40.3, 0.75], [40.3, 46.9]], // 47+ = stream scene changes (post-game overlay) → end on the #2 screen
+const JXCLUTCH: Cfg = {...JX, music: ['rat-dance.mp3', 0.108], src: 'jx/jx_clutch.mp4', segs: [[37.4, 39.6], [28.0, 38.9], [38.9, 40.3, 0.75], [40.3, 46.9]], // 47+ = stream scene changes (post-game overlay) → end on the #2 screen
   acts: [[28.2, '*FINAL CIRCLE*', 1.8], [31.6, '*1V4 FOR THE DUB*', 2.0], [35.1, '*BUILD FIGHT*', 1.6], [40.5, '*GETS ELIMINATED*', 1.8], [43.4, '*PLACED #2*', 1.5]],
   title: 'Jynxzi in a [1v4] final circle as Posty', emoji: '1f631', words: jxClutchW as W[], hi: ['1v4', 'clutch', 'done', 'placed'],
   punch: [37.5, 28.1, 31.5, 35.0, 39.6, 43.0], camZoom: [[39.6, 41.2]], flash: [[39.65, '#FF3B3B']],
   endTag: {from: 45.0, text: '*WOULD YOU CLUTCH THAT?*', emoji: '1f62d', cx: 275, cy: 830, z: 0.85},
   sfx: [[37.5, 'jorho-flash.mp3', 0.2], [28.0, 'record-scratch.mp3', 0.25], [36.4, 'g-riser-thor.mp3', 0.25], [39.65, 'bass-boosted-vine-boom.mp3', 0.22], [43.6, 'spongebob-boowomp.mp3', 0.22], [45.0, 'g-studio-audience-awwww-sound-fx.mp3', 0.2]]};
 // HYPE: new double-jump mobility → "insane movement… you can break stuff" → "pros are gonna use this"
-const JXJUMP: Cfg = {...JX, music: ['whop-chinatown.mp3', 0.072], src: 'jx/jx_jump.mp4', segs: [[15.2, 17.4], [1.6, 7.6], [19.8, 25.8], [30.0, 35.0], [42.6, 45.0]],
+const JXJUMP: Cfg = {...JX, music: ['rat-dance.mp3', 0.108], src: 'jx/jx_jump.mp4', segs: [[15.2, 17.4], [1.6, 7.6], [19.8, 25.8], [30.0, 35.0], [42.6, 45.0]],
   acts: [[1.7, '*TRIES THE DOUBLE JUMP*', 2.0], [20.0, '*TESTS THE MOVEMENT*', 2.0], [30.2, '*THINKS LIKE A PRO*', 2.0], [42.7, '*TOP 14 ALREADY*', 1.4]],
   title: 'Jynxzi found the craziest [double jump]', emoji: '1f525', words: jxJumpW as W[], hi: ['double', 'jump', 'insane', 'movement', 'break', 'comp', 'pros', 'win'],
   punch: [15.3, 1.8, 7.1, 22.8, 25.0, 33.3, 42.8], camZoom: [[15.2, 17.2]],
@@ -286,7 +286,7 @@ const JXJUMP: Cfg = {...JX, music: ['whop-chinatown.mp3', 0.072], src: 'jx/jx_ju
   endTag: {from: 43.4, text: '*PROS WILL USE THIS*', emoji: '1f525', cx: 275, cy: 830, hype: true, z: 0.85},
   sfx: [[15.5, 'ssj-aura.mp3', 0.2], [1.8, 'record-scratch.mp3', 0.22], [5.7, 'g-riser-thor.mp3', 0.25], [7.1, 'g-anime-wow-sound-effect.mp3', 0.26], [22.8, 'whoosh-wind.mp3', 0.2], [34.4, 'spongebob-boowomp.mp3', 0.22], [30.3, 'ding.mp3', 0.2], [43.4, 'bass-boosted-vine-boom.mp3', 0.2]]};
 // HYPE: infinite chest → "Brian check this out" → Chili Chug Splash super speed → "to infinity and beyond"
-const JXCHEST: Cfg = {...JX, music: ['whop-walahi.mp3', 0.116], src: 'jx/jx_chest.mp4', segs: [[7.0, 8.7], [2.0, 13.5], [16.4, 18.3], [20.5, 26.6]],
+const JXCHEST: Cfg = {...JX, music: ['rat-dance.mp3', 0.108], src: 'jx/jx_chest.mp4', segs: [[7.0, 8.7], [2.0, 13.5], [16.4, 18.3], [20.5, 26.6]],
   acts: [[2.1, '*FINDS A NEW CHEST*', 1.9], [9.9, '*CALLS BRIAN OVER*', 1.8], [16.5, '*GRABS CHUG SPLASH*', 1.8], [20.6, '*TESTS SUPER SPEED*', 1.8]],
   title: 'Fortnite really added [infinite] chests', emoji: '1f631', words: jxChestW as W[], fix: {chili: 'Chili', chug: 'Chug', splash: 'Splash.'}, hi: ['infinite', 'chest', 'new', 'speed', 'infinity', 'beyond'],
   punch: [7.1, 2.1, 4.4, 11.8, 16.5, 21.5, 24.1], camZoom: [[7.0, 8.6]], flash: [],
@@ -302,21 +302,21 @@ const JXDAD: Cfg = {...JX, music: ['whop-joyful---chess.mp3', 0.072], src: 'jx/j
   endTag: {from: 100.4, text: '*RYAN FOUNDED FORTNITE*', emoji: '1f480', cx: 275, cy: 830, z: 0.85},
   sfx: [[62.7, 'g-ding-sfx.mp3', 0.22], [65.9, 'g-correct-sfx.mp3', 0.2], [67.8, 'g-money-sfx.mp3', 0.2], [79.0, 'whoosh-wind.mp3', 0.2], [84.4, 'g-akward-sfx.mp3', 0.22], [91.0, 'g-riser-sfx.mp3', 0.2], [98.1, 'g-fahhh-sfx.mp3', 0.22], [100.4, 'g-studio-audience-awwww-sound-fx.mp3', 0.18]]};
 // FUNNY: fan tells THE Darth Vader joke → "that joke needs to stay in 2026" → people ask him in real life
-const JXDARTH: Cfg = {...JX, music: ['whop-x-cool.mp3', 0.05], src: 'jx/jx_dad.mp4', segs: [[3.6, 6.6], [15.8, 28.25]], // cold open must NOT contain endTag.from (at() = first occurrence → end screen fired at 2 s = 'stuck zooming' bug)
+const JXDARTH: Cfg = {...JX, music: ['rat-dance.mp3', 0.108], src: 'jx/jx_dad.mp4', segs: [[3.6, 6.6], [15.8, 28.25]], // cold open must NOT contain endTag.from (at() = first occurrence → end screen fired at 2 s = 'stuck zooming' bug)
   acts: [[3.7, '*ASKS THE DARTH VADER JOKE*', 2.0], [16.2, '*BEGS FOR 2027*', 1.8], [23.2, '*IT FOLLOWS HIM IRL*', 1.8]],
   title: 'Jynxzi can\'t escape the [Darth Vader] joke', emoji: '1f480', words: jxDadW as W[], hi: ['darth', 'vader', 'joke', '2026', '2027', 'real', 'world'],
   punch: [18.1, 19.8, 1.1, 2.8, 4.9, 6.2, 16.2, 17.4, 21.6, 23.2, 24.7, 25.6], camZoom: [[24.7, 26.4]],
   endTag: {from: 26.5, text: '*NOT THE VADER JOKE*', emoji: '1f62d', cx: 275, cy: 830, z: 0.85},
   sfx: [[3.6, 'g-akward-sfx.mp3', 0.22], [5.5, 'g-ceeday-huh-sound-effect-1.mp3', 0.2], [17.4, 'g-ding-sfx.mp3', 0.2], [19.8, 'g-shock-sfx.mp3', 0.2], [21.6, 'g-correct-sfx.mp3', 0.2], [24.0, 'whoosh-wind.mp3', 0.2], [26.5, 'g-fahhh-sfx.mp3', 0.22]]};
 // FUNNY: random says he's a full-time Fortnite YouTuber "built for these streets" → "I'm a bot" → sub count
-const JXYT: Cfg = {...JX, music: ['whop-getout.mp3', 0.1], src: 'jx/jx_yt.mp4', segs: [[1.2, 5.5], [43.3, 46.3], [47.6, 50.2], [54.0, 57.2], [95.2, 98.7], [132.9, 142.4], [143.9, 146.8], [149.5, 150.6]],
+const JXYT: Cfg = {...JX, music: ['rat-dance.mp3', 0.108], src: 'jx/jx_yt.mp4', segs: [[1.2, 5.5], [43.3, 46.3], [47.6, 50.2], [54.0, 57.2], [95.2, 98.7], [132.9, 142.4], [143.9, 146.8], [149.5, 150.6]],
   acts: [[1.3, '*FULL-TIME YOUTUBER*', 2.0], [43.4, '*ASKS FOR THE CHANNEL*', 1.8], [95.3, '*ADMITS HE\'S A BOT*', 1.6], [133.0, '*THE SUB COUNT*', 1.6]],
   title: 'random swears he\'s a [YouTuber]… wait for his subs', emoji: '1f602', words: jxYtW as W[], hi: ['youtuber', 'full-time', 'streets', 'channel', 'promo', 'bot', '50k', '500k', '450,000', 'little'],
   punch: [1.3, 2.8, 4.3, 43.4, 44.9, 47.7, 49.0, 54.1, 55.6, 95.3, 96.8, 133.0, 134.8, 136.9, 138.6, 140.3, 144.0], camZoom: [[143.9, 147.5]],
   endTag: {from: 146.2, text: '*JUST A LITTLE*', emoji: '1f602', cx: 275, cy: 830, hype: true, z: 0.85},
   sfx: [[1.2, 'g-akward-sfx.mp3', 0.22], [4.3, 'g-anime-wow-sound-effect.mp3', 0.22], [49.6, 'g-ceeday-huh-sound-effect-1.mp3', 0.2], [55.1, 'g-ding-sfx.mp3', 0.2], [96.8, 'g-akward-sfx.mp3', 0.22], [138.6, 'g-money-sfx.mp3', 0.2], [142.0, 'g-riser-sfx.mp3', 0.2], [144.6, 'g-money-sfx.mp3', 0.2], [146.3, 'g-shock-sfx.mp3', 0.2]]};
 // FIRST PERSON (user Drive refs 1sm1Udzi…): "Yo, is that Jonesy?" → statue of Jonesy → dies → "long live Jonesy"
-const JXJONESY: Cfg = {...JX, music: ['whop-subway.mp3', 0.075], src: 'jx/jx_jonesy.mp4', segs: [[3.8, 8.95], [10.3, 16.2], [38.9, 42.8], [47.5, 48.9]] /* 49+ = lobby layout; 43–47 = first-person warning menu → skipped */,
+const JXJONESY: Cfg = {...JX, music: ['whop-joyful---chess.mp3', 0.072], src: 'jx/jx_jonesy.mp4', segs: [[3.8, 8.95], [10.3, 16.2], [38.9, 42.8], [47.5, 48.9]] /* 49+ = lobby layout; 43–47 = first-person warning menu → skipped */,
   acts: [[4.0, '*SEES THE STATUE*', 1.8], [12.0, '*IS THAT JONESY?*', 1.6], [38.9, '*GETS JUMPED*', 1.2], [40.3, '*PLACED #17*', 1.4]],
   title: 'Jynxzi found a [Jonesy] statue in first person…', emoji: '1f62d', words: jxJonesyW as W[], hi: ['jonesy', 'statue', 'long', 'live', 'god'],
   punch: [3.9, 5.9, 7.3, 10.4, 12.0, 13.3, 14.6, 38.9, 40.3, 41.9, 47.6, 49.3],
