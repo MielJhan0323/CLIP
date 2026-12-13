@@ -72,7 +72,9 @@ const Clip = ({c}: {c: Cfg}) => {
   const hit = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [-0.01, 0, 0.35], [0, 1, 0], clamp)), 0); // [-0.01→0] guard: before the hit = 0 (clamp-left bug sent white/shaking clips 12-08)
   const shake = [Math.sin(f * 2.3) * (5 * ssjK + 6 * hit), Math.cos(f * 3.1) * (4 * ssjK + 4 * hit)];
   const [ax, ay] = c.ssjXY ?? [540, 1400];
-  const flash = (c.flash ?? []).map(([s, col]) => ({p: at(s), col})).find((x) => x.p >= 0 && o >= x.p && o < x.p + 0.35);
+  // user 12-13 (jx): every flash = a sound — cash → green, ding → white, awkward → red
+  const sfxFlash: [number, string][] = c.src.startsWith('jx/') ? (c.sfx ?? []).flatMap(([t, f]) => /cha-ching|cash|coin/.test(f) ? [[t, '#3DFF5A']] : /ding|ting/.test(f) ? [[t, '#FFFFFF']] : /boowomp|aww|cricket|bruh|awk/.test(f) ? [[t, '#FF2A2A']] : []) as [number, string][] : [];
+  const flash = [...(c.flash ?? []), ...sfxFlash].map(([s, col]) => ({p: at(s), col})).find((x) => x.p >= 0 && o >= x.p && o < x.p + 0.35);
   const SW = c.srcW ?? 1920, SH = c.srcH ?? 1080, gScale = (1920 - SEAM) / (c.gameH ?? SH), cropW = 1080 / gScale, cScale = 1080 / (c.camW ?? 350), camY = c.camY ?? 45, camX = c.camX ?? 0;
   const [tA, tHi, tB] = (() => { const m = c.title.match(/^(.*)\[(.*)\](.*)$/); return m ? [m[1], m[2], m[3]] : [c.title, '', '']; })();
   const out = {WebkitTextStroke: '10px black', paintOrder: 'stroke fill'} as const;
@@ -114,7 +116,7 @@ const Clip = ({c}: {c: Cfg}) => {
     {(c.acts ?? []).map(([s0, txt, d], i) => { const a = at(s0); if (a < 0 || o < a || o >= a + d) return null;
       return <div key={`act${i}`} style={{position: 'absolute', left: 0, right: 0, top: SEAM - 175}}>{c.txt === 'capcut' ? <div style={{textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 50, color: '#fff', WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textTransform: 'uppercase', opacity: interpolate(o - a, [d - 0.15, d], [1, 0], clamp)}}>{txt.slice(0, Math.max(1, Math.floor((o - a) / 0.045) + 1))}</div> : <DeagText st={{...DEAG[['checking_orange', 'cyan_italic', 'money_lime', 'pink_italic'][i % 4]], anim: 'type', stag: 0.045, fade: 0.06, exit: 0.15}} words={txt.split(' ')} t={o - a} life={d} sizeMul={0.95} />}</div>; })}
     {c.nameTag && (() => { const a = at(c.nameTag.at); return a >= 0 && o >= a && o < a + 1.3 ? <ArrowName o={o - a} x={c.nameTag.x} y={c.nameTag.y} name={c.nameTag.name} /> : null; })()}
-    {flash && <AbsoluteFill style={{background: flash.col, mixBlendMode: 'color', opacity: interpolate(o - flash.p, [0, 0.1, 0.35], [0.85, 0.85, 0], clamp)}} />}
+    {flash && <AbsoluteFill style={{background: flash.col, mixBlendMode: flash.col === '#FFFFFF' ? 'screen' : 'color', opacity: interpolate(o - flash.p, [0, 0.1, 0.35], flash.col === '#FFFFFF' ? [0.45, 0.45, 0] : [0.85, 0.85, 0], clamp)}} />}
     {/* user ref 12-08 (gm3_thor_v4): thin white seam, yellow glowing title at the very top, 1–2-word LEMON MILK captions ON the seam, a new bright colour per chunk, white outline */}
     {c.seam ? <div style={{position: 'absolute', left: 0, right: 0, top: SEAM - 6, height: 12, background: '#fff', boxShadow: `0 0 14px 4px ${c.seam}, 0 0 34px 8px ${c.seam}`, opacity: 0.85 + 0.15 * Math.sin(f * 0.35)}} />
       : <div style={{position: 'absolute', left: 0, right: 0, top: SEAM - 3, height: 6, background: '#fff'}} />}
@@ -278,15 +280,15 @@ const JXJUMP: Cfg = {...JX, music: ['funk-do-balkan.mp3', 0.03], src: 'jx/jx_jum
   punch: [15.3, 1.8, 7.1, 22.8, 25.0, 33.3, 42.8], camZoom: [[15.2, 17.2]],
   ssj: [[15.3, 16.3]], ssjCut: {dir: 'jx/cut_jump', from: 15.1, n: 69, crop: [0, 600, 560, 480]},
   endTag: {from: 43.4, text: '*PROS WILL USE THIS*', emoji: '1f525', cx: 275, cy: 830, hype: true, z: 0.85},
-  sfx: [[15.5, 'ssj-aura.mp3', 0.2], [1.8, 'record-scratch.mp3', 0.22], [5.7, 'g-riser-thor.mp3', 0.25], [7.1, 'g-anime-wow-sound-effect.mp3', 0.26], [22.8, 'whoosh-wind.mp3', 0.2], [25.0, 'crack-the-whip.mp3', 0.25], [33.3, 'cha-ching.mp3', 0.2], [43.4, 'bass-boosted-vine-boom.mp3', 0.2]]};
+  sfx: [[15.5, 'ssj-aura.mp3', 0.2], [1.8, 'record-scratch.mp3', 0.22], [5.7, 'g-riser-thor.mp3', 0.25], [7.1, 'g-anime-wow-sound-effect.mp3', 0.26], [22.8, 'whoosh-wind.mp3', 0.2], [25.0, 'crack-the-whip.mp3', 0.25], [33.3, 'cha-ching.mp3', 0.2], [30.3, 'ding.mp3', 0.2], [43.4, 'bass-boosted-vine-boom.mp3', 0.2]]};
 // HYPE: infinite chest → "Brian check this out" → Chili Chug Splash super speed → "to infinity and beyond"
 const JXCHEST: Cfg = {...JX, music: ['montagem-pegadora.mp3', 0.03], src: 'jx/jx_chest.mp4', segs: [[7.0, 8.7], [2.0, 13.5], [16.4, 18.3], [20.5, 26.6]],
   acts: [[2.1, '*FINDS A NEW CHEST*', 1.9], [9.9, '*CALLS BRIAN OVER*', 1.8], [16.5, '*GRABS CHUG SPLASH*', 1.8], [20.6, '*TESTS SUPER SPEED*', 1.8]],
   title: 'Fortnite added [infinite] chests', emoji: '1f631', words: jxChestW as W[], fix: {chili: 'Chili', chug: 'Chug', splash: 'Splash.'}, hi: ['infinite', 'chest', 'new', 'speed', 'infinity', 'beyond'],
-  punch: [7.1, 2.1, 4.4, 11.8, 16.5, 21.5, 24.1], camZoom: [[7.0, 8.6]], flash: [[11.8, '#7CFF4F']],
+  punch: [7.1, 2.1, 4.4, 11.8, 16.5, 21.5, 24.1], camZoom: [[7.0, 8.6]], flash: [],
   ssj: [[7.0, 8.0]], ssjCut: {dir: 'jx/cut_chest', from: 6.9, n: 57, crop: [0, 600, 560, 480]},
   endTag: {from: 24.1, text: '*TO INFINITY AND BEYOND*', emoji: '1f680', cx: 275, cy: 830, hype: true, z: 0.85},
-  sfx: [[7.3, 'ssj-aura.mp3', 0.2], [2.1, 'record-scratch.mp3', 0.22], [4.4, 'g-anime-wow-sound-effect.mp3', 0.25], [11.8, 'cha-ching.mp3', 0.22], [16.5, 'whoosh-wind.mp3', 0.2], [21.5, 'whoosh-wind.mp3', 0.22], [22.8, 'g-riser-thor.mp3', 0.25], [24.1, 'bass-boosted-vine-boom.mp3', 0.2]]};
+  sfx: [[7.3, 'ssj-aura.mp3', 0.2], [2.1, 'record-scratch.mp3', 0.22], [4.4, 'g-anime-wow-sound-effect.mp3', 0.25], [11.8, 'cha-ching.mp3', 0.22], [16.5, 'whoosh-wind.mp3', 0.2], [17.2, 'ding.mp3', 0.2], [21.5, 'whoosh-wind.mp3', 0.22], [22.8, 'g-riser-thor.mp3', 0.25], [24.1, 'bass-boosted-vine-boom.mp3', 0.2]]};
 
 const C = {JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
