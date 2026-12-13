@@ -171,7 +171,7 @@ const Clip = ({c}: {c: Cfg}) => {
     {c.music && <Audio src={staticFile(`music/${c.music[0]}`)} volume={(fr) => { const x = fr / FPS; return c.music![1] * interpolate(x, [0, 0.4, total - 2.5, total - 0.6, total], [0, 1, 1, 2.2, 0], clamp); }} />}
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
     {c.src.startsWith('jx/') && pieces.slice(1).map((p, i) => i % 2 ? null : <Sequence key={`cw${i}`} from={Math.max(0, Math.round(p.o * FPS) - 3)} durationInFrames={30}><Audio src={staticFile('sfx/whoosh-wind.mp3')} volume={0.16} /></Sequence>)}
-    {(c.acts ?? []).map(([s0, txt], i) => { const a = at(s0); return a < 0 ? null : <Sequence key={`as${i}`} from={Math.round(a * FPS)} durationInFrames={Math.round(Math.max(0.5, txt.length * 0.045) * FPS)}><Audio src={staticFile('sfx/g-typing-sfx.mp3')} volume={0.65} /><Audio src={staticFile('sfx/crack-the-whip.mp3')} volume={0.16} /></Sequence>; })}
+    {(c.acts ?? []).map(([s0, txt], i) => { const a = at(s0); return a < 0 ? null : <Sequence key={`as${i}`} from={Math.round(a * FPS)} durationInFrames={Math.round(Math.max(0.5, txt.length * 0.045) * FPS)}><Audio src={staticFile('sfx/g-typing-sfx.mp3')} volume={0.65} /></Sequence>; })}
     {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={150}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence>; })}
   </AbsoluteFill>;
 };
@@ -280,7 +280,7 @@ const JXJUMP: Cfg = {...JX, music: ['funk-do-balkan.mp3', 0.03], src: 'jx/jx_jum
   punch: [15.3, 1.8, 7.1, 22.8, 25.0, 33.3, 42.8], camZoom: [[15.2, 17.2]],
   ssj: [[15.3, 16.3]], ssjCut: {dir: 'jx/cut_jump', from: 15.1, n: 69, crop: [0, 600, 560, 480]},
   endTag: {from: 43.4, text: '*PROS WILL USE THIS*', emoji: '1f525', cx: 275, cy: 830, hype: true, z: 0.85},
-  sfx: [[15.5, 'ssj-aura.mp3', 0.2], [1.8, 'record-scratch.mp3', 0.22], [5.7, 'g-riser-thor.mp3', 0.25], [7.1, 'g-anime-wow-sound-effect.mp3', 0.26], [22.8, 'whoosh-wind.mp3', 0.2], [25.0, 'crack-the-whip.mp3', 0.25], [33.3, 'cha-ching.mp3', 0.2], [30.3, 'ding.mp3', 0.2], [43.4, 'bass-boosted-vine-boom.mp3', 0.2]]};
+  sfx: [[15.5, 'ssj-aura.mp3', 0.2], [1.8, 'record-scratch.mp3', 0.22], [5.7, 'g-riser-thor.mp3', 0.25], [7.1, 'g-anime-wow-sound-effect.mp3', 0.26], [22.8, 'whoosh-wind.mp3', 0.2], [34.4, 'spongebob-boowomp.mp3', 0.22], [30.3, 'ding.mp3', 0.2], [43.4, 'bass-boosted-vine-boom.mp3', 0.2]]};
 // HYPE: infinite chest → "Brian check this out" → Chili Chug Splash super speed → "to infinity and beyond"
 const JXCHEST: Cfg = {...JX, music: ['montagem-pegadora.mp3', 0.03], src: 'jx/jx_chest.mp4', segs: [[7.0, 8.7], [2.0, 13.5], [16.4, 18.3], [20.5, 26.6]],
   acts: [[2.1, '*FINDS A NEW CHEST*', 1.9], [9.9, '*CALLS BRIAN OVER*', 1.8], [16.5, '*GRABS CHUG SPLASH*', 1.8], [20.6, '*TESTS SUPER SPEED*', 1.8]],

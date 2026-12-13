@@ -60,7 +60,7 @@ export const DeagText: React.FC<{st: DS; words: string[]; t: number; life: numbe
   const font: React.CSSProperties = {fontFamily: st.it ? 'LemonMilkIt' : 'LemonMilk', fontWeight: 700, fontSize: fs, letterSpacing: `${st.tr}em`, lineHeight: 1.18, textTransform: 'uppercase', whiteSpace: 'nowrap'};
   const layer = (kind: 'back' | 'fill' | 'bevel' | 'turb') => tokens.map(({w, wi, chars}) => {
     const sl = acc(wi) && st.accent ? st.accent : st.base;
-    const sh = kind === 'back' ? [...st.shadows.map(([dx, dy, b, c, a]) => `${dx * K}px ${dy * K}px ${b * K}px ${rgba(c, a)}`), ...sl.glow.map(([r, a, c]) => `0 0 ${r * K}px ${rgba(c, a)}`), ...sl.glow.filter(([, a]) => a > 0.7).map(([r, a, c]) => `0 0 ${r * K * 0.6}px ${rgba(c, a - 0.3)}`)].join(', ') : undefined;
+    const sh = kind === 'back' ? [...st.shadows.map(([dx, dy, b, c, a]) => `${dx * K}px ${dy * K}px ${b * K}px ${rgba(c, a)}`), ...sl.glow.map(([r, a, c]) => `0 0 ${r * K}px ${rgba(c, a)}`), ...sl.glow.filter(([, a]) => a > 0.7).map(([r, a, c]) => `0 0 ${r * K * 0.6}px ${rgba(c, a - 0.3)}`), ...sl.glow.slice(1).map(([r, a, c]) => `0 0 ${r * K * 2.2}px ${rgba(c, Math.min(1, a * 0.75))}`) /* user 12-13: stronger text glow */].join(', ') : undefined;
     const ph = t * 4.0;
     const bg = kind === 'fill' ? grad(sl.stops)
       : kind === 'bevel' ? `linear-gradient(160deg, ${rgba(sl.hl, 0.85)} 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 62%, ${rgba(sl.sh, 0.7)} 100%)`
