@@ -24,3 +24,4 @@ jx · Post Malone skin goes crazy (JxPosty, 12-13)
 - User 12-13 ref DbknXY-Mp5Y (thumbnail via i.ytimg): seam title = WIDE white rounded box (left/right 60), Montserrat 800 50 px black, sentence case, 2 lines, emoji at end, no highlight. Titles as a sentence ('this kid said his dad founded Fortnite 😭').
 - BUG 12-13: cold-open seg must NOT contain endTag.from / camZoom src time — at() maps to FIRST occurrence → end screen fired at 2 s and held ('stuck zooming forever'). Subtitles lowered (SEAM+190). Seam title = native TikTok per-line white text bg (Montserrat 700 44, hugging words, no shadow). Punch-in every ~1.5 s for virality.
 - User 12-13: NEVER cut mid-sentence — every seg ends after the last word's endMs + ~0.2 s (barely finish the sentence, no long delay). Check words.json per cut.
+- GOLDEN RULE applied 12-13: no rewinds; open on first sentence; title = that sentence. Dad/Darth re-cut.
