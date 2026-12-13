@@ -1,0 +1,6 @@
+# Jynxzi Fortnite (Reach, $1/1K, MVR 10K, max $500/video)
+- Footage ONLY: Jynxzi Fortnite stream Dec 11 — twitch.tv/videos/2955962691, 02:42:00–04:50:00 (VOD s 9720–17400). Local audio: public/jx/jx_audio.mp4 (t=0 → VOD 9720), transcript public/jx/jx.tsv.
+- MAIN FOCUS must be Jynxzi + Post Malone skins ("POSTY 88" cowboy) OR new Battle Royale First Person mode. Funny / rage / reactions OK; nothing negative on Jynxzi, Fortnite, Post Malone. No hate-farming/drama framing. NO LOGOS (crop out YouTube sub-counter top-left, Twitch overlays). Hook + whole clip = stream footage, no filler.
+- Caption: #Fortnite #Jynxzi + #PostMalone (page requires #PostMalone & #Jynxzi). English text. No AI-generated content.
+- Layout: FN template (src/campaigns/fn/fn.tsx), facecam bottom-left of 1920×1080 (x 0–560, y ~650–1080).
+- Fetch: `yt-dlp -f 1080p60 --download-sections "*A-B"` works (m3u8 TS, not fMP4).
