@@ -175,7 +175,7 @@ const Clip = ({c}: {c: Cfg}) => {
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
     {c.src.startsWith('jx/') && pieces.slice(1).map((p, i) => i % 2 ? null : <Sequence key={`cw${i}`} from={Math.max(0, Math.round(p.o * FPS) - 3)} durationInFrames={30}><Audio src={staticFile('sfx/whoosh-wind.mp3')} volume={0.16} /></Sequence>)}
     {(c.acts ?? []).map(([s0, txt], i) => { const a = at(s0); return a < 0 ? null : <Sequence key={`as${i}`} from={Math.round(a * FPS)} durationInFrames={Math.round(Math.max(0.5, txt.length * 0.045) * FPS)}><Audio src={staticFile('sfx/g-typing-sfx.mp3')} volume={0.65} /></Sequence>; })}
-    {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={150}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence>; })}
+    {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={c.src.startsWith('jx/') ? 45 : 150}><Audio src={staticFile(`sfx/${file}`)} volume={(fr) => c.src.startsWith('jx/') ? v * interpolate(fr, [33, 45], [1, 0], clamp) : v} /></Sequence>; })}
   </AbsoluteFill>;
 };
 
@@ -294,23 +294,23 @@ const JXCHEST: Cfg = {...JX, music: ['montagem-pegadora.mp3', 0.018], src: 'jx/j
   sfx: [[7.3, 'ssj-aura.mp3', 0.2], [2.1, 'record-scratch.mp3', 0.22], [4.4, 'g-anime-wow-sound-effect.mp3', 0.25], [11.8, 'cha-ching.mp3', 0.22], [16.5, 'whoosh-wind.mp3', 0.2], [17.2, 'ding.mp3', 0.2], [21.5, 'whoosh-wind.mp3', 0.22], [22.8, 'g-riser-thor.mp3', 0.25], [24.1, 'bass-boosted-vine-boom.mp3', 0.2]]};
 
 // FUNNY (12-13): 13-yo teammate says his dad FOUNDED Fortnite → "what's his name?" → "Ryan"
-const JXDAD: Cfg = {...JX, music: ['eclipser.mp3', 0.018], src: 'jx/jx_dad.mp4', segs: [[62.7, 70.7], [75.7, 79.3], [84.0, 92.6], [95.8, 104.05]],
+const JXDAD: Cfg = {...JX, music: ['lose-you-adturnup.mp3', 0.02], src: 'jx/jx_dad.mp4', segs: [[62.7, 70.7], [75.7, 79.3], [84.0, 92.6], [95.8, 104.05]],
   acts: [[62.8, '*DAD FOUNDED FORTNITE?*', 2.0], [75.8, '*ASKS FOR THE NAME*', 1.8], [84.4, '*FRACTAL HUNTER*', 1.6], [90.4, '*IT\'S RYAN*', 1.4]],
-  title: 'this kid said his dad [founded] Fortnite', emoji: '1f62d', words: jxDadW as W[], hi: ['founder', 'founded', 'ryan', 'fortnite', 'royale', 'name', 'fractal', 'hunter'],
+  title: 'this kid swears his dad [founded] Fortnite… then says his name', emoji: '1f62d', words: jxDadW as W[], hi: ['founder', 'founded', 'ryan', 'fortnite', 'royale', 'name', 'fractal', 'hunter'],
   punch: [96.7, 97.9, 62.8, 64.4, 66.5, 68.2, 75.8, 77.4, 84.4, 86.4, 88.4, 90.4], camZoom: [[96.6, 99.9]],
   endTag: {from: 100.4, text: '*RYAN FOUNDED FORTNITE*', emoji: '1f480', cx: 275, cy: 830, z: 0.85},
   sfx: [[66.0, 'ding.mp3', 0.2], [79.0, 'whoosh-wind.mp3', 0.2], [91.0, 'g-riser-thor.mp3', 0.22], [97.9, 'bass-boosted-vine-boom.mp3', 0.22], [100.2, 'spongebob-boowomp.mp3', 0.22]]};
 // FUNNY: fan tells THE Darth Vader joke → "that joke needs to stay in 2026" → people ask him in real life
-const JXDARTH: Cfg = {...JX, music: ['midnight-club.mp3', 0.018], src: 'jx/jx_dad.mp4', segs: [[3.6, 6.6], [15.8, 28.25]], // cold open must NOT contain endTag.from (at() = first occurrence → end screen fired at 2 s = 'stuck zooming' bug)
+const JXDARTH: Cfg = {...JX, music: ['eclipser.mp3', 0.013], src: 'jx/jx_dad.mp4', segs: [[3.6, 6.6], [15.8, 28.25]], // cold open must NOT contain endTag.from (at() = first occurrence → end screen fired at 2 s = 'stuck zooming' bug)
   acts: [[3.7, '*ASKS THE DARTH VADER JOKE*', 2.0], [16.2, '*BEGS FOR 2027*', 1.8], [23.2, '*IT FOLLOWS HIM IRL*', 1.8]],
-  title: 'this kid hit Jynxzi with the [Darth Vader] joke', emoji: '1f480', words: jxDadW as W[], hi: ['darth', 'vader', 'joke', '2026', '2027', 'real', 'world'],
+  title: 'Jynxzi can\'t escape the [Darth Vader] joke', emoji: '1f480', words: jxDadW as W[], hi: ['darth', 'vader', 'joke', '2026', '2027', 'real', 'world'],
   punch: [18.1, 19.8, 1.1, 2.8, 4.9, 6.2, 16.2, 17.4, 21.6, 23.2, 24.7, 25.6], camZoom: [[24.7, 26.4]],
   endTag: {from: 26.5, text: '*NOT THE VADER JOKE*', emoji: '1f62d', cx: 275, cy: 830, z: 0.85},
   sfx: [[5.6, 'crickets.mp3', 0.2], [19.8, 'ding.mp3', 0.2], [24.0, 'whoosh-wind.mp3', 0.2], [26.5, 'bass-boosted-vine-boom.mp3', 0.2]]};
 // FUNNY: random says he's a full-time Fortnite YouTuber "built for these streets" → "I'm a bot" → sub count
-const JXYT: Cfg = {...JX, music: ['versatile.mp3', 0.018], src: 'jx/jx_yt.mp4', segs: [[1.2, 5.5], [43.3, 46.3], [47.6, 50.2], [54.0, 57.2], [95.2, 98.7], [132.9, 142.4], [143.9, 146.8], [149.5, 150.6]],
+const JXYT: Cfg = {...JX, music: ['pixy-legacy.mp3', 0.022], src: 'jx/jx_yt.mp4', segs: [[1.2, 5.5], [43.3, 46.3], [47.6, 50.2], [54.0, 57.2], [95.2, 98.7], [132.9, 142.4], [143.9, 146.8], [149.5, 150.6]],
   acts: [[1.3, '*FULL-TIME YOUTUBER*', 2.0], [43.4, '*ASKS FOR THE CHANNEL*', 1.8], [95.3, '*ADMITS HE\'S A BOT*', 1.6], [133.0, '*THE SUB COUNT*', 1.6]],
-  title: 'this random said he\'s a [full-time] YouTuber', emoji: '1f602', words: jxYtW as W[], hi: ['youtuber', 'full-time', 'streets', 'channel', 'promo', 'bot', '50k', '500k', '450,000', 'little'],
+  title: 'random swears he\'s a [full-time] YouTuber… wait for the sub count', emoji: '1f602', words: jxYtW as W[], hi: ['youtuber', 'full-time', 'streets', 'channel', 'promo', 'bot', '50k', '500k', '450,000', 'little'],
   punch: [1.3, 2.8, 4.3, 43.4, 44.9, 47.7, 49.0, 54.1, 55.6, 95.3, 96.8, 133.0, 134.8, 136.9, 138.6, 140.3, 144.0], camZoom: [[143.9, 147.5]],
   endTag: {from: 146.2, text: '*JUST A LITTLE*', emoji: '1f602', cx: 275, cy: 830, hype: true, z: 0.85},
   sfx: [[4.3, 'g-anime-wow-sound-effect.mp3', 0.24], [55.1, 'ding.mp3', 0.2], [96.8, 'spongebob-boowomp.mp3', 0.22], [138.6, 'cha-ching.mp3', 0.2], [142.6, 'g-riser-thor.mp3', 0.2], [146.3, 'bass-boosted-vine-boom.mp3', 0.2]]};
