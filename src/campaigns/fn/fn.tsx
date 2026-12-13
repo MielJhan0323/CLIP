@@ -123,11 +123,11 @@ const Clip = ({c}: {c: Cfg}) => {
     {c.seam ? <div style={{position: 'absolute', left: 0, right: 0, top: SEAM - 6, height: 12, background: '#fff', boxShadow: `0 0 14px 4px ${c.seam}, 0 0 34px 8px ${c.seam}`, opacity: 0.85 + 0.15 * Math.sin(f * 0.35)}} />
       : <div style={{position: 'absolute', left: 0, right: 0, top: SEAM - 3, height: 6, background: '#fff'}} />}
     {/* user 12-13 ref (DbknXY-Mp5Y): seam title = wide white rounded box, black bold sentence-case, 2 lines, emoji at end, no highlight */}
-    {c.titleSeam && <div style={{position: 'absolute', left: 60, right: 60, top: SEAM - 72, display: 'flex', justifyContent: 'center', transform: `scale(${interpolate(o, [0, 0.12, 0.22], [0.6, 1.06, 1], clamp)})`}}>
-      <div style={{background: '#fff', borderRadius: 22, padding: '14px 34px 16px', width: '100%', textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 50, lineHeight: 1.18, color: '#0B0B0B', boxShadow: '0 6px 18px rgba(0,0,0,0.35)'}}>
-        {tA}{tHi}{tB}
-        <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, marginLeft: 12, verticalAlign: '-9px'}} />
-      </div>
+    {c.titleSeam && <div style={{position: 'absolute', left: 70, right: 70, top: SEAM - 62, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 700, fontSize: 44, lineHeight: 1.42, color: '#000', transform: `scale(${interpolate(o, [0, 0.1, 0.18], [0.85, 1.03, 1], clamp)})`}}>
+      {/* user 12-13: less AI → native TikTok/CapCut "text background" look: per-line white bg hugging the words, no shadow */}
+      <span style={{background: '#fff', borderRadius: 10, padding: '4px 16px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
+        {(() => { const t = `${tA}${tHi}${tB}`.trim(); const i = t.lastIndexOf(' '); return <>{t.slice(0, i + 1)}<span style={{whiteSpace: 'nowrap'}}>{t.slice(i + 1)} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 42, height: 42, verticalAlign: '-8px'}} /></span></>; })()}
+      </span>
     </div>}
     {!c.titleSeam && <div style={{position: 'absolute', left: 30, right: 30, top: 34, textAlign: 'center', fontFamily: 'LemonMilk', fontWeight: 700, fontSize: 40, letterSpacing: 1.5, color: '#F8F25A', textTransform: 'uppercase',
       textShadow: '0 0 14px rgba(248,242,90,0.75), 0 3px 0 #000, 0 0 4px #000'}}>
@@ -143,7 +143,7 @@ const Clip = ({c}: {c: Cfg}) => {
       </div>; })()}
     {/* user 12-13 "look like CapCut, less AI": plain bold white captions, black outline, one yellow key word, quick pop — no glow/bevel/float */}
     {cur && c.txt === 'capcut' && (() => { const k = interpolate(o - cur.a, [0, 0.07, 0.14], [0.8, 1.06, 1], clamp);
-      return <div style={{position: 'absolute', left: 30, right: 30, top: (c.titleSeam ? SEAM + 110 : SEAM) - 40, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 76, lineHeight: 1, color: '#fff',
+      return <div style={{position: 'absolute', left: 30, right: 30, top: (c.titleSeam ? SEAM + 190 : SEAM) - 40, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 76, lineHeight: 1, color: '#fff',
         transform: `scale(${k})`, WebkitTextStroke: '10px #000', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
         {cur.t.map((w, i) => { const x = w.replace(/[.,]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t'); return <span key={i} style={{color: c.hi.includes(clean(w)) ? '#FFE14D' : '#fff'}}>{x}{i < cur.t.length - 1 ? ' ' : ''}</span>; })}
       </div>; })()}
@@ -151,7 +151,7 @@ const Clip = ({c}: {c: Cfg}) => {
       const st = act ? DEAG[idx % 2 ? 'checking_orange' : 'money_lime'] : DEAG[CAPTION_ROT[idx % CAPTION_ROT.length]];
       const words = cur.t.map((w) => w.replace(/[.,]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t'));
       const hiI = words.findIndex((w) => c.hi.includes(clean(w)));
-      return <div style={{position: 'absolute', left: 0, right: 0, top: (act ? SEAM - 140 : c.titleSeam ? SEAM + 110 : SEAM) - 36}}>
+      return <div style={{position: 'absolute', left: 0, right: 0, top: (act ? SEAM - 140 : c.titleSeam ? SEAM + 190 : SEAM) - 36}}>
         <DeagText st={st} words={words} t={o - cur.a} life={cur.b - cur.a} sizeMul={1.3} acc={(i) => i === (hiI >= 0 ? hiI : words.length - 1)} />
       </div>; })()}
     {c.endTag && (() => { const E = c.endTag; const a = at(E.from); if (a < 0 || o < a) return null; const t = o - a; const EB = E.b && c.camB ? c.camB : undefined; const eSrc = EB ? EB.src : c.src, eOff = EB ? EB.off : 0, eW = EB ? EB.srcW : SW, eH = EB ? EB.srcH : SH;
@@ -297,21 +297,21 @@ const JXCHEST: Cfg = {...JX, music: ['montagem-pegadora.mp3', 0.018], src: 'jx/j
 const JXDAD: Cfg = {...JX, music: ['eclipser.mp3', 0.018], src: 'jx/jx_dad.mp4', segs: [[96.6, 100.0], [62.7, 70.4], [75.7, 79.0], [84.0, 92.6], [95.8, 104.0]],
   acts: [[62.8, '*DAD FOUNDED FORTNITE?*', 2.0], [75.8, '*ASKS FOR THE NAME*', 1.8], [84.4, '*FRACTAL HUNTER*', 1.6], [90.4, '*IT\'S RYAN*', 1.4]],
   title: 'this kid said his dad [founded] Fortnite', emoji: '1f62d', words: jxDadW as W[], hi: ['founder', 'founded', 'ryan', 'fortnite', 'royale', 'name', 'fractal', 'hunter'],
-  punch: [96.7, 62.8, 66.5, 75.8, 84.4, 90.4, 97.9], camZoom: [[96.6, 99.9]],
-  endTag: {from: 100.0, text: '*RYAN FOUNDED FORTNITE*', emoji: '1f480', cx: 275, cy: 830, z: 0.85},
+  punch: [96.7, 97.9, 62.8, 64.4, 66.5, 68.2, 75.8, 77.4, 84.4, 86.4, 88.4, 90.4], camZoom: [[96.6, 99.9]],
+  endTag: {from: 100.4, text: '*RYAN FOUNDED FORTNITE*', emoji: '1f480', cx: 275, cy: 830, z: 0.85},
   sfx: [[62.7, 'record-scratch.mp3', 0.22], [66.0, 'ding.mp3', 0.2], [79.0, 'whoosh-wind.mp3', 0.2], [91.0, 'g-riser-thor.mp3', 0.22], [97.9, 'bass-boosted-vine-boom.mp3', 0.22], [100.2, 'spongebob-boowomp.mp3', 0.22]]};
 // FUNNY: fan tells THE Darth Vader joke → "that joke needs to stay in 2026" → people ask him in real life
-const JXDARTH: Cfg = {...JX, music: ['midnight-club.mp3', 0.018], src: 'jx/jx_dad.mp4', segs: [[24.7, 28.1], [1.0, 7.0], [15.8, 28.1]],
+const JXDARTH: Cfg = {...JX, music: ['midnight-club.mp3', 0.018], src: 'jx/jx_dad.mp4', segs: [[18.0, 20.7], [1.0, 7.0], [15.8, 28.1]], // cold open must NOT contain endTag.from (at() = first occurrence → end screen fired at 2 s = 'stuck zooming' bug)
   acts: [[3.7, '*ASKS THE DARTH VADER JOKE*', 2.0], [16.2, '*BEGS FOR 2027*', 1.8], [23.2, '*IT FOLLOWS HIM IRL*', 1.8]],
   title: 'Jynxzi got hit with the [Darth Vader] joke', emoji: '1f480', words: jxDadW as W[], hi: ['darth', 'vader', 'joke', '2026', '2027', 'real', 'world'],
-  punch: [24.8, 1.1, 4.9, 16.2, 19.8, 21.6, 25.6], camZoom: [[24.7, 28.0]],
+  punch: [18.1, 19.8, 1.1, 2.8, 4.9, 6.2, 16.2, 17.4, 21.6, 23.2, 24.7, 25.6], camZoom: [[24.7, 26.4]],
   endTag: {from: 26.5, text: '*NOT THE VADER JOKE*', emoji: '1f62d', cx: 275, cy: 830, z: 0.85},
   sfx: [[1.0, 'record-scratch.mp3', 0.22], [5.6, 'crickets.mp3', 0.2], [19.8, 'ding.mp3', 0.2], [24.0, 'whoosh-wind.mp3', 0.2], [26.5, 'bass-boosted-vine-boom.mp3', 0.2]]};
 // FUNNY: random says he's a full-time Fortnite YouTuber "built for these streets" → "I'm a bot" → sub count
 const JXYT: Cfg = {...JX, music: ['versatile.mp3', 0.018], src: 'jx/jx_yt.mp4', segs: [[1.2, 5.4], [43.3, 46.0], [47.6, 50.0], [54.0, 56.9], [95.2, 98.4], [132.9, 141.0], [143.9, 147.6]],
   acts: [[1.3, '*FULL-TIME YOUTUBER*', 2.0], [43.4, '*ASKS FOR THE CHANNEL*', 1.8], [95.3, '*ADMITS HE\'S A BOT*', 1.6], [133.0, '*THE SUB COUNT*', 1.6]],
   title: 'this random said he\'s a [full-time] YouTuber', emoji: '1f602', words: jxYtW as W[], hi: ['youtuber', 'full-time', 'streets', 'channel', 'promo', 'bot', '50k', '500k', '450,000', 'little'],
-  punch: [1.3, 4.3, 43.4, 47.7, 54.1, 96.8, 133.0, 138.6, 144.0], camZoom: [[143.9, 147.5]],
+  punch: [1.3, 2.8, 4.3, 43.4, 44.9, 47.7, 49.0, 54.1, 55.6, 95.3, 96.8, 133.0, 134.8, 136.9, 138.6, 140.3, 144.0], camZoom: [[143.9, 147.5]],
   endTag: {from: 146.2, text: '*JUST A LITTLE*', emoji: '1f602', cx: 275, cy: 830, hype: true, z: 0.85},
   sfx: [[4.3, 'g-anime-wow-sound-effect.mp3', 0.24], [55.1, 'ding.mp3', 0.2], [96.8, 'spongebob-boowomp.mp3', 0.22], [138.6, 'cha-ching.mp3', 0.2], [142.6, 'g-riser-thor.mp3', 0.2], [146.3, 'bass-boosted-vine-boom.mp3', 0.2]]};
 const C = {JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
