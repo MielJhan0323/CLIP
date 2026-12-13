@@ -21,3 +21,4 @@ jx · Post Malone skin goes crazy (JxPosty, 12-13)
 - User 12-13: NO whip spam (removed from typed lines). Awkward boowomp + red flash only sometimes (1 per clip). TEXTPRO: extra wide glow layer (2.2× radius) on all text.
 - User 12-13: music still too loud → 0.018.
 - User 12-13: hype music, NOT only Brazilian phonk (rotate eclipser / midnight-club / versatile / pixy-legacy etc.). YT ref audio DbknXY-Mp5Y blocked (403) — need upload. New clips: JxDad (founder kid), JxDarth (Vader joke), JxYt (full-time YouTuber).
+- User 12-13 ref DbknXY-Mp5Y (thumbnail via i.ytimg): seam title = WIDE white rounded box (left/right 60), Montserrat 800 50 px black, sentence case, 2 lines, emoji at end, no highlight. Titles as a sentence ('this kid said his dad founded Fortnite 😭').
