@@ -6,3 +6,5 @@
 - Fetch: `yt-dlp -f 1080p60 --download-sections "*A-B"` works (m3u8 TS, not fMP4).
 jx · Post Malone skin goes crazy (JxPosty, 12-13)
 - v2 hype (user 12-13 "more interesting, music hype, our text system"): montagem-uranium 0.12, deagzzz captions, `acts` *action* callouts (money_lime/checking_orange) above seam, Jynxzi name arrow, more punches, hype endTag (`hype: true, z: 0.85` = no sepia, full-screen face + POSTY MODE ON 🔥). Clone this for every Jynxzi clip.
+- **PRIORITY (user 12-13): hype & exciting clips first** — wins, clutch kills, screaming reactions, first-person mode plays; skin-showcase only as filler.
+- jx set 2 (12-13, hype): JxClutch 'Final circle 1v4 in Posty' · JxJump 'This double jump is insane' · JxChest 'Fortnite added infinite chests'. Used: clutch VOD 11085–11156, jump 10820–10866, chest 11005–11036, posty 10005–10095.

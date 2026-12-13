@@ -15,6 +15,9 @@ import oHamW from './o_ham.words.json';
 import oAlmostW from './o_almost.words.json';
 import oKickW from './o_kick.words.json';
 import jxPostyW from './jx_posty.words.json';
+import jxClutchW from './jx_clutch.words.json';
+import jxJumpW from './jx_jump.words.json';
+import jxChestW from './jx_chest.words.json';
 import {DEAG, CAPTION_ROT, DeagText} from './deag';
 
 loadFont({family: 'Montserrat', url: staticFile('Montserrat-Black.woff2'), weight: '800'});
@@ -236,7 +239,29 @@ const JXPOSTY: Cfg = {music: ['montagem-uranium.mp3', 0.12], src: 'jx/jx_posty.m
   nameTag: {at: 28.7, name: 'Jynxzi', x: 760, y: 230}, acts: [[8.9, '*SEES THE MENU*', 1.5], [41.0, '*CUSTOMIZING POSTY*', 1.8], [71.3, '*IT SAYS POSTY*', 1.6]],
   endTag: {from: 84.6, text: 'POSTY MODE ON', emoji: '1f525', cx: 275, cy: 830, hype: true, z: 0.85},
   sfx: [[28.8, 'jorho-flash.mp3', 0.22], [7.8, 'record-scratch.mp3', 0.2], [38.9, 'mg-swoosh.mp3', 0.2], [43.3, 'jorho-ting.mp3', 0.25], [68.8, 'g-riser-thor.mp3', 0.25], [70.2, 'g-anime-wow-sound-effect.mp3', 0.26], [83.2, 'g-rizz-sfx.mp3', 0.25], [84.6, 'bass-boosted-vine-boom.mp3', 0.22], [10.7, 'cha-ching.mp3', 0.18]]};
+const JX = {srcW: 1920, srcH: 1080, camX: 20, camY: 625, camW: 480, gameH: 900, gameX: 960};
+// HYPE (user 12-13 "prioritize hype"): final-circle 1v4 → screams → placed #2 → "would you have clutched that?"
+const JXCLUTCH: Cfg = {...JX, music: ['montagem-alquimia.mp3', 0.12], src: 'jx/jx_clutch.mp4', segs: [[39.8, 42.4], [28.0, 46.9], [50.1, 55.0]],
+  title: 'Final circle [1v4] in Posty', emoji: '1f631', words: jxClutchW as W[], hi: ['1v4', 'clutch', 'done'],
+  punch: [39.9, 28.1, 31.5, 35.0, 38.5, 43.0, 50.6], camZoom: [[39.8, 42.4]], nameTag: {at: 39.8, name: 'Jynxzi', x: 760, y: 230},
+  acts: [[28.2, '*FINAL CIRCLE*', 1.8], [32.0, '*1V4 FOR THE DUB*', 2.0], [36.0, '*BUILD BATTLE*', 1.6], [44.6, '*PLACED #2*', 1.8]],
+  endTag: {from: 52.9, text: 'WOULD YOU CLUTCH THAT?', emoji: '1f62d', cx: 275, cy: 830, hype: true, z: 0.85},
+  sfx: [[39.9, 'bass-boosted-vine-boom.mp3', 0.18], [28.0, 'record-scratch.mp3', 0.25], [32.0, 'g-riser-thor.mp3', 0.22], [38.5, 'jv2-smash-bros-hit.mp3', 0.25], [44.6, 'spongebob-boowomp.mp3', 0.25]]};
+// HYPE: new double-jump mobility → "insane movement… you can break stuff" → "pros are gonna use this"
+const JXJUMP: Cfg = {...JX, music: ['funk-do-balkan.mp3', 0.12], src: 'jx/jx_jump.mp4', segs: [[1.6, 7.6], [15.2, 17.2], [19.8, 25.8], [30.0, 35.0], [42.6, 45.0]],
+  title: 'This [double jump] is insane', emoji: '1f525', words: jxJumpW as W[], hi: ['double', 'jump', 'insane', 'movement', 'break', 'comp', 'pros', 'win'],
+  punch: [1.8, 4.1, 15.4, 22.8, 25.0, 33.3, 42.8], camZoom: [[15.2, 17.2]], nameTag: {at: 1.6, name: 'Jynxzi', x: 760, y: 230},
+  acts: [[5.0, '*DOUBLE JUMPS*', 1.6], [17.4, '*INSANE MOVEMENT*', 1.6], [26.0, '*BREAKS STUFF*', 1.4]],
+  endTag: {from: 43.4, text: 'PROS WILL USE THIS', emoji: '1f525', cx: 275, cy: 830, hype: true, z: 0.85},
+  sfx: [[1.8, 'jorho-flash.mp3', 0.22], [4.1, 'g-anime-wow-sound-effect.mp3', 0.25], [15.4, 'bass-boosted-vine-boom.mp3', 0.2], [22.8, 'mg-swoosh.mp3', 0.22], [25.0, 'jv2-smash-bros-hit.mp3', 0.25], [33.3, 'cha-ching.mp3', 0.2], [42.8, 'g-riser-thor.mp3', 0.22]]};
+// HYPE: infinite chest → "Brian check this out" → Chili Chug Splash super speed → "to infinity and beyond"
+const JXCHEST: Cfg = {...JX, music: ['montagem-pegadora.mp3', 0.12], src: 'jx/jx_chest.mp4', segs: [[2.0, 13.5], [16.4, 18.3], [20.5, 26.6]],
+  title: 'Fortnite added [infinite] chests', emoji: '1f631', words: jxChestW as W[], fix: {chili: 'Chili', chug: 'Chug', splash: 'Splash.'}, hi: ['infinite', 'chest', 'new', 'speed', 'infinity', 'beyond'],
+  punch: [2.1, 4.4, 7.1, 11.8, 16.5, 21.5, 24.1], camZoom: [[7.0, 8.6]], nameTag: {at: 2.0, name: 'Jynxzi', x: 760, y: 230},
+  acts: [[8.6, '*INFINITE LOOT*', 1.3], [18.0, '*CHUGS IT*', 1.2]],
+  endTag: {from: 24.1, text: 'TO INFINITY AND BEYOND', emoji: '1f680', cx: 275, cy: 830, hype: true, z: 0.85},
+  sfx: [[2.1, 'jorho-flash.mp3', 0.22], [4.4, 'g-anime-wow-sound-effect.mp3', 0.25], [7.1, 'cha-ching.mp3', 0.22], [11.8, 'jorho-ting.mp3', 0.22], [16.5, 'mg-swoosh.mp3', 0.22], [21.5, 'fast-whoosh.mp3', 0.22], [23.2, 'g-riser-thor.mp3', 0.22]]};
 
-const C = {JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+const C = {JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
