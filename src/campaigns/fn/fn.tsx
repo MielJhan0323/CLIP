@@ -36,7 +36,7 @@ type Cfg = {
   gameX: number; gameXs?: number[]; gameH?: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
-  ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
+  ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number, number?]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
 
 const plan = (c: Cfg) => {
@@ -172,7 +172,7 @@ const Clip = ({c}: {c: Cfg}) => {
           : <DeagText st={DEAG[E.text.includes('*') ? 'aura_crimson' : 'ending_gold']} words={E.text.split(' ')} t={t - 0.35} life={99} />)}</div>
       </AbsoluteFill>; })()}
     {/* user 12-08: bg music bed like ref gm3_thor_v4 (low under speech, swell over the last 2.5 s); Thor stays stream-only */}
-    {c.music && <Audio loop src={staticFile(`music/${c.music[0]}`)} volume={(fr) => { const x = fr / FPS; return c.music![1] * interpolate(x, [0, 0.4, total - 2.5, total - 0.6, total], [0, 1, 1, 2.2, 0], clamp); }} />}
+    {c.music && <Audio loop src={staticFile(`music/${c.music[0]}`)} startFrom={Math.round((c.music[2] ?? 0) * FPS)} volume={(fr) => { const x = fr / FPS; return c.music![1] * interpolate(x, [0, 1.6, 2.4, total - 2.5, total - 0.6, total], [1.8, 1.8, 1, 1, 2.2, 0], clamp); }} />}
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
     {c.src.startsWith('jx/') && pieces.slice(1).map((p, i) => i % 2 ? null : <Sequence key={`cw${i}`} from={Math.max(0, Math.round(p.o * FPS) - 3)} durationInFrames={30}><Audio src={staticFile('sfx/whoosh-wind.mp3')} volume={0.16} /></Sequence>)}
     {(c.acts ?? []).map(([s0, txt], i) => { const a = at(s0); return a < 0 ? null : <Sequence key={`as${i}`} from={Math.round(a * FPS)} durationInFrames={Math.round(Math.max(0.5, txt.length * 0.045) * FPS)}><Audio src={staticFile('sfx/g-typing-sfx.mp3')} volume={0.65} /></Sequence>; })}
@@ -302,7 +302,7 @@ const JXDAD: Cfg = {...JX, music: ['whop-joyful---chess.mp3', 0.072], src: 'jx/j
   endTag: {from: 100.4, text: '*RYAN FOUNDED FORTNITE*', emoji: '1f480', cx: 275, cy: 830, z: 0.85},
   sfx: [[62.7, 'g-ding-sfx.mp3', 0.22], [65.9, 'g-correct-sfx.mp3', 0.2], [67.8, 'g-money-sfx.mp3', 0.2], [79.0, 'whoosh-wind.mp3', 0.2], [84.4, 'g-akward-sfx.mp3', 0.22], [91.0, 'g-riser-sfx.mp3', 0.2], [98.1, 'g-fahhh-sfx.mp3', 0.22], [100.4, 'g-studio-audience-awwww-sound-fx.mp3', 0.18]]};
 // FUNNY: fan tells THE Darth Vader joke → "that joke needs to stay in 2026" → people ask him in real life
-const JXDARTH: Cfg = {...JX, music: ['rat-dance-full.mp3', 0.061], src: 'jx/jx_dad.mp4', segs: [[3.6, 6.6], [15.8, 28.25]], // cold open must NOT contain endTag.from (at() = first occurrence → end screen fired at 2 s = 'stuck zooming' bug)
+const JXDARTH: Cfg = {...JX, music: ['rat-dance-full.mp3', 0.07, 107.5] /* meme loop starts at 1:47.5 of the full song → plays from frame 1 */, src: 'jx/jx_dad.mp4', segs: [[3.6, 6.6], [15.8, 28.25]], // cold open must NOT contain endTag.from (at() = first occurrence → end screen fired at 2 s = 'stuck zooming' bug)
   acts: [[3.7, '*ASKS THE DARTH VADER JOKE*', 2.0], [16.2, '*BEGS FOR 2027*', 1.8], [23.2, '*IT FOLLOWS HIM IRL*', 1.8]],
   title: 'Jynxzi can\'t escape the [Darth Vader] joke', emoji: '1f480', words: jxDadW as W[], hi: ['darth', 'vader', 'joke', '2026', '2027', 'real', 'world'],
   punch: [18.1, 19.8, 1.1, 2.8, 4.9, 6.2, 16.2, 17.4, 21.6, 23.2, 24.7, 25.6], camZoom: [[24.7, 26.4]],
