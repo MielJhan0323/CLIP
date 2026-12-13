@@ -9,6 +9,7 @@
 - Render: `scripts/render_set.sh <Prefix> <out> <Keys…>`. **BYB: normal speed, NO `SPEED` (user 12-07, replaces 1.2×).** **Every clip ≥ 15 s final (all campaigns).** Keep early diagrams in every clip: the 0–4 s diagram must SHOW the spoken number/claim (value graph, checklist, stat board — see `vault/02 Style Guide/Viral formula - 3 BYB winners (2026-12-07).md`); BYB keep config boards (never `boards: []`).
 - Aspire outline intro: `python3 scripts/person_cutout.py public/aspire/speed_ep.mp4 <start_s> 2.2 public/aspire/fx/<name> ~/selfie.tflite 7`.
 - Edit style: `vault/02 Style Guide/CapCut directives (final).md` (every clip).
+- **Cuts: every segment must end after the last word finishes (+0.2 s) — never chop a sentence (user 12-13).**
 - **TEXTPRO = the deagzzz colour text system** (`src/campaigns/fn/deag.tsx`, spec `vault/02 Style Guide/DEAGZZZ_TEXT_STYLES_PROMPT.md` + user ref pic). ALWAYS ON for every clip: rotating colour captions, typed *action* lines w/ typing SFX, slam ending. Never swap for plain text.
 - Setup (fresh container): see `vault/03 Workflow/WORKFLOW (follow this).md` step 1. Never bypass YouTube bot check.
 
