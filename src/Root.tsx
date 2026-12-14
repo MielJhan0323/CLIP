@@ -459,6 +459,9 @@ export const RemotionRoot = () => (
   <Composition id="FnJxDad" component={FN.JxDad} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxDad / 1000) * 30)} />
   <Composition id="FnJxDarth" component={FN.JxDarth} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxDarth / 1000) * 30)} />
   <Composition id="FnJxYt" component={FN.JxYt} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxYt / 1000) * 30)} />
+  <Composition id="FnJxBalle" component={FN.JxBalle} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxBalle / 1000) * 30)} />
+  <Composition id="FnJxInf" component={FN.JxInf} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxInf / 1000) * 30)} />
+  <Composition id="FnJxSiege" component={FN.JxSiege} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxSiege / 1000) * 30)} />
   <Composition id="FnJxMuted" component={FN.JxMuted} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxMuted / 1000) * 30)} />
   <Composition id="FnJxNick" component={FN.JxNick} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxNick / 1000) * 30)} />
   <Composition id="FnJxSubs" component={FN.JxSubs} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxSubs / 1000) * 30)} />
