@@ -21,6 +21,9 @@ import jxDadW from './jx_dad.words.json';
 import jxYtW from './jx_yt.words.json';
 import jxJonesyW from './jx_jonesy.words.json';
 import jxChestW from './jx_chest.words.json';
+import jxMutedW from './jx_muted.words.json';
+import jxNickW from './jx_nick.words.json';
+import jxSubsW from './jx_subs.words.json';
 import {DEAG, CAPTION_ROT, DeagText} from './deag';
 
 loadFont({family: 'Montserrat', url: staticFile('Montserrat-Black.woff2'), weight: '800'});
@@ -322,6 +325,27 @@ const JXJONESY: Cfg = {...JX, music: ['whop-joyful---chess.mp3', 0.072], src: 'j
   punch: [3.9, 5.9, 7.3, 10.4, 12.0, 13.3, 14.6, 38.9, 40.3, 41.9, 47.6, 49.3],
   endTag: {from: 47.5, text: '*LONG LIVE JONESY*', emoji: '1f62d', cx: 205, cy: 880, z: 0.85} /* cam drops lower after the match */,
   sfx: [[3.8, 'g-ding-sfx.mp3', 0.22], [7.4, 'g-anime-wow-sound-effect.mp3', 0.22], [12.1, 'g-akward-sfx.mp3', 0.22], [13.8, 'g-correct-sfx.mp3', 0.2], [38.9, 'g-shock-sfx.mp3', 0.2], [41.9, 'g-fahhh-sfx.mp3', 0.22], [47.6, 'g-studio-audience-awwww-sound-fx.mp3', 0.18]]};
-const C = {JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+// FUNNY: "Wait, who muted me?" → begs to get unmuted → "I'm a good dog" (no swears: 0–2.8 + "piss" lines skipped)
+const JXMUTED: Cfg = {...JX, music: ['rat-dance-full.mp3', 0.07, 107.5], src: 'jx/jx_muted.mp4', segs: [[4.5, 5.7], [7.0, 8.0], [9.8, 11.6], [16.3, 18.4], [20.8, 22.0], [24.0, 26.3], [34.68, 35.6], [36.1, 39.2], [41.3, 42.7], [43.3, 44.7], [45.7, 46.8]],
+  acts: [[4.6, '*GETS MUTED*', 1.2], [16.4, '*BEGS TO GET UNMUTED*', 1.8], [36.2, '*GOOD DOG MODE*', 1.6]],
+  title: 'a random muted Jynxzi… watch him [beg] to get unmuted', emoji: '1f62d', words: jxMutedW as W[], hi: ['muted', 'unmute', 'sorry', 'dog', 'good'],
+  punch: [4.6, 7.1, 9.9, 11.0, 16.4, 17.6, 20.9, 24.1, 25.3, 34.7, 36.2, 37.8, 41.4, 43.4, 45.8],
+  endTag: {from: 45.7, text: '*STILL MUTED*', emoji: '1f62d', cx: 275, cy: 830, z: 0.85},
+  sfx: [[4.5, 'g-akward-sfx.mp3', 0.22], [10.0, 'g-ceeday-huh-sound-effect-1.mp3', 0.2], [17.9, 'g-ding-sfx.mp3', 0.2], [25.8, 'g-correct-sfx.mp3', 0.2], [34.7, 'g-riser-sfx.mp3', 0.2], [36.7, 'g-studio-audience-awwww-sound-fx.mp3', 0.18], [38.9, 'g-akward-sfx.mp3', 0.22], [42.3, 'g-fahhh-sfx.mp3', 0.22], [45.8, 'g-shock-sfx.mp3', 0.2]]};
+// FUNNY: "Who even are you?" → "Nicholas… Stuart" → Jynxzi roasts the name → kid: "I'm probably better than you"
+const JXNICK: Cfg = {...JX, music: ['whop-joyful---chess.mp3', 0.072], src: 'jx/jx_nick.mp4', segs: [[2.1, 3.4], [4.8, 6.4], [8.6, 9.6], [10.2, 10.9], [12.5, 15.3], [17.2, 20.2], [22.0, 25.8], [27.8, 31.5], [33.8, 34.9], [39.6, 40.9], [42.1, 45.0]],
+  acts: [[2.2, '*ASKS WHO HE IS*', 1.2], [12.6, '*CALLS HIM A NERD*', 1.6], [22.1, '*THREATENS STUART*', 1.8], [39.7, '*THE NOOB CHECK*', 1.2]],
+  title: 'Jynxzi asked a random his [name]… it did not go well', emoji: '1f480', words: jxNickW as W[], hi: ['nicholas', 'stuart', 'nerd', 'bricks', 'noob', 'better'],
+  punch: [2.2, 4.9, 6.0, 8.7, 10.3, 12.6, 14.1, 17.3, 18.8, 22.1, 23.9, 27.9, 29.6, 33.9, 39.7, 42.2],
+  endTag: {from: 43.3, text: '*STUART COOKED HIM*', emoji: '1f480', cx: 275, cy: 830, z: 0.85},
+  sfx: [[2.1, 'g-ding-sfx.mp3', 0.22], [6.0, 'g-ceeday-huh-sound-effect-1.mp3', 0.2], [10.3, 'g-akward-sfx.mp3', 0.22], [14.4, 'g-shock-sfx.mp3', 0.2], [24.0, 'g-fahhh-sfx.mp3', 0.22], [31.0, 'g-anime-wow-sound-effect.mp3', 0.2], [34.0, 'g-akward-sfx.mp3', 0.22], [41.9, 'g-riser-sfx.mp3', 0.2], [44.3, 'g-studio-audience-awwww-sound-fx.mp3', 0.18]]};
+// HYPE: "I'm gonna check out this guy's channel" → scrolls → "450,000 subscribers" (pause kept as tension)
+const JXSUBS: Cfg = {...JX, camX: 0, camY: 650, camW: 560, gameX: 1000 /* lobby layout: big cam bottom-left */, music: ['rat-dance-full.mp3', 0.07, 107.5], src: 'jx/jx_subs.mp4', segs: [[3.1, 4.5], [5.7, 8.4], [16.3, 17.8], [19.6, 30.7]],
+  acts: [[3.2, '*CHECKS HIS CHANNEL*', 1.4], [16.4, '*SCROLLS THE CHANNEL*', 1.4], [22.7, '*SEES THE SUBS*', 1.6]],
+  title: 'Jynxzi checked a random\'s [channel]… he was not ready', emoji: '1f480', words: jxSubsW as W[], hi: ['channel', 'cool', '450', ',000', 'subscribers', 'god'],
+  punch: [3.2, 5.8, 7.2, 16.4, 19.7, 21.0, 22.7, 24.2, 25.6, 26.6, 28.0, 29.4],
+  endTag: {from: 26.5, text: '*450K SUBSCRIBERS*', emoji: '1f480', cx: 275, cy: 830, hype: true, z: 0.85},
+  sfx: [[3.1, 'g-ding-sfx.mp3', 0.22], [6.9, 'g-correct-sfx.mp3', 0.2], [16.4, 'g-ceeday-huh-sound-effect-1.mp3', 0.2], [20.9, 'g-shock-sfx.mp3', 0.2], [24.6, 'g-riser-sfx.mp3', 0.2], [26.6, 'g-money-sfx.mp3', 0.2], [29.4, 'g-anime-wow-sound-effect.mp3', 0.2]]};
+const C = {JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
