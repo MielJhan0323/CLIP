@@ -126,7 +126,7 @@ const Clip = ({c}: {c: Cfg}) => {
     {/* user 12-13 ref (DbknXY-Mp5Y): seam title = wide white rounded box, black bold sentence-case, 2 lines, emoji at end, no highlight */}
     {c.titleSeam && <div style={{position: 'absolute', left: 40, right: 40, top: SEAM - 82, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 700, fontSize: 54, lineHeight: 1.42, color: '#000', transform: `scale(${interpolate(o, [0, 0.1, 0.18], [0.85, 1.03, 1], clamp)})`}}>
       {/* user 12-13: less AI → native TikTok/CapCut "text background" look: per-line white bg hugging the words, no shadow */}
-      <span style={{background: '#fff', borderRadius: 10, padding: '4px 16px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
+      <span style={{display: 'inline-block', background: '#fff', borderRadius: 18, padding: '12px 26px 14px', maxWidth: '100%'}}> {/* user 12-14: ONE whole white bg behind the full text hook */}
         {(() => { const t = `${tA}${tHi}${tB}`.trim(); const i = t.lastIndexOf(' '); return <>{t.slice(0, i + 1)}<span style={{whiteSpace: 'nowrap'}}>{t.slice(i + 1)} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, verticalAlign: '-10px'}} /></span></>; })()}
       </span>
     </div>}
