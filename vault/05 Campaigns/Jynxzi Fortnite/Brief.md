@@ -33,3 +33,4 @@ jx · Post Malone skin goes crazy (JxPosty, 12-13)
 - User 12-13: MUSIC = Rat Dance (myinstants dance-rat-music → public/music/rat-dance.mp3, 20 s, looped, 0.108) on all Jynxzi clips; joyful chess (slowed) on Jonesy + Dad.
 - User 12-13: Rat Dance must start from the SONG START → use public/music/rat-dance-full.mp3 (myinstants the-whole-rat-dance-song, 150 s) not the 20 s mid-song excerpt (rat-dance.mp3).
 - User 12-13: song must be audible from the FIRST millisecond (not after the hook) → music startFrom (3rd tuple value) + 1.8× volume for first 1.6 s, then normal. Darth = rat-dance-full from 107.5 s (meme loop).
+- User 12-14: 'more VFX' → every Jynxzi clip gets: SSJ aura + person cutout on the peak line (scripts/person_cutout.py on crop 560x480+0+600), g-riser-thor into it, 2–3 camZoom push-ins on tense lines, 2–3 extra colour flashes. Picks = Drive-ref style (in-game 'what is that?' discovery reactions, ~15–17 s).
