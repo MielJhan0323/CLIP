@@ -83,7 +83,7 @@ const TextProCaps = ({o, words, y, off}: {o: number; words: Word[]; y: number; o
     ch.forEach((c, i) => (c.b = Math.min(ch![i + 1]?.a ?? c.a + 1400, c.a + 1400))); tpCache.set(words, ch); }
   const i = ch.findIndex((c) => o >= c.a && o < c.b); if (i < 0) return null; const c = ch[i];
   const ws = c.t.map((t) => t.replace(/[^A-Za-z0-9$%'?!,.\-]/g, '').toUpperCase()).filter(Boolean);
-  return <div style={{position: 'absolute', left: 0, right: 0, top: y - 60, display: 'flex', justifyContent: 'center'}}>
+  return <div style={{position: 'absolute', left: 0, right: 0, top: y - 60, textAlign: 'center'}}>
     <DeagText st={DEAG[CAPTION_ROT[i % CAPTION_ROT.length]]} words={ws} t={(o - c.a) / 1000} life={(c.b - c.a) / 1000} sizeMul={1.05} acc={(k) => k === ws.length - 1} /></div>;
 };
 export const Jorho = ({s}: {s: Spec}) => {

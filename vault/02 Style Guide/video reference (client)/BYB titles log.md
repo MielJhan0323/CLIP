@@ -154,6 +154,6 @@ Add every new title here when it is written.
 - GD (Guess Doc format, 12-08): What's his NFL 1-of-1 worth? · Whose name is on the true RPA? · Whose card did he keep for 4 years?
 
 ## b49 (2026-12-17, golden-rule re-cuts of the 3 winners, TEXTPRO)
-- We asked Trevor his NBA GOAT… nobody saw this coming
-- He pulled a $20,000 card… wait for what it is now
-- Trevor's got the most goated pen… guess who told him
+- Trevor's NBA GOAT is not who you think
+- This card was $20,000… guess what it's worth now
+- His signature is so clean a legend called him
