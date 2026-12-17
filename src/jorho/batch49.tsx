@@ -40,11 +40,11 @@ const FIELDS = sp(FIELDS_C, {top: 'He pulled a [$20,000] card… wait for what i
   cta: 'Sell at $20K or hold?'});
 
 // 3) "Look how beautiful the signatures… he's got a goated pen" → "You know who told me that once?" → Peyton Manning called him
-const PEN = sp(PEN_C, {top: "Trevor's got the most [goated] pen… guess who told him", topEmoji: '1f480', hookText: 'WHO TOLD [HIM]?', hookSeat: 'M', arrowAt: 24200,
-  segs: [[24080, 29900], [30960, 39800]], tension: 31360, flash: [31360, 'yellow'],
-  shots: [[24080, 'M'], [25500, 'M', 1.06], [27900, 'M'], [30960, 'M', 1.08], [36000, 'M', 1.1]],
+const PEN = sp(PEN_C, {top: "Trevor's got the most [goated] pen… guess who told him", topEmoji: '1f480', hookText: 'WHO TOLD [HIM]?', hookSeat: 'M', arrowAt: 22600,
+  segs: [[22480, 29900], [30960, 39800]], tension: 31360, flash: [31360, 'yellow'],
+  shots: [[22480, 'M'], [25500, 'M', 1.06], [27900, 'M'], [30960, 'M', 1.08], [36000, 'M', 1.1]],
   boards: [{a: 24100, b: 27700, render: B_SIG}],
-  sfx: (at) => [sfx('g-ding-sfx', at(24080), 0.3, 1200), sfx('g-ceeday-huh-sound-effect-1', at(29000), 0.28, 1200), sfx('g-anime-wow-sound-effect', at(31360), 0.38, 1800),
+  sfx: (at) => [sfx('g-ding-sfx', at(22480), 0.3, 1200), sfx('g-ceeday-huh-sound-effect-1', at(29000), 0.28, 1200), sfx('g-anime-wow-sound-effect', at(31360), 0.38, 1800),
     sfx('cha-ching', at(38400), 0.26, 900)],
   cta: "Rate Trevor's signature 1 to 10"});
 
