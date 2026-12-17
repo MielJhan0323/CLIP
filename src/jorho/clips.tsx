@@ -24,6 +24,7 @@ import entersWords from '../plans/data/u5_trevor_enters.words.json';
 import entersTrack from '../plans/data/u5_trevor_enters.seats.json';
 import {Cam, FPS, Music, camRect, faceAt, SfxTrack, SpeechTrack, sfx, timeline, type CamCfg, type Seat, type Sfx, type TL, type Track} from '../e3/kit';
 import {SpeedCaps, buildCaps} from '../speedtext/caps';
+import {DEAG, CAPTION_ROT, DeagText} from '../campaigns/fn/deag';
 import {Asterisk, BOX_H, BOX_TOP, HeadRing, LIGHT, CallOut, Cutout, Frame, GREEN, MemePop, OneWord, PhraseCaps, RED, STROBE_CUT, Tints, strobe, wordsFrom, type Word} from './kit';
 
 const GRADE = 'contrast(1.06) saturate(1.05)';
@@ -65,12 +66,25 @@ export type Spec = {
   overlay?: (o: number, face: (who: 'L' | 'M' | 'R') => {x: number; y: number; k: number}) => ReactNode; // face(): tracked face in FRAME px (stickers stay accurate) // full-frame layer (light look: meme pops go in the blurred area under the box) // Jorho v2: graphics inside the video box, extra sounds
   phrase?: boolean; // phrase captions without full-screen
   intro?: boolean; // bars slide in + push-in over the first 0.5–1.5 s
+  textpro?: boolean; // 2026-12-17: TEXTPRO = deagzzz colour captions (CLAUDE.md: always on, every campaign)
   speed?: boolean; // 2026-12-05 user TEXT_STYLE_GUIDE: speed-edit pack captions (src/speedtext), a different preset per caption
   full?: boolean; // 2026-12-04 edit look: full-screen footage, phrase captions
   grade?: string; // CSS filter on the footage (default GRADE; VIRAL_WARM = the 500K-view look)
   tl: TL; src: string; track: Track; top: string; topEmoji?: string; words: Word[]; wordY: number; wideX: number | ((src: number) => number); shots: Shot[];
   strobes: number[]; beeps?: number[]; tints: [number, string][]; swish: number[]; cut?: Cut; cuts?: Cut[];
   music: {file: string; from: number; level: number; until?: number; dips?: [number, number][]; gain?: number; floor?: number; ramp?: number; start?: number; swell?: [number, number]}; // start = bed fades in here (viral #3: at the first cut); swell = [from ms, ×gain] for a LOUD ending (viral #3: the laugh) // floor/ramp = dip depth (default 0.25) and fade ms (default 0) // gain = per-clip multiplier (user: "music too quiet") // until = hard stop; dips = windows at −12 dB (suspense before a reveal)
+};
+// TEXTPRO captions (deagzzz styles): ≤ 2-word chunks, colour style rotates per chunk, accent = last word
+const tpCache = new WeakMap<Word[], {t: string[]; a: number; b: number}[]>();
+const TextProCaps = ({o, words, y, off}: {o: number; words: Word[]; y: number; off: [number, number][]}) => {
+  let ch = tpCache.get(words);
+  if (!ch) { ch = []; const ws = words.filter((w) => !inAny(w.at, off));
+    ws.forEach((w, i) => { const l = ch![ch!.length - 1]; if (l && l.t.length < 2 && w.at - ws[i - 1].at < 350) l.t.push(w.text); else ch!.push({t: [w.text], a: w.at, b: 0}); });
+    ch.forEach((c, i) => (c.b = Math.min(ch![i + 1]?.a ?? c.a + 1400, c.a + 1400))); tpCache.set(words, ch); }
+  const i = ch.findIndex((c) => o >= c.a && o < c.b); if (i < 0) return null; const c = ch[i];
+  const ws = c.t.map((t) => t.replace(/[^A-Za-z0-9$%'?!,.\-]/g, '').toUpperCase()).filter(Boolean);
+  return <div style={{position: 'absolute', left: 0, right: 0, top: y - 60, display: 'flex', justifyContent: 'center'}}>
+    <DeagText st={DEAG[CAPTION_ROT[i % CAPTION_ROT.length]]} words={ws} t={(o - c.a) / 1000} life={(c.b - c.a) / 1000} sizeMul={1.05} acc={(k) => k === ws.length - 1} /></div>;
 };
 export const Jorho = ({s}: {s: Spec}) => {
   const frame = useCurrentFrame();
@@ -85,7 +99,7 @@ export const Jorho = ({s}: {s: Spec}) => {
         const top = s.full ? 0 : s.light ? LIGHT.box[0] - (BOX_H - (LIGHT.box[1] - LIGHT.box[0])) / 2 : BOX_TOP;
         return {x: (fa.x - r.x0) * r.k, y: top + (fa.y - r.y0) * r.k, k: r.k};
       })}
-      {!inAny(o, s.capsOff ?? []) && (s.speed ? <SpeedCaps caps={speedCaps(s.words, s.capsOff ?? [])} y={s.wordY - 60} /> : s.full || s.phrase ? <PhraseCaps o={o} words={s.words} y={s.wordY} /> : <OneWord o={o} words={s.words} y={s.wordY} size={s.capSize} />)}
+      {!inAny(o, s.capsOff ?? []) && (s.textpro ? <TextProCaps o={o} words={s.words} y={s.wordY} off={s.capsOff ?? []} /> : s.speed ? <SpeedCaps caps={speedCaps(s.words, s.capsOff ?? [])} y={s.wordY - 60} /> : s.full || s.phrase ? <PhraseCaps o={o} words={s.words} y={s.wordY} /> : <OneWord o={o} words={s.words} y={s.wordY} size={s.capSize} />)}
       <SpeechTrack src={s.src} tl={s.tl} gain={1.05 * (s.speechGain ?? 1)} duck={s.vo || s.mute ? (t) => (s.vo && t < s.vo.to - s.vo.from + 150 ? 0.12 : 1) * (inAny(t, s.mute ?? []) ? 0 : 1) : undefined} />
       {s.vo && <Sequence durationInFrames={Math.round(((s.vo.to - s.vo.from) / 1000) * FPS)}><Audio src={staticFile(s.vo.file)} trimBefore={Math.round((s.vo.from / 1000) * FPS)} /></Sequence>}
       <Music file={s.music.file} songFrom={s.music.from} level={(t) => (s.music.until !== undefined && t >= s.music.until ? 0 : musicGain(s.music.file) * (s.music.gain ?? 1) * Math.min(1, (s.tl.total - t) / 400) * duckK(t, s.music.dips ?? [], s.music.floor ?? 0.25, s.music.ramp ?? 0)

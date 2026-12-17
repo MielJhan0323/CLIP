@@ -46,6 +46,7 @@ import {B43, B43_MS} from './jorho/batch43';
 import {B44, B44_MS} from './jorho/batch44';
 import {B45, B45_MS} from './jorho/batch45';
 import {B46, B46_MS, B47, B47_MS, B48, B48_MS} from './jorho/batch46';
+import {B49, B49_MS} from './jorho/batch49';
 import {GD, GD_MS} from './byb/guessdoc';
 import {FN, FN_MS} from './campaigns/fn/fn';
 import {B42, B42_MS} from './jorho/batch42';
@@ -436,6 +437,9 @@ export const RemotionRoot = () => (
   <Composition id="B48Marino" component={B48.Marino} fps={30} width={1080} height={1920} durationInFrames={Math.round((B48_MS.Marino / 1000) * 30)} />
   <Composition id="B48Rpa" component={B48.Rpa} fps={30} width={1080} height={1920} durationInFrames={Math.round((B48_MS.Rpa / 1000) * 30)} />
   <Composition id="B48Redeem" component={B48.Redeem} fps={30} width={1080} height={1920} durationInFrames={Math.round((B48_MS.Redeem / 1000) * 30)} />
+  <Composition id="B49Goat" component={B49.Goat} fps={30} width={1080} height={1920} durationInFrames={Math.round((B49_MS.Goat / 1000) * 30)} />
+  <Composition id="B49Fields" component={B49.Fields} fps={30} width={1080} height={1920} durationInFrames={Math.round((B49_MS.Fields / 1000) * 30)} />
+  <Composition id="B49Pen" component={B49.Pen} fps={30} width={1080} height={1920} durationInFrames={Math.round((B49_MS.Pen / 1000) * 30)} />
   <Composition id="B47Mills" component={B47.Mills} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Mills / 1000) * 30)} />
   <Composition id="B47Rogers" component={B47.Rogers} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Rogers / 1000) * 30)} />
   <Composition id="B47Gift" component={B47.Gift} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Gift / 1000) * 30)} />
