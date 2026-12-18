@@ -75,16 +75,24 @@ export type Spec = {
   music: {file: string; from: number; level: number; until?: number; dips?: [number, number][]; gain?: number; floor?: number; ramp?: number; start?: number; swell?: [number, number]}; // start = bed fades in here (viral #3: at the first cut); swell = [from ms, ×gain] for a LOUD ending (viral #3: the laugh) // floor/ramp = dip depth (default 0.25) and fade ms (default 0) // gain = per-clip multiplier (user: "music too quiet") // until = hard stop; dips = windows at −12 dB (suspense before a reveal)
 };
 // TEXTPRO captions (deagzzz styles): ≤ 2-word chunks, colour style rotates per chunk, accent = last word
-const tpCache = new WeakMap<Word[], {t: string[]; a: number; b: number}[]>();
+const tpCache = new WeakMap<Word[], {t: string[]; w: number[]; a: number; b: number}[]>();
+// 12-18 user ref (deagzzz Speed clip): full phrases (≤ 6 words, 2 lines), each word appears exactly when it's spoken, colour rotates per phrase
 const TextProCaps = ({o, words, y, off}: {o: number; words: Word[]; y: number; off: [number, number][]}) => {
   let ch = tpCache.get(words);
   if (!ch) { ch = []; const ws = words.filter((w) => !inAny(w.at, off));
-    ws.forEach((w, i) => { const l = ch![ch!.length - 1]; if (l && l.t.length < 2 && w.at - ws[i - 1].at < 350) l.t.push(w.text); else ch!.push({t: [w.text], a: w.at, b: 0}); });
-    ch.forEach((c, i) => (c.b = Math.min(ch![i + 1]?.a ?? c.a + 1400, c.a + 1400))); tpCache.set(words, ch); }
+    ws.forEach((w, i) => { const l = ch![ch!.length - 1]; const prev = ws[i - 1];
+      if (l && l.t.length < 6 && w.at - prev.at < 450 && !/[.?!]$/.test(prev.text.trim())) { l.t.push(w.text); l.w.push(w.at); } else ch!.push({t: [w.text], w: [w.at], a: w.at, b: 0}); });
+    ch.forEach((c, i) => (c.b = Math.min(ch![i + 1]?.a ?? c.w[c.w.length - 1] + 700, c.w[c.w.length - 1] + 1100))); tpCache.set(words, ch); }
   const i = ch.findIndex((c) => o >= c.a && o < c.b); if (i < 0) return null; const c = ch[i];
-  const ws = c.t.map((t) => t.replace(/[^A-Za-z0-9$%'?!,.\-]/g, '').toUpperCase()).filter(Boolean);
-  return <div style={{position: 'absolute', left: 0, right: 0, top: y - 60, textAlign: 'center'}}>
-    <DeagText st={DEAG[CAPTION_ROT[i % CAPTION_ROT.length]]} words={ws} t={(o - c.a) / 1000} life={(c.b - c.a) / 1000} sizeMul={1.05} acc={(k) => k === ws.length - 1} /></div>;
+  const ws = c.t.map((t) => t.replace(/[^A-Za-z0-9$%'?!,.\-]/g, '').toUpperCase());
+  const keep = ws.map((w, k) => [w, (c.w[k] - c.a) / 1000] as [string, number]).filter(([w]) => w);
+  // greedy 2-line split: line 1 ≤ 14 chars
+  let n1 = 0, len = 0; for (const [w] of keep) { if (n1 > 0 && len + w.length > 14) break; len += w.length + 1; n1++; }
+  const lines = [keep.slice(0, n1), keep.slice(n1)].filter((l) => l.length);
+  const st = DEAG[CAPTION_ROT[i % CAPTION_ROT.length]]; const t = (o - c.a) / 1000, life = (c.b - c.a) / 1000;
+  return <div style={{position: 'absolute', left: 0, right: 0, top: y - 70, textAlign: 'center'}}>
+    {lines.map((l, li) => <DeagText key={li} st={st} words={l.map(([w]) => w)} wt={l.map(([, at]) => at)} t={t} life={life} sizeMul={1.08} lite
+      acc={(k) => li === lines.length - 1 && k === l.length - 1} />)}</div>;
 };
 export const Jorho = ({s}: {s: Spec}) => {
   const frame = useCurrentFrame();

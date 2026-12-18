@@ -45,7 +45,7 @@ const rgba = (hex: string, a: number) => { const n = parseInt(hex.slice(1), 16);
 const grad = (stops: string[]) => `linear-gradient(180deg, ${stops.map((c, i) => `${c} ${Math.round((i / (stops.length - 1)) * 100)}%`).join(', ')})`;
 
 // t = seconds since entry, life = total seconds on screen, words = tokens, acc(i) = token i uses accent slot
-export const DeagText: React.FC<{st: DS; words: string[]; t: number; life: number; acc?: (i: number) => boolean; sizeMul?: number}> = ({st, words, t, life, acc = () => false, sizeMul = 1}) => {
+export const DeagText: React.FC<{st: DS; words: string[]; t: number; life: number; acc?: (i: number) => boolean; sizeMul?: number; wt?: number[]; lite?: boolean}> = ({st, words, t, life, acc = () => false, sizeMul = 1, wt, lite}) => {
   const fs = st.size * K * sizeMul;
   const prog = Math.min(1, t / Math.max(life, 0.01));
   let sc = st.s0 + (st.s1 - st.s0) * prog, ty = 0, sy = 1, blur = 0;
@@ -56,24 +56,25 @@ export const DeagText: React.FC<{st: DS; words: string[]; t: number; life: numbe
   // per-character opacity for word_fade / typewriter
   let ci = 0;
   const tokens = words.map((w, wi) => ({w, wi, chars: w.split('').map((ch) => ({ch, i: ci++}))}));
-  const alpha = (wi: number, chi: number) => st.anim === 'word' ? interpolate(t - wi * st.stag, [0, st.fade], [0, 1], clamp) : st.anim === 'type' ? interpolate(t - chi * st.stag, [0, st.fade], [0, 1], clamp) : 1;
+  const alpha = (wi: number, chi: number) => wt ? interpolate(t - (wt[wi] ?? 0), [0, 0.07], [0, 1], clamp) : st.anim === 'word' ? interpolate(t - wi * st.stag, [0, st.fade], [0, 1], clamp) : st.anim === 'type' ? interpolate(t - chi * st.stag, [0, st.fade], [0, 1], clamp) : 1;
   const font: React.CSSProperties = {fontFamily: st.it ? 'LemonMilkIt' : 'LemonMilk', fontWeight: 700, fontSize: fs, letterSpacing: `${st.tr}em`, lineHeight: 1.18, textTransform: 'uppercase', whiteSpace: 'nowrap'};
   const layer = (kind: 'back' | 'fill' | 'bevel' | 'turb') => tokens.map(({w, wi, chars}) => {
     const sl = acc(wi) && st.accent ? st.accent : st.base;
-    const sh = kind === 'back' ? [...st.shadows.map(([dx, dy, b, c, a]) => `${dx * K}px ${dy * K}px ${b * K}px ${rgba(c, a)}`), ...sl.glow.map(([r, a, c]) => `0 0 ${r * K}px ${rgba(c, a)}`), ...sl.glow.filter(([, a]) => a > 0.7).map(([r, a, c]) => `0 0 ${r * K * 0.6}px ${rgba(c, a - 0.3)}`), ...sl.glow.slice(1).map(([r, a, c]) => `0 0 ${r * K * 2.2}px ${rgba(c, Math.min(1, a * 0.75))}`) /* user 12-13: stronger text glow */].join(', ') : undefined;
+    const sh = kind === 'back' && lite ? [`0 ${3 * K * 4}px ${5 * K * 4}px rgba(0,0,0,0.75)`, ...sl.glow.slice(1, 2).map(([r, a, c]) => `0 0 ${r * K * 0.7}px ${rgba(c, Math.min(0.55, a * 0.6))}`)].join(', ')
+      : kind === 'back' ? [...st.shadows.map(([dx, dy, b, c, a]) => `${dx * K}px ${dy * K}px ${b * K}px ${rgba(c, a)}`), ...sl.glow.map(([r, a, c]) => `0 0 ${r * K}px ${rgba(c, a)}`), ...sl.glow.filter(([, a]) => a > 0.7).map(([r, a, c]) => `0 0 ${r * K * 0.6}px ${rgba(c, a - 0.3)}`), ...sl.glow.slice(1).map(([r, a, c]) => `0 0 ${r * K * 2.2}px ${rgba(c, Math.min(1, a * 0.75))}`) /* user 12-13: stronger text glow */].join(', ') : undefined;
     const ph = t * 4.0;
     const bg = kind === 'fill' ? grad(sl.stops)
       : kind === 'bevel' ? `linear-gradient(160deg, ${rgba(sl.hl, 0.85)} 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 62%, ${rgba(sl.sh, 0.7)} 100%)`
       : sl.turb ? `radial-gradient(circle at ${50 + 40 * Math.sin(ph)}% ${50 + 30 * Math.cos(ph * 1.3)}%, ${sl.turb[0]} 0%, rgba(0,0,0,0) 45%), radial-gradient(circle at ${50 + 40 * Math.cos(ph * 0.8 + 2)}% ${50 + 30 * Math.sin(ph * 1.1)}%, ${sl.turb[1]} 0%, rgba(0,0,0,0) 50%)` : 'none';
     return <span key={wi} style={{marginRight: wi < words.length - 1 ? '0.3em' : 0}}>
       {chars.map(({ch, i}) => <span key={i} style={{opacity: alpha(wi, i), ...(kind === 'back'
-        ? {color: sl.stops[Math.floor(sl.stops.length / 2)], textShadow: sh, WebkitTextStroke: sl.stroke ? `${sl.stroke[0] * K * 4}px ${sl.stroke[1]}` : undefined}
+        ? {color: sl.stops[Math.floor(sl.stops.length / 2)], textShadow: sh, WebkitTextStroke: lite ? `${2.5 * K * 4}px rgba(0,0,0,0.55)` : sl.stroke ? `${sl.stroke[0] * K * 4}px ${sl.stroke[1]}` : undefined}
         : {backgroundImage: bg, backgroundSize: kind === 'turb' ? `${fs * 2}px ${fs * 1.3}px` : undefined, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', opacity: alpha(wi, i) * (kind === 'turb' ? (sl.turb?.[2] ?? 0) : kind === 'bevel' ? 0.75 : 1)})}}>{ch}</span>)}
     </span>;
   });
   const box: React.CSSProperties = {...font, position: 'absolute', left: 0, right: 0, top: 0, textAlign: 'center'};
   return <div style={{position: 'relative', height: fs * 1.18, opacity: op, transform: `translate(${fx}px, ${fy + ty}px) rotate(${rot}deg) scale(${sc}, ${sc * sy}) skewX(${st.skew * 20}deg)`, filter: blur ? `blur(${blur}px)` : undefined}}>
-    {(['back', 'fill', 'bevel', 'turb'] as const).map((k) => <div key={k} style={box}>{layer(k)}</div>)}
+    {(lite ? ['back', 'fill'] as const : ['back', 'fill', 'bevel', 'turb'] as const).map((k) => <div key={k} style={box}>{layer(k)}</div>)}
   </div>;
 };
 export const TEXTPRO = DEAG;
