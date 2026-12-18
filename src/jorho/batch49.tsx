@@ -10,25 +10,17 @@ import {PEN_C, FIELDS_C} from './batch31';
 import {OverlayDrop} from './graphs';
 import {Img, staticFile} from 'remotion';
 
-// 12-18 user: options card felt AI → lottery reel: player heads flick over the video, slow down, land on ??? (pop per flick, ding on land)
-const HEADS: [string, string][] = [['jordan', 'JORDAN'], ['lebron', 'LEBRON'], ['kobe', 'KOBE'], ['stephen_curry', 'CURRY'], ['magic_johnson', 'MAGIC'],
-  ['shaquille_oneal', 'SHAQ'], ['larry_bird', 'BIRD'], ['tim_duncan', 'DUNCAN'], ['giannis_antetokounmpo', 'GIANNIS']];
-const REEL_T = (() => { const t = [0]; let d = 85; while (t[t.length - 1] + d < 2300) { t.push(t[t.length - 1] + d); d *= 1.16; } return t; })();
-const Reel = ({o, a, b}: {o: number; a: number; b: number}) => {
-  if (o < a || o >= b) return null;
-  const e = o - a; const k = REEL_T.filter((t) => t <= e).length - 1; const land = k >= REEL_T.length - 1;
-  const since = e - REEL_T[k]; const sc = 1 + 0.12 * Math.max(0, 1 - since / 90) + (land ? 0.1 * Math.max(0, 1 - since / 200) : 0);
-  const out = Math.min(1, (b - o) / 160), inn = Math.min(1, e / 120);
-  const [f, n] = HEADS[k % HEADS.length];
-  return <div style={{position: 'absolute', left: 0, right: 0, top: 1545, display: 'flex', justifyContent: 'center', opacity: Math.min(out, inn)}}>
-    <div style={{width: 760, height: 320, borderRadius: 32, background: land ? '#fff35c' : 'white', border: '7px solid #111', boxShadow: '0 14px 34px rgba(0,0,0,.6)',
-      transform: `scale(${sc * (0.85 + 0.15 * inn)}) rotate(${land ? 0 : (k % 2 ? -1.5 : 1.5)}deg)`, display: 'flex', alignItems: 'flex-end', overflow: 'hidden'}}>
-      <div style={{width: 300, height: '100%', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', background: land ? '#111' : '#eee'}}>
-        {land ? <div style={{alignSelf: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 230, color: '#fff35c'}}>?</div>
-          : <Img src={staticFile(`img/heads/${f}.png`)} style={{height: 300, width: 300, objectFit: 'contain', objectPosition: '50% 100%'}} />}</div>
-      <div style={{flex: 1, alignSelf: 'center', textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: land ? 66 : 78, lineHeight: 1.05, color: '#111'}}>{land ? <>TREVOR'S<br />PICK?</> : n}</div>
-    </div></div>;
-};
+// 12-18 user: no cards — CapCut-style bg-removed player cutouts that pop up briefly beside him (pop SFX each), like the refs
+type Pop = {img: string; a: number; d: number; x: number; y: number; h: number; tilt: number};
+const Pops = ({o, at, pops}: {o: number; at: At; pops: Pop[]}) => <>{pops.map((p, i) => { const e = o - at(p.a); if (e < 0 || e > p.d) return null;
+  const sIn = e < 140 ? 0.3 + 0.85 * (e / 140) : e < 230 ? 1.15 - 0.15 * ((e - 140) / 90) : 1; const out = Math.min(1, (p.d - e) / 110);
+  return <Img key={i} src={staticFile(p.img)} style={{position: 'absolute', left: p.x, top: p.y, height: p.h, opacity: out,
+    transform: `scale(${sIn * (0.9 + 0.1 * out)}) rotate(${p.tilt}deg)`, transformOrigin: '50% 100%',
+    filter: 'drop-shadow(0 0 0 white) drop-shadow(5px 0 0 white) drop-shadow(-5px 0 0 white) drop-shadow(0 5px 0 white) drop-shadow(0 -5px 0 white) drop-shadow(0 10px 14px rgba(0,0,0,.55))'}} />; })}</>;
+const GOAT_POPS: Pop[] = [
+  {img: 'img/heads/jordan.png', a: 4400, d: 750, x: 30, y: 640, h: 380, tilt: -6},
+  {img: 'img/heads/lebron.png', a: 5150, d: 750, x: 720, y: 640, h: 380, tilt: 6},
+  {img: 'img/heads/kobe.png', a: 5900, d: 900, x: 30, y: 640, h: 380, tilt: -5}];
 
 type At = (s: number) => number;
 const V = {push: true, musicGain: 1.5, musicFloor: 0.6, arrowStart: true, green: true}; // 12-17 user: over-stim → fewer SFX, quieter bed
@@ -45,8 +37,8 @@ const B_SIG = (o: number, at: At) => <><DT t="AUTOGRAPH CHECK" />
 // 1) "Who is your NBA GOAT?" → full thinking pause (tension) → the answer → table reaction
 const GOAT = sp(GOAT_C, {top: "Trevor's NBA GOAT is [not] who you think", topEmoji: '1f480', hookText: 'WHO IS HIS NBA [GOAT]?', hookSeat: 'M', arrowAt: 2300,
   segs: [[2200, 18800]], tension: 13800, flash: [13900, 'yellow'],
-  boards: [], overlay: (o, at) => <Reel o={o} a={at(4400)} b={at(4400) + 3300} />,
-  sfx: (at) => [sfx('g-ding-sfx', at(2200), 0.3, 1200), ...REEL_T.slice(0, -1).map((t) => sfx('g-pop-mouth-pop-bottle', at(4400) + t, 0.12, 200)), sfx('g-ding-sfx', at(4400) + REEL_T[REEL_T.length - 1], 0.3, 1200),    sfx('g-anime-wow-sound-effect', at(13850), 0.4, 1800), sfx('g-fahhh-sfx', at(15700), 0.35, 1800)],
+  boards: [], overlay: (o, at) => <Pops o={o} at={at} pops={GOAT_POPS} />,
+  sfx: (at) => [sfx('g-ding-sfx', at(2200), 0.3, 1200), ...GOAT_POPS.slice(0, 3).map((p) => sfx('g-pop-mouth-pop-bottle', at(p.a), 0.22, 300)),    sfx('g-anime-wow-sound-effect', at(13850), 0.4, 1800), sfx('g-fahhh-sfx', at(15700), 0.35, 1800)],
   cta: "Who's YOUR NBA GOAT?"});
 
 // 2) "Back in 2021 you pull this card, I promise you $20,000" → "What is it now?" → $500 → why (redemptions)
