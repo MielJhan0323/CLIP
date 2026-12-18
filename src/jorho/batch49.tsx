@@ -38,7 +38,7 @@ const B_SIG = (o: number, at: At) => <><DT t="AUTOGRAPH CHECK" />
 const GOAT = sp(GOAT_C, {top: "Trevor's NBA GOAT is [not] who you think", topEmoji: '1f480', hookText: 'WHO IS HIS NBA [GOAT]?', hookSeat: 'M', arrowAt: 2300,
   segs: [[2200, 18800]], tension: 13800, flash: [13900, 'yellow'],
   boards: [], overlay: (o, at) => <Pops o={o} at={at} pops={GOAT_POPS} />,
-  sfx: (at) => [sfx('g-ding-sfx', at(2200), 0.3, 1200), ...GOAT_POPS.slice(0, 3).map((p) => sfx('g-pop-mouth-pop-bottle', at(p.a), 0.22, 300)),    sfx('g-riser-sound-effect-free', at(13800) - 5300, 0.45, 5300), sfx('g-anime-wow-sound-effect', at(13850), 0.4, 1800), sfx('g-fahhh-sfx', at(15700), 0.35, 1800)],
+  sfx: (at) => [sfx('g-ding-sfx', at(2200), 0.3, 1200), ...GOAT_POPS.slice(0, 3).map((p) => sfx('g-pop-mouth-pop-bottle', at(p.a), 0.22, 300)),    sfx('g-riser-loud', at(13800) - 5300, 0.7, 5300), sfx('g-anime-wow-sound-effect', at(13850), 0.4, 1800), sfx('g-fahhh-sfx', at(15700), 0.35, 1800)],
   cta: "Who's YOUR NBA GOAT?"});
 
 // 2) "Back in 2021 you pull this card, I promise you $20,000" → "What is it now?" → $500 → why (redemptions)
