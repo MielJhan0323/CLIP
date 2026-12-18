@@ -252,7 +252,7 @@ export const make = (c0: Cfg) => {
     },
     music: {file: c.music, from: c.from, level: 0, gain: c.v3?.musicGain ?? 1, floor: c.v3?.musicFloor ?? 0.55, ramp: 150, dips, start: tl.segOut[1], swell: [end, 3]},
     extraSfx: [
-      sfx('keyboard-typing', 0, 0.12, Math.max(300, hookTypeMs(c.hookText ?? c.top, tl.segOut[hookN] + HOOK_LEAD) - HOOK_LEAD)),
+      ...(c.textpro ? [] : [sfx('keyboard-typing', 0, 0.12, Math.max(300, hookTypeMs(c.hookText ?? c.top, tl.segOut[hookN] + HOOK_LEAD) - HOOK_LEAD))]),
       ...(c.clean ? [] : [sfx('record-scratch', tl.segOut[1] - 60, 0.16, 450)]),
       ...(flashO >= 0 ? [sfx('bass-boosted-vine-boom', flashO - 60, 0.07, 450)] : []),
       ...(c.clean ? [sfx('mg-whoosh', 0, 0.16, 500)] : [sfx('mg-swoosh', arrow, 0.16, 500)]),
