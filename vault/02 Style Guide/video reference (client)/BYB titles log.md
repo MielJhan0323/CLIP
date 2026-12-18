@@ -157,3 +157,17 @@ Add every new title here when it is written.
 - Trevor's NBA GOAT is not who you think
 - This card was $20,000… guess what it's worth now
 - His signature is so clean a legend called him
+
+## b50 (2026-12-18, 12 golden-rule re-cuts, TEXTPRO lite, cutout pops)
+- This QB has no respect for his autograph
+- We asked Trevor his dream golf foursome… pick #1 is wild
+- He kept this Tiger card for 4 years… then gave it away
+- He brought Trevor a gift… it was Trevor
+- He bought it for $10… wait till he prices the 1-of-1
+- Every coach made him roll right… so he did this
+- We gave an NFL QB a touchdown celly… would he do it?
+- Every QB needs someone to call… his is a legend
+- He said one coach taught him more than his whole career
+- He pulled Josh Allen in true gold… but wait for the name
+- The other team was cheering louder than the Jags
+- Is Dan Marino top 10 all time? Then they pulled this

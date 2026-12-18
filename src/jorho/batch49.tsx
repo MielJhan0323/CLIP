@@ -11,8 +11,8 @@ import {OverlayDrop} from './graphs';
 import {Img, staticFile} from 'remotion';
 
 // 12-18 user: no cards — CapCut-style bg-removed player cutouts that pop up briefly beside him (pop SFX each), like the refs
-type Pop = {img: string; a: number; d: number; x: number; y: number; h: number; tilt: number};
-const Pops = ({o, at, pops}: {o: number; at: At; pops: Pop[]}) => <>{pops.map((p, i) => { const e = o - at(p.a); if (e < 0 || e > p.d) return null;
+export type Pop = {img: string; a: number; d: number; x: number; y: number; h: number; tilt: number};
+export const Pops = ({o, at, pops}: {o: number; at: At; pops: Pop[]}) => <>{pops.map((p, i) => { const e = o - at(p.a); if (e < 0 || e > p.d) return null;
   const sIn = e < 140 ? 0.3 + 0.85 * (e / 140) : e < 230 ? 1.15 - 0.15 * ((e - 140) / 90) : 1; const out = Math.min(1, (p.d - e) / 110);
   return <Img key={i} src={staticFile(p.img)} style={{position: 'absolute', left: p.x, top: p.y, height: p.h, opacity: out,
     transform: `scale(${sIn * (0.9 + 0.1 * out)}) rotate(${p.tilt}deg)`, transformOrigin: '50% 100%',

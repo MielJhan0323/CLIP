@@ -47,6 +47,7 @@ import {B44, B44_MS} from './jorho/batch44';
 import {B45, B45_MS} from './jorho/batch45';
 import {B46, B46_MS, B47, B47_MS, B48, B48_MS} from './jorho/batch46';
 import {B49, B49_MS} from './jorho/batch49';
+import {B50, B50_MS} from './jorho/batch50';
 import {GD, GD_MS} from './byb/guessdoc';
 import {FN, FN_MS} from './campaigns/fn/fn';
 import {B42, B42_MS} from './jorho/batch42';
@@ -440,6 +441,18 @@ export const RemotionRoot = () => (
   <Composition id="B49Goat" component={B49.Goat} fps={30} width={1080} height={1920} durationInFrames={Math.round((B49_MS.Goat / 1000) * 30)} />
   <Composition id="B49Fields" component={B49.Fields} fps={30} width={1080} height={1920} durationInFrames={Math.round((B49_MS.Fields / 1000) * 30)} />
   <Composition id="B49Pen" component={B49.Pen} fps={30} width={1080} height={1920} durationInFrames={Math.round((B49_MS.Pen / 1000) * 30)} />
+  <Composition id="B50Ant" component={B50.Ant} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Ant / 1000) * 30)} />
+  <Composition id="B50Jesus" component={B50.Jesus} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Jesus / 1000) * 30)} />
+  <Composition id="B50Tiger" component={B50.Tiger} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Tiger / 1000) * 30)} />
+  <Composition id="B50Gift" component={B50.Gift} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Gift / 1000) * 30)} />
+  <Composition id="B50Flip" component={B50.Flip} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Flip / 1000) * 30)} />
+  <Composition id="B50Lefty" component={B50.Lefty} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Lefty / 1000) * 30)} />
+  <Composition id="B50Celly" component={B50.Celly} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Celly / 1000) * 30)} />
+  <Composition id="B50Peyton" component={B50.Peyton} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Peyton / 1000) * 30)} />
+  <Composition id="B50Coen" component={B50.Coen} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Coen / 1000) * 30)} />
+  <Composition id="B50Josh" component={B50.Josh} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Josh / 1000) * 30)} />
+  <Composition id="B50Rogers" component={B50.Rogers} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Rogers / 1000) * 30)} />
+  <Composition id="B50Marino" component={B50.Marino} fps={30} width={1080} height={1920} durationInFrames={Math.round((B50_MS.Marino / 1000) * 30)} />
   <Composition id="B47Mills" component={B47.Mills} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Mills / 1000) * 30)} />
   <Composition id="B47Rogers" component={B47.Rogers} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Rogers / 1000) * 30)} />
   <Composition id="B47Gift" component={B47.Gift} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Gift / 1000) * 30)} />
