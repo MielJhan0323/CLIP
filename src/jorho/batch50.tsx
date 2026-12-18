@@ -85,9 +85,9 @@ const COEN = sp(COEN_C, {top: 'He said one coach taught him more than his [whole
 
 // 10) "Josh Allen, true gold." → not that Josh Allen: "the real Josh Hines-Allen before he changed his name"
 const P_JOSH = [pop('josh_allen', 12600, 'L'), pop('hines_allen', 22800, 'R', 1500)];
-const JOSH = sp(JOSH_C, {top: 'He pulled Josh Allen in [true gold]… but wait for the name', topEmoji: '1f480', hookText: '[TRUE GOLD] JOSH ALLEN', hookSeat: 'M', arrowAt: 10700,
-  segs: [[10600, 25800]], tension: 22800, flash: [22800, 'green'],
-  sfx: (at) => [open(at, 10600, 'ding'), ...popSfx(at, P_JOSH), riser(at, 22800), sfx('g-akward-sfx', at(24800), 0.3, 1200)],
+const JOSH = sp(JOSH_C, {top: 'He pulled Josh Allen in [true gold]… but wait for the name', topEmoji: '1f480', hookText: '[TRUE GOLD] JOSH ALLEN', hookSeat: 'M', arrowAt: 10100,
+  segs: [[9960, 26050]], tension: 22800, flash: [22800, 'green'],
+  sfx: (at) => [open(at, 9960, 'ding'), ...popSfx(at, P_JOSH), riser(at, 22800), sfx('g-akward-sfx', at(24800), 0.3, 1200)],
   cta: 'Did you know he changed his name?'}, P_JOSH);
 
 // 11) "The other team's cheering more than the Jags here" → Traveling Trevors vs Rogers Realm
