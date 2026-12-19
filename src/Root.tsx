@@ -482,6 +482,14 @@ export const RemotionRoot = () => (
   <Composition id="FnJxInf" component={FN.JxInf} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxInf / 1000) * 30)} />
   <Composition id="FnJxSiege" component={FN.JxSiege} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxSiege / 1000) * 30)} />
   <Composition id="ModoDemo" component={Modo.Demo} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.Demo / 1000) * 30)} />
+  <Composition id="ModoBeastQueen" component={Modo.BeastQueen} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastQueen / 1000) * 30)} />
+  <Composition id="ModoBeastTrap" component={Modo.BeastTrap} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastTrap / 1000) * 30)} />
+  <Composition id="ModoBeastOp" component={Modo.BeastOp} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastOp / 1000) * 30)} />
+  <Composition id="ModoBeastLambo" component={Modo.BeastLambo} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastLambo / 1000) * 30)} />
+  <Composition id="ModoBeastHalf" component={Modo.BeastHalf} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastHalf / 1000) * 30)} />
+  <Composition id="FnTimLive" component={FN.TimLive} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimLive / 1000) * 30)} />
+  <Composition id="FnTimAd" component={FN.TimAd} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimAd / 1000) * 30)} />
+  <Composition id="FnTimBroc" component={FN.TimBroc} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimBroc / 1000) * 30)} />
   <Composition id="ModoBeastSnakes" component={Modo.BeastSnakes} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastSnakes / 1000) * 30)} />
   <Composition id="ModoBeastButton" component={Modo.BeastButton} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastButton / 1000) * 30)} />
   <Composition id="FnJxMuted" component={FN.JxMuted} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxMuted / 1000) * 30)} />

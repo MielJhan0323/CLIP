@@ -21,6 +21,9 @@ import jxDadW from './jx_dad.words.json';
 import jxYtW from './jx_yt.words.json';
 import jxJonesyW from './jx_jonesy.words.json';
 import timWinW from './tim_win.words.json';
+import timLiveW from './tim_live.words.json';
+import timAdW from './tim_ad.words.json';
+import timBrocW from './tim_broc.words.json';
 import jxChestW from './jx_chest.words.json';
 import jxMutedW from './jx_muted.words.json';
 import jxNickW from './jx_nick.words.json';
@@ -379,6 +382,32 @@ const TIMWIN: Cfg = {...JX, camX: 150, camY: 405, camW: 320, music: ['rat-dance-
   flash: [[79.22, '#ffffff'], [19.35, '#ffffff'], [25.45, '#3DFF5A'], [44.75, '#ffffff'], [86.55, '#FF3B3B']],
   endTag: {from: 49.9, text: '*RIP THE WIN STREAK*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
   sfx: [[79.2, 'g-ding-sfx.mp3', 0.12], [19.3, 'g-swoosh-sound-effects-1.mp3', 0.14], [25.45, 'g-money-sfx.mp3', 0.16], [86.55, 'g-akward-sfx.mp3', 0.18]] /* every SFX sits after the last word of a line, never on speech */};
-const C = {TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+// ===== TIM BATCH (user 12-19): strong first line + FP gameplay; SFX only between lines; swears cut out of segs =====
+const TIMB = {...JX, camX: 150, camY: 405, camW: 320, music: ['rat-dance-full.mp3', 0.04, 107.5] as [string, number, number]};
+// 250 DAMAGE: "120… 143… 178… 35. How does he have health?… How did he live that? Was that not more than 250?"
+const TIMLIVE: Cfg = {...TIMB, src: 'jx/tim_live.mp4', segs: [[28.0, 49.9]],
+  acts: [[33.75, '*HOW IS HE ALIVE?*', 1.4]],
+  title: 'Tim hit him for [250] damage… and he just kept living', emoji: '1f633', words: timLiveW as W[], hi: ['250', '35', 'live', 'help', '178', '143'],
+  punch: [28.1, 29.2, 30.6, 31.5, 32.3, 35.3, 37.7, 40.3, 42.7, 44.8, 46.8, 49.0],
+  flash: [[28.02, '#ffffff'], [33.75, '#ffffff'], [38.75, '#FF3B3B']],
+  endTag: {from: 48.3, text: '*HE KEPT LIVING*', emoji: '1f633', cx: 260, cy: 500, z: 0.85},
+  sfx: [[28.0, 'g-ding-sfx.mp3', 0.12], [33.75, 'g-shock-sfx.mp3', 0.16], [38.75, 'g-ceeday-huh-sound-effect-1.mp3', 0.18]]};
+// 32-WIN STREAK + THE RANDOM: "I'm really on a 32 win streak… go do this ad and immediately die" → "we weren't bots… I got killed by you three"
+const TIMAD: Cfg = {...TIMB, src: 'jx/tim_ad.mp4', segs: [[25.5, 26.85], [27.2, 30.2], [37.4, 41.8], [47.6, 50.3], [51.1, 52.1], [54.7, 58.8]],
+  acts: [[41.65, '*IT WAS A REAL PLAYER*', 1.6]],
+  title: 'Tim was on a [32 win] streak… then the guy he killed spoke up', emoji: '1f480', words: timAdW as W[], hi: ['32', 'streak', 'die', 'bots', 'randoms', 'three', 'christmas', 'bot'],
+  punch: [25.6, 27.3, 29.3, 37.5, 39.5, 41.0, 47.7, 49.4, 51.2, 54.8, 56.0, 57.3],
+  flash: [[25.52, '#ffffff'], [41.65, '#FF3B3B']],
+  endTag: {from: 57.2, text: '*MERRY CHRISTMAS*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
+  sfx: [[25.5, 'g-ding-sfx.mp3', 0.12], [41.65, 'g-akward-sfx.mp3', 0.18]]};
+// HOT SAUCE ON BROCCOLI: "he got a head of broccoli and he's putting hot sauce on it" → "butter makes everything better"
+const TIMBROC: Cfg = {...TIMB, src: 'jx/tim_broc.mp4', segs: [[21.4, 28.95], [29.25, 30.7], [31.3, 33.6], [35.1, 38.3], [43.5, 48.0]],
+  acts: [[38.25, '*THE BROCCOLI DEBATE*', 1.4]],
+  title: 'His teammate put hot sauce on [broccoli]… Tim was NOT okay', emoji: '1f480', words: timBrocW as W[], hi: ['broccoli', 'hot', 'sauce', 'disgusting', 'butter', 'better'],
+  punch: [21.5, 23.0, 25.0, 26.5, 28.4, 29.3, 31.4, 32.9, 35.2, 37.3, 43.6, 45.0, 46.6],
+  flash: [[21.42, '#ffffff'], [30.65, '#FF3B3B'], [47.85, '#3DFF5A']],
+  endTag: {from: 46.4, text: '*BUTTER > HOT SAUCE*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
+  sfx: [[21.4, 'g-ding-sfx.mp3', 0.12], [30.65, 'g-akward-sfx.mp3', 0.18], [47.85, 'g-correct-sfx.mp3', 0.16]]};
+const C = {TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;

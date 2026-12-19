@@ -8,6 +8,11 @@ import {DEAG, CAPTION_ROT, DeagText} from '../fn/deag';
 import W0 from '../modo_words.json';
 import BE28 from './beast_e2_8.words.json';
 import BE33 from './beast_e3_3.words.json';
+import BE212 from './beast_e2_12.words.json';
+import BE213 from './beast_e2_13.words.json';
+import BE31 from './beast_e3_1.words.json';
+import BE312 from './beast_e3_12.words.json';
+import BE25 from './beast_e2_5.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -150,5 +155,53 @@ const BEAST_SNAKES = mk({
   sfx: [{t: 2.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 16.15, f: 'g-riser-loud', v: 0.4, d: 1.1}, {t: 18.35, f: 'g-impostor-syndrome', v: 0.3, d: 1.5},
     {t: 21.75, f: 'g-shock-sfx', v: 0.18, d: 0.9}, {t: 29.85, f: 'g-akward-sfx', v: 0.2, d: 1.4}, {t: 36.45, f: 'g-ceeday-huh-sound-effect-1', v: 0.18, d: 0.6}],
   end: '*WOULD YOU STAY IN?*', endEmoji: '1f480', music: ['rat-dance-full.mp3', 0, 0]});
-export const Modo = {BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+
+// ===== BEAST BATCH (user 12-19: 5 more, high virality, sample-like moments, white top block, keep reactions, SFX only between lines) =====
+const BW = {capCol: '#ffe81a', introZoom: true, whiteTop: 380, music: ['rat-dance-full.mp3', 0, 0] as [string, number, number]};
+// 1 CHESS PLAN: "we might win in five moves, but we need to give up our queen" → who's watching → Magnus Carlsen
+const BEAST_QUEEN = mk({...BW, src: 'beast/e2_12.mp4', words: BE212 as Wd[],
+  segs: [[0, 6.9], [29.9, 43.4]], shots: [{t: 0.0, cx: 1146, k: 1.78}, {t: 0.75, cx: 943, k: 1.78}, {t: 6.76, cx: 1238, k: 1.78}, {t: 9.63, cx: 1183, k: 1.78}, {t: 13.64, cx: 1204, k: 1.78}, {t: 15.6, cx: 1071, k: 1.78}, {t: 17.14, cx: 1119, k: 1.78}, {t: 18.02, cx: 1315, k: 1.78}, {t: 20.52, cx: 970, k: 1.78}, {t: 25.73, cx: 1127, k: 1.78}, {t: 30.03, cx: 979, k: 1.78}, {t: 32.82, cx: 960, k: 1.78}, {t: 33.49, cx: 979, k: 1.78}, {t: 37.5, cx: 1050, k: 1.78}, {t: 39.87, cx: 962, k: 1.78}, {t: 42.17, cx: 1373, k: 1.78}],
+  title: ['They planned to sacrifice the queen… then saw ', 'who was watching', ''], emoji: '1f633',
+  acts: [{t: 32.3, text: '*SEES WHO IS WATCHING*', st: 'checking_orange', d: 1.8}],
+  flashes: [{t: 0.02, col: '#ffffff'}, {t: 38.1, col: '#ffffff'}, {t: 43.35, col: '#3dff5a'}], black: [38.1],
+  punch: [0.05, 1.3, 3.0, 4.9, 30.0, 31.2, 34.6, 36.1, 37.7, 40.1, 42.0],
+  sfx: [{t: 0.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 32.3, f: 'g-riser-loud', v: 0.4, d: 2.2}, {t: 38.1, f: 'g-shock-sfx', v: 0.18, d: 0.9}],
+  end: '*NO PRESSURE*', endEmoji: '1f480'});
+// 2 TRAPDOOR CHESS: "Pieces are about to fall" → they take the queen down → "it's not over"
+const BEAST_TRAP = mk({...BW, src: 'beast/e2_13.mp4', words: BE213 as Wd[],
+  segs: [[0, 27.2]], shots: [{t: 0.0, cx: 1035, k: 1.78}, {t: 1.63, cx: 1231, k: 1.78}, {t: 4.38, cx: 1238, k: 1.78}, {t: 5.55, cx: 1284, k: 1.78}, {t: 8.01, cx: 664, k: 1.78}, {t: 11.43, cx: 1098, k: 1.78}, {t: 13.85, cx: 307, k: 1.78}, {t: 15.6, cx: 1617, k: 1.78}, {t: 16.77, cx: 1411, k: 1.78}, {t: 18.1, cx: 979, k: 1.78}, {t: 19.52, cx: 1058, k: 1.78}, {t: 20.73, cx: 943, k: 1.78}, {t: 22.11, cx: 983, k: 1.78}, {t: 23.9, cx: 1060, k: 1.78}, {t: 25.28, cx: 973, k: 1.78}, {t: 26.19, cx: 968, k: 1.78}],
+  title: ['In this chess game, lose a piece and it ', 'falls through the floor', ''], emoji: '1f633',
+  acts: [{t: 13.05, text: '*THE QUEEN IS GONE*', st: 'checking_orange', d: 1.8}],
+  flashes: [{t: 0.02, col: '#ff3b3b'}, {t: 9.5, col: '#ff3b3b'}, {t: 13.05, col: '#ffffff'}], black: [9.5],
+  punch: [0.05, 2.3, 3.4, 5.3, 8.0, 9.6, 11.6, 13.1, 15.2, 17.0, 19.4, 20.8, 22.5, 25.4],
+  sfx: [{t: 0.0, f: 'g-akward-sfx', v: 0.14, d: 0.9}, {t: 6.7, f: 'g-riser-loud', v: 0.4, d: 1.3}, {t: 9.5, f: 'g-impostor-syndrome', v: 0.28, d: 1.5}, {t: 13.05, f: 'g-shock-sfx', v: 0.18, d: 0.9}, {t: 24.75, f: 'g-ceeday-huh-sound-effect-1', v: 0.16, d: 0.6}],
+  end: '*IT IS NOT OVER*', endEmoji: '1f633'});
+// 3 OPERATION: "one simple rule… touch the metal and your heart shatters" → a spine surgeon steps up
+const BEAST_OP = mk({...BW, src: 'beast/e3_1.mp4', words: BE31 as Wd[],
+  segs: [[8.0, 24.3], [38.2, 43.8]], shots: [{t: 0.0, cx: 1640, k: 2.36}, {t: 0.79, cx: 645, k: 2.36}, {t: 8.34, cx: 851, k: 2.36}, {t: 9.51, cx: 812, k: 2.36}, {t: 15.68, cx: 960, k: 2.36}, {t: 16.31, cx: 1146, k: 2.36}, {t: 18.02, cx: 960, k: 2.36}, {t: 19.73, cx: 1112, k: 2.36}, {t: 22.94, cx: 927, k: 2.36}, {t: 26.36, cx: 1329, k: 2.36}, {t: 31.91, cx: 960, k: 2.36}, {t: 35.66, cx: 1056, k: 2.36}, {t: 38.54, cx: 837, k: 2.36}],
+  title: ['Touch the metal once and you go home… then a ', 'surgeon', ' steps up'], emoji: '1f633',
+  acts: [{t: 18.05, text: '*ONE TOUCH AND YOU ARE OUT*', st: 'checking_orange', d: 1.4}],
+  flashes: [{t: 8.02, col: '#ffffff'}, {t: 18.05, col: '#ff3b3b'}, {t: 43.65, col: '#ffffff'}], black: [18.05],
+  punch: [8.05, 9.6, 11.6, 13.0, 16.9, 19.4, 21.0, 23.0, 38.3, 40.3, 42.2],
+  sfx: [{t: 8.0, f: 'g-ding-sfx', v: 0.14, d: 0.8}, {t: 13.8, f: 'g-riser-loud', v: 0.4, d: 3.0}, {t: 18.05, f: 'g-impostor-syndrome', v: 0.28, d: 1.35}, {t: 43.65, f: 'g-anime-wow-sound-effect', v: 0.18, d: 1.0}],
+  end: '*STEADY HANDS ONLY*', endEmoji: '1f633'});
+// 4 LAMBORGHINI TRADE: "win over a million dollars worth of stuff" → trade a Lambo so someone eliminates themselves
+const BEAST_LAMBO = mk({...BW, src: 'beast/e3_12.mp4', words: BE312 as Wd[],
+  segs: [[9.1, 25.4], [29.9, 31.3]], shots: [{t: 0.0, cx: 960, k: 1.78}, {t: 1.96, cx: 1029, k: 1.78}, {t: 3.59, cx: 795, k: 1.78}, {t: 7.42, cx: 1135, k: 1.78}, {t: 8.76, cx: 793, k: 1.78}, {t: 10.47, cx: 1160, k: 1.78}, {t: 13.14, cx: 1196, k: 1.78}, {t: 15.35, cx: 1069, k: 1.78}, {t: 17.64, cx: 912, k: 1.78}, {t: 20.06, cx: 1363, k: 1.78}, {t: 23.73, cx: 1551, k: 1.78}, {t: 24.69, cx: 1357, k: 1.78}, {t: 26.07, cx: 872, k: 1.78}, {t: 30.78, cx: 432, k: 1.78}],
+  title: ['Would you eliminate yourself for a ', 'Lamborghini', '?'], emoji: '1f633',
+  acts: [{t: 25.25, text: '*A LAMBO FOR YOUR SPOT*', st: 'money_lime', d: 1.5}],
+  flashes: [{t: 9.12, col: '#ffffff'}, {t: 12.75, col: '#3dff5a'}, {t: 25.25, col: '#3dff5a'}], black: [25.25],
+  punch: [9.15, 10.6, 12.0, 13.0, 14.7, 16.5, 18.2, 19.8, 21.4, 23.0, 24.2, 30.0],
+  sfx: [{t: 9.1, f: 'g-ding-sfx', v: 0.14, d: 0.8}, {t: 12.75, f: 'g-money-sfx', v: 0.18, d: 0.25}, {t: 25.25, f: 'g-money-sfx', v: 0.2, d: 1.2}],
+  end: '*WOULD YOU TAKE IT?*', endEmoji: '1f633'});
+// 5 HALF A MILLION: "half a million dollars is one arm length away" → "Nope. They've got families" → crowd erupts
+const BEAST_HALF = mk({...BW, src: 'beast/e2_5.mp4', words: BE25 as Wd[],
+  segs: [[0, 16.8]], shots: [{t: 0.0, cx: 1331, k: 1.78}, {t: 6.46, cx: 902, k: 1.78}, {t: 11.22, cx: 1091, k: 1.78}],
+  title: ['Half a million dollars, one arm\'s length away… ', 'would you grab it', '?'], emoji: '1f4b0',
+  acts: [{t: 10.25, text: '*HE THINKS ABOUT IT*', st: 'checking_orange', d: 1.1}],
+  flashes: [{t: 0.02, col: '#ffffff'}, {t: 5.15, col: '#3dff5a'}, {t: 14.0, col: '#ffffff'}], black: [14.0],
+  punch: [0.05, 1.0, 2.4, 3.8, 6.0, 6.7, 8.1, 9.3, 11.4, 12.7, 14.5, 15.7],
+  sfx: [{t: 0.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 5.15, f: 'g-money-sfx', v: 0.18, d: 0.8}, {t: 10.25, f: 'g-riser-loud', v: 0.35, d: 1.1}, {t: 13.95, f: 'g-anime-wow-sound-effect', v: 0.16, d: 0.55}],
+  end: '*WOULD YOU GRAB IT?*', endEmoji: '1f4b0'});
+export const Modo = {BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
