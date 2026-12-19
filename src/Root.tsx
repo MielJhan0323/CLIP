@@ -48,6 +48,7 @@ import {B45, B45_MS} from './jorho/batch45';
 import {B46, B46_MS, B47, B47_MS, B48, B48_MS} from './jorho/batch46';
 import {B49, B49_MS} from './jorho/batch49';
 import {B50, B50_MS} from './jorho/batch50';
+import {Modo, MODO_MS} from './campaigns/modo/modo';
 import {GD, GD_MS} from './byb/guessdoc';
 import {FN, FN_MS} from './campaigns/fn/fn';
 import {B42, B42_MS} from './jorho/batch42';
@@ -479,6 +480,7 @@ export const RemotionRoot = () => (
   <Composition id="FnJxBalle" component={FN.JxBalle} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxBalle / 1000) * 30)} />
   <Composition id="FnJxInf" component={FN.JxInf} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxInf / 1000) * 30)} />
   <Composition id="FnJxSiege" component={FN.JxSiege} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxSiege / 1000) * 30)} />
+  <Composition id="ModoDemo" component={Modo.Demo} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.Demo / 1000) * 30)} />
   <Composition id="FnJxMuted" component={FN.JxMuted} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxMuted / 1000) * 30)} />
   <Composition id="FnJxNick" component={FN.JxNick} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxNick / 1000) * 30)} />
   <Composition id="FnJxSubs" component={FN.JxSubs} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxSubs / 1000) * 30)} />
