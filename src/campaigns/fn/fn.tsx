@@ -372,13 +372,13 @@ const JXSIEGE: Cfg = {...JX, ssjXY: [540, 640], ssj: [[56.8, 57.7]], ssjCut: {di
   endTag: {from: 58.2, text: '*PROBABLY CHEATING*', emoji: '1f480', cx: 275, cy: 830, z: 0.85},
   sfx: [[1.8, 'g-ding-sfx.mp3', 0.22], [6.4, 'g-akward-sfx.mp3', 0.22], [8.0, 'g-ceeday-huh-sound-effect-1.mp3', 0.2], [21.8, 'g-correct-sfx.mp3', 0.2], [34.3, 'g-shock-sfx.mp3', 0.2], [38.3, 'g-anime-wow-sound-effect.mp3', 0.2], [44.0, 'g-fahhh-sfx.mp3', 0.22], [51.4, 'g-riser-sfx.mp3', 0.2], [55.6, 'g-riser-thor.mp3', 0.16], [57.2, 'g-money-sfx.mp3', 0.2], [58.3, 'g-studio-audience-awwww-sound-fx.mp3', 0.18]]};
 // TIM (TimTheTatman FP campaign, viral editing): first-person squad wipe → #1 → "34 win streak… about to do the ad, so that win streak is gone"
-const TIMWIN: Cfg = {...JX, camX: 150, camY: 405, camW: 320, music: ['rat-dance-full.mp3', 0.04, 107.5], src: 'jx/tim_win.mp4', segs: [[19.3, 25.6], [30.0, 32.9], [43.8, 44.9], [47.0, 51.5], [78.0, 82.7], [84.7, 86.8]],
+const TIMWIN: Cfg = {...JX, camX: 150, camY: 405, camW: 320, music: ['rat-dance-full.mp3', 0.04, 107.5], src: 'jx/tim_win.mp4', segs: [[79.2, 82.7], [84.7, 87.6], [19.3, 25.6], [30.0, 32.9], [43.8, 44.9], [47.0, 51.5]] /* user 12-19: open on the win-streak hook, then the run that built it */,
   acts: [[22.0, '*CRACKS ALL THREE*', 1.7], [44.75, '*34 WINS IN A ROW*', 1.8]] /* typed lines only in speech gaps (user 12-19: SFX covered his words) */,
-  title: 'Tim was on a [34 win] streak in first person… then he says this', emoji: '1f480', words: timWinW as W[], hi: ['cracked', 'dead', 'sick', 'nice', 'talking', 'dope', '34', 'gone', 'ad'],
-  punch: [19.4, 20.8, 23.8, 25.1, 30.1, 31.2, 32.0, 43.9, 47.1, 48.7, 50.9, 79.3, 81.2, 85.2],
-  flash: [[19.35, '#ffffff'], [25.45, '#3DFF5A'], [44.75, '#ffffff'], [86.55, '#FF3B3B']],
-  endTag: {from: 85.2, text: '*WIN STREAK GONE*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
-  sfx: [[19.3, 'g-ding-sfx.mp3', 0.14], [25.45, 'g-money-sfx.mp3', 0.16], [86.55, 'g-akward-sfx.mp3', 0.18]] /* every SFX sits after the last word of a line, never on speech */};
+  title: 'Tim was on a [34 win] streak in first person… then threw it away for this', emoji: '1f480', words: timWinW as W[], hi: ['cracked', 'dead', 'sick', 'nice', 'talking', 'dope', '34', 'gone', 'ad'],
+  punch: [79.25, 80.1, 81.2, 85.2, 86.6, 19.4, 20.8, 23.8, 25.1, 30.1, 31.2, 32.0, 43.9, 47.1, 48.7],
+  flash: [[79.22, '#ffffff'], [19.35, '#ffffff'], [25.45, '#3DFF5A'], [44.75, '#ffffff'], [86.55, '#FF3B3B']],
+  endTag: {from: 49.9, text: '*RIP THE WIN STREAK*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
+  sfx: [[79.2, 'g-ding-sfx.mp3', 0.12], [19.3, 'g-swoosh-sound-effects-1.mp3', 0.14], [25.45, 'g-money-sfx.mp3', 0.16], [86.55, 'g-akward-sfx.mp3', 0.18]] /* every SFX sits after the last word of a line, never on speech */};
 const C = {TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;

@@ -7,6 +7,7 @@ import {loadFont} from '@remotion/fonts';
 import {DEAG, CAPTION_ROT, DeagText} from '../fn/deag';
 import W0 from '../modo_words.json';
 import BE28 from './beast_e2_8.words.json';
+import BE33 from './beast_e3_3.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -20,7 +21,7 @@ type Shot = {t: number; cx: number; k: number; cy?: number};
 const PANEL = (t: number): Shot => ({t, cx: 282, k: 1.92, cy: 414}); // logo sits under the title
 type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, string]; emoji: string;
   acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[]; bw?: [number, number][]; endEmoji?: string;
-  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean};
+  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean};
 
 const mk = (c: Cfg) => {
   const offs: number[] = []; let acc = 0; for (const [a, b] of c.segs) { offs.push(acc); acc += b - a; }
@@ -42,7 +43,8 @@ const mk = (c: Cfg) => {
     const shot = [...c.shots].reverse().find((s) => s.t <= src + 0.001) ?? c.shots[0];
     const sinceShot = src - shot.t;
     const pk = c.punch.reduce((m, p) => { const e = o - at(p); return e >= 0 && e < 0.35 ? Math.max(m, 0.1 * (1 - e / 0.35)) : m; }, 0);
-    const k = shot.k * (1 + 0.035 * Math.min(1, sinceShot / 2.5) + pk);
+    const iz = c.introZoom ? interpolate(o, [0, 0.5], [1.3, 1], {...clamp, easing: (x) => 1 - Math.pow(1 - x, 3)}) : 1; // zoom-out intro (user 12-19)
+    const k = shot.k * (1 + 0.035 * Math.min(1, sinceShot / 2.5) + pk) * iz;
     const cy = shot.cy ?? 540;
     const x = 540 - shot.cx * k, y = 960 - cy * k;
     const phi = ph.findIndex((p) => o >= p.a && o < p.b);
@@ -129,5 +131,20 @@ const BEAST_BUTTON = mk({
   punch: [0.05, 4.1, 5.0, 7.7, 9.5, 10.0, 12.0, 14.6, 22.0, 23.1],
   sfx: [{t: 0.0, f: 'g-ding-sfx', v: 0.25, d: 1.2}, {t: 5.0, f: 'g-money-sfx', v: 0.22, d: 1.3}, {t: 14.5, f: 'g-riser-loud', v: 0.5, d: 3.0}, {t: 22.0, f: 'g-money-sfx', v: 0.22, d: 1.3}, {t: 23.5, f: 'g-akward-sfx', v: 0.22, d: 1.4}],
   end: '*WOULD YOU TAKE THE DEAL?*', endEmoji: '1f4b0', music: ['rat-dance-full.mp3', 0, 0]});
-export const Modo = {BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+
+// BEAST SNAKES (user 12-19: same footage as sample 3, white-box title, impostor-syndrome hit, intro zoom). Letterboxed source → k 2.1 hides the bars.
+const SK = (t: number, cx: number): Shot => ({t, cx, k: 2.36}); // picture is 1920×820 inside the frame (bars 130 px)
+const BEAST_SNAKES = mk({
+  src: 'beast/e3_3.mp4', words: BE33 as Wd[], capCol: '#ffe81a', introZoom: true,
+  segs: [[2.0, 6.8], [14.5, 16.3], [17.2, 18.5], [20.5, 25.5], [26.3, 30.0], [31.4, 36.6], [37.0, 41.9]],
+  shots: [SK(2.0, 640), SK(4.0, 760), SK(5.0, 620), SK(6.0, 700), SK(14.5, 1240), SK(15.5, 960), SK(16.0, 760), SK(17.0, 1440), SK(18.0, 960), SK(21.0, 670), SK(22.0, 960), SK(23.0, 1150),
+    SK(24.0, 420), SK(25.0, 670), SK(26.3, 780), SK(27.0, 1060), SK(28.0, 860), SK(29.0, 780), SK(30.0, 1150), SK(31.4, 580), SK(36.0, 960), SK(37.0, 1150), SK(39.0, 1060), SK(40.0, 770)],
+  title: ['Nobody knew why there was a ', 'glass box', ' on their board… until this'], emoji: '1f633',
+  acts: [{t: 18.35, text: '*SNAKES INCOMING*', st: 'checking_orange', d: 1.6}],
+  flashes: [{t: 2.02, col: '#ffffff'}, {t: 18.35, col: '#ff3b3b'}, {t: 21.75, col: '#ffffff'}, {t: 29.85, col: '#ff3b3b'}], black: [18.35],
+  punch: [2.05, 3.7, 4.7, 14.6, 15.6, 17.3, 20.6, 22.7, 24.4, 26.4, 28.5, 31.5, 33.2, 37.1, 39.4],
+  sfx: [{t: 2.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 16.15, f: 'g-riser-loud', v: 0.4, d: 1.1}, {t: 18.35, f: 'g-impostor-syndrome', v: 0.3, d: 1.5},
+    {t: 21.75, f: 'g-shock-sfx', v: 0.18, d: 0.9}, {t: 29.85, f: 'g-akward-sfx', v: 0.2, d: 1.4}, {t: 36.45, f: 'g-ceeday-huh-sound-effect-1', v: 0.18, d: 0.6}],
+  end: '*WOULD YOU STAY IN?*', endEmoji: '1f480', music: ['rat-dance-full.mp3', 0, 0]});
+export const Modo = {BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
