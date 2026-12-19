@@ -18,7 +18,7 @@ const WORDS = W0 as Wd[];
 type Shot = {t: number; cx: number; k: number; cy?: number};
 const PANEL = (t: number): Shot => ({t, cx: 282, k: 1.92, cy: 414}); // logo sits under the title
 type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, string]; emoji: string;
-  acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[];
+  acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[]; bw?: [number, number][]; endEmoji?: string;
   punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]};
 
 const mk = (c: Cfg) => {
@@ -48,11 +48,15 @@ const mk = (c: Cfg) => {
     const flash = c.flashes.reduce((m, fl) => { const e = o - at(fl.t); return e >= 0 && e < 0.3 ? {a: 0.75 * (1 - e / 0.3), col: fl.col} : m; }, {a: 0, col: '#fff'});
     // CapCut 'black flash 2' (ref 6.4–7.2 s): frame dips to near-black over 0.3 s, snaps back on the hit
     const blk = (c.black ?? []).reduce((m, bt) => { const e = at(bt) - o; return e > 0 && e <= 0.3 ? Math.max(m, 0.85 * (1 - e / 0.3)) : m; }, 0);
+    const isBw = (c.bw ?? []).some(([a, b]) => src >= a && src < b);
+    const endA = o > total - 1.6; // warm vintage end grade (ref Clix 'W CLIX')
+    const grade = isBw ? 'grayscale(1) contrast(1.25)' : endA ? 'sepia(0.35) saturate(0.8) contrast(1.08) brightness(0.92)' : 'none';
+    const fadeOut = interpolate(o, [total - 0.45, total], [0, 0.85], clamp);
     const tA = o < 0.15 ? 1 - o / 0.15 : 0; // opener flash-in
     const [t1, hi, t2] = c.title;
     return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       {c.segs.map(([a, b], i) => <Sequence key={i} from={Math.round(offs[i] * FPS)} durationInFrames={Math.round((b - a) * FPS)}>
-        <div style={{position: 'absolute', left: x, top: y, width: 1920 * k, height: 1080 * k}}>
+        <div style={{position: 'absolute', left: x, top: y, width: 1920 * k, height: 1080 * k, filter: grade}}>
           <OffthreadVideo src={staticFile('modo/modo.mp4')} startFrom={Math.round(a * FPS)} style={{width: '100%', height: '100%'}}
             volume={(fr) => { const s = a + fr / FPS; return (c.mute ?? []).some(([m0, m1]) => s >= m0 && s < m1) ? 0 : 1; }} />
         </div></Sequence>)}
@@ -63,17 +67,22 @@ const mk = (c: Cfg) => {
       {/* typed *action* lines */}
       {c.acts.map((ac, i) => { const a = at(ac.t), d = ac.d ?? 1.6; if (o < a || o > a + d) return null;
         return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center'}}>
-          <DeagText st={DEAG[ac.st]} words={ac.text.split(' ')} t={o - a} life={d} sizeMul={0.95} /></div>; })}
-      {/* TEXTPRO lite captions, word-synced */}
-      {phi >= 0 && (() => { const p = ph[phi]; const ws = p.w.map((w) => [w.t.replace(/[^A-Za-z0-9$%'?!,.\-]/g, '').toUpperCase(), w.o - p.a] as [string, number]).filter(([w]) => w);
-        let n1 = 0, len = 0; for (const [w] of ws) { if (n1 > 0 && len + w.length > 14) break; len += w.length + 1; n1++; }
-        const lines = [ws.slice(0, n1), ws.slice(n1)].filter((l) => l.length); const st = DEAG[CAPTION_ROT[phi % CAPTION_ROT.length]];
-        return <div style={{position: 'absolute', left: 0, right: 0, top: 1380, textAlign: 'center'}}>
-          {lines.map((l, li) => <DeagText key={li} st={st} words={l.map(([w]) => w)} wt={l.map(([, t]) => t)} t={o - p.a} life={p.b - p.a} sizeMul={1.1} lite
-            acc={(kk) => li === lines.length - 1 && kk === l.length - 1} />)}</div>; })()}
-      {/* ending slam */}
-      {o > total - 1.5 && <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center'}}>
-        <DeagText st={DEAG.ending_gold} words={c.end.split(' ')} t={o - (total - 1.5)} life={1.5} /></div>}
+          <DeagText st={/^\*/.test(ac.text) ? {...DEAG[ac.st], anim: 'type', stag: 0.06, fade: 0.07} : DEAG[ac.st]} words={ac.text.split(' ')} t={o - a} life={d} sizeMul={0.95} /></div>; })}
+      {/* captions like ref (Clix podcast edit): words build in one by one, white caps, ONE keyword coloured + glow, lower-middle */}
+      {phi >= 0 && o < total - 1.6 && (() => { const p = ph[phi]; const ws = p.w.map((w) => ({t: w.t.replace(/[^A-Za-z0-9$%',.\-]/g, '').toUpperCase(), o: w.o})).filter((w) => w.t);
+        const money = ws.findIndex((w) => /\$|\d/.test(w.t)); const key = money >= 0 ? money : ws.reduce((m, w, i) => (w.t.length > ws[m].t.length ? i : m), 0);
+        const col = money >= 0 ? '#5dff3a' : ['#ffe81a', '#5dff3a', '#2ee8ff'][phi % 3];
+        const big = money >= 0 && ws.length === 1;
+        return <div style={{position: 'absolute', left: 40, right: 40, top: 1240, textAlign: 'center', fontFamily: 'LemonMilk', fontWeight: 700, fontSize: big ? 84 : 56, letterSpacing: 3, lineHeight: 1.15}}>
+          {ws.map((w, i) => { const e = o - w.o; if (e < 0) return null; const sc = interpolate(e, [0, 0.08, 0.14], [0.7, 1.08, 1], clamp);
+            const kc = i === key ? col : '#fff';
+            return <span key={i} style={{display: 'inline-block', margin: '0 10px', transform: `scale(${sc})`, color: kc,
+              textShadow: `0 4px 10px rgba(0,0,0,.8), 0 0 ${i === key ? 22 : 6}px ${i === key ? kc : 'rgba(0,0,0,.5)'}`, WebkitTextStroke: '1.5px rgba(0,0,0,.45)'}}>{w.t}</span>; })}</div>; })()}
+      {/* ending like ref: warm grade + emoji + typed orange *W …* line */}
+      {endA && <div style={{position: 'absolute', left: 0, right: 0, top: 1150, textAlign: 'center'}}>
+        <Img src={staticFile(`emoji-ios/${c.endEmoji ?? '1f480'}.png`)} style={{width: 150, height: 150, transform: `scale(${interpolate(o - (total - 1.6), [0, 0.1, 0.18], [0.5, 1.1, 1], clamp)})`}} />
+        <div style={{marginTop: 20}}><DeagText st={{...DEAG.checking_orange, anim: 'type', stag: 0.06, fade: 0.07}} words={c.end.split(' ')} t={o - (total - 1.6)} life={1.6} sizeMul={0.9} lite /></div></div>}
+      {fadeOut > 0 && <AbsoluteFill style={{background: '#000', opacity: fadeOut}} />}
       {blk > 0 && <AbsoluteFill style={{background: '#000', opacity: blk}} />}
       {flash.a > 0 && <AbsoluteFill style={{background: flash.col, opacity: flash.a, mixBlendMode: 'screen'}} />}
       {tA > 0 && <AbsoluteFill style={{background: '#fff', opacity: tA}} />}
@@ -84,6 +93,7 @@ const mk = (c: Cfg) => {
         <Audio src={staticFile(`sfx/${s.f}.mp3`)} volume={(fr) => s.v * Math.min(1, (s.d * FPS - fr) / 4)} /></Sequence>; })}
       {c.acts.map((ac, i) => <Sequence key={'ty' + i} from={Math.round(at(ac.t) * FPS)} durationInFrames={Math.round(Math.min(1.2, ac.text.length * 0.06 + 0.2) * FPS)}>
         <Audio src={staticFile('sfx/g-typing-sfx.mp3')} volume={0.55} /></Sequence>)}
+      <Sequence from={Math.round((total - 1.6) * FPS)} durationInFrames={Math.round(0.8 * FPS)}><Audio src={staticFile('sfx/g-typing-sfx.mp3')} volume={0.55} /></Sequence>
     </AbsoluteFill>;
   };
   return {Comp, total};
@@ -101,7 +111,7 @@ const DEMO = mk({
   punch: [57.3, 59.9, 60.8, 63.45, 69.3],
   sfx: [{t: 52.95, f: 'g-ding-sfx', v: 0.35, d: 1.2}, {t: 53.0, f: 'g-riser-loud', v: 0.55, d: 4.3}, {t: 57.3, f: 'g-anime-wow-sound-effect', v: 0.45, d: 1.5},
     {t: 60.8, f: 'g-money-sfx', v: 0.4, d: 1.2}, {t: 69.3, f: 'g-ding-sfx', v: 0.3, d: 1.0}],
-  end: '*STUDENT LOANS PAID*', music: ['rat-dance-full.mp3', 0.07, 107],
+  end: '*W PULL*', bw: [[63.45, 64.2]], endEmoji: '1f480', music: ['rat-dance-full.mp3', 0.07, 107],
 });
 
 export const Modo = {Demo: DEMO.Comp};

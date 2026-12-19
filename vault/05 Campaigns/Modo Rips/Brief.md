@@ -7,3 +7,4 @@
 - Engine: `src/campaigns/modo/modo.tsx` (`mk({segs, shots, title, acts, flashes, punch, sfx, end, music})`). Render `scripts/render_set.sh Modo modo <Key>`.
 - Swears in source: 62.0–63.3, 87.9–89.3, 124.6–128.6, 139.4–141.6 → cut around them.
 - Pulls: Alakazam $1,698 (57–62 s); more rips at 79–100 s, 103–121 s.
+- 12-19 user ref (Clix podcast edit): captions build word-by-word, white LEMON MILK caps, ONE keyword coloured+glow (money = green), lower-middle; B&W reaction cut; ending = warm grade + 💀 + typed orange *W …* + fade out. EVERY *text* line types out with typing SFX.
