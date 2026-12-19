@@ -18,7 +18,7 @@ const WORDS = W0 as Wd[];
 type Shot = {t: number; cx: number; k: number; cy?: number};
 const PANEL = (t: number): Shot => ({t, cx: 282, k: 1.92, cy: 414}); // logo sits under the title
 type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, string]; emoji: string;
-  acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[];
+  acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[];
   punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]};
 
 const mk = (c: Cfg) => {
@@ -46,6 +46,8 @@ const mk = (c: Cfg) => {
     const x = 540 - shot.cx * k, y = 960 - cy * k;
     const phi = ph.findIndex((p) => o >= p.a && o < p.b);
     const flash = c.flashes.reduce((m, fl) => { const e = o - at(fl.t); return e >= 0 && e < 0.3 ? {a: 0.75 * (1 - e / 0.3), col: fl.col} : m; }, {a: 0, col: '#fff'});
+    // CapCut 'black flash 2' (ref 6.4–7.2 s): frame dips to near-black over 0.3 s, snaps back on the hit
+    const blk = (c.black ?? []).reduce((m, bt) => { const e = at(bt) - o; return e > 0 && e <= 0.3 ? Math.max(m, 0.85 * (1 - e / 0.3)) : m; }, 0);
     const tA = o < 0.15 ? 1 - o / 0.15 : 0; // opener flash-in
     const [t1, hi, t2] = c.title;
     return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
@@ -72,6 +74,7 @@ const mk = (c: Cfg) => {
       {/* ending slam */}
       {o > total - 1.5 && <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center'}}>
         <DeagText st={DEAG.ending_gold} words={c.end.split(' ')} t={o - (total - 1.5)} life={1.5} /></div>}
+      {blk > 0 && <AbsoluteFill style={{background: '#000', opacity: blk}} />}
       {flash.a > 0 && <AbsoluteFill style={{background: flash.col, opacity: flash.a, mixBlendMode: 'screen'}} />}
       {tA > 0 && <AbsoluteFill style={{background: '#fff', opacity: tA}} />}
       {/* audio */}
@@ -94,7 +97,7 @@ const DEMO = mk({
   title: ['Ripping packs on ', 'Modo Rips', '… wait for the pull'], emoji: '1f440',
   acts: [{t: 53.3, text: '*RIPS A PACK*', st: 'checking_orange'}, {t: 57.3, text: '*THE PULL*', st: 'checking_orange', d: 1.4},
     {t: 60.8, text: '*$1,698 HIT*', st: 'money_lime', d: 1.0}, {t: 63.5, text: '*THEATER LOSES IT*', st: 'checking_orange'}],
-  flashes: [{t: 57.3, col: '#ffffff'}, {t: 60.8, col: '#3dff5a'}, {t: 69.3, col: '#ffffff'}],
+  flashes: [{t: 57.3, col: '#ffffff'}, {t: 60.8, col: '#3dff5a'}, {t: 69.3, col: '#ffffff'}], black: [57.3, 60.8],
   punch: [57.3, 59.9, 60.8, 63.45, 69.3],
   sfx: [{t: 52.95, f: 'g-ding-sfx', v: 0.35, d: 1.2}, {t: 53.0, f: 'g-riser-loud', v: 0.55, d: 4.3}, {t: 57.3, f: 'g-anime-wow-sound-effect', v: 0.45, d: 1.5},
     {t: 60.8, f: 'g-money-sfx', v: 0.4, d: 1.2}, {t: 69.3, f: 'g-ding-sfx', v: 0.3, d: 1.0}],
