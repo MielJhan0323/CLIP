@@ -487,6 +487,9 @@ export const RemotionRoot = () => (
   <Composition id="ModoBeastOp" component={Modo.BeastOp} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastOp / 1000) * 30)} />
   <Composition id="ModoBeastLambo" component={Modo.BeastLambo} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastLambo / 1000) * 30)} />
   <Composition id="ModoBeastHalf" component={Modo.BeastHalf} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastHalf / 1000) * 30)} />
+  <Composition id="ModoBeastRock" component={Modo.BeastRock} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastRock / 1000) * 30)} />
+  <Composition id="ModoBeastHeart" component={Modo.BeastHeart} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastHeart / 1000) * 30)} />
+  <Composition id="ModoBeastGlad" component={Modo.BeastGlad} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastGlad / 1000) * 30)} />
   <Composition id="FnTimLive" component={FN.TimLive} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimLive / 1000) * 30)} />
   <Composition id="FnTimAd" component={FN.TimAd} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimAd / 1000) * 30)} />
   <Composition id="FnTimBroc" component={FN.TimBroc} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimBroc / 1000) * 30)} />

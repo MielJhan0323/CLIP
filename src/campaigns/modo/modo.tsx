@@ -13,6 +13,9 @@ import BE213 from './beast_e2_13.words.json';
 import BE31 from './beast_e3_1.words.json';
 import BE312 from './beast_e3_12.words.json';
 import BE25 from './beast_e2_5.words.json';
+import BE21 from './beast_e2_1.words.json';
+import BE15 from './beast_e1_5.words.json';
+import BE24 from './beast_e2_4.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -26,7 +29,7 @@ type Shot = {t: number; cx: number; k: number; cy?: number};
 const PANEL = (t: number): Shot => ({t, cx: 282, k: 1.92, cy: 414}); // logo sits under the title
 type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, string]; emoji: string;
   acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[]; bw?: [number, number][]; endEmoji?: string;
-  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean; whiteTop?: number};
+  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean; whiteTop?: number; capWord?: boolean};
 
 const mk = (c: Cfg) => {
   const offs: number[] = []; let acc = 0; for (const [a, b] of c.segs) { offs.push(acc); acc += b - a; }
@@ -81,7 +84,16 @@ const mk = (c: Cfg) => {
         return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center'}}>
           <DeagText st={/^\*/.test(ac.text) ? {...DEAG[ac.st], anim: 'type', stag: 0.06, fade: 0.07} : DEAG[ac.st]} words={ac.text.split(' ')} t={o - a} life={d} sizeMul={0.95} /></div>; })}
       {/* captions like ref (Clix podcast edit): words build in one by one, white caps, ONE keyword coloured + glow, lower-middle */}
-      {phi >= 0 && o < total - 1.6 && (() => { const p = ph[phi]; const ws = p.w.map((w) => ({t: w.t.replace(/[^A-Za-z0-9$%',.\-]/g, '').toUpperCase(), o: w.o})).filter((w) => w.t);
+      {/* capWord (user 12-19 CapCut ref): ONE lowercase word at a time, Montserrat 800, yellow/cyan/white rotation, black outline + soft shadow, blur-in */}
+      {c.capWord && o < total - 1.6 && (() => { const aw = ph.flatMap((p) => p.w); let wi = -1; aw.forEach((w, i) => { if (w.o <= o) wi = i; });
+        if (wi < 0) return null; const w = aw[wi]; const nx = aw[wi + 1]?.o ?? total; if (o > Math.min(nx, w.o + 0.8)) return null;
+        const txt = w.t.replace(/[^A-Za-z0-9$%'\-]/g, '').toLowerCase().replace(/^-+|-+$/g, ''); if (!txt) return null;
+        const e = o - w.o; const bl = interpolate(e, [0, 0.1], [7, 0], clamp); const sc = interpolate(e, [0, 0.1], [1.12, 1], clamp);
+        const col = /\$|\d/.test(txt) ? '#3dff5a' : ['#fff200', '#22e6f2', '#ffffff'][wi % 3];
+        return <div style={{position: 'absolute', left: 0, right: 0, top: 1250, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 92,
+          color: col, WebkitTextStroke: '3px #000', paintOrder: 'stroke fill', textShadow: '0 0 12px rgba(0,0,0,.75), 0 4px 10px rgba(0,0,0,.6)',
+          transform: `scale(${sc})`, filter: `blur(${bl}px)`}}>{txt}</div>; })()}
+      {!c.capWord && phi >= 0 && o < total - 1.6 && (() => { const p = ph[phi]; const ws = p.w.map((w) => ({t: w.t.replace(/[^A-Za-z0-9$%',.\-]/g, '').toUpperCase(), o: w.o})).filter((w) => w.t);
         const money = ws.findIndex((w) => /\$|\d/.test(w.t)); const key = money >= 0 ? money : ws.reduce((m, w, i) => (w.t.length > ws[m].t.length ? i : m), 0);
         const col = money >= 0 ? '#5dff3a' : c.capCol ?? ['#ffe81a', '#5dff3a', '#2ee8ff'][phi % 3];
         const big = money >= 0 && ws.length === 1;
@@ -202,5 +214,40 @@ const BEAST_HALF = mk({...BW, src: 'beast/e2_5.mp4', words: BE25 as Wd[],
   punch: [0.05, 1.0, 2.4, 3.8, 6.0, 6.7, 8.1, 9.3, 11.4, 12.7, 14.5, 15.7],
   sfx: [{t: 0.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 5.15, f: 'g-money-sfx', v: 0.18, d: 0.8}, {t: 10.25, f: 'g-riser-loud', v: 0.35, d: 1.1}, {t: 13.95, f: 'g-anime-wow-sound-effect', v: 0.16, d: 0.55}],
   end: '*WOULD YOU GRAB IT?*', endEmoji: '1f4b0'});
-export const Modo = {BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+
+// ===== BEAST BATCH 3 (user 12-19: new viral clips, CapCut one-word subs from ref, Imposter Syndrome bg optional) =====
+const FF = (t: number, cx: number): Shot => ({t, cx, k: 1.78});
+const BW3 = {capCol: '#3dff5a', introZoom: true, whiteTop: 380, capWord: true};
+// 1 BOULDER RPS: "This is not normal rock-paper-scissors" → 100-lb boulder per win → basket already 300 → hold tight
+const BEAST_ROCK = mk({...BW3, src: 'beast/e2_1.mp4', words: BE21 as Wd[], music: ['imposter-syndrome.mp3', 0.05, 0],
+  segs: [[1.2, 3.95], [5.45, 24.4]],
+  shots: [FF(1.2, 950), FF(4.0, 960), FF(5.45, 915), FF(7.5, 600), FF(9.0, 630), FF(11.5, 800), FF(13.5, 760), FF(14.5, 960), FF(19.0, 920), FF(21.5, 1160), FF(22.5, 960)],
+  title: ['This isn\'t normal ', 'rock paper scissors', '… win and the other team gets a 100-pound boulder'], emoji: '1f633',
+  acts: [{t: 17.9, text: '*300 POUNDS ALREADY*', st: 'checking_orange', d: 1.4}],
+  flashes: [{t: 1.22, col: '#ffffff'}, {t: 10.5, col: '#ffffff'}, {t: 21.35, col: '#ff2a2a'}], black: [10.5],
+  punch: [1.25, 2.7, 5.5, 7.4, 9.0, 11.2, 13.5, 14.8, 16.9, 18.4, 20.0, 21.8, 23.4],
+  sfx: [{t: 1.2, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 10.55, f: 'g-ding-sfx', v: 0.1, d: 0.6}, {t: 21.32, f: 'g-shock-sfx', v: 0.18, d: 0.45}],
+  end: '*HOLD TIGHT*', endEmoji: '1f480'});
+// 2 HEART SMASH: "I'm about to break her real heart" → who wants to smash → "this is nothing" → smash → "that really is sad"
+const BEAST_HEART = mk({...BW3, src: 'beast/e1_5.mp4', words: BE15 as Wd[], music: ['imposter-syndrome.mp3', 0.05, 0],
+  segs: [[6.0, 9.35], [9.75, 15.8], [16.7, 25.2], [27.6, 33.75]],
+  shots: [FF(6.0, 930), FF(6.8, 650), FF(7.3, 540), FF(8.0, 960), FF(12.0, 960), FF(13.0, 420), FF(14.0, 1130), FF(15.3, 840), FF(16.0, 1085), FF(17.0, 1050), FF(17.4, 1310), FF(18.5, 700), FF(22.0, 900), FF(26.0, 960), FF(28.5, 930), FF(30.5, 800), FF(31.0, 1000), FF(32.5, 970)],
+  title: ['She said she\'s about to ', 'break her heart', '… she wasn\'t joking'], emoji: '1f633',
+  acts: [{t: 30.05, text: '*SMASH TIME*', st: 'checking_orange', d: 1.2}],
+  flashes: [{t: 6.02, col: '#ffffff'}, {t: 30.5, col: '#ff2a2a'}, {t: 31.1, col: '#ffffff'}], black: [30.45],
+  punch: [6.05, 7.4, 8.1, 9.8, 11.6, 13.0, 14.1, 16.8, 18.1, 20.6, 22.0, 24.0, 27.7, 29.2, 30.6, 32.3],
+  sfx: [{t: 6.0, f: 'g-akward-sfx', v: 0.16, d: 0.9}, {t: 31.65, f: 'g-shock-sfx', v: 0.18, d: 0.6}],
+  end: '*HEARTBREAKER*', endEmoji: '1f480'});
+// 3 GLADIATOR: "Anybody scared of heights?" → obstacle course in the sky → fall off = entire team eliminated
+const BEAST_GLAD = mk({...BW3, src: 'beast/e2_4.mp4', words: BE24 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
+  segs: [[0, 17.05], [17.4, 19.85]],
+  shots: [FF(0, 700), FF(2.0, 570), FF(2.4, 700), FF(3.0, 960), FF(5.0, 640), FF(6.0, 820), FF(6.5, 940), FF(7.5, 1150), FF(8.0, 900), FF(8.5, 1000), FF(10.0, 1050), FF(11.0, 1150), FF(11.5, 950), FF(12.0, 1100), FF(12.5, 920), FF(13.5, 1150), FF(14.0, 950), FF(14.5, 1150), FF(17.0, 960), FF(18.0, 820), FF(19.5, 830)],
+  title: ['Scared of heights? Fall off and your ', 'whole team', ' goes home'], emoji: '1f633',
+  acts: [{t: 16.95, text: '*ENTIRE TEAM OUT*', st: 'checking_orange', d: 1.3}],
+  flashes: [{t: 0.02, col: '#ffffff'}, {t: 11.0, col: '#ffffff'}, {t: 16.95, col: '#ff2a2a'}], black: [16.95],
+  punch: [0.05, 1.3, 2.6, 4.3, 5.8, 7.2, 8.7, 10.4, 11.5, 13.2, 14.9, 16.3, 17.5, 18.7],
+  sfx: [{t: 0.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 16.95, f: 'g-akward-sfx', v: 0.16, d: 0.5}],
+  end: '*DON\'T LOOK DOWN*', endEmoji: '1f480'});
+
+export const Modo = {BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
