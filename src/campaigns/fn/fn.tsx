@@ -46,6 +46,7 @@ type Cfg = {
   gameX: number; gameXs?: number[]; gameH?: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
+  props?: [number, string, number][]; // [source s, staticFile path, dur] cut-out visual aid under the subtitles (user 12-19)
   ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number, number?]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
 
@@ -165,6 +166,11 @@ const Clip = ({c}: {c: Cfg}) => {
       return <div style={{position: 'absolute', left: 0, right: 0, top: (act ? SEAM - 140 : c.titleSeam ? 1340 : SEAM) - 36}}>
         <DeagText st={st} words={words} t={o - cur.a} life={cur.b - cur.a} sizeMul={1.3} acc={(i) => i === (hiI >= 0 ? hiI : words.length - 1)} />
       </div>; })()}
+    {(c.props ?? []).map(([s0, img, d], i) => { const a = at(s0); if (a < 0 || o < a || o > a + d) return null; const t = o - a;
+      const k = interpolate(t, [0, 0.1, 0.18, d - 0.12, d], [0.3, 1.12, 1, 1, 0.6], clamp); const op = interpolate(t, [0, 0.05, d - 0.1, d], [0, 1, 1, 0], clamp);
+      return <Img key={`prop${i}`} src={staticFile(img)} style={{position: 'absolute', left: 540 - 160, top: 1440, width: 320, height: 320, objectFit: 'contain', opacity: op,
+        transform: `scale(${k}) rotate(${Math.sin(t * 6) * 4}deg) translateY(${Math.sin(t * 5) * 6}px)`,
+        filter: 'drop-shadow(0 0 0 #fff) drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 10px 14px rgba(0,0,0,.55))'}} />; })}
     {c.endTag && (() => { const E = c.endTag; const a = at(E.from); if (a < 0 || o < a) return null; const t = o - a; const EB = E.b && c.camB ? c.camB : undefined; const eSrc = EB ? EB.src : c.src, eOff = EB ? EB.off : 0, eW = EB ? EB.srcW : SW, eH = EB ? EB.srcH : SH;
       const sh = SEAM * (EB ? EB.camW : c.camW ?? 350) / 1080, s2 = (1920 / sh) * (E.z ?? 1);
       const k = interpolate(t, [0, 0.3], [0, 1], clamp);
@@ -401,7 +407,8 @@ const TIMAD: Cfg = {...TIMB, src: 'jx/tim_ad.mp4', segs: [[25.5, 26.85], [27.2, 
   endTag: {from: 57.2, text: '*MERRY CHRISTMAS*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
   sfx: [[25.5, 'g-ding-sfx.mp3', 0.12], [41.65, 'g-akward-sfx.mp3', 0.18]]};
 // HOT SAUCE ON BROCCOLI: "he got a head of broccoli and he's putting hot sauce on it" → "butter makes everything better"
-const TIMBROC: Cfg = {...TIMB, src: 'jx/tim_broc.mp4', segs: [[21.4, 28.95], [29.25, 30.7], [31.3, 33.6], [35.1, 38.3], [43.5, 48.0]],
+const TIMBROC: Cfg = {...TIMB, src: 'jx/tim_broc.mp4',
+  props: [[25.35, 'img/tim/broccoli.png', 1.2], [26.65, 'img/tim/hotsauce.png', 1.2], [29.15, 'emoji-ios/1f922.png', 1.0], [32.1, 'img/tim/broccoli.png', 1.0], [35.1, 'img/tim/hotsauce.png', 1.2], [37.4, 'img/tim/broccoli.png', 0.9], [44.1, 'img/tim/butter.png', 2.6]], segs: [[21.4, 28.95], [29.25, 30.7], [31.3, 33.6], [35.1, 38.3], [43.5, 48.0]],
   acts: [[38.25, '*THE BROCCOLI DEBATE*', 1.4]],
   title: 'His teammate put hot sauce on [broccoli]… Tim was NOT okay', emoji: '1f480', words: timBrocW as W[], hi: ['broccoli', 'hot', 'sauce', 'disgusting', 'butter', 'better'],
   punch: [21.5, 23.0, 25.0, 26.5, 28.4, 29.3, 31.4, 32.9, 35.2, 37.3, 43.6, 45.0, 46.6],
