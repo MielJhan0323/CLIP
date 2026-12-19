@@ -61,57 +61,50 @@ const plan = (c: Cfg) => {
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9*']/g, '');
 
 
-// ===== animated sticker scenes (user 12-19: "animate it, still PNGs") — drawn bottle + microwave, real broccoli cut-out, butter sticker =====
+// ===== animated sticker scenes (user 12-19): ONLY real PNG cut-outs + Apple emoji moved around — nothing drawn/generated =====
 const STK = 'drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 10px 14px rgba(0,0,0,.55))';
-const Bottle: React.FC<{w: number}> = ({w}) => <svg width={w} height={w * 2.2} viewBox="0 0 100 220">
-  <rect x="38" y="0" width="24" height="26" rx="4" fill="#1d1d1d" /><rect x="34" y="22" width="32" height="22" rx="6" fill="#f1f1f1" />
-  <path d="M34 44 Q14 70 14 100 L14 200 Q14 216 30 216 L70 216 Q86 216 86 200 L86 100 Q86 70 66 44 Z" fill="#d91d12" />
-  <path d="M24 92 Q22 150 26 196" stroke="#ff6a5a" strokeWidth="7" fill="none" strokeLinecap="round" opacity="0.7" />
-  <rect x="20" y="118" width="60" height="50" rx="8" fill="#fff6d8" /><text x="50" y="140" textAnchor="middle" fontFamily="Montserrat" fontWeight="900" fontSize="17" fill="#c01008">HOT</text>
-  <text x="50" y="160" textAnchor="middle" fontFamily="Montserrat" fontWeight="900" fontSize="15" fill="#c01008">SAUCE</text></svg>;
 const Scene: React.FC<{kind: 'sauceBroc' | 'butterMicro'; t: number; d: number}> = ({kind, t, d}) => {
   const inK = interpolate(t, [0, 0.12, 0.2], [0.3, 1.1, 1], clamp); const op = interpolate(t, [0, 0.05, d - 0.15, d], [0, 1, 1, 0], clamp);
   if (kind === 'sauceBroc') {
-    const tilt = interpolate(t, [0.15, 0.45], [0, -128], clamp) + (t > 0.45 && t < d - 0.5 ? Math.sin(t * 40) * 6 : 0);
-    const bx = interpolate(t, [0, 0.4], [420, 150], clamp);
-    const red = interpolate(t, [0.6, d - 0.4], [0, 0.85], clamp);
+    // real bottle PNG slides in from the right and tips; 🩸 drops fall from the neck and stick on the real broccoli
+    const slide = interpolate(t, [0, 0.35], [520, 0], {...clamp, easing: Easing.out(Easing.cubic)});
+    const tip = interpolate(t, [0.2, 0.45], [28, 0], clamp) + (t > 0.45 ? Math.sin(t * 30) * 2.5 : 0);
     const wob = t > 0.5 ? Math.sin(t * 9) * 3 : 0;
+    const neckX = 545, neckY = 95; // where drops leave the bottle (container px)
+    const drops = Array.from({length: 7}).map((_, i) => ({s: 0.5 + i * 0.2, x: neckX + ((i * 37) % 50) - 25}));
+    const land = [[-70, 40], [10, 10], [60, 55], [-30, 85], [45, 105], [-80, 110], [5, 60]];
     return <div style={{position: 'absolute', left: 0, right: 0, top: 1450, height: 470, opacity: op}}>
       <div style={{position: 'absolute', left: 540 - 150, top: 170, width: 300, height: 300, transform: `scale(${inK}) rotate(${wob}deg)`, filter: STK}}>
         <Img src={staticFile('img/tim/broccoli.png')} style={{width: 300, height: 300, objectFit: 'contain'}} />
-        {[[90, 60, 34], [150, 40, 40], [205, 75, 30], [120, 105, 28], [180, 115, 32], [70, 120, 24]].map(([x, y, r], i) =>
-          <div key={i} style={{position: 'absolute', left: x - r / 2, top: y - r / 2, width: r, height: r * 0.8, borderRadius: '50%', background: '#e3170a', opacity: red * (i < 3 ? 1 : interpolate(t, [1.1, 1.5], [0, 1], clamp))}} />)}
       </div>
-      <div style={{position: 'absolute', left: 540 + bx - 45, top: 0, transformOrigin: '50% 30%', transform: `scale(${inK}) rotate(${tilt}deg)`, filter: STK}}><Bottle w={90} /></div>
-      {t > 0.45 && Array.from({length: 9}).map((_, i) => { const dt = (t - 0.45 - i * 0.13); if (dt < 0 || dt > 0.38 || t > d - 0.4) return null;
-        return <div key={i} style={{position: 'absolute', left: 540 + 70 + (i % 3) * 8 - 6, top: 105 + dt * 420, width: 14, height: 20, borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', background: '#e3170a', boxShadow: '0 0 0 3px #fff'}} />; })}
+      {drops.map((dr, i) => { const dt = t - dr.s; if (dt < 0) return null; const fall = Math.min(1, dt / 0.28);
+        const [lx, ly] = land[i]; const x = interpolate(fall, [0, 1], [dr.x, 540 + lx]); const y = interpolate(fall, [0, 1], [neckY, 215 + ly], {easing: Easing.in(Easing.quad)});
+        const sq = fall >= 1 ? interpolate(dt, [0.28, 0.36], [1.35, 1], clamp) : 1;
+        return <Img key={i} src={staticFile('img/tim/blood.png')} style={{position: 'absolute', left: x - 18, top: y - 30, width: 36, height: 60, objectFit: 'contain', transform: `scale(${fall >= 1 ? 0.8 * sq : 1}, ${fall >= 1 ? 0.8 / sq : 1})`}} />; })}
+      <div style={{position: 'absolute', left: 479 + slide, top: -22, width: 330, height: 134, transformOrigin: '20% 87%', transform: `rotate(${tip}deg)`, filter: STK}}>
+        <Img src={staticFile('img/tim/hotsauce_bottle.png')} style={{width: 330, height: 134, objectFit: 'contain'}} />
+      </div>
     </div>;
   }
-  // butterMicro: butter flies in → microwave runs (glow + turntable) → ding → door opens, melted butter
-  const fly = interpolate(t, [0.25, 0.75], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
-  const on = t > 0.75 && t < 1.45; const open = interpolate(t, [1.45, 1.7], [0, 1], clamp); const melt = interpolate(t, [1.5, 2.2], [0, 1], clamp);
-  const shake = on ? Math.sin(t * 60) * 2 : 0;
-  return <div style={{position: 'absolute', left: 0, right: 0, top: 1420, height: 480, opacity: op}}>
-    <div style={{position: 'absolute', left: 540 - 190, top: 80, width: 380, height: 250, transform: `scale(${inK}) translateX(${shake}px)`, filter: STK}}>
-      <div style={{position: 'absolute', inset: 0, borderRadius: 26, background: 'linear-gradient(#f4f4f4, #bdbdbd)', border: '6px solid #6b6b6b'}} />
-      <div style={{position: 'absolute', left: 26, top: 28, width: 238, height: 190, borderRadius: 14, overflow: 'hidden', background: on ? `rgba(255,${150 + Math.sin(t * 20) * 30},40,1)` : '#2a2a2a',
-        boxShadow: on ? '0 0 40px 10px rgba(255,170,40,.8) inset' : 'inset 0 0 20px #000'}}>
-        {(t > 0.7) && <Img src={staticFile('img/tim/butter.png')} style={{position: 'absolute', left: 119 - 70, top: 95 - 50 + melt * 25, width: 140, height: 100, objectFit: 'contain',
-          transform: `scaleX(${on ? Math.cos(t * 7) : 1 + melt * 0.35}) scaleY(${1 - melt * 0.45})`}} />}
-        {melt > 0 && <div style={{position: 'absolute', left: 50, top: 150, width: 140 * (0.6 + melt * 0.6), height: 18, borderRadius: 9, background: '#ffd94a', opacity: melt}} />}
-        <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(120deg, rgba(255,255,255,.35), transparent 40%)'}} />
+  // butterMicro: real butter PNG arcs into a real open-microwave PNG → it hums (warm tint + shake) → ding + white flash → butter squashes into a melted puddle
+  const fly = interpolate(t, [0.1, 0.6], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const DING = 1.4; const cook = t > 0.65 && t < DING; const melt = interpolate(t, [DING, DING + 0.35], [0, 1], {...clamp, easing: Easing.out(Easing.back(2))});
+  const shake = cook ? Math.sin(t * 70) * 2.5 : 0;
+  const MW = 600, mh = MW * 547 / 900, ml = 540 - MW / 2 + 30, mt = 60; const sc = MW / 900;
+  const px = ml + 530 * sc, py = mt + 318 * sc; // plate centre
+  const bx = interpolate(fly, [0, 1], [-120, px]), by = interpolate(fly, [0, 1], [mt + 60, py]) - Math.sin(fly * Math.PI) * 170;
+  const flash = interpolate(t, [DING, DING + 0.04, DING + 0.25], [0, 0.85, 0], clamp);
+  return <>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1400, height: 480, opacity: op}}>
+      <div style={{position: 'absolute', left: ml, top: mt, width: MW, height: mh, transform: `scale(${inK}) translateX(${shake}px)`, filter: STK}}>
+        <Img src={staticFile('img/tim/microwave_open.png')} style={{width: MW, height: mh}} />
+        <div style={{position: 'absolute', left: 305 * sc, top: 95 * sc, width: 465 * sc, height: 250 * sc, background: '#ff9a1f', mixBlendMode: 'multiply', opacity: cook ? 0.55 + Math.sin(t * 18) * 0.15 : 0}} />
       </div>
-      <div style={{position: 'absolute', left: 26, top: 28, width: 238, height: 190, borderRadius: 14, background: '#444', opacity: 0.9 * open * 0, transformOrigin: 'left', transform: `scaleX(${1 - open})`}} />
-      <div style={{position: 'absolute', right: 22, top: 30, width: 74, height: 188, borderRadius: 10, background: '#e2e2e2', border: '3px solid #8a8a8a'}}>
-        <div style={{margin: '12px auto 0', width: 54, height: 26, borderRadius: 5, background: '#111', color: on ? '#4dff6a' : '#226633', fontFamily: 'monospace', fontWeight: 700, fontSize: 18, textAlign: 'center', lineHeight: '26px'}}>{on ? `0:${String(Math.max(0, Math.ceil((1.45 - t) * 20))).padStart(2, '0')}` : t >= 1.45 ? 'END' : '0:30'}</div>
-        {[0, 1, 2].map((r) => <div key={r} style={{display: 'flex', justifyContent: 'center', gap: 8, marginTop: 12}}>{[0, 1].map((cc) => <div key={cc} style={{width: 18, height: 18, borderRadius: 9, background: '#9a9a9a'}} />)}</div>)}
-      </div>
+      {t > 0.1 && <Img src={staticFile('img/tim/butter_block.png')} style={{position: 'absolute', left: bx - 75 + shake, top: by - 95 + melt * 40, width: 150, height: 121, objectFit: 'contain',
+        transformOrigin: '50% 100%', transform: `rotate(${(1 - fly) * -200}deg) scale(${1 + melt * 0.4}, ${1 - melt * 0.5})`, filter: melt > 0 ? `saturate(${1 + melt * 0.8}) brightness(${1 + melt * 0.08})` : undefined}} />}
     </div>
-    {fly < 1 && t > 0.1 && <Img src={staticFile('img/tim/butter.png')} style={{position: 'absolute', left: 540 - 380 + fly * 260, top: 230 - Math.sin(fly * Math.PI) * 160 - fly * 40, width: 170 - fly * 40, height: 130,
-      objectFit: 'contain', transform: `rotate(${fly * 360}deg)`, filter: STK}} />}
-    {t >= 1.45 && t < 1.9 && <div style={{position: 'absolute', left: 540 + 110, top: 30, fontFamily: 'LemonMilk', fontWeight: 700, fontSize: 64, color: '#fff200', WebkitTextStroke: '3px #000', paintOrder: 'stroke fill',
-      transform: `scale(${interpolate(t, [1.45, 1.55, 1.62], [0.4, 1.2, 1], clamp)}) rotate(-8deg)`}}>DING!</div>}
-  </div>;
+    {flash > 0 && <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: '#fff', opacity: flash}} />}
+  </>;
 };
 
 const Clip = ({c}: {c: Cfg}) => {

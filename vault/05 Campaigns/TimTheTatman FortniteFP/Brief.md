@@ -8,3 +8,4 @@
 - Layout: fn.tsx split (cam top / FP gameplay bottom), camX 150 camY 405 camW 320 (skips TIMTHETATMAN logo + donation box). Style = VIRAL EDITING.
 - Demo TimWin: VOD 7910+ (squad wipe → #1 → "34 win streak… about to do the ad, so that win streak is gone").
 - 12-19 user: visual aids should be ANIMATED sticker scenes, not static pops (Tim broc: hot sauce bottle pours drops onto broccoli; butter flies into a microwave → DING → melted). `anims` in fn.tsx (Scene component); drawn bottle/microwave + real broccoli cut-out + butter sticker.
+- 12-19 user: visual aids = REAL PNG cut-outs only (pngimg.com: microwave_open, butter_block, hotsauce_bottle) + Apple emoji (🩸), moved with transforms. No drawn SVG/CSS objects.
