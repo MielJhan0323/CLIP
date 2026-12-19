@@ -12,3 +12,4 @@
 - 12-19 user CapCut sub ref: `capWord` = ONE lowercase word at a time, Montserrat 800 92px, yellow/cyan/white rotation, 3px black outline + soft shadow, blur-in. Batch 3: rock-paper-scissors boulder, heart smash, gladiator. Imposter Syndrome bg (user file) optional, 0.05.
 - 12-19 user: framing must sit on the speaker or the topic object (checked per 0.5 s with crop-box sheets: scratchpad crop_sheet.py). More generic hits w/ flash: akward / vine boom (bass-boosted-vine-boom) / fahhh / ding, all in speech gaps. Prioritize moments where something interesting, someone cool or new is coming.
 - 12-19 user: vine boom = user file public/sfx/user-vine-boom.mp3 (bass-boosted one is wrong). Titles SHORT (≤ ~8 words) with MULTIPLE highlight colours via `tparts` (red/blue/green/orange/purple). No bg music for now.
+- 12-19 user: NO punch-in pulses on Beast clips (looked like jumping/pulsating) → punch: [] everywhere; keep only the opening zoom-out.

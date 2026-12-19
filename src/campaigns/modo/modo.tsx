@@ -149,7 +149,7 @@ const BEAST_BUTTON = mk({
   title: ['This button is worth ', 'half a million dollars', '… would you press it?'], emoji: '1f633',
   acts: [{t: 4.1, text: '*$500,000 BUTTON*', st: 'money_lime', d: 1.8}, {t: 14.6, text: '*HE THINKS ABOUT IT*', st: 'checking_orange', d: 2.0}],
   flashes: [{t: 0.02, col: '#ffffff'}, {t: 5.0, col: '#3dff5a'}, {t: 22.0, col: '#3dff5a'}], black: [22.0],
-  punch: [0.05, 4.1, 5.0, 7.7, 9.5, 10.0, 12.0, 14.6, 22.0, 23.1],
+  punch: [],
   sfx: [{t: 0.0, f: 'g-ding-sfx', v: 0.25, d: 1.2}, {t: 5.0, f: 'g-money-sfx', v: 0.22, d: 1.3}, {t: 14.5, f: 'g-riser-loud', v: 0.5, d: 3.0}, {t: 22.0, f: 'g-money-sfx', v: 0.22, d: 1.3}, {t: 23.5, f: 'g-akward-sfx', v: 0.22, d: 1.4}],
   end: '*WOULD YOU TAKE THE DEAL?*', endEmoji: '1f4b0', music: ['rat-dance-full.mp3', 0, 0]});
 
@@ -162,7 +162,7 @@ const BEAST_SNAKES = mk({
   title: ['Nobody knew why there was a ', 'glass box', ' on their board… until this'], emoji: '1f633',
   acts: [{t: 18.35, text: '*SNAKES INCOMING*', st: 'checking_orange', d: 1.6}],
   flashes: [{t: 2.02, col: '#ffffff'}, {t: 18.35, col: '#ff3b3b'}, {t: 21.75, col: '#ffffff'}, {t: 29.85, col: '#ff3b3b'}], black: [18.35],
-  punch: [2.05, 3.7, 4.7, 14.6, 15.6, 17.3, 21.0, 22.7, 24.4, 27.2, 28.5, 31.5, 33.2, 35.0],
+  punch: [],
   sfx: [{t: 2.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 16.15, f: 'g-riser-loud', v: 0.4, d: 1.1}, {t: 18.35, f: 'g-impostor-syndrome', v: 0.3, d: 1.5},
     {t: 21.75, f: 'g-shock-sfx', v: 0.18, d: 0.9}, {t: 29.85, f: 'g-akward-sfx', v: 0.2, d: 1.4}, {t: 36.45, f: 'g-ceeday-huh-sound-effect-1', v: 0.18, d: 0.6}],
   end: '*WOULD YOU STAY IN?*', endEmoji: '1f480', music: ['rat-dance-full.mp3', 0, 0]});
@@ -175,7 +175,7 @@ const BEAST_QUEEN = mk({...BW, src: 'beast/e2_12.mp4', words: BE212 as Wd[],
   title: ['', 'Magnus Carlsen', ' was judging every move… then they tried this'], emoji: '1f633',
   acts: [{t: 3.85, text: '*RISKY PLAN*', st: 'checking_orange', d: 1.4}],
   flashes: [{t: 40.12, col: '#ffffff'}, {t: 0.02, col: '#ff2a2a'}, {t: 8.62, col: '#ffffff'}], black: [0.02],
-  punch: [40.15, 41.7, 44.05, 45.8, 47.5, 0.05, 1.7, 3.9, 5.5, 7.0],
+  punch: [],
   sfx: [{t: 40.1, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 49.65, f: 'g-shock-sfx', v: 0.18, d: 0.6}, {t: 8.62, f: 'g-ding-sfx', v: 0.12, d: 0.8}],
   end: '*MAGNUS IS WATCHING*', endEmoji: '1f480'});
 // 2 TRAPDOOR CHESS: "Pieces are about to fall" → they take the queen down → "it's not over"
@@ -184,7 +184,7 @@ const BEAST_TRAP = mk({...BW, src: 'beast/e2_13.mp4', words: BE213 as Wd[],
   title: ['In this chess game, lose a piece and it ', 'falls through the floor', ''], emoji: '1f633',
   acts: [{t: 13.05, text: '*THE QUEEN IS GONE*', st: 'checking_orange', d: 1.8}],
   flashes: [{t: 0.02, col: '#ff3b3b'}, {t: 9.5, col: '#ff3b3b'}, {t: 13.05, col: '#ffffff'}], black: [9.5],
-  punch: [0.05, 2.3, 3.4, 5.3, 8.0, 9.6, 11.6, 13.1, 15.2, 17.0, 19.4, 20.8, 22.5, 25.4],
+  punch: [],
   sfx: [{t: 0.0, f: 'g-akward-sfx', v: 0.14, d: 0.9}, {t: 6.7, f: 'g-riser-loud', v: 0.4, d: 1.3}, {t: 9.5, f: 'g-impostor-syndrome', v: 0.28, d: 1.5}, {t: 13.05, f: 'g-shock-sfx', v: 0.18, d: 0.9}, {t: 24.75, f: 'g-ceeday-huh-sound-effect-1', v: 0.16, d: 0.6}],
   end: '*IT IS NOT OVER*', endEmoji: '1f633'});
 // 3 OPERATION: "one simple rule… touch the metal and your heart shatters" → a spine surgeon steps up
@@ -193,7 +193,7 @@ const BEAST_OP = mk({...BW, src: 'beast/e3_1.mp4', words: BE31 as Wd[],
   title: ['Touch the metal once and you go home… then a ', 'surgeon', ' steps up'], emoji: '1f633',
   acts: [{t: 18.05, text: '*ONE TOUCH AND YOU ARE OUT*', st: 'checking_orange', d: 1.4}],
   flashes: [{t: 8.02, col: '#ffffff'}, {t: 18.05, col: '#ff3b3b'}, {t: 43.65, col: '#ffffff'}], black: [18.05],
-  punch: [8.05, 9.6, 11.6, 13.0, 16.9, 19.4, 21.0, 23.0, 38.3, 40.3, 42.2],
+  punch: [],
   sfx: [{t: 8.0, f: 'g-ding-sfx', v: 0.14, d: 0.8}, {t: 13.8, f: 'g-riser-loud', v: 0.4, d: 3.0}, {t: 18.05, f: 'g-impostor-syndrome', v: 0.28, d: 1.35}, {t: 43.65, f: 'g-anime-wow-sound-effect', v: 0.18, d: 1.0}],
   end: '*STEADY HANDS ONLY*', endEmoji: '1f633'});
 // 4 LAMBORGHINI TRADE: "win over a million dollars worth of stuff" → trade a Lambo so someone eliminates themselves
@@ -202,7 +202,7 @@ const BEAST_LAMBO = mk({...BW, src: 'beast/e3_12.mp4', words: BE312 as Wd[],
   title: ['Would you eliminate yourself for a ', 'Lamborghini', '?'], emoji: '1f633',
   acts: [{t: 25.25, text: '*A LAMBO FOR YOUR SPOT*', st: 'money_lime', d: 1.5}],
   flashes: [{t: 9.12, col: '#ffffff'}, {t: 12.75, col: '#3dff5a'}, {t: 25.25, col: '#3dff5a'}], black: [25.25],
-  punch: [9.15, 10.6, 12.0, 13.0, 14.7, 16.5, 18.2, 19.8, 21.4, 23.0, 24.2, 30.0],
+  punch: [],
   sfx: [{t: 9.1, f: 'g-ding-sfx', v: 0.14, d: 0.8}, {t: 12.75, f: 'g-money-sfx', v: 0.18, d: 0.25}, {t: 25.25, f: 'g-money-sfx', v: 0.2, d: 1.2}],
   end: '*WOULD YOU TAKE IT?*', endEmoji: '1f633'});
 // 5 HALF A MILLION: "half a million dollars is one arm length away" → "Nope. They've got families" → crowd erupts
@@ -211,7 +211,7 @@ const BEAST_HALF = mk({...BW, src: 'beast/e2_5.mp4', words: BE25 as Wd[],
   title: ['Half a million dollars, one arm\'s length away… ', 'would you grab it', '?'], emoji: '1f4b0',
   acts: [{t: 10.25, text: '*HE THINKS ABOUT IT*', st: 'checking_orange', d: 1.1}],
   flashes: [{t: 0.02, col: '#ffffff'}, {t: 5.15, col: '#3dff5a'}, {t: 14.0, col: '#ffffff'}], black: [14.0],
-  punch: [0.05, 1.0, 2.4, 3.8, 6.0, 6.7, 8.1, 9.3, 11.4, 12.7, 14.5, 15.7],
+  punch: [],
   sfx: [{t: 0.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 5.15, f: 'g-money-sfx', v: 0.18, d: 0.8}, {t: 10.25, f: 'g-riser-loud', v: 0.35, d: 1.1}, {t: 13.95, f: 'g-anime-wow-sound-effect', v: 0.16, d: 0.55}],
   end: '*WOULD YOU GRAB IT?*', endEmoji: '1f4b0'});
 
@@ -225,7 +225,7 @@ const BEAST_ROCK = mk({...BW3, src: 'beast/e2_1.mp4', words: BE21 as Wd[], music
   tparts: [['This isn\'t normal '], ['rock ', '#e5161d'], ['paper ', '#1e6bff'], ['scissors', '#12a83a']], title: ['This isn\'t normal ', 'rock paper scissors', '… win and the other team gets a 100-pound boulder'], emoji: '1f633',
   acts: [{t: 17.9, text: '*300 POUNDS ALREADY*', st: 'checking_orange', d: 1.4}],
   flashes: [{t: 1.22, col: '#ffffff'}, {t: 10.55, col: '#ffffff'}, {t: 13.15, col: '#ff2a2a'}, {t: 17.92, col: '#ffffff'}, {t: 21.32, col: '#ff2a2a'}], black: [10.5],
-  punch: [1.25, 2.7, 5.5, 7.4, 9.0, 11.2, 13.5, 14.8, 16.9, 18.4, 20.0, 21.8, 23.4],
+  punch: [],
   sfx: [{t: 1.2, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 10.55, f: 'g-ding-sfx', v: 0.11, d: 0.6}, {t: 13.12, f: 'g-akward-sfx', v: 0.16, d: 0.4}, {t: 17.9, f: 'user-vine-boom', v: 0.16, d: 0.5}, {t: 21.3, f: 'g-fahhh-sfx', v: 0.16, d: 0.5}],
   end: '*HOLD TIGHT*', endEmoji: '1f480'});
 // 2 HEART SMASH: "I'm about to break her real heart" → who wants to smash → "this is nothing" → smash → "that really is sad"
@@ -235,7 +235,7 @@ const BEAST_HEART = mk({...BW3, src: 'beast/e1_5.mp4', words: BE15 as Wd[], musi
   tparts: [['She\'s about to '], ['break', '#ff7a00'], [' her '], ['heart', '#e5161d']], title: ['She said she\'s about to ', 'break her heart', '… she wasn\'t joking'], emoji: '1f633',
   acts: [{t: 30.05, text: '*SMASH TIME*', st: 'checking_orange', d: 1.2}],
   flashes: [{t: 6.02, col: '#ff2a2a'}, {t: 7.84, col: '#ffffff'}, {t: 10.15, col: '#ffffff'}, {t: 15.72, col: '#ff2a2a'}, {t: 17.25, col: '#ffffff'}, {t: 21.62, col: '#ff2a2a'}, {t: 30.52, col: '#ff2a2a'}, {t: 32.1, col: '#ffffff'}], black: [30.45],
-  punch: [6.05, 7.4, 8.1, 9.8, 11.6, 13.0, 14.1, 16.8, 18.1, 20.6, 22.0, 24.0, 27.7, 29.2, 30.6, 32.3],
+  punch: [],
   sfx: [{t: 6.0, f: 'g-akward-sfx', v: 0.16, d: 0.9}, {t: 7.82, f: 'g-ding-sfx', v: 0.11, d: 0.3}, {t: 10.13, f: 'user-vine-boom', v: 0.14, d: 0.45}, {t: 15.7, f: 'g-akward-sfx', v: 0.15, d: 0.5}, {t: 17.22, f: 'g-ding-sfx', v: 0.11, d: 0.8}, {t: 21.6, f: 'g-fahhh-sfx', v: 0.15, d: 0.4}, {t: 30.5, f: 'user-vine-boom', v: 0.16, d: 1.1}, {t: 32.08, f: 'g-ding-sfx', v: 0.1, d: 0.2}],
   end: '*HEARTBREAKER*', endEmoji: '1f480'});
 // 3 GLADIATOR: "Anybody scared of heights?" → obstacle course in the sky → fall off = entire team eliminated
@@ -245,7 +245,7 @@ const BEAST_GLAD = mk({...BW3, src: 'beast/e2_4.mp4', words: BE24 as Wd[], music
   tparts: [['Fall off and your '], ['whole team', '#1e6bff'], [' goes '], ['home', '#e5161d']], title: ['Scared of heights? Fall off and your ', 'whole team', ' goes home'], emoji: '1f633',
   acts: [{t: 16.95, text: '*ENTIRE TEAM OUT*', st: 'checking_orange', d: 1.3}],
   flashes: [{t: 0.02, col: '#ffffff'}, {t: 11.0, col: '#ffffff'}, {t: 16.95, col: '#ff2a2a'}], black: [16.95],
-  punch: [0.05, 1.3, 2.6, 4.3, 5.8, 7.2, 8.7, 10.4, 11.5, 13.2, 14.9, 16.3, 17.5, 18.7],
+  punch: [],
   sfx: [{t: 0.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 16.95, f: 'g-fahhh-sfx', v: 0.16, d: 0.5}],
   end: '*DON\'T LOOK DOWN*', endEmoji: '1f480'});
 
