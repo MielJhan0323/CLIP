@@ -6,6 +6,7 @@ import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticF
 import {loadFont} from '@remotion/fonts';
 import {DEAG, CAPTION_ROT, DeagText} from '../fn/deag';
 import W0 from '../modo_words.json';
+import BE28 from './beast_e2_8.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -19,13 +20,13 @@ type Shot = {t: number; cx: number; k: number; cy?: number};
 const PANEL = (t: number): Shot => ({t, cx: 282, k: 1.92, cy: 414}); // logo sits under the title
 type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, string]; emoji: string;
   acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[]; bw?: [number, number][]; endEmoji?: string;
-  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]};
+  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean};
 
 const mk = (c: Cfg) => {
   const offs: number[] = []; let acc = 0; for (const [a, b] of c.segs) { offs.push(acc); acc += b - a; }
   const total = acc;
   const at = (s: number) => { for (let i = 0; i < c.segs.length; i++) { const [a, b] = c.segs[i]; if (s >= a - 0.05 && s <= b + 0.05) return offs[i] + Math.max(0, s - a); } return -1; };
-  const words0 = WORDS.filter((w) => c.segs.some(([a, b]) => w.startMs / 1000 >= a && w.endMs / 1000 <= b + 0.05)).map((w) => ({...w, o: at(w.startMs / 1000), e: at(w.endMs / 1000)}));
+  const words0 = (c.words ?? WORDS).filter((w) => c.segs.some(([a, b]) => w.startMs / 1000 >= a && w.endMs / 1000 <= b + 0.05)).map((w) => ({...w, o: at(w.startMs / 1000), e: at(w.endMs / 1000)}));
   const words = words0;
   // phrases ≤ 6 words, break on pause > 0.45 s or end punctuation
   const ph: {w: {t: string; o: number}[]; a: number; b: number}[] = [];
@@ -57,13 +58,13 @@ const mk = (c: Cfg) => {
     return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       {c.segs.map(([a, b], i) => <Sequence key={i} from={Math.round(offs[i] * FPS)} durationInFrames={Math.round((b - a) * FPS)}>
         <div style={{position: 'absolute', left: x, top: y, width: 1920 * k, height: 1080 * k, filter: grade}}>
-          <OffthreadVideo src={staticFile('modo/modo.mp4')} startFrom={Math.round(a * FPS)} style={{width: '100%', height: '100%'}}
+          <OffthreadVideo src={staticFile(c.src ?? 'modo/modo.mp4')} startFrom={Math.round(a * FPS)} style={{width: '100%', height: '100%'}}
             volume={(fr) => { const s = a + fr / FPS; return (c.mute ?? []).some(([m0, m1]) => s >= m0 && s < m1) ? 0 : 1; }} />
         </div></Sequence>)}
       {/* TikTok-style title (white bg per line) */}
       <div style={{position: 'absolute', left: 60, right: 60, top: 150, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 50, lineHeight: 1.32, opacity: interpolate(o, [0, 0.12], [0, 1], clamp)}}>
-        <span style={{background: '#fff', color: '#111', borderRadius: 10, padding: '4px 16px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
-          {t1}<span style={{color: '#e8b900'}}>{hi}</span>{t2} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 46, height: 46, verticalAlign: '-8px'}} /></span></div>
+        <span style={c.plainTitle ? {color: '#fff', textShadow: '0 3px 8px rgba(0,0,0,.85)'} : {background: '#fff', color: '#111', borderRadius: 10, padding: '4px 16px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
+          {t1}<span style={{color: c.plainTitle ? '#ffe81a' : '#e8b900'}}>{hi}</span>{t2} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 46, height: 46, verticalAlign: '-8px'}} /></span></div>
       {/* typed *action* lines */}
       {c.acts.map((ac, i) => { const a = at(ac.t), d = ac.d ?? 1.6; if (o < a || o > a + d) return null;
         return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center'}}>
@@ -71,7 +72,7 @@ const mk = (c: Cfg) => {
       {/* captions like ref (Clix podcast edit): words build in one by one, white caps, ONE keyword coloured + glow, lower-middle */}
       {phi >= 0 && o < total - 1.6 && (() => { const p = ph[phi]; const ws = p.w.map((w) => ({t: w.t.replace(/[^A-Za-z0-9$%',.\-]/g, '').toUpperCase(), o: w.o})).filter((w) => w.t);
         const money = ws.findIndex((w) => /\$|\d/.test(w.t)); const key = money >= 0 ? money : ws.reduce((m, w, i) => (w.t.length > ws[m].t.length ? i : m), 0);
-        const col = money >= 0 ? '#5dff3a' : ['#ffe81a', '#5dff3a', '#2ee8ff'][phi % 3];
+        const col = money >= 0 ? '#5dff3a' : c.capCol ?? ['#ffe81a', '#5dff3a', '#2ee8ff'][phi % 3];
         const big = money >= 0 && ws.length === 1;
         return <div style={{position: 'absolute', left: 40, right: 40, top: 1240, textAlign: 'center', fontFamily: 'LemonMilk', fontWeight: 700, fontSize: big ? 84 : 56, letterSpacing: 3, lineHeight: 1.15}}>
           {ws.map((w, i) => { const e = o - w.o; if (e < 0) return null; const sc = interpolate(e, [0, 0.08, 0.14], [0.7, 1.08, 1], clamp);
@@ -114,5 +115,19 @@ const DEMO = mk({
   end: '*W PULL*', bw: [[63.45, 64.2]], endEmoji: '1f480', music: ['rat-dance-full.mp3', 0.07, 107],
 });
 
-export const Modo = {Demo: DEMO.Comp};
-export const MODO_MS = {Demo: Math.round(DEMO.total * 1000)};
+
+// BEAST GAMES (Clouted brief, #PrimePartner #BeastGames): approved folder footage only, clip audio only (music TBD), sample-2 look
+// (full-screen vertical, one plain white hook line on top, word-by-word captions, key word yellow). Big stakes: the half-million button.
+const BEAST_BUTTON = mk({
+  src: 'beast/e2_8.mp4', words: BE28 as Wd[], capCol: '#ffe81a', plainTitle: true,
+  segs: [[0, 1.6], [4.0, 6.7], [7.6, 12.8], [14.5, 17.5], [22.0, 25.2]],
+  shots: [{t: 0, cx: 1050, k: 1.78}, {t: 4.0, cx: 1150, k: 1.78}, {t: 6.0, cx: 1500, k: 1.78}, {t: 7.6, cx: 860, k: 1.78}, {t: 9.0, cx: 960, k: 1.78},
+    {t: 10.0, cx: 700, k: 1.78}, {t: 12.0, cx: 900, k: 1.78}, {t: 14.5, cx: 720, k: 1.78}, {t: 22.0, cx: 960, k: 1.78}, {t: 23.0, cx: 960, k: 1.78}, {t: 24.4, cx: 1600, k: 1.78}],
+  title: ['This button is worth ', 'half a million dollars', '… would you press it?'], emoji: '1f633',
+  acts: [{t: 4.1, text: '*$500,000 BUTTON*', st: 'money_lime', d: 1.8}, {t: 14.6, text: '*HE THINKS ABOUT IT*', st: 'checking_orange', d: 2.0}],
+  flashes: [{t: 0.02, col: '#ffffff'}, {t: 5.0, col: '#3dff5a'}, {t: 22.0, col: '#3dff5a'}], black: [22.0],
+  punch: [0.05, 4.1, 5.0, 7.7, 9.5, 10.0, 12.0, 14.6, 22.0, 23.1],
+  sfx: [{t: 0.0, f: 'g-ding-sfx', v: 0.25, d: 1.2}, {t: 5.0, f: 'g-money-sfx', v: 0.22, d: 1.3}, {t: 14.5, f: 'g-riser-loud', v: 0.5, d: 3.0}, {t: 22.0, f: 'g-money-sfx', v: 0.22, d: 1.3}, {t: 23.5, f: 'g-akward-sfx', v: 0.22, d: 1.4}],
+  end: '*WOULD YOU TAKE THE DEAL?*', endEmoji: '1f4b0', music: ['rat-dance-full.mp3', 0, 0]});
+export const Modo = {BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
