@@ -34,10 +34,10 @@ const mk = (c: Cfg) => {
   const at = (s: number) => { for (let i = 0; i < c.segs.length; i++) { const [a, b] = c.segs[i]; if (s >= a - 0.05 && s <= b + 0.05) return offs[i] + Math.max(0, s - a); } return -1; };
   const words0 = (c.words ?? WORDS).filter((w) => c.segs.some(([a, b]) => w.startMs / 1000 >= a && w.endMs / 1000 <= b + 0.05)).map((w) => ({...w, o: at(w.startMs / 1000), e: at(w.endMs / 1000)}));
   const words = words0;
-  // phrases ≤ 6 words, break on pause > 0.45 s or end punctuation
+  // phrases ≤ 3 words (user 12-19: shorter lines), break on pause > 0.45 s or end punctuation
   const ph: {w: {t: string; o: number}[]; a: number; b: number}[] = [];
   words.forEach((w, i) => { const l = ph[ph.length - 1]; const p = words[i - 1];
-    if (l && l.w.length < 6 && w.o - p.e < 0.45 && !/[.?!]$/.test(p.text)) l.w.push({t: w.text, o: w.o}); else ph.push({w: [{t: w.text, o: w.o}], a: w.o, b: 0}); });
+    if (l && l.w.length < 3 && w.o - p.e < 0.45 && !/[.?!]$/.test(p.text)) l.w.push({t: w.text, o: w.o}); else ph.push({w: [{t: w.text, o: w.o}], a: w.o, b: 0}); });
   ph.forEach((p, i) => (p.b = Math.min(ph[i + 1]?.a ?? total, p.w[p.w.length - 1].o + 1.1)));
 
   const Comp: React.FC = () => {
@@ -71,7 +71,7 @@ const mk = (c: Cfg) => {
         </div></Sequence>)}
       {WT > 0 && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: WT, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 60px 0'}}>
         <div style={{textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 56, lineHeight: 1.25, color: '#111'}}>
-          {t1}<span style={{color: '#e8b900'}}>{hi}</span>{t2} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, verticalAlign: '-9px'}} /></div></div>}
+          {t1}<span style={{color: '#e5161d'}}>{hi}</span>{t2} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, verticalAlign: '-9px'}} /></div></div>}
       {/* TikTok-style title (white bg per line) */}
       {!WT && <div style={{position: 'absolute', left: 60, right: 60, top: 150, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 50, lineHeight: 1.32, opacity: interpolate(o, [0, 0.12], [0, 1], clamp)}}>
         <span style={c.plainTitle ? {color: '#fff', textShadow: '0 3px 8px rgba(0,0,0,.85)'} : {background: '#fff', color: '#111', borderRadius: 10, padding: '4px 16px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
@@ -144,7 +144,7 @@ const BEAST_BUTTON = mk({
 // BEAST SNAKES (user 12-19: same footage as sample 3, white-box title, impostor-syndrome hit, intro zoom). Letterboxed source → k 2.1 hides the bars.
 const SK = (t: number, cx: number): Shot => ({t, cx, k: 2.36}); // picture is 1920×820 inside the frame (bars 130 px)
 const BEAST_SNAKES = mk({
-  src: 'beast/e3_3.mp4', words: BE33 as Wd[], capCol: '#ffe81a', introZoom: true, whiteTop: 380,
+  src: 'beast/e3_3.mp4', words: BE33 as Wd[], capCol: '#3dff5a', introZoom: true, whiteTop: 380,
   segs: [[2.0, 6.8], [14.5, 41.9]] /* user 12-19: never cut the reactions */,
   shots: [SK(2.0, 640), SK(4.0, 760), SK(5.0, 620), SK(6.0, 700), SK(14.5, 1240), SK(15.5, 960), SK(16.0, 760), SK(17.0, 1440), SK(18.0, 960), SK(21.0, 670), SK(22.0, 960), SK(23.0, 1150),
     SK(24.0, 420), SK(25.0, 670), SK(26.3, 780), SK(27.0, 1060), SK(28.0, 860), SK(29.0, 780), SK(30.0, 1150), SK(31.4, 580), SK(36.0, 960), SK(37.0, 1150), SK(39.0, 1060), SK(40.0, 770)],
@@ -157,16 +157,16 @@ const BEAST_SNAKES = mk({
   end: '*WOULD YOU STAY IN?*', endEmoji: '1f480', music: ['rat-dance-full.mp3', 0, 0]});
 
 // ===== BEAST BATCH (user 12-19: 5 more, high virality, sample-like moments, white top block, keep reactions, SFX only between lines) =====
-const BW = {capCol: '#ffe81a', introZoom: true, whiteTop: 380, music: ['rat-dance-full.mp3', 0, 0] as [string, number, number]};
-// 1 CHESS PLAN: "we might win in five moves, but we need to give up our queen" → who's watching → Magnus Carlsen
+const BW = {capCol: '#3dff5a', introZoom: true, whiteTop: 380, music: ['rat-dance-full.mp3', 0, 0] as [string, number, number]};
+// 1 MAGNUS (user 12-19: Magnus = hook): #1 player is here judging → their risky queen plan. was CHESS PLAN: "we might win in five moves, but we need to give up our queen" → who's watching → Magnus Carlsen
 const BEAST_QUEEN = mk({...BW, src: 'beast/e2_12.mp4', words: BE212 as Wd[],
-  segs: [[0, 6.9], [29.9, 43.4]], shots: [{t: 0.0, cx: 1146, k: 1.78}, {t: 0.75, cx: 943, k: 1.78}, {t: 6.76, cx: 1238, k: 1.78}, {t: 9.63, cx: 1183, k: 1.78}, {t: 13.64, cx: 1204, k: 1.78}, {t: 15.6, cx: 1071, k: 1.78}, {t: 17.14, cx: 1119, k: 1.78}, {t: 18.02, cx: 1315, k: 1.78}, {t: 20.52, cx: 970, k: 1.78}, {t: 25.73, cx: 1127, k: 1.78}, {t: 30.03, cx: 979, k: 1.78}, {t: 32.82, cx: 960, k: 1.78}, {t: 33.49, cx: 979, k: 1.78}, {t: 37.5, cx: 1050, k: 1.78}, {t: 39.87, cx: 962, k: 1.78}, {t: 42.17, cx: 1373, k: 1.78}],
-  title: ['They planned to sacrifice the queen… then saw ', 'who was watching', ''], emoji: '1f633',
-  acts: [{t: 32.3, text: '*SEES WHO IS WATCHING*', st: 'checking_orange', d: 1.8}],
-  flashes: [{t: 0.02, col: '#ffffff'}, {t: 38.1, col: '#ffffff'}, {t: 43.35, col: '#3dff5a'}], black: [38.1],
-  punch: [0.05, 1.3, 3.0, 4.9, 30.0, 31.2, 34.6, 36.1, 37.7, 40.1, 42.0],
-  sfx: [{t: 0.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 32.3, f: 'g-riser-loud', v: 0.4, d: 2.2}, {t: 38.1, f: 'g-shock-sfx', v: 0.18, d: 0.9}],
-  end: '*NO PRESSURE*', endEmoji: '1f480'});
+  segs: [[40.1, 43.7], [44.0, 49.85], [0, 8.85]], shots: [{t: 0.0, cx: 1146, k: 1.78}, {t: 0.75, cx: 943, k: 1.78}, {t: 6.76, cx: 1238, k: 1.78}, {t: 9.63, cx: 1183, k: 1.78}, {t: 13.64, cx: 1204, k: 1.78}, {t: 15.6, cx: 1071, k: 1.78}, {t: 17.14, cx: 1119, k: 1.78}, {t: 18.02, cx: 1315, k: 1.78}, {t: 20.52, cx: 970, k: 1.78}, {t: 25.73, cx: 1127, k: 1.78}, {t: 30.03, cx: 979, k: 1.78}, {t: 32.82, cx: 960, k: 1.78}, {t: 33.49, cx: 979, k: 1.78}, {t: 37.5, cx: 1050, k: 1.78}, {t: 39.87, cx: 962, k: 1.78}, {t: 42.17, cx: 1373, k: 1.78}],
+  title: ['', 'Magnus Carlsen', ' was judging every move… then they tried this'], emoji: '1f633',
+  acts: [{t: 3.85, text: '*RISKY PLAN*', st: 'checking_orange', d: 1.4}],
+  flashes: [{t: 40.12, col: '#ffffff'}, {t: 0.02, col: '#ff2a2a'}, {t: 8.62, col: '#ffffff'}], black: [0.02],
+  punch: [40.15, 41.7, 44.05, 45.8, 47.5, 0.05, 1.7, 3.9, 5.5, 7.0],
+  sfx: [{t: 40.1, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 49.65, f: 'g-shock-sfx', v: 0.18, d: 0.6}, {t: 8.62, f: 'g-ding-sfx', v: 0.12, d: 0.8}],
+  end: '*MAGNUS IS WATCHING*', endEmoji: '1f480'});
 // 2 TRAPDOOR CHESS: "Pieces are about to fall" → they take the queen down → "it's not over"
 const BEAST_TRAP = mk({...BW, src: 'beast/e2_13.mp4', words: BE213 as Wd[],
   segs: [[0, 27.2]], shots: [{t: 0.0, cx: 1035, k: 1.78}, {t: 1.63, cx: 1231, k: 1.78}, {t: 4.38, cx: 1238, k: 1.78}, {t: 5.55, cx: 1284, k: 1.78}, {t: 8.01, cx: 664, k: 1.78}, {t: 11.43, cx: 1098, k: 1.78}, {t: 13.85, cx: 307, k: 1.78}, {t: 15.6, cx: 1617, k: 1.78}, {t: 16.77, cx: 1411, k: 1.78}, {t: 18.1, cx: 979, k: 1.78}, {t: 19.52, cx: 1058, k: 1.78}, {t: 20.73, cx: 943, k: 1.78}, {t: 22.11, cx: 983, k: 1.78}, {t: 23.9, cx: 1060, k: 1.78}, {t: 25.28, cx: 973, k: 1.78}, {t: 26.19, cx: 968, k: 1.78}],

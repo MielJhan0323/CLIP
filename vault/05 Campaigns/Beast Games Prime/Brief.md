@@ -8,3 +8,4 @@
 - Demo BeastButton: Ep2 clip 8 (half-million button).
 - 12-19 user: SFX must never sit on speech — place after the last word of a line; music under voice.
 - 12-19 user: title = full WHITE BLOCK at top (whiteTop 380, black Montserrat 800, yellow key phrase), footage moved down under it. NEVER cut reactions (keep screams/faces between lines).
+- 12-19 user: subtitle lines ≤ 3 words (modo engine), title highlight RED #e5161d on white block, subtitle accent GREEN. Queen clip re-hooked on Magnus Carlsen.
