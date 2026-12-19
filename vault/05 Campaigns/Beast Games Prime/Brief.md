@@ -13,3 +13,4 @@
 - 12-19 user: framing must sit on the speaker or the topic object (checked per 0.5 s with crop-box sheets: scratchpad crop_sheet.py). More generic hits w/ flash: akward / vine boom (bass-boosted-vine-boom) / fahhh / ding, all in speech gaps. Prioritize moments where something interesting, someone cool or new is coming.
 - 12-19 user: vine boom = user file public/sfx/user-vine-boom.mp3 (bass-boosted one is wrong). Titles SHORT (≤ ~8 words) with MULTIPLE highlight colours via `tparts` (red/blue/green/orange/purple). No bg music for now.
 - 12-19 user: NO punch-in pulses on Beast clips (looked like jumping/pulsating) → punch: [] everywhere; keep only the opening zoom-out.
+- 12-19 user: NEVER frame a wall/gap while someone talks. Check every shot with YuNet face detector (scratchpad reframe.py, /tmp/yunet.onnx) + old/new box sheet; object/view shots (boulder, heart smash, wheel, operation board) stay on the object.

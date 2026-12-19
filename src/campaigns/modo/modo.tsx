@@ -144,8 +144,7 @@ const DEMO = mk({
 const BEAST_BUTTON = mk({
   src: 'beast/e2_8.mp4', words: BE28 as Wd[], capCol: '#ffe81a', plainTitle: true,
   segs: [[0, 1.6], [4.0, 6.7], [7.6, 12.8], [14.5, 17.5], [22.0, 25.2]],
-  shots: [{t: 0, cx: 1050, k: 1.78}, {t: 4.0, cx: 1150, k: 1.78}, {t: 6.0, cx: 1500, k: 1.78}, {t: 7.6, cx: 860, k: 1.78}, {t: 9.0, cx: 960, k: 1.78},
-    {t: 10.0, cx: 700, k: 1.78}, {t: 12.0, cx: 900, k: 1.78}, {t: 14.5, cx: 720, k: 1.78}, {t: 22.0, cx: 960, k: 1.78}, {t: 23.0, cx: 960, k: 1.78}, {t: 24.4, cx: 1600, k: 1.78}],
+  shots: [{t: 0.0, cx: 1050, k: 1.78}, {t: 4.0, cx: 1150, k: 1.78}, {t: 6.0, cx: 1500, k: 1.78}, {t: 7.6, cx: 860, k: 1.78}, {t: 9.0, cx: 960, k: 1.78}, {t: 10.0, cx: 733, k: 1.78}, {t: 12.0, cx: 900, k: 1.78}, {t: 14.5, cx: 753, k: 1.78}, {t: 22.0, cx: 960, k: 1.78}, {t: 23.0, cx: 1113, k: 1.78}, {t: 24.4, cx: 1600, k: 1.78}],
   title: ['This button is worth ', 'half a million dollars', '… would you press it?'], emoji: '1f633',
   acts: [{t: 4.1, text: '*$500,000 BUTTON*', st: 'money_lime', d: 1.8}, {t: 14.6, text: '*HE THINKS ABOUT IT*', st: 'checking_orange', d: 2.0}],
   flashes: [{t: 0.02, col: '#ffffff'}, {t: 5.0, col: '#3dff5a'}, {t: 22.0, col: '#3dff5a'}], black: [22.0],
@@ -158,7 +157,7 @@ const SK = (t: number, cx: number): Shot => ({t, cx, k: 2.36}); // picture is 19
 const BEAST_SNAKES = mk({
   src: 'beast/e3_3.mp4', words: BE33 as Wd[], capCol: '#3dff5a', introZoom: true, whiteTop: 380,
   segs: [[2.0, 6.8], [14.5, 16.25], [17.2, 19.4], [20.85, 25.5], [27.12, 29.95], [31.45, 36.6]] /* user 12-19: shorter, keep the big reactions */,
-  shots: [SK(2.0, 940), SK(2.1, 740), SK(3.0, 640), SK(3.5, 700), SK(4.0, 800), SK(5.0, 700), SK(6.0, 730), SK(14.5, 1540), SK(15.35, 1420), SK(16.85, 1530), SK(18.39, 1100), SK(20.85, 980), SK(21.4, 760), SK(22.3, 1040), SK(23.4, 1050), SK(26.0, 800), SK(26.8, 620), SK(27.12, 1450), SK(27.8, 1100), SK(28.3, 910), SK(29.4, 650), SK(30.3, 880), SK(31.9, 660), SK(32.8, 520), SK(33.3, 420), SK(34.9, 560)],
+  shots: [SK(2.0, 940), SK(2.1, 740), SK(3.0, 640), SK(3.5, 700), SK(4.0, 800), SK(5.0, 700), SK(6.0, 730), SK(14.5, 1540), SK(15.35, 1420), SK(16.85, 1530), SK(18.39, 1100), SK(20.85, 980), SK(21.4, 760), SK(22.3, 1040), SK(23.4, 1050), SK(26.0, 800), SK(26.8, 620), SK(27.12, 1458), SK(27.8, 1100), SK(28.3, 910), SK(29.4, 678), SK(30.3, 880), SK(31.9, 660), SK(32.8, 520), SK(33.3, 420), SK(34.9, 560)],
   title: ['Nobody knew why there was a ', 'glass box', ' on their board… until this'], emoji: '1f633',
   acts: [{t: 18.35, text: '*SNAKES INCOMING*', st: 'checking_orange', d: 1.6}],
   flashes: [{t: 2.02, col: '#ffffff'}, {t: 18.35, col: '#ff3b3b'}, {t: 21.75, col: '#ffffff'}, {t: 29.85, col: '#ff3b3b'}], black: [18.35],
@@ -180,7 +179,7 @@ const BEAST_QUEEN = mk({...BW, src: 'beast/e2_12.mp4', words: BE212 as Wd[],
   end: '*MAGNUS IS WATCHING*', endEmoji: '1f480'});
 // 2 TRAPDOOR CHESS: "Pieces are about to fall" → they take the queen down → "it's not over"
 const BEAST_TRAP = mk({...BW, src: 'beast/e2_13.mp4', words: BE213 as Wd[],
-  segs: [[0, 27.2]], shots: [{t: 0.0, cx: 1035, k: 1.78}, {t: 1.63, cx: 1231, k: 1.78}, {t: 4.38, cx: 1238, k: 1.78}, {t: 5.55, cx: 1284, k: 1.78}, {t: 8.01, cx: 664, k: 1.78}, {t: 11.43, cx: 1098, k: 1.78}, {t: 13.85, cx: 307, k: 1.78}, {t: 15.6, cx: 1617, k: 1.78}, {t: 16.77, cx: 1411, k: 1.78}, {t: 18.1, cx: 979, k: 1.78}, {t: 19.52, cx: 1058, k: 1.78}, {t: 20.73, cx: 943, k: 1.78}, {t: 22.11, cx: 983, k: 1.78}, {t: 23.9, cx: 1060, k: 1.78}, {t: 25.28, cx: 973, k: 1.78}, {t: 26.19, cx: 968, k: 1.78}],
+  segs: [[0, 27.2]], shots: [{t: 0.0, cx: 1035, k: 1.78}, {t: 1.63, cx: 1231, k: 1.78}, {t: 4.38, cx: 1238, k: 1.78}, {t: 5.55, cx: 1284, k: 1.78}, {t: 8.01, cx: 664, k: 1.78}, {t: 11.43, cx: 1098, k: 1.78}, {t: 13.85, cx: 703, k: 1.78}, {t: 15.6, cx: 1617, k: 1.78}, {t: 16.77, cx: 1411, k: 1.78}, {t: 18.1, cx: 979, k: 1.78}, {t: 19.52, cx: 1058, k: 1.78}, {t: 20.73, cx: 943, k: 1.78}, {t: 22.11, cx: 983, k: 1.78}, {t: 23.9, cx: 1060, k: 1.78}, {t: 25.28, cx: 973, k: 1.78}, {t: 26.19, cx: 968, k: 1.78}],
   title: ['In this chess game, lose a piece and it ', 'falls through the floor', ''], emoji: '1f633',
   acts: [{t: 13.05, text: '*THE QUEEN IS GONE*', st: 'checking_orange', d: 1.8}],
   flashes: [{t: 0.02, col: '#ff3b3b'}, {t: 9.5, col: '#ff3b3b'}, {t: 13.05, col: '#ffffff'}], black: [9.5],
@@ -189,7 +188,7 @@ const BEAST_TRAP = mk({...BW, src: 'beast/e2_13.mp4', words: BE213 as Wd[],
   end: '*IT IS NOT OVER*', endEmoji: '1f633'});
 // 3 OPERATION: "one simple rule… touch the metal and your heart shatters" → a spine surgeon steps up
 const BEAST_OP = mk({...BW, src: 'beast/e3_1.mp4', words: BE31 as Wd[],
-  segs: [[8.0, 24.3], [38.2, 43.8]], shots: [{t: 0.0, cx: 1640, k: 2.36}, {t: 0.79, cx: 645, k: 2.36}, {t: 8.34, cx: 851, k: 2.36}, {t: 9.51, cx: 812, k: 2.36}, {t: 15.68, cx: 960, k: 2.36}, {t: 16.31, cx: 1146, k: 2.36}, {t: 18.02, cx: 960, k: 2.36}, {t: 19.73, cx: 1112, k: 2.36}, {t: 22.94, cx: 927, k: 2.36}, {t: 26.36, cx: 1329, k: 2.36}, {t: 31.91, cx: 960, k: 2.36}, {t: 35.66, cx: 1056, k: 2.36}, {t: 38.54, cx: 837, k: 2.36}],
+  segs: [[8.0, 24.3], [38.2, 43.8]], shots: [{t: 0.0, cx: 1640, k: 2.36}, {t: 0.79, cx: 645, k: 2.36}, {t: 8.34, cx: 851, k: 2.36}, {t: 9.51, cx: 812, k: 2.36}, {t: 15.68, cx: 960, k: 2.36}, {t: 16.31, cx: 1078, k: 2.36}, {t: 18.02, cx: 960, k: 2.36}, {t: 19.73, cx: 1298, k: 2.36}, {t: 22.94, cx: 927, k: 2.36}, {t: 26.36, cx: 1329, k: 2.36}, {t: 31.91, cx: 960, k: 2.36}, {t: 35.66, cx: 1056, k: 2.36}, {t: 38.54, cx: 837, k: 2.36}],
   title: ['Touch the metal once and you go home… then a ', 'surgeon', ' steps up'], emoji: '1f633',
   acts: [{t: 18.05, text: '*ONE TOUCH AND YOU ARE OUT*', st: 'checking_orange', d: 1.4}],
   flashes: [{t: 8.02, col: '#ffffff'}, {t: 18.05, col: '#ff3b3b'}, {t: 43.65, col: '#ffffff'}], black: [18.05],
@@ -198,7 +197,7 @@ const BEAST_OP = mk({...BW, src: 'beast/e3_1.mp4', words: BE31 as Wd[],
   end: '*STEADY HANDS ONLY*', endEmoji: '1f633'});
 // 4 LAMBORGHINI TRADE: "win over a million dollars worth of stuff" → trade a Lambo so someone eliminates themselves
 const BEAST_LAMBO = mk({...BW, src: 'beast/e3_12.mp4', words: BE312 as Wd[],
-  segs: [[9.1, 25.4], [29.9, 31.3]], shots: [{t: 0.0, cx: 960, k: 1.78}, {t: 1.96, cx: 1029, k: 1.78}, {t: 3.59, cx: 795, k: 1.78}, {t: 7.42, cx: 1135, k: 1.78}, {t: 8.76, cx: 793, k: 1.78}, {t: 10.47, cx: 1160, k: 1.78}, {t: 13.14, cx: 1196, k: 1.78}, {t: 15.35, cx: 1069, k: 1.78}, {t: 17.64, cx: 912, k: 1.78}, {t: 20.06, cx: 1363, k: 1.78}, {t: 23.73, cx: 1551, k: 1.78}, {t: 24.69, cx: 1357, k: 1.78}, {t: 26.07, cx: 872, k: 1.78}, {t: 30.78, cx: 432, k: 1.78}],
+  segs: [[9.1, 25.4], [29.9, 31.3]], shots: [{t: 0.0, cx: 960, k: 1.78}, {t: 1.96, cx: 1029, k: 1.78}, {t: 3.59, cx: 795, k: 1.78}, {t: 7.42, cx: 1135, k: 1.78}, {t: 8.76, cx: 793, k: 1.78}, {t: 10.47, cx: 1160, k: 1.78}, {t: 13.14, cx: 1196, k: 1.78}, {t: 15.35, cx: 1069, k: 1.78}, {t: 17.64, cx: 912, k: 1.78}, {t: 20.06, cx: 1503, k: 1.78}, {t: 23.73, cx: 1551, k: 1.78}, {t: 24.69, cx: 1357, k: 1.78}, {t: 26.07, cx: 872, k: 1.78}, {t: 30.78, cx: 432, k: 1.78}],
   title: ['Would you eliminate yourself for a ', 'Lamborghini', '?'], emoji: '1f633',
   acts: [{t: 25.25, text: '*A LAMBO FOR YOUR SPOT*', st: 'money_lime', d: 1.5}],
   flashes: [{t: 9.12, col: '#ffffff'}, {t: 12.75, col: '#3dff5a'}, {t: 25.25, col: '#3dff5a'}], black: [25.25],
@@ -221,7 +220,7 @@ const BW3 = {capCol: '#3dff5a', introZoom: true, whiteTop: 380, capWord: true};
 // 1 BOULDER RPS: "This is not normal rock-paper-scissors" → 100-lb boulder per win → basket already 300 → hold tight
 const BEAST_ROCK = mk({...BW3, src: 'beast/e2_1.mp4', words: BE21 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
   segs: [[1.2, 3.95], [5.45, 24.4]],
-  shots: [FF(1.2, 720), FF(1.4, 920), FF(4.0, 960), FF(5.45, 820), FF(6.0, 920), FF(7.4, 620), FF(8.4, 600), FF(8.8, 560), FF(11.35, 700), FF(14.4, 960), FF(18.4, 1000), FF(20.3, 850), FF(21.4, 1250), FF(22.3, 960)],
+  shots: [FF(1.2, 720), FF(1.4, 920), FF(4.0, 960), FF(5.45, 820), FF(6.0, 920), FF(7.4, 620), FF(8.4, 600), FF(8.8, 560), FF(11.35, 700), FF(14.4, 960), FF(18.4, 1000), FF(20.3, 850), FF(21.4, 1250), FF(22.3, 973)],
   tparts: [['This isn\'t normal '], ['rock ', '#e5161d'], ['paper ', '#1e6bff'], ['scissors', '#12a83a']], title: ['This isn\'t normal ', 'rock paper scissors', '… win and the other team gets a 100-pound boulder'], emoji: '1f633',
   acts: [{t: 17.9, text: '*300 POUNDS ALREADY*', st: 'checking_orange', d: 1.4}],
   flashes: [{t: 1.22, col: '#ffffff'}, {t: 10.55, col: '#ffffff'}, {t: 13.15, col: '#ff2a2a'}, {t: 17.92, col: '#ffffff'}, {t: 21.32, col: '#ff2a2a'}], black: [10.5],
@@ -231,7 +230,7 @@ const BEAST_ROCK = mk({...BW3, src: 'beast/e2_1.mp4', words: BE21 as Wd[], music
 // 2 HEART SMASH: "I'm about to break her real heart" → who wants to smash → "this is nothing" → smash → "that really is sad"
 const BEAST_HEART = mk({...BW3, src: 'beast/e1_5.mp4', words: BE15 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
   segs: [[6.0, 9.35], [9.75, 15.8], [16.7, 25.2], [27.6, 33.75]],
-  shots: [FF(6.0, 800), FF(6.4, 640), FF(6.9, 540), FF(8.0, 900), FF(9.75, 960), FF(11.75, 880), FF(12.3, 960), FF(12.7, 1080), FF(13.0, 640), FF(14.0, 1100), FF(15.2, 900), FF(15.6, 860), FF(16.0, 1085), FF(17.0, 1020), FF(17.5, 1200), FF(18.6, 420), FF(19.4, 560), FF(21.6, 1100), FF(22.0, 910), FF(26.0, 950), FF(28.5, 880), FF(30.0, 560), FF(31.0, 600), FF(32.0, 950)],
+  shots: [FF(6.0, 800), FF(6.4, 640), FF(6.9, 540), FF(8.0, 900), FF(9.75, 960), FF(11.75, 880), FF(12.3, 960), FF(12.7, 1080), FF(13.0, 823), FF(14.0, 1100), FF(15.2, 900), FF(15.6, 860), FF(16.0, 1085), FF(17.0, 1020), FF(17.5, 1200), FF(18.6, 420), FF(19.4, 1150), FF(21.6, 1100), FF(22.0, 910), FF(26.0, 950), FF(28.5, 880), FF(30.0, 560), FF(31.0, 600), FF(32.0, 950)],
   tparts: [['She\'s about to '], ['break', '#ff7a00'], [' her '], ['heart', '#e5161d']], title: ['She said she\'s about to ', 'break her heart', '… she wasn\'t joking'], emoji: '1f633',
   acts: [{t: 30.05, text: '*SMASH TIME*', st: 'checking_orange', d: 1.2}],
   flashes: [{t: 6.02, col: '#ff2a2a'}, {t: 7.84, col: '#ffffff'}, {t: 10.15, col: '#ffffff'}, {t: 15.72, col: '#ff2a2a'}, {t: 17.25, col: '#ffffff'}, {t: 21.62, col: '#ff2a2a'}, {t: 30.52, col: '#ff2a2a'}, {t: 32.1, col: '#ffffff'}], black: [30.45],
@@ -241,7 +240,7 @@ const BEAST_HEART = mk({...BW3, src: 'beast/e1_5.mp4', words: BE15 as Wd[], musi
 // 3 GLADIATOR: "Anybody scared of heights?" → obstacle course in the sky → fall off = entire team eliminated
 const BEAST_GLAD = mk({...BW3, src: 'beast/e2_4.mp4', words: BE24 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
   segs: [[0, 17.05], [17.4, 19.85]],
-  shots: [FF(0, 1450), FF(2.0, 600), FF(2.4, 650), FF(3.0, 960), FF(5.0, 600), FF(6.0, 800), FF(6.5, 940), FF(7.5, 1100), FF(8.0, 950), FF(8.5, 960), FF(10.0, 1000), FF(11.0, 1100), FF(11.5, 950), FF(12.0, 990), FF(13.5, 1140), FF(14.0, 1020), FF(14.5, 1050), FF(17.0, 960), FF(18.0, 800), FF(19.4, 830)],
+  shots: [FF(0.0, 1573), FF(2.0, 643), FF(2.4, 650), FF(3.0, 960), FF(5.0, 600), FF(6.0, 800), FF(6.5, 940), FF(7.5, 1100), FF(8.0, 950), FF(8.5, 960), FF(10.0, 1000), FF(11.0, 1100), FF(11.5, 950), FF(12.0, 990), FF(13.5, 1030), FF(14.0, 1020), FF(14.5, 1050), FF(17.0, 960), FF(18.0, 800), FF(19.4, 830)],
   tparts: [['Fall off and your '], ['whole team', '#1e6bff'], [' goes '], ['home', '#e5161d']], title: ['Scared of heights? Fall off and your ', 'whole team', ' goes home'], emoji: '1f633',
   acts: [{t: 16.95, text: '*ENTIRE TEAM OUT*', st: 'checking_orange', d: 1.3}],
   flashes: [{t: 0.02, col: '#ffffff'}, {t: 11.0, col: '#ffffff'}, {t: 16.95, col: '#ff2a2a'}], black: [16.95],
