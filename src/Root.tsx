@@ -459,6 +459,7 @@ export const RemotionRoot = () => (
   <Composition id="B47Gift" component={B47.Gift} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Gift / 1000) * 30)} />
   <Composition id="B47Pen" component={B47.Pen} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Pen / 1000) * 30)} />
   <Composition id="B47Fields" component={B47.Fields} fps={30} width={1080} height={1920} durationInFrames={Math.round((B47_MS.Fields / 1000) * 30)} />
+  <Composition id="FnTimWin" component={FN.TimWin} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimWin / 1000) * 30)} />
   <Composition id="FnThor" component={FN.Thor} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.Thor / 1000) * 30)} />
   <Composition id="FnLock" component={FN.Lock} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.Lock / 1000) * 30)} />
   <Composition id="FnBoss" component={FN.Boss} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.Boss / 1000) * 30)} />
