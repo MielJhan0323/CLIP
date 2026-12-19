@@ -29,7 +29,7 @@ type Shot = {t: number; cx: number; k: number; cy?: number};
 const PANEL = (t: number): Shot => ({t, cx: 282, k: 1.92, cy: 414}); // logo sits under the title
 type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, string]; emoji: string;
   acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[]; bw?: [number, number][]; endEmoji?: string;
-  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean; whiteTop?: number; capWord?: boolean};
+  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean; whiteTop?: number; capWord?: boolean; tparts?: [string, string?][]};
 
 const mk = (c: Cfg) => {
   const offs: number[] = []; let acc = 0; for (const [a, b] of c.segs) { offs.push(acc); acc += b - a; }
@@ -73,8 +73,8 @@ const mk = (c: Cfg) => {
             volume={(fr) => { const s = a + fr / FPS; return (c.mute ?? []).some(([m0, m1]) => s >= m0 && s < m1) ? 0 : 1; }} />
         </div></Sequence>)}
       {WT > 0 && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: WT, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 60px 0'}}>
-        <div style={{textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 56, lineHeight: 1.25, color: '#111'}}>
-          {t1}<span style={{color: '#e5161d'}}>{hi}</span>{t2} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, verticalAlign: '-9px'}} /></div></div>}
+        <div style={{textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: c.tparts ? 66 : 56, lineHeight: 1.25, color: '#111'}}>
+          {c.tparts ? c.tparts.map(([tx, col], i) => <span key={i} style={col ? {color: col} : {}}>{tx}</span>) : <>{t1}<span style={{color: '#e5161d'}}>{hi}</span>{t2}</>} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, verticalAlign: '-9px'}} /></div></div>}
       {/* TikTok-style title (white bg per line) */}
       {!WT && <div style={{position: 'absolute', left: 60, right: 60, top: 150, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 50, lineHeight: 1.32, opacity: interpolate(o, [0, 0.12], [0, 1], clamp)}}>
         <span style={c.plainTitle ? {color: '#fff', textShadow: '0 3px 8px rgba(0,0,0,.85)'} : {background: '#fff', color: '#111', borderRadius: 10, padding: '4px 16px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
@@ -219,30 +219,30 @@ const BEAST_HALF = mk({...BW, src: 'beast/e2_5.mp4', words: BE25 as Wd[],
 const FF = (t: number, cx: number): Shot => ({t, cx, k: 1.78});
 const BW3 = {capCol: '#3dff5a', introZoom: true, whiteTop: 380, capWord: true};
 // 1 BOULDER RPS: "This is not normal rock-paper-scissors" → 100-lb boulder per win → basket already 300 → hold tight
-const BEAST_ROCK = mk({...BW3, src: 'beast/e2_1.mp4', words: BE21 as Wd[], music: ['imposter-syndrome.mp3', 0.05, 0],
+const BEAST_ROCK = mk({...BW3, src: 'beast/e2_1.mp4', words: BE21 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
   segs: [[1.2, 3.95], [5.45, 24.4]],
   shots: [FF(1.2, 720), FF(1.4, 920), FF(4.0, 960), FF(5.45, 820), FF(6.0, 920), FF(7.4, 620), FF(8.4, 600), FF(8.8, 560), FF(11.35, 700), FF(14.4, 960), FF(18.4, 1000), FF(20.3, 850), FF(21.4, 1250), FF(22.3, 960)],
-  title: ['This isn\'t normal ', 'rock paper scissors', '… win and the other team gets a 100-pound boulder'], emoji: '1f633',
+  tparts: [['This isn\'t normal '], ['rock ', '#e5161d'], ['paper ', '#1e6bff'], ['scissors', '#12a83a']], title: ['This isn\'t normal ', 'rock paper scissors', '… win and the other team gets a 100-pound boulder'], emoji: '1f633',
   acts: [{t: 17.9, text: '*300 POUNDS ALREADY*', st: 'checking_orange', d: 1.4}],
   flashes: [{t: 1.22, col: '#ffffff'}, {t: 10.55, col: '#ffffff'}, {t: 13.15, col: '#ff2a2a'}, {t: 17.92, col: '#ffffff'}, {t: 21.32, col: '#ff2a2a'}], black: [10.5],
   punch: [1.25, 2.7, 5.5, 7.4, 9.0, 11.2, 13.5, 14.8, 16.9, 18.4, 20.0, 21.8, 23.4],
-  sfx: [{t: 1.2, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 10.55, f: 'g-ding-sfx', v: 0.11, d: 0.6}, {t: 13.12, f: 'g-akward-sfx', v: 0.16, d: 0.4}, {t: 17.9, f: 'bass-boosted-vine-boom', v: 0.16, d: 0.5}, {t: 21.3, f: 'g-fahhh-sfx', v: 0.16, d: 0.5}],
+  sfx: [{t: 1.2, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 10.55, f: 'g-ding-sfx', v: 0.11, d: 0.6}, {t: 13.12, f: 'g-akward-sfx', v: 0.16, d: 0.4}, {t: 17.9, f: 'user-vine-boom', v: 0.16, d: 0.5}, {t: 21.3, f: 'g-fahhh-sfx', v: 0.16, d: 0.5}],
   end: '*HOLD TIGHT*', endEmoji: '1f480'});
 // 2 HEART SMASH: "I'm about to break her real heart" → who wants to smash → "this is nothing" → smash → "that really is sad"
-const BEAST_HEART = mk({...BW3, src: 'beast/e1_5.mp4', words: BE15 as Wd[], music: ['imposter-syndrome.mp3', 0.05, 0],
+const BEAST_HEART = mk({...BW3, src: 'beast/e1_5.mp4', words: BE15 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
   segs: [[6.0, 9.35], [9.75, 15.8], [16.7, 25.2], [27.6, 33.75]],
   shots: [FF(6.0, 800), FF(6.4, 640), FF(6.9, 540), FF(8.0, 900), FF(9.75, 960), FF(11.75, 880), FF(12.3, 960), FF(12.7, 1080), FF(13.0, 640), FF(14.0, 1100), FF(15.2, 900), FF(15.6, 860), FF(16.0, 1085), FF(17.0, 1020), FF(17.5, 1200), FF(18.6, 420), FF(19.4, 560), FF(21.6, 1100), FF(22.0, 910), FF(26.0, 950), FF(28.5, 880), FF(30.0, 560), FF(31.0, 600), FF(32.0, 950)],
-  title: ['She said she\'s about to ', 'break her heart', '… she wasn\'t joking'], emoji: '1f633',
+  tparts: [['She\'s about to '], ['break', '#ff7a00'], [' her '], ['heart', '#e5161d']], title: ['She said she\'s about to ', 'break her heart', '… she wasn\'t joking'], emoji: '1f633',
   acts: [{t: 30.05, text: '*SMASH TIME*', st: 'checking_orange', d: 1.2}],
   flashes: [{t: 6.02, col: '#ff2a2a'}, {t: 7.84, col: '#ffffff'}, {t: 10.15, col: '#ffffff'}, {t: 15.72, col: '#ff2a2a'}, {t: 17.25, col: '#ffffff'}, {t: 21.62, col: '#ff2a2a'}, {t: 30.52, col: '#ff2a2a'}, {t: 32.1, col: '#ffffff'}], black: [30.45],
   punch: [6.05, 7.4, 8.1, 9.8, 11.6, 13.0, 14.1, 16.8, 18.1, 20.6, 22.0, 24.0, 27.7, 29.2, 30.6, 32.3],
-  sfx: [{t: 6.0, f: 'g-akward-sfx', v: 0.16, d: 0.9}, {t: 7.82, f: 'g-ding-sfx', v: 0.11, d: 0.3}, {t: 10.13, f: 'bass-boosted-vine-boom', v: 0.14, d: 0.45}, {t: 15.7, f: 'g-akward-sfx', v: 0.15, d: 0.5}, {t: 17.22, f: 'g-ding-sfx', v: 0.11, d: 0.8}, {t: 21.6, f: 'g-fahhh-sfx', v: 0.15, d: 0.4}, {t: 30.5, f: 'bass-boosted-vine-boom', v: 0.16, d: 1.1}, {t: 32.08, f: 'g-ding-sfx', v: 0.1, d: 0.2}],
+  sfx: [{t: 6.0, f: 'g-akward-sfx', v: 0.16, d: 0.9}, {t: 7.82, f: 'g-ding-sfx', v: 0.11, d: 0.3}, {t: 10.13, f: 'user-vine-boom', v: 0.14, d: 0.45}, {t: 15.7, f: 'g-akward-sfx', v: 0.15, d: 0.5}, {t: 17.22, f: 'g-ding-sfx', v: 0.11, d: 0.8}, {t: 21.6, f: 'g-fahhh-sfx', v: 0.15, d: 0.4}, {t: 30.5, f: 'user-vine-boom', v: 0.16, d: 1.1}, {t: 32.08, f: 'g-ding-sfx', v: 0.1, d: 0.2}],
   end: '*HEARTBREAKER*', endEmoji: '1f480'});
 // 3 GLADIATOR: "Anybody scared of heights?" → obstacle course in the sky → fall off = entire team eliminated
 const BEAST_GLAD = mk({...BW3, src: 'beast/e2_4.mp4', words: BE24 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
   segs: [[0, 17.05], [17.4, 19.85]],
   shots: [FF(0, 1450), FF(2.0, 600), FF(2.4, 650), FF(3.0, 960), FF(5.0, 600), FF(6.0, 800), FF(6.5, 940), FF(7.5, 1100), FF(8.0, 950), FF(8.5, 960), FF(10.0, 1000), FF(11.0, 1100), FF(11.5, 950), FF(12.0, 990), FF(13.5, 1140), FF(14.0, 1020), FF(14.5, 1050), FF(17.0, 960), FF(18.0, 800), FF(19.4, 830)],
-  title: ['Scared of heights? Fall off and your ', 'whole team', ' goes home'], emoji: '1f633',
+  tparts: [['Fall off and your '], ['whole team', '#1e6bff'], [' goes '], ['home', '#e5161d']], title: ['Scared of heights? Fall off and your ', 'whole team', ' goes home'], emoji: '1f633',
   acts: [{t: 16.95, text: '*ENTIRE TEAM OUT*', st: 'checking_orange', d: 1.3}],
   flashes: [{t: 0.02, col: '#ffffff'}, {t: 11.0, col: '#ffffff'}, {t: 16.95, col: '#ff2a2a'}], black: [16.95],
   punch: [0.05, 1.3, 2.6, 4.3, 5.8, 7.2, 8.7, 10.4, 11.5, 13.2, 14.9, 16.3, 17.5, 18.7],
