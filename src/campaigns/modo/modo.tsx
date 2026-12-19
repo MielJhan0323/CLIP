@@ -145,13 +145,12 @@ const BEAST_BUTTON = mk({
 const SK = (t: number, cx: number): Shot => ({t, cx, k: 2.36}); // picture is 1920×820 inside the frame (bars 130 px)
 const BEAST_SNAKES = mk({
   src: 'beast/e3_3.mp4', words: BE33 as Wd[], capCol: '#3dff5a', introZoom: true, whiteTop: 380,
-  segs: [[2.0, 6.8], [14.5, 41.9]] /* user 12-19: never cut the reactions */,
-  shots: [SK(2.0, 640), SK(4.0, 760), SK(5.0, 620), SK(6.0, 700), SK(14.5, 1240), SK(15.5, 960), SK(16.0, 760), SK(17.0, 1440), SK(18.0, 960), SK(21.0, 670), SK(22.0, 960), SK(23.0, 1150),
-    SK(24.0, 420), SK(25.0, 670), SK(26.3, 780), SK(27.0, 1060), SK(28.0, 860), SK(29.0, 780), SK(30.0, 1150), SK(31.4, 580), SK(36.0, 960), SK(37.0, 1150), SK(39.0, 1060), SK(40.0, 770)],
+  segs: [[2.0, 6.8], [14.5, 16.25], [17.2, 19.4], [20.85, 25.5], [27.12, 29.95], [31.45, 36.6]] /* user 12-19: shorter, keep the big reactions */,
+  shots: [SK(2.0, 940), SK(2.1, 740), SK(3.0, 640), SK(3.5, 700), SK(4.0, 800), SK(5.0, 700), SK(6.0, 730), SK(14.5, 1540), SK(15.35, 1420), SK(16.85, 1530), SK(18.39, 1100), SK(20.85, 980), SK(21.4, 760), SK(22.3, 1040), SK(23.4, 1050), SK(26.0, 800), SK(26.8, 620), SK(27.12, 1450), SK(27.8, 1100), SK(28.3, 910), SK(29.4, 650), SK(30.3, 880), SK(31.9, 660), SK(32.8, 520), SK(33.3, 420), SK(34.9, 560)],
   title: ['Nobody knew why there was a ', 'glass box', ' on their board… until this'], emoji: '1f633',
   acts: [{t: 18.35, text: '*SNAKES INCOMING*', st: 'checking_orange', d: 1.6}],
   flashes: [{t: 2.02, col: '#ffffff'}, {t: 18.35, col: '#ff3b3b'}, {t: 21.75, col: '#ffffff'}, {t: 29.85, col: '#ff3b3b'}], black: [18.35],
-  punch: [2.05, 3.7, 4.7, 14.6, 15.6, 17.3, 20.6, 22.7, 24.4, 26.4, 28.5, 31.5, 33.2, 37.1, 39.4],
+  punch: [2.05, 3.7, 4.7, 14.6, 15.6, 17.3, 21.0, 22.7, 24.4, 27.2, 28.5, 31.5, 33.2, 35.0],
   sfx: [{t: 2.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 16.15, f: 'g-riser-loud', v: 0.4, d: 1.1}, {t: 18.35, f: 'g-impostor-syndrome', v: 0.3, d: 1.5},
     {t: 21.75, f: 'g-shock-sfx', v: 0.18, d: 0.9}, {t: 29.85, f: 'g-akward-sfx', v: 0.2, d: 1.4}, {t: 36.45, f: 'g-ceeday-huh-sound-effect-1', v: 0.18, d: 0.6}],
   end: '*WOULD YOU STAY IN?*', endEmoji: '1f480', music: ['rat-dance-full.mp3', 0, 0]});
