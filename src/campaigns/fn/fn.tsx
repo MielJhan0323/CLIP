@@ -46,6 +46,7 @@ type Cfg = {
   gameX: number; gameXs?: number[]; gameH?: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
+  anims?: [number, 'sauceBroc' | 'butterMicro', number][]; // animated sticker scenes under the subtitles (user 12-19)
   props?: [number, string, number][]; // [source s, staticFile path, dur] cut-out visual aid under the subtitles (user 12-19)
   ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number, number?]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
@@ -58,6 +59,60 @@ const plan = (c: Cfg) => {
 };
 
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9*']/g, '');
+
+
+// ===== animated sticker scenes (user 12-19: "animate it, still PNGs") — drawn bottle + microwave, real broccoli cut-out, butter sticker =====
+const STK = 'drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 10px 14px rgba(0,0,0,.55))';
+const Bottle: React.FC<{w: number}> = ({w}) => <svg width={w} height={w * 2.2} viewBox="0 0 100 220">
+  <rect x="38" y="0" width="24" height="26" rx="4" fill="#1d1d1d" /><rect x="34" y="22" width="32" height="22" rx="6" fill="#f1f1f1" />
+  <path d="M34 44 Q14 70 14 100 L14 200 Q14 216 30 216 L70 216 Q86 216 86 200 L86 100 Q86 70 66 44 Z" fill="#d91d12" />
+  <path d="M24 92 Q22 150 26 196" stroke="#ff6a5a" strokeWidth="7" fill="none" strokeLinecap="round" opacity="0.7" />
+  <rect x="20" y="118" width="60" height="50" rx="8" fill="#fff6d8" /><text x="50" y="140" textAnchor="middle" fontFamily="Montserrat" fontWeight="900" fontSize="17" fill="#c01008">HOT</text>
+  <text x="50" y="160" textAnchor="middle" fontFamily="Montserrat" fontWeight="900" fontSize="15" fill="#c01008">SAUCE</text></svg>;
+const Scene: React.FC<{kind: 'sauceBroc' | 'butterMicro'; t: number; d: number}> = ({kind, t, d}) => {
+  const inK = interpolate(t, [0, 0.12, 0.2], [0.3, 1.1, 1], clamp); const op = interpolate(t, [0, 0.05, d - 0.15, d], [0, 1, 1, 0], clamp);
+  if (kind === 'sauceBroc') {
+    const tilt = interpolate(t, [0.15, 0.45], [0, -128], clamp) + (t > 0.45 && t < d - 0.5 ? Math.sin(t * 40) * 6 : 0);
+    const bx = interpolate(t, [0, 0.4], [420, 150], clamp);
+    const red = interpolate(t, [0.6, d - 0.4], [0, 0.85], clamp);
+    const wob = t > 0.5 ? Math.sin(t * 9) * 3 : 0;
+    return <div style={{position: 'absolute', left: 0, right: 0, top: 1450, height: 470, opacity: op}}>
+      <div style={{position: 'absolute', left: 540 - 150, top: 170, width: 300, height: 300, transform: `scale(${inK}) rotate(${wob}deg)`, filter: STK}}>
+        <Img src={staticFile('img/tim/broccoli.png')} style={{width: 300, height: 300, objectFit: 'contain'}} />
+        {[[90, 60, 34], [150, 40, 40], [205, 75, 30], [120, 105, 28], [180, 115, 32], [70, 120, 24]].map(([x, y, r], i) =>
+          <div key={i} style={{position: 'absolute', left: x - r / 2, top: y - r / 2, width: r, height: r * 0.8, borderRadius: '50%', background: '#e3170a', opacity: red * (i < 3 ? 1 : interpolate(t, [1.1, 1.5], [0, 1], clamp))}} />)}
+      </div>
+      <div style={{position: 'absolute', left: 540 + bx - 45, top: 0, transformOrigin: '50% 30%', transform: `scale(${inK}) rotate(${tilt}deg)`, filter: STK}}><Bottle w={90} /></div>
+      {t > 0.45 && Array.from({length: 9}).map((_, i) => { const dt = (t - 0.45 - i * 0.13); if (dt < 0 || dt > 0.38 || t > d - 0.4) return null;
+        return <div key={i} style={{position: 'absolute', left: 540 + 70 + (i % 3) * 8 - 6, top: 105 + dt * 420, width: 14, height: 20, borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%', background: '#e3170a', boxShadow: '0 0 0 3px #fff'}} />; })}
+    </div>;
+  }
+  // butterMicro: butter flies in → microwave runs (glow + turntable) → ding → door opens, melted butter
+  const fly = interpolate(t, [0.25, 0.75], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const on = t > 0.75 && t < 1.45; const open = interpolate(t, [1.45, 1.7], [0, 1], clamp); const melt = interpolate(t, [1.5, 2.2], [0, 1], clamp);
+  const shake = on ? Math.sin(t * 60) * 2 : 0;
+  return <div style={{position: 'absolute', left: 0, right: 0, top: 1420, height: 480, opacity: op}}>
+    <div style={{position: 'absolute', left: 540 - 190, top: 80, width: 380, height: 250, transform: `scale(${inK}) translateX(${shake}px)`, filter: STK}}>
+      <div style={{position: 'absolute', inset: 0, borderRadius: 26, background: 'linear-gradient(#f4f4f4, #bdbdbd)', border: '6px solid #6b6b6b'}} />
+      <div style={{position: 'absolute', left: 26, top: 28, width: 238, height: 190, borderRadius: 14, overflow: 'hidden', background: on ? `rgba(255,${150 + Math.sin(t * 20) * 30},40,1)` : '#2a2a2a',
+        boxShadow: on ? '0 0 40px 10px rgba(255,170,40,.8) inset' : 'inset 0 0 20px #000'}}>
+        {(t > 0.7) && <Img src={staticFile('img/tim/butter.png')} style={{position: 'absolute', left: 119 - 70, top: 95 - 50 + melt * 25, width: 140, height: 100, objectFit: 'contain',
+          transform: `scaleX(${on ? Math.cos(t * 7) : 1 + melt * 0.35}) scaleY(${1 - melt * 0.45})`}} />}
+        {melt > 0 && <div style={{position: 'absolute', left: 50, top: 150, width: 140 * (0.6 + melt * 0.6), height: 18, borderRadius: 9, background: '#ffd94a', opacity: melt}} />}
+        <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(120deg, rgba(255,255,255,.35), transparent 40%)'}} />
+      </div>
+      <div style={{position: 'absolute', left: 26, top: 28, width: 238, height: 190, borderRadius: 14, background: '#444', opacity: 0.9 * open * 0, transformOrigin: 'left', transform: `scaleX(${1 - open})`}} />
+      <div style={{position: 'absolute', right: 22, top: 30, width: 74, height: 188, borderRadius: 10, background: '#e2e2e2', border: '3px solid #8a8a8a'}}>
+        <div style={{margin: '12px auto 0', width: 54, height: 26, borderRadius: 5, background: '#111', color: on ? '#4dff6a' : '#226633', fontFamily: 'monospace', fontWeight: 700, fontSize: 18, textAlign: 'center', lineHeight: '26px'}}>{on ? `0:${String(Math.max(0, Math.ceil((1.45 - t) * 20))).padStart(2, '0')}` : t >= 1.45 ? 'END' : '0:30'}</div>
+        {[0, 1, 2].map((r) => <div key={r} style={{display: 'flex', justifyContent: 'center', gap: 8, marginTop: 12}}>{[0, 1].map((cc) => <div key={cc} style={{width: 18, height: 18, borderRadius: 9, background: '#9a9a9a'}} />)}</div>)}
+      </div>
+    </div>
+    {fly < 1 && t > 0.1 && <Img src={staticFile('img/tim/butter.png')} style={{position: 'absolute', left: 540 - 380 + fly * 260, top: 230 - Math.sin(fly * Math.PI) * 160 - fly * 40, width: 170 - fly * 40, height: 130,
+      objectFit: 'contain', transform: `rotate(${fly * 360}deg)`, filter: STK}} />}
+    {t >= 1.45 && t < 1.9 && <div style={{position: 'absolute', left: 540 + 110, top: 30, fontFamily: 'LemonMilk', fontWeight: 700, fontSize: 64, color: '#fff200', WebkitTextStroke: '3px #000', paintOrder: 'stroke fill',
+      transform: `scale(${interpolate(t, [1.45, 1.55, 1.62], [0.4, 1.2, 1], clamp)}) rotate(-8deg)`}}>DING!</div>}
+  </div>;
+};
 
 const Clip = ({c}: {c: Cfg}) => {
   const f = useCurrentFrame();
@@ -166,6 +221,7 @@ const Clip = ({c}: {c: Cfg}) => {
       return <div style={{position: 'absolute', left: 0, right: 0, top: (act ? SEAM - 140 : c.titleSeam ? 1340 : SEAM) - 36}}>
         <DeagText st={st} words={words} t={o - cur.a} life={cur.b - cur.a} sizeMul={1.3} acc={(i) => i === (hiI >= 0 ? hiI : words.length - 1)} />
       </div>; })()}
+    {(c.anims ?? []).map(([s0, kind, d], i) => { const a = at(s0); if (a < 0 || o < a || o > a + d) return null; return <Scene key={`anim${i}`} kind={kind} t={o - a} d={d} />; })}
     {(c.props ?? []).map(([s0, img, d], i) => { const a = at(s0); if (a < 0 || o < a || o > a + d) return null; const t = o - a;
       const k = interpolate(t, [0, 0.1, 0.18, d - 0.12, d], [0.3, 1.12, 1, 1, 0.6], clamp); const op = interpolate(t, [0, 0.05, d - 0.1, d], [0, 1, 1, 0], clamp);
       return <Img key={`prop${i}`} src={staticFile(img)} style={{position: 'absolute', left: 540 - 160, top: 1440, width: 320, height: 320, objectFit: 'contain', opacity: op,
@@ -408,13 +464,14 @@ const TIMAD: Cfg = {...TIMB, src: 'jx/tim_ad.mp4', segs: [[25.5, 26.85], [27.2, 
   sfx: [[25.5, 'g-ding-sfx.mp3', 0.12], [41.65, 'g-akward-sfx.mp3', 0.18]]};
 // HOT SAUCE ON BROCCOLI: "he got a head of broccoli and he's putting hot sauce on it" → "butter makes everything better"
 const TIMBROC: Cfg = {...TIMB, src: 'jx/tim_broc.mp4',
-  props: [[25.35, 'img/tim/broccoli.png', 1.2], [26.65, 'img/tim/hotsauce.png', 1.2], [29.15, 'emoji-ios/1f922.png', 1.0], [32.1, 'img/tim/broccoli.png', 1.0], [35.1, 'img/tim/hotsauce.png', 1.2], [37.4, 'img/tim/broccoli.png', 0.9], [44.1, 'img/tim/butter.png', 2.6]], segs: [[21.4, 28.95], [29.25, 30.7], [31.3, 33.6], [35.1, 38.3], [43.5, 48.0]],
+  anims: [[25.35, 'sauceBroc', 2.55], [31.6, 'sauceBroc', 1.95], [43.5, 'butterMicro', 3.0]],
+  props: [[29.15, 'emoji-ios/1f922.png', 1.0], [37.4, 'img/tim/broccoli.png', 0.9]], segs: [[21.4, 28.95], [29.25, 30.7], [31.3, 33.6], [35.1, 38.3], [43.5, 48.0]],
   acts: [[38.25, '*THE BROCCOLI DEBATE*', 1.4]],
   title: 'His teammate put hot sauce on [broccoli]… Tim was NOT okay', emoji: '1f480', words: timBrocW as W[], hi: ['broccoli', 'hot', 'sauce', 'disgusting', 'butter', 'better'],
   punch: [21.5, 23.0, 25.0, 26.5, 28.4, 29.3, 31.4, 32.9, 35.2, 37.3, 43.6, 45.0, 46.6],
   flash: [[21.42, '#ffffff'], [30.65, '#FF3B3B'], [47.85, '#3DFF5A']],
   endTag: {from: 46.4, text: '*BUTTER > HOT SAUCE*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
-  sfx: [[21.4, 'g-ding-sfx.mp3', 0.12], [30.65, 'g-akward-sfx.mp3', 0.18], [47.85, 'g-correct-sfx.mp3', 0.16]]};
+  sfx: [[21.4, 'g-ding-sfx.mp3', 0.12], [30.65, 'g-akward-sfx.mp3', 0.18], [44.9, 'g-ding-sfx.mp3', 0.1], [47.85, 'g-correct-sfx.mp3', 0.16]]};
 const C = {TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;

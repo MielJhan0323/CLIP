@@ -7,3 +7,4 @@
 - Audio: `public/tim/tim_audio.wav` starts at VOD 2360 s (tsv times + 2360 = VOD s). Twitch VOD download: fetch fMP4 segments (init-0.mp4 + N.mp4, 10 s each) — yt-dlp sections give empty files.
 - Layout: fn.tsx split (cam top / FP gameplay bottom), camX 150 camY 405 camW 320 (skips TIMTHETATMAN logo + donation box). Style = VIRAL EDITING.
 - Demo TimWin: VOD 7910+ (squad wipe → #1 → "34 win streak… about to do the ad, so that win streak is gone").
+- 12-19 user: visual aids should be ANIMATED sticker scenes, not static pops (Tim broc: hot sauce bottle pours drops onto broccoli; butter flies into a microwave → DING → melted). `anims` in fn.tsx (Scene component); drawn bottle/microwave + real broccoli cut-out + butter sticker.
