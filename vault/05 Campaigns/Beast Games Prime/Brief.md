@@ -7,3 +7,4 @@
 - Engine: `src/campaigns/modo/modo.tsx` (`mk` with src/words/capCol/plainTitle). Transcripts of all 44 clips: scratchpad beast/tx.json (regenerate with base.en).
 - Demo BeastButton: Ep2 clip 8 (half-million button).
 - 12-19 user: SFX must never sit on speech — place after the last word of a line; music under voice.
+- 12-19 user: title = full WHITE BLOCK at top (whiteTop 380, black Montserrat 800, yellow key phrase), footage moved down under it. NEVER cut reactions (keep screams/faces between lines).

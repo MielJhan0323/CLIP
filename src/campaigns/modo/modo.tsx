@@ -21,7 +21,7 @@ type Shot = {t: number; cx: number; k: number; cy?: number};
 const PANEL = (t: number): Shot => ({t, cx: 282, k: 1.92, cy: 414}); // logo sits under the title
 type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, string]; emoji: string;
   acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[]; bw?: [number, number][]; endEmoji?: string;
-  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean};
+  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean; whiteTop?: number};
 
 const mk = (c: Cfg) => {
   const offs: number[] = []; let acc = 0; for (const [a, b] of c.segs) { offs.push(acc); acc += b - a; }
@@ -46,7 +46,8 @@ const mk = (c: Cfg) => {
     const iz = c.introZoom ? interpolate(o, [0, 0.5], [1.3, 1], {...clamp, easing: (x) => 1 - Math.pow(1 - x, 3)}) : 1; // zoom-out intro (user 12-19)
     const k = shot.k * (1 + 0.035 * Math.min(1, sinceShot / 2.5) + pk) * iz;
     const cy = shot.cy ?? 540;
-    const x = 540 - shot.cx * k, y = 960 - cy * k;
+    const WT = c.whiteTop ?? 0, vc = WT ? WT + (1920 - WT) / 2 : 960; // white block on top (user 12-19): footage moved down under it
+    const x = 540 - shot.cx * k, y = vc - cy * k;
     const phi = ph.findIndex((p) => o >= p.a && o < p.b);
     const flash = c.flashes.reduce((m, fl) => { const e = o - at(fl.t); return e >= 0 && e < 0.3 ? {a: 0.75 * (1 - e / 0.3), col: fl.col} : m; }, {a: 0, col: '#fff'});
     // CapCut 'black flash 2' (ref 6.4–7.2 s): frame dips to near-black over 0.3 s, snaps back on the hit
@@ -63,10 +64,13 @@ const mk = (c: Cfg) => {
           <OffthreadVideo src={staticFile(c.src ?? 'modo/modo.mp4')} startFrom={Math.round(a * FPS)} style={{width: '100%', height: '100%'}}
             volume={(fr) => { const s = a + fr / FPS; return (c.mute ?? []).some(([m0, m1]) => s >= m0 && s < m1) ? 0 : 1; }} />
         </div></Sequence>)}
+      {WT > 0 && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: WT, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 60px 0'}}>
+        <div style={{textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 56, lineHeight: 1.25, color: '#111'}}>
+          {t1}<span style={{color: '#e8b900'}}>{hi}</span>{t2} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, verticalAlign: '-9px'}} /></div></div>}
       {/* TikTok-style title (white bg per line) */}
-      <div style={{position: 'absolute', left: 60, right: 60, top: 150, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 50, lineHeight: 1.32, opacity: interpolate(o, [0, 0.12], [0, 1], clamp)}}>
+      {!WT && <div style={{position: 'absolute', left: 60, right: 60, top: 150, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 50, lineHeight: 1.32, opacity: interpolate(o, [0, 0.12], [0, 1], clamp)}}>
         <span style={c.plainTitle ? {color: '#fff', textShadow: '0 3px 8px rgba(0,0,0,.85)'} : {background: '#fff', color: '#111', borderRadius: 10, padding: '4px 16px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
-          {t1}<span style={{color: c.plainTitle ? '#ffe81a' : '#e8b900'}}>{hi}</span>{t2} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 46, height: 46, verticalAlign: '-8px'}} /></span></div>
+          {t1}<span style={{color: c.plainTitle ? '#ffe81a' : '#e8b900'}}>{hi}</span>{t2} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 46, height: 46, verticalAlign: '-8px'}} /></span></div>}
       {/* typed *action* lines */}
       {c.acts.map((ac, i) => { const a = at(ac.t), d = ac.d ?? 1.6; if (o < a || o > a + d) return null;
         return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center'}}>
@@ -135,8 +139,8 @@ const BEAST_BUTTON = mk({
 // BEAST SNAKES (user 12-19: same footage as sample 3, white-box title, impostor-syndrome hit, intro zoom). Letterboxed source → k 2.1 hides the bars.
 const SK = (t: number, cx: number): Shot => ({t, cx, k: 2.36}); // picture is 1920×820 inside the frame (bars 130 px)
 const BEAST_SNAKES = mk({
-  src: 'beast/e3_3.mp4', words: BE33 as Wd[], capCol: '#ffe81a', introZoom: true,
-  segs: [[2.0, 6.8], [14.5, 16.3], [17.2, 18.5], [20.5, 25.5], [26.3, 30.0], [31.4, 36.6], [37.0, 41.9]],
+  src: 'beast/e3_3.mp4', words: BE33 as Wd[], capCol: '#ffe81a', introZoom: true, whiteTop: 380,
+  segs: [[2.0, 6.8], [14.5, 41.9]] /* user 12-19: never cut the reactions */,
   shots: [SK(2.0, 640), SK(4.0, 760), SK(5.0, 620), SK(6.0, 700), SK(14.5, 1240), SK(15.5, 960), SK(16.0, 760), SK(17.0, 1440), SK(18.0, 960), SK(21.0, 670), SK(22.0, 960), SK(23.0, 1150),
     SK(24.0, 420), SK(25.0, 670), SK(26.3, 780), SK(27.0, 1060), SK(28.0, 860), SK(29.0, 780), SK(30.0, 1150), SK(31.4, 580), SK(36.0, 960), SK(37.0, 1150), SK(39.0, 1060), SK(40.0, 770)],
   title: ['Nobody knew why there was a ', 'glass box', ' on their board… until this'], emoji: '1f633',
