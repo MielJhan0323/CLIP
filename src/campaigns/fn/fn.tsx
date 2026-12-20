@@ -31,6 +31,7 @@ import timUnoW from './tim_uno.words.json';
 import timClutchW from './tim_clutch.words.json';
 import timWarnW from './tim_warn.words.json';
 import timInvisW from './tim_invis.words.json';
+import timAfkW from './tim_afk.words.json';
 import jxChestW from './jx_chest.words.json';
 import jxMutedW from './jx_muted.words.json';
 import jxNickW from './jx_nick.words.json';
@@ -54,6 +55,7 @@ type Cfg = {
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
   anims?: [number, 'sauceBroc' | 'butterMicro' | 'giftXbox', number][]; // animated sticker scenes under the subtitles (user 12-19)
+  monoSlow?: boolean; ominous?: [number, number]; vo?: [number, string, number][]; // vo = [piece index, sfx file, vol] voice callback played from that piece's start // slow-mo pieces in B&W (callback replay); src range that slowly desaturates + vignettes + ducks music (foreshadowing, user 12-20)
   props?: [number, string, number][]; // [source s, staticFile path, dur] cut-out visual aid under the subtitles (user 12-19)
   ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number, number?]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
@@ -162,10 +164,13 @@ const Clip = ({c}: {c: Cfg}) => {
   const SW = c.srcW ?? 1920, SH = c.srcH ?? 1080, gScale = (1920 - SEAM) / (c.gameH ?? SH), cropW = 1080 / gScale, cScale = 1080 / (c.camW ?? 350), camY = c.camY ?? 45, camX = c.camX ?? 0;
   const [tA, tHi, tB] = (() => { const m = c.title.match(/^(.*)\[(.*)\](.*)$/); return m ? [m[1], m[2], m[3]] : [c.title, '', '']; })();
   const out = {WebkitTextStroke: '10px black', paintOrder: 'stroke fill'} as const;
+  const om = c.ominous ? [at(c.ominous[0]), at(c.ominous[1])] : null;
+  const omK = om && om[0] >= 0 ? interpolate(o, [om[0], om[1] - 0.3, om[1]], [0, 1, 0], clamp) : 0;
+  const vf = (p: {r: number}) => (c.monoSlow && p.r !== 1 ? 'grayscale(1) contrast(1.25) brightness(0.9)' : omK > 0 ? `saturate(${1 - 0.55 * omK}) brightness(${1 - 0.12 * omK})` : 'none');
   return <AbsoluteFill style={{background: '#000', fontFamily: 'Montserrat', fontWeight: 800}}>
     {pieces.map((p, i) => <Sequence key={i} from={Math.round(p.o * FPS)} durationInFrames={Math.round(p.d * FPS)}>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
-        <div style={{position: 'absolute', inset: 0, transform: `scale(${camZ})`, transformOrigin: '50% 40%'}}>
+        <div style={{position: 'absolute', inset: 0, transform: `scale(${camZ})`, transformOrigin: '50% 40%', filter: vf(p)}}>
         <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} muted playbackRate={p.r}
           style={{position: 'absolute', width: SW * cScale, height: SH * cScale, left: -camX * cScale + shake[0], top: -camY * cScale + shake[1], maxWidth: 'none'}} />
         </div>
@@ -175,13 +180,14 @@ const Clip = ({c}: {c: Cfg}) => {
           <OffthreadVideo src={staticFile(B.src)} startFrom={Math.round((p.a + B.off) * FPS)} muted playbackRate={p.r}
             style={{position: 'absolute', width: B.srcW * k, height: B.srcH * k, left: -B.camX * k + shake[0], top: -B.camY * k + shake[1], maxWidth: 'none'}} /></div>; })()}
       <div style={{position: 'absolute', left: 0, top: SEAM, width: 1080, height: 1920 - SEAM, overflow: 'hidden'}}>
-        <div style={{position: 'absolute', inset: 0, transform: `translate(${shake[0]}px, ${shake[1]}px) scale(${gk})`, transformOrigin: '50% 45%'}}>
+        <div style={{position: 'absolute', inset: 0, transform: `translate(${shake[0]}px, ${shake[1]}px) scale(${gk})`, transformOrigin: '50% 45%', filter: vf(p)}}>
           <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} playbackRate={p.r} muted={p.r !== 1}
             style={{position: 'absolute', width: SW * gScale, height: SH * gScale, left: -((c.gameXs?.[i] ?? c.gameX) - cropW / 2) * gScale, top: 0, maxWidth: 'none'}} />
         </div>
       </div>
       {p.r !== 1 && <Audio src={staticFile(`${c.src.replace('.mp4', '')}_slow_${p.a}.wav`)} />}
     </Sequence>)}
+    {omK > 0 && <div style={{position: 'absolute', inset: 0, pointerEvents: 'none', opacity: omK, background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.65) 100%)'}} />}
     {ssjK > 0 && (() => { const fl = random(`fl${Math.floor(f / 2)}`); const w = 1550 * (0.94 + 0.12 * fl); // user 12-08: aura on the FACECAM (bigger per user), not gameplay
       return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
         <Img src={staticFile('img/fn_ssj_green.png')} style={{position: 'absolute', left: ax - w / 2 + shake[0], top: ay - w * 0.6 + shake[1], width: w, height: w * 132 / 223,
@@ -259,9 +265,10 @@ const Clip = ({c}: {c: Cfg}) => {
           : <DeagText st={DEAG[E.text.includes('*') ? 'aura_crimson' : 'ending_gold']} words={E.text.split(' ')} t={t - 0.35} life={99} />)}</div>
       </AbsoluteFill>; })()}
     {/* user 12-08: bg music bed like ref gm3_thor_v4 (low under speech, swell over the last 2.5 s); Thor stays stream-only */}
-    {c.music && <Audio loop src={staticFile(`music/${c.music[0]}`)} startFrom={Math.round((c.music[2] ?? 0) * FPS)} volume={(fr) => { const x = fr / FPS; return c.music![1] * interpolate(x, [0, 1.6, 2.4, total - 2.5, total - 0.6, total], [1.8, 1.8, 1, 1, 2.2, 0], clamp); }} />}
+    {c.music && <Audio loop src={staticFile(`music/${c.music[0]}`)} startFrom={Math.round((c.music[2] ?? 0) * FPS)} volume={(fr) => { const x = fr / FPS; const d = om && om[0] >= 0 ? interpolate(x, [om[0], om[0] + 0.6, om[1] - 0.2, om[1] + 0.3], [1, 0.25, 0.25, 1], clamp) : 1; return d * c.music![1] * interpolate(x, [0, 1.6, 2.4, total - 2.5, total - 0.6, total], [1.8, 1.8, 1, 1, 2.2, 0], clamp); }} />}
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
     {c.src.startsWith('jx/') && pieces.slice(1).map((p, i) => i % 2 ? null : <Sequence key={`cw${i}`} from={Math.max(0, Math.round(p.o * FPS) - 3)} durationInFrames={30}><Audio src={staticFile('sfx/whoosh-wind.mp3')} volume={0.16} /></Sequence>)}
+    {(c.vo ?? []).map(([pi, file, v], i) => pieces[pi] ? <Sequence key={`vo${i}`} from={Math.round(pieces[pi].o * FPS)} durationInFrames={Math.round(pieces[pi].d * FPS)}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence> : null)}
     {(c.acts ?? []).map(([s0, txt], i) => { const a = at(s0); return a < 0 ? null : <Sequence key={`as${i}`} from={Math.round(a * FPS)} durationInFrames={Math.round(Math.max(0.5, txt.length * 0.045) * FPS)}><Audio src={staticFile('sfx/g-typing-sfx.mp3')} volume={0.65} /></Sequence>; })}
     {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={c.src.startsWith('jx/') ? 45 : 150}><Audio src={staticFile(`sfx/${file}`)} volume={(fr) => c.src.startsWith('jx/') ? v * interpolate(fr, [33, 45], [1, 0], clamp) : v} /></Sequence>; })}
   </AbsoluteFill>;
@@ -531,14 +538,15 @@ const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_
   flash: [[19.02, '#ffffff'], [25.05, '#3DFF5A']],
   endTag: {from: 49.4, text: '*RETIRED CHAMPION*', emoji: '1f3c6', cx: 1680, cy: 540, z: 0.85},
   sfx: [[19.0, 'g-ding-sfx.mp3', 0.12], [25.05, 'g-correct-sfx.mp3', 0.12]]};
-const TIMWARN: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_warn.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[10.0, 14.2], [24.6, 27.3], [40.5, 50.7]],
+const TIMWARN: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_warn.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[10.0, 14.2], [39.5, 43.8], [41.8, 43.0, 0.5], [43.8, 50.7]], monoSlow: true, ominous: [10.6, 14.15],
   props: [[42.4, 'emoji-ios/1f480.png', 1.0], [46.5, 'emoji-ios/1f633.png', 0.9]],
-  acts: [[24.7, '*THE GUY IS CRACKED*', 1.3], [41.8, '*GETS ELIMINATED*', 1.3], [46.6, '*HE HAD A REBOOT*', 1.4]],
+  acts: [[41.8, '*GETS ELIMINATED*', 1.3], [46.6, '*HE HAD A REBOOT*', 1.4]],
   title: 'He warned us it wasn\'t going to be [pretty]', emoji: '1f480', words: timWarnW as W[], hi: ['warn', 'pretty', 'cracked', 'no', 'life', 'epic', 'hooray'],
-  punch: [10.1, 12.7, 24.7, 26.2, 40.6, 42.3, 43.3, 44.4, 46.5, 48.6],
+  punch: [10.1, 39.6, 41.0, 42.3, 43.3, 44.4, 46.5, 48.6],
   flash: [[10.02, '#FF3B3B'], [42.3, '#FF3B3B'], [46.45, '#ffffff']],
   endTag: {from: 49.2, text: '*STILL ALIVE*', emoji: '1f62d', cx: 300, cy: 200, z: 0.85},
-  sfx: [[10.0, 'g-akward-sfx.mp3', 0.14], [42.3, 'user-vine-boom.mp3', 0.22]]};
+  sfx: [[10.0, 'g-akward-sfx.mp3', 0.14], [14.0, 'g-sudden-suspense-sound-effect.mp3', 0.07], [42.3, 'user-vine-boom.mp3', 0.22]],
+  vo: [[2, 'tim-warn-callback.wav', 0.9]]};
 const TIMINVIS: Cfg = {...TIMB, camX: 20, camY: 410, camW: 440, src: 'jx/tim_invis.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[15.8, 18.8], [21.6, 23.3], [25.1, 26.8], [29.6, 37.0], [38.1, 39.2], [42.0, 43.9]],
   props: [[31.2, 'emoji-ios/1f633.png', 1.0], [35.8, 'emoji-ios/1f3c6.png', 1.0]],
   acts: [[21.7, '*SOMEONE GOT KILLED*', 1.3], [29.7, '*SCOPES IN*', 1.1], [35.7, '*WIN #35*', 1.2]],
@@ -547,6 +555,15 @@ const TIMINVIS: Cfg = {...TIMB, camX: 20, camY: 410, camW: 440, src: 'jx/tim_inv
   flash: [[15.82, '#ffffff'], [31.2, '#ffffff'], [35.6, '#3DFF5A']],
   endTag: {from: 42.0, text: '*35 IN A ROW*', emoji: '1f3c6', cx: 300, cy: 560, z: 0.85},
   sfx: [[15.8, 'g-ding-sfx.mp3', 0.12], [31.2, 'user-vine-boom.mp3', 0.2], [35.6, 'g-correct-sfx.mp3', 0.12]]};
-const C = {TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+// AFK (user 12-20, ref tim-chair): "That's on me going AFK to get my food" in the final circle → empty chair → #1 Infinite Royale
+const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afk.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[18.5, 22.2], [30.8, 33.1], [34.2, 39.2], [42.0, 44.3], [48.3, 52.2]],
+  props: [[19.4, 'emoji-ios/1f62d.png', 0.9], [49.2, 'emoji-ios/1f480.png', 1.1]],
+  acts: [[37.3, '*LEAVES THE CHAIR*', 1.3], [42.1, '*EMPTY CHAIR*', 1.2]],
+  title: 'Tim went AFK for food… in the [final circle]', emoji: '1f62d', words: timAfkW as W[], hi: ['afk', 'food', 'die', 'zone', 'watch', 'luck', 'fighting'],
+  punch: [18.6, 20.8, 30.9, 32.6, 34.3, 37.3, 42.1, 43.6, 48.4, 49.2],
+  flash: [[18.52, '#ffffff'], [49.15, '#3DFF5A']],
+  endTag: {from: 50.0, text: '*THE CHAIR WON*', emoji: '1f480', cx: 300, cy: 540, z: 0.85},
+  sfx: [[18.5, 'g-ding-sfx.mp3', 0.12], [39.0, 'g-akward-sfx.mp3', 0.12], [49.15, 'g-correct-sfx.mp3', 0.13]]};
+const C = {TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;

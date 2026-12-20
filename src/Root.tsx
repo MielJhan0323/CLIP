@@ -500,6 +500,7 @@ export const RemotionRoot = () => (
   <Composition id="FnTimRanked" component={FN.TimRanked} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimRanked / 1000) * 30)} />
   <Composition id="FnTimSprint" component={FN.TimSprint} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimSprint / 1000) * 30)} />
   <Composition id="FnTimUno" component={FN.TimUno} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimUno / 1000) * 30)} />
+  <Composition id="FnTimAfk" component={FN.TimAfk} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimAfk / 1000) * 30)} />
   <Composition id="FnTimClutch" component={FN.TimClutch} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimClutch / 1000) * 30)} />
   <Composition id="FnTimWarn" component={FN.TimWarn} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimWarn / 1000) * 30)} />
   <Composition id="FnTimInvis" component={FN.TimInvis} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimInvis / 1000) * 30)} />

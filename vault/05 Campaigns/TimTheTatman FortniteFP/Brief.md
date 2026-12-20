@@ -12,3 +12,4 @@
 - 12-20: Uno reverse = VOD 3:18:20 (11900). Late-stream facecam is top-left: camX 20 camY 50 camW 440. Remotion 'Failed to fetch … disk space is low' = REALLY low disk (11 GB free failed, 18 GB ok) → clear scratch before rendering.
 - 12-20 user: clips 16–18 s on average (not 20+).
 - 12-20 user: prioritize CRAZY gameplay moments (uno reverse, clutch 1v1, near-death, invisible enemy) over chatting. Facecam moves per hour: top-left y50 (late), right x1450 y410 (clutch ~3:05), left y410 (~3:32).
+- 12-20 user: foreshadowing edit for cocky-then-dies clips = `ominous` (hook line slowly desaturates + vignette + music ducks + faint suspense sting) then B&W 0.5× replay of the death (`monoSlow`) with his cocky line echoed back (`vo`). AFK clip = VOD 1:56:48 (tim.tsv times there are NOT VOD-aligned; trust ref timestamps).
