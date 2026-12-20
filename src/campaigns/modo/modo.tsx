@@ -264,13 +264,13 @@ const BEAST_JOUST = mk({...BW3, src: 'beast/e2_10.mp4', words: BE210 as Wd[], mu
 
 // BEAST FRIEND (user 12-20: relatable): best friend hypes him up so he forgets the button. Hook = "Francis, did you not hit the button?"
 const BEAST_FRIEND = mk({...BW3, src: 'beast/e3_5.mp4', words: BE35 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
-  segs: [[27.2, 31.85], [4.1, 7.95], [9.0, 9.85], [12.2, 15.2], [15.7, 19.05], [31.8, 34.6], [34.8, 35.85], [39.9, 42.95]],
-  shots: [FF(4.1, 303), FF(6.0, 900), FF(9.0, 960), FF(12.2, 960), FF(15.7, 960), FF(17.5, 960), FF(19.0, 960), FF(27.2, 980), FF(28.4, 820), FF(30.3, 330), FF(30.7, 1320), FF(31.1, 1600), FF(31.8, 1063), FF(33.0, 960), FF(34.8, 1003), FF(39.9, 960), FF(41.5, 960)],
+  segs: [[6.25, 42.95]],
+  shots: [FF(6.25, 900), FF(9.0, 873), FF(12.2, 960), FF(15.7, 960), FF(17.5, 960), FF(19.0, 960), FF(20.0, 960), FF(21.0, 960), FF(22.0, 960), FF(23.0, 960), FF(24.0, 623), FF(25.0, 960), FF(26.0, 960), FF(27.2, 980), FF(28.4, 820), FF(29.2, 450), FF(30.3, 330), FF(30.7, 1320), FF(31.1, 1600), FF(31.8, 1063), FF(33.0, 960), FF(34.8, 1003), FF(36.0, 960), FF(37.5, 960), FF(39.9, 960), FF(41.5, 960)],
   tparts: [['His '], ['best friend', '#1e6bff'], [' made him miss the '], ['button', '#e5161d']], title: ['His best friend made him miss the ', 'button', ''], emoji: '1f480',
-  acts: [{t: 4.2, text: '*THE DISTRACTION*', st: 'checking_orange', d: 1.6}, {t: 31.9, text: '*IT WAS A PLAN*', st: 'checking_orange', d: 1.6}],
-  flashes: [{t: 27.22, col: '#ffffff'}, {t: 34.45, col: '#ff2a2a'}, {t: 42.9, col: '#ffffff'}], black: [34.45],
+  acts: [{t: 6.4, text: '*THE DISTRACTION*', st: 'checking_orange', d: 1.6}, {t: 24.0, text: '*TIMER RUNS OUT*', st: 'checking_orange', d: 1.6}, {t: 31.9, text: '*IT WAS A PLAN*', st: 'checking_orange', d: 1.6}],
+  flashes: [{t: 6.27, col: '#ffffff'}, {t: 26.95, col: '#ff2a2a'}, {t: 34.45, col: '#ff2a2a'}, {t: 42.9, col: '#ffffff'}], black: [26.95, 34.45],
   punch: [],
-  sfx: [{t: 27.2, f: 'g-ding-sfx', v: 0.14, d: 0.35}, {t: 34.45, f: 'user-vine-boom', v: 0.5, d: 0.35}, {t: 42.9, f: 'g-akward-sfx', v: 0.2, d: 0.6}],
+  sfx: [{t: 6.25, f: 'g-ding-sfx', v: 0.14, d: 0.35}, {t: 22.35, f: 'g-riser-loud', v: 0.45, d: 0.85}, {t: 26.95, f: 'g-akward-sfx', v: 0.2, d: 0.25}, {t: 34.45, f: 'user-vine-boom', v: 0.5, d: 0.35}, {t: 42.9, f: 'g-akward-sfx', v: 0.2, d: 0.6}],
   end: '*TRUST NO ONE*', endEmoji: '1f480'});
 
 // BEAST TARGET (user 12-20: relatable): "When people start seeing the money it automatically puts the target on you."
