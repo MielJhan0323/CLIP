@@ -34,6 +34,11 @@ import timClutchW from './tim_clutch.words.json';
 import timWarnW from './tim_warn.words.json';
 import timInvisW from './tim_invis.words.json';
 import timAfkW from './tim_afk.words.json';
+import timPostW from './tim_post.words.json';
+import timDoomW from './tim_doom.words.json';
+import timPumpW from './tim_pump.words.json';
+import timDoom2W from './tim_doom2.words.json';
+import timTwistW from './tim_twist.words.json';
 import jxChestW from './jx_chest.words.json';
 import jxMutedW from './jx_muted.words.json';
 import jxNickW from './jx_nick.words.json';
@@ -58,7 +63,7 @@ type Cfg = {
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
   anims?: [number, 'sauceBroc' | 'butterMicro' | 'giftXbox', number][]; // animated sticker scenes under the subtitles (user 12-19)
   cc?: boolean; // CapCut anti-AI rules (user 12-20): spring pops, white captions w/ active word yellow/green, safe zones
-  monoSlow?: boolean; faceFull?: {pieces: number[]; x: number; y: number; h: number}; ominous?: [number, number]; vo?: [number, string, number][]; // vo = [piece index, sfx file, vol] voice callback played from that piece's start // slow-mo pieces in B&W (callback replay); src range that slowly desaturates + vignettes + ducks music (foreshadowing, user 12-20)
+  monoSlow?: boolean; tense?: [number, number]; faceFull?: {pieces: number[]; x: number; y: number; h: number}; ominous?: [number, number]; vo?: [number, string, number][]; // vo = [piece index, sfx file, vol] voice callback played from that piece's start // slow-mo pieces in B&W (callback replay); src range that slowly desaturates + vignettes + ducks music (foreshadowing, user 12-20)
   props?: [number, string, number][]; // [source s, staticFile path, dur] cut-out visual aid under the subtitles (user 12-19)
   ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number, number?]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
@@ -150,14 +155,18 @@ const Clip = ({c}: {c: Cfg}) => {
   const inFF = !!c.faceFull && pieces.some((q, qi) => c.faceFull!.pieces.includes(qi) && o >= q.o && o < q.o + q.d); // full-face replay: no title/seam/captions
   const cur = inFF ? undefined : chunks.find((ch) => o >= ch.a && o < ch.b);
   // punch: base step every ~2.2 s + key punches
-  const step = Math.floor(o / 2.2) % 2 === 1 ? 1.05 : 1;
+  // user 12-20 CapCut rules: no uniform zoom pattern in cc mode
+  const step = c.cc ? 1 : Math.floor(o / 2.2) % 2 === 1 ? 1.05 : 1;
+  // tension (12-20 doc §7C): tight punch-in 1→1.14 from tense[0] to the payoff tense[1], music dips, release on payoff
+  const tz = c.tense ? [at(c.tense[0]), at(c.tense[1])] : null;
+  const tenseK = tz && tz[0] >= 0 && tz[1] > tz[0] ? interpolate(o, [tz[0], tz[1] - 0.05, tz[1] + 0.12], [0, 0.14, 0], {...clamp, easing: Easing.inOut(Easing.cubic)}) : 0;
   const keyP = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [0, 0.12, 0.9, 1.2], [0, 0.08, 0.08, 0], clamp)), 0);
   const ssjK = (c.ssj ?? []).reduce((m, [a, b]) => { const pa = at(a), pb = at(b - 0.01); return pa < 0 || pb < 0 ? m : Math.max(m, interpolate(o, [pa, pa + 0.3, pb - 0.1, pb + 0.3], [0, 1, 1, 0], clamp)); }, 0);
   // user 12-08: white cut/SSJ flashes = plain, don't fit → cuts get a smooth zoom-settle (1.07→1 over 0.3 s), no white
   const cutK = pieces.slice(1).filter((p, i) => Math.abs(p.a - pieces[i].b) > 0.3).reduce((m, p) => Math.max(m, interpolate(o - p.o, [-0.01, 0, 0.3], [0, 0.07, 0], {...clamp, easing: Easing.out(Easing.cubic)})), 0);
   // facecam zoom-in on a line (user 12-08: Almost "ahh almost"): eases 1→1.15, holds, eases back
   const camZ = 1 + (c.camZoom ?? []).reduce((m, [a, b]) => { const pa = at(a), pb = at(b - 0.01); return pa < 0 || pb < 0 ? m : Math.max(m, interpolate(o, [pa - 0.01, pa, pa + 0.25, pb, pb + 0.3], [0, 0, 0.15, 0.15, 0], {...clamp, easing: Easing.out(Easing.cubic)})); }, 0);
-  const gk = step + keyP + ssjK * 0.04 + cutK;
+  const gk = step + keyP + ssjK * 0.04 + cutK + tenseK;
   // refs (refs/fn f1–f6): impact shake on each key punch (decays 0.35 s) + white flash frame on every cut
   const hit = (c.punch ?? []).map(at).filter((x) => x >= 0).reduce((m, p) => Math.max(m, interpolate(o - p, [-0.01, 0, 0.35], [0, 1, 0], clamp)), 0); // [-0.01→0] guard: before the hit = 0 (clamp-left bug sent white/shaking clips 12-08)
   const shake = [Math.sin(f * 2.3) * (5 * ssjK + 6 * hit), Math.cos(f * 3.1) * (4 * ssjK + 4 * hit)];
@@ -169,6 +178,7 @@ const Clip = ({c}: {c: Cfg}) => {
   const [tA, tHi, tB] = (() => { const m = c.title.match(/^(.*)\[(.*)\](.*)$/); return m ? [m[1], m[2], m[3]] : [c.title, '', '']; })();
   const out = {WebkitTextStroke: '10px black', paintOrder: 'stroke fill'} as const;
   const om = c.ominous ? [at(c.ominous[0]), at(c.ominous[1])] : null;
+  const tzA = c.tense ? [at(c.tense[0]), at(c.tense[1])] : null;
   const omK = om && om[0] >= 0 ? interpolate(o, [om[0], om[1] - 0.3, om[1]], [0, 1, 0], clamp) : 0;
   const vf = (p: {r: number}) => (c.monoSlow && p.r !== 1 ? 'grayscale(1) contrast(1.25) brightness(0.9)' : omK > 0 ? `saturate(${1 - 0.55 * omK}) brightness(${1 - 0.12 * omK})` : 'none');
   return <AbsoluteFill style={{background: '#000', fontFamily: 'Montserrat', fontWeight: 800}}>
@@ -283,7 +293,7 @@ const Clip = ({c}: {c: Cfg}) => {
           : <DeagText st={DEAG[E.text.includes('*') ? 'aura_crimson' : 'ending_gold']} words={E.text.split(' ')} t={t - 0.35} life={99} />)}</div>
       </AbsoluteFill>; })()}
     {/* user 12-08: bg music bed like ref gm3_thor_v4 (low under speech, swell over the last 2.5 s); Thor stays stream-only */}
-    {c.music && <Audio loop src={staticFile(`music/${c.music[0]}`)} startFrom={Math.round((c.music[2] ?? 0) * FPS)} volume={(fr) => { const x = fr / FPS; const d = om && om[0] >= 0 ? interpolate(x, [om[0], om[0] + 0.6, om[1] - 0.2, om[1] + 0.3], [1, 0.25, 0.25, 1], clamp) : 1; return d * c.music![1] * interpolate(x, [0, 1.6, 2.4, total - 2.5, total - 0.6, total], [1.8, 1.8, 1, 1, 2.2, 0], clamp); }} />}
+    {c.music && <Audio loop src={staticFile(`music/${c.music[0]}`)} startFrom={Math.round((c.music[2] ?? 0) * FPS)} volume={(fr) => { const x = fr / FPS; const tdip = tzA && tzA[1] > 0 ? interpolate(x, [tzA[1] - 0.5, tzA[1] - 0.42, tzA[1], tzA[1] + 0.1], [1, 0.3, 0.3, 1], clamp) : 1; const d = tdip * (om && om[0] >= 0 ? interpolate(x, [om[0], om[0] + 0.6, om[1] - 0.2, om[1] + 0.3], [1, 0.25, 0.25, 1], clamp) : 1); return d * c.music![1] * interpolate(x, [0, 1.6, 2.4, total - 2.5, total - 0.6, total], [1.8, 1.8, 1, 1, 2.2, 0], clamp); }} />}
     <Sequence from={0}><Audio src={staticFile('sfx/mg-whoosh.mp3')} volume={0.18} /></Sequence>
     {c.src.startsWith('jx/') && pieces.slice(1).map((p, i) => i % 2 ? null : <Sequence key={`cw${i}`} from={Math.max(0, Math.round(p.o * FPS) - 3)} durationInFrames={30}><Audio src={staticFile('sfx/whoosh-wind.mp3')} volume={0.16} /></Sequence>)}
     {(c.vo ?? []).map(([pi, file, v], i) => pieces[pi] ? <Sequence key={`vo${i}`} from={Math.round(pieces[pi].o * FPS)} durationInFrames={Math.round(pieces[pi].d * FPS)}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence> : null)}
@@ -581,6 +591,47 @@ const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afk.m
   flash: [[18.52, '#ffffff'], [49.15, '#3DFF5A']],
   endTag: {from: 50.0, text: '*THE CHAIR WON*', emoji: '1f480', cx: 300, cy: 540, z: 0.85},
   sfx: [[18.5, 'g-ding-sfx.mp3', 0.12], [39.0, 'g-akward-sfx.mp3', 0.12], [49.15, 'g-correct-sfx.mp3', 0.13]]};
-const C = {TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+// 12-20 batch: crazy gameplay first + B-roll/tension doc (§7C tense = punch-in 1→1.14 + music dip, release on payoff)
+const TIMPOST: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_post.mp4', segs: [[33.4, 37.5], [49.6, 57.3], [63.0, 66.2], [67.5, 70.4]],
+  props: [[55.0, 'emoji-ios/1f3c6.png', 1.0], [69.8, 'emoji-ios/1f60e.png', 0.9]],
+  acts: [[50.0, '*PUSHES IN*', 1.1], [63.2, '*CALLED IT*', 1.1]],
+  title: 'Tim said he\'d win as [Post Malone]… then this', emoji: '1f633', words: timPostW as W[], hi: ['win', 'victory', 'royale', 'post', 'malone', 'doubt', 'epic', 'way'],
+  punch: [53.0], tense: [50.6, 53.0],
+  flash: [[33.42, '#ffffff'], [53.0, '#3DFF5A']],
+  endTag: {from: 67.6, text: '*NEVER IN DOUBT*', emoji: '1f525', cx: 1670, cy: 540, z: 0.85},
+  sfx: [[33.4, 'g-ding-sfx.mp3', 0.12], [52.4, 'g-riser-loud.mp3', 0.10], [53.0, 'g-correct-sfx.mp3', 0.14]]};
+const TIMDOOM: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_doom.mp4', segs: [[28.6, 30.1], [32.9, 37.4], [38.7, 45.8], [59.4, 62.9]],
+  props: [[34.0, 'emoji-ios/1f480.png', 1.0], [60.2, 'emoji-ios/1f631.png', 0.9]],
+  acts: [[29.0, '*SAYS BYE TO DOOM*', 1.2], [39.0, '*SUPER DOOM*', 1.1]],
+  title: 'Tim told Doom [see you later]… big mistake', emoji: '1f480', words: timDoomW as W[], hi: ['doom', 'later', 'god', 'happening', 'cauldron', 'idea', 'terrified', 'scared'],
+  punch: [33.2], tense: [29.2, 33.1],
+  flash: [[28.62, '#ffffff'], [33.15, '#ff2a2a']],
+  endTag: {from: 60.0, text: '*DOOM WON*', emoji: '1f480', cx: 1670, cy: 560, z: 0.85},
+  sfx: [[28.6, 'g-akward-sfx.mp3', 0.12], [32.95, 'user-vine-boom.mp3', 0.16], [38.2, 'g-fahhh-sfx.mp3', 0.10]]};
+const TIMPUMP: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_pump.mp4', segs: [[11.3, 18.3], [26.3, 32.3], [35.2, 39.1]],
+  props: [[12.4, 'emoji-ios/1f92f.png', 0.9], [36.6, 'emoji-ios/1f525.png', 0.9]],
+  acts: [[15.6, '*GOLD PUMP*', 1.1], [28.5, '*DOOM SPOTTED*', 1.2]],
+  title: 'Tim\'s pump turned [legendary]… then Doom showed up', emoji: '1f631', words: timPumpW as W[], hi: ['legendary', 'upgrading', 'kills', 'sick', 'bye', 'doom', 'run', 'gold', 'pump'],
+  punch: [28.4], tense: [26.4, 28.4],
+  flash: [[11.32, '#ffffff'], [36.8, '#ffd400']],
+  endTag: {from: 37.4, text: '*RUN POST RUN*', emoji: '1f62d', cx: 1670, cy: 540, z: 0.85},
+  sfx: [[11.3, 'g-ding-sfx.mp3', 0.12], [18.2, 'g-anime-wow-sound-effect.mp3', 0.10], [32.25, 'g-swoosh-sound-effects-1.mp3', 0.12]]};
+const TIMDOOM2: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_doom2.mp4', segs: [[14.6, 19.4], [28.1, 31.0], [38.9, 43.1], [59.8, 61.7], [62.6, 64.2], [68.4, 69.9]],
+  props: [[17.2, 'emoji-ios/1f631.png', 0.9], [68.6, 'emoji-ios/1f3c6.png', 0.9]],
+  acts: [[29.0, '*KILL DOOM OR DIE*', 1.3], [39.2, '*HE KEEPS JUMPING*', 1.2]],
+  title: 'Tim was [terrified] of this Doom player', emoji: '1f631', words: timDoom2W as W[], hi: ['aura', 'scared', 'terrified', 'doom', 'dead', 'over', 'cooked', 'goodness', 'got'],
+  punch: [68.45], tense: [62.7, 68.45],
+  flash: [[14.62, '#ffffff'], [68.45, '#3DFF5A']],
+  endTag: {from: 68.6, text: '*THEY GOT DOOM*', emoji: '1f62d', cx: 1670, cy: 540, z: 0.85},
+  sfx: [[14.6, 'g-akward-sfx.mp3', 0.12], [31.0, 'g-sudden-suspense-sound-effect.mp3', 0.07], [68.3, 'g-correct-sfx.mp3', 0.14]]};
+const TIMTWIST: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_twist.mp4', segs: [[15.6, 18.8], [23.5, 27.6], [35.8, 37.9], [40.4, 41.8], [45.6, 47.2], [62.3, 68.0]],
+  props: [[24.6, 'emoji-ios/1f480.png', 0.9], [65.6, 'emoji-ios/1f633.png', 0.9]],
+  acts: [[16.0, '*DEFENDS HIS HOUSE*', 1.2], [45.8, '*RIPPING*', 1.0]],
+  title: '"Stay back, this is [my house]"… then this guy showed up', emoji: '1f480', words: timTwistW as W[], hi: ['house', 'twisted', 'winning', 'sponsor', 'damage', 'ripping', 'insane', 'kill', 'whoa'],
+  punch: [65.4], tense: [63.0, 65.4],
+  flash: [[15.62, '#ffffff'], [23.55, '#ff2a2a']],
+  endTag: {from: 65.6, text: '*TWISTED LOBBY*', emoji: '1f480', cx: 1670, cy: 540, z: 0.85},
+  sfx: [[15.6, 'g-ding-sfx.mp3', 0.12], [23.5, 'g-akward-sfx.mp3', 0.12], [65.35, 'user-vine-boom.mp3', 0.15]]};
+const C = {TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
