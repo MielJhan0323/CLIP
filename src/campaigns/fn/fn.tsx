@@ -63,7 +63,7 @@ type Cfg = {
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
   anims?: [number, 'sauceBroc' | 'butterMicro' | 'giftXbox', number][]; // animated sticker scenes under the subtitles (user 12-19)
   cc?: boolean; // CapCut anti-AI rules (user 12-20): spring pops, white captions w/ active word yellow/green, safe zones
-  monoSlow?: boolean; tense?: [number, number]; faceFull?: {pieces: number[]; x: number; y: number; h: number}; ominous?: [number, number]; vo?: [number, string, number][]; // vo = [piece index, sfx file, vol] voice callback played from that piece's start // slow-mo pieces in B&W (callback replay); src range that slowly desaturates + vignettes + ducks music (foreshadowing, user 12-20)
+  monoSlow?: boolean; tense?: [number, number]; noStep?: boolean; faceFull?: {pieces: number[]; x: number; y: number; h: number}; ominous?: [number, number]; vo?: [number, string, number][]; // vo = [piece index, sfx file, vol] voice callback played from that piece's start // slow-mo pieces in B&W (callback replay); src range that slowly desaturates + vignettes + ducks music (foreshadowing, user 12-20)
   props?: [number, string, number][]; // [source s, staticFile path, dur] cut-out visual aid under the subtitles (user 12-19)
   ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number, number?]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
@@ -156,7 +156,7 @@ const Clip = ({c}: {c: Cfg}) => {
   const cur = inFF ? undefined : chunks.find((ch) => o >= ch.a && o < ch.b);
   // punch: base step every ~2.2 s + key punches
   // user 12-20 CapCut rules: no uniform zoom pattern in cc mode
-  const step = c.cc ? 1 : Math.floor(o / 2.2) % 2 === 1 ? 1.05 : 1;
+  const step = c.cc || c.noStep ? 1 : Math.floor(o / 2.2) % 2 === 1 ? 1.05 : 1;
   // tension (12-20 doc §7C): tight punch-in 1→1.14 from tense[0] to the payoff tense[1], music dips, release on payoff
   const tz = c.tense ? [at(c.tense[0]), at(c.tense[1])] : null;
   const tenseK = tz && tz[0] >= 0 && tz[1] > tz[0] ? interpolate(o, [tz[0], tz[1] - 0.05, tz[1] + 0.12], [0, 0.14, 0], {...clamp, easing: Easing.inOut(Easing.cubic)}) : 0;
@@ -495,7 +495,7 @@ const TIMWIN: Cfg = {...JX, camX: 150, camY: 405, camW: 320, music: ['rat-dance-
   endTag: {from: 49.9, text: '*RIP THE WIN STREAK*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
   sfx: [[79.2, 'g-ding-sfx.mp3', 0.12], [19.3, 'g-swoosh-sound-effects-1.mp3', 0.14], [25.45, 'g-money-sfx.mp3', 0.16], [86.55, 'g-akward-sfx.mp3', 0.18]] /* every SFX sits after the last word of a line, never on speech */};
 // ===== TIM BATCH (user 12-19): strong first line + FP gameplay; SFX only between lines; swears cut out of segs =====
-const TIMB = {...JX, cc: true, camX: 150, camY: 405, camW: 320, music: ['rat-dance-full.mp3', 0.04, 107.5] as [string, number, number]};
+const TIMB = {...JX, noStep: true, camX: 150, camY: 405, camW: 320, music: ['rat-dance-full.mp3', 0.04, 107.5] as [string, number, number]};
 // 250 DAMAGE: "120… 143… 178… 35. How does he have health?… How did he live that? Was that not more than 250?"
 const TIMLIVE: Cfg = {...TIMB, src: 'jx/tim_live.mp4', segs: [[28.0, 49.9]],
   acts: [[33.75, '*HOW IS HE ALIVE?*', 1.4]],
