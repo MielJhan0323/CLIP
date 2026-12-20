@@ -16,3 +16,4 @@
 - 12-20 refs (tim-uno-outline-mix, tim-clap, tim-chair): open ON the first reaction (uno ref opens on the 1st death 'NOOO'), 1–2-word caps captions lower-middle w/ 1 coloured word, typed *labels* mid-gameplay/under title (never on facecam), ending = punch-in + faded slow + 💀 + typed line + fade to black, ~17.8 s. Rat Dance = rat-dance-full.mp3 from 41.3 s (≈10 s before the chorus, so the chorus lands on the payoff).
 - 12-20 user: NO punch-in shakes by default (read as random jolts) — `punch: []` unless a moment truly needs one. Foreshadow replay at 0.75× (0.5× too slow). Rat Dance vol 0.09.
 - 12-20 user: foreshadow callback = replay of the COCKY LINE itself (his face full-frame, centred, B&W, 0.75×, title/captions hidden) right after the death — `faceFull`.
+- 12-20 user: shakes only when they match the narrative (death/kill/win). Talking = zero shakes.

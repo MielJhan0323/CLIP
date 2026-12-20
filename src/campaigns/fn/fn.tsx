@@ -508,7 +508,7 @@ const TIMXMAS: Cfg = {...TIMB, src: 'jx/tim_xmas.mp4', music: ['whop-joyful---ch
   props: [[29.6, 'emoji-ios/1f3ae.png', 1.1], [45.1, 'emoji-ios/1f381.png', 0.9]],
   acts: [[22.4, '*FLASHBACK*', 1.2], [35.7, '*ALL DIGITAL NOW*', 1.4]],
   title: 'Tim is getting his son his own [Xbox] for Christmas', emoji: '1f384', words: timXmasW as W[], hi: ['xbox', 'christmas', 'fortnite', 'console', 'n64', 'digital', 'unwrap', 'smell', 'box', 'sick'],
-  punch: [13.9, 16.6, 19.4, 21.4, 23.5, 26.3, 28.6, 31.0, 35.7, 37.5, 42.8, 44.4],
+  punch: [], // user 12-20: shake ONLY on the narrative peak, never while just talking
   flash: [[13.82, '#ffffff'], [15.2, '#ffffff'], [45.95, '#3DFF5A']],
   endTag: {from: 44.9, text: '*THE BOX SMELL*', emoji: '1f62d', cx: 260, cy: 500, z: 0.85},
   sfx: [[13.8, 'g-ding-sfx.mp3', 0.12], [15.2, 'g-correct-sfx.mp3', 0.1], [45.95, 'g-ding-sfx.mp3', 0.1]]};
@@ -517,7 +517,7 @@ const TIMRANKED: Cfg = {...TIMB, src: 'jx/tim_ranked.mp4', music: ['whop-joyful-
   props: [[9.2, 'emoji-ios/1f3c6.png', 1.0], [94.0, 'emoji-ios/1f3c6.png', 0.9], [114.1, 'emoji-ios/1f44d.png', 1.2]],
   acts: [[99.8, '*TWO WEEKS OLD*', 1.4], [118.2, '*COMMUNITY LIKES IT*', 1.4]],
   title: 'Tim says [ranked] first person would go crazy', emoji: '1f3c6', words: timRankedW as W[], hi: ['ranked', 'crazy', 'loot', 'rank', 'fun', 'update', 'positive', 'community', 'focus'],
-  punch: [8.9, 92.5, 94.0, 97.1, 99.6, 102.3, 105.0, 110.5, 113.0, 116.0, 118.6, 120.3],
+  punch: [], // user 12-20: shake ONLY on the narrative peak, never while just talking
   flash: [[8.82, '#ffffff'], [114.1, '#3DFF5A']],
   endTag: {from: 119.9, text: '*ADD RANKED*', emoji: '1f3c6', cx: 260, cy: 500, z: 0.85},
   sfx: [[8.8, 'g-ding-sfx.mp3', 0.12], [114.05, 'g-correct-sfx.mp3', 0.14]]};
@@ -526,7 +526,7 @@ const TIMSPRINT: Cfg = {...TIMB, src: 'jx/tim_sprint.mp4', music: ['whop-joyful-
   props: [[7.1, 'emoji-ios/1f3c3.png', 1.0], [17.5, 'emoji-ios/1f4a8.png', 0.9], [22.4, 'emoji-ios/1f62d.png', 1.0]],
   acts: [[10.3, '*GAME CHANGER*', 1.3]],
   title: 'Tim found the [sprint] jump… and got emotional', emoji: '1f62d', words: timSprintW as W[], hi: ['sprint', 'jump', 'boost', 'game', 'big', 'emotional', 'love'],
-  punch: [6.2, 7.1, 8.4, 10.3, 11.8, 16.2, 17.5, 19.6, 21.9, 30.4],
+  punch: [], // user 12-20: shake ONLY on the narrative peak, never while just talking
   flash: [[6.12, '#ffffff'], [10.25, '#ffffff'], [22.4, '#FF3B3B']],
   endTag: {from: 30.3, text: '*SPRINT DIFF*', emoji: '1f62d', cx: 260, cy: 500, z: 0.85},
   sfx: [[6.1, 'g-ding-sfx.mp3', 0.12], [9.75, 'g-correct-sfx.mp3', 0.12], [22.95, 'g-akward-sfx.mp3', 0.16]]};
@@ -534,7 +534,7 @@ const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno2.m
   props: [[8.2, 'emoji-ios/1f62d.png', 0.9], [68.3, 'emoji-ios/1f480.png', 1.0]],
   acts: [[7.0, '*ELIMINATED*', 1.2], [60.4, '*GOES FOR REVENGE*', 1.4], [64.3, '*GETS THE KILL*', 1.2]],
   title: 'Tim got uno reversed… [two times]', emoji: '1f62d', words: timUno2W as W[], hi: ['nooo', 'uno', 'reverse', 'no', 'killed', 'name', '158', 'nice'],
-  punch: [6.7, 8.1, 55.9, 59.3, 64.4, 65.9, 68.1, 74.0],
+  punch: [8.1, 68.1], // user 12-20: shake ONLY on the narrative peak, never while just talking
   flash: [[6.62, '#FF3B3B'], [68.1, '#FF3B3B']],
   endTag: {from: 74.6, text: '*DOUBLE REVERSED*', emoji: '1f480', cx: 260, cy: 200, z: 0.85},
   sfx: [[6.6, 'g-akward-sfx.mp3', 0.13], [61.0, 'g-riser-loud.mp3', 0.09], [68.3, 'user-vine-boom.mp3', 0.22]]};
@@ -542,7 +542,7 @@ const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_
   props: [[24.4, 'emoji-ios/1f3c6.png', 1.0], [45.4, 'emoji-ios/1f525.png', 0.9]],
   acts: [[19.6, '*FINAL 1V1*', 1.3], [26.1, '*TWO IN A ROW*', 1.3]],
   title: 'Can Tim clutch the [1v1]… or choke?', emoji: '1f633', words: timClutchW as W[], hi: ['1v1', 'clutch', 'choke', 'row', 'post', 'champion', 'skin'],
-  punch: [19.1, 21.5, 24.3, 26.0, 28.0, 36.1, 38.9, 42.1, 45.4, 49.5],
+  punch: [24.3], // user 12-20: shake ONLY on the narrative peak, never while just talking
   flash: [[19.02, '#ffffff'], [25.05, '#3DFF5A']],
   endTag: {from: 49.4, text: '*RETIRED CHAMPION*', emoji: '1f3c6', cx: 1680, cy: 540, z: 0.85},
   sfx: [[19.0, 'g-ding-sfx.mp3', 0.12], [25.05, 'g-correct-sfx.mp3', 0.12]]};
@@ -550,7 +550,7 @@ const TIMWARN: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_warn.
   props: [[42.4, 'emoji-ios/1f480.png', 1.0], [46.5, 'emoji-ios/1f633.png', 0.9]],
   acts: [[41.8, '*GETS ELIMINATED*', 1.3], [46.6, '*HE HAD A REBOOT*', 1.4]],
   title: 'He warned us it wasn\'t going to be [pretty]', emoji: '1f480', words: timWarnW as W[], hi: ['warn', 'pretty', 'cracked', 'no', 'life', 'epic', 'hooray'],
-  punch: [10.1, 39.6, 41.0, 42.3, 43.3, 44.4, 46.5, 48.6],
+  punch: [42.3], // user 12-20: shake ONLY on the narrative peak, never while just talking
   flash: [[10.02, '#FF3B3B'], [42.3, '#FF3B3B'], [46.45, '#ffffff']],
   endTag: {from: 49.2, text: '*STILL ALIVE*', emoji: '1f62d', cx: 300, cy: 200, z: 0.85},
   sfx: [[10.0, 'g-akward-sfx.mp3', 0.14], [14.0, 'g-sudden-suspense-sound-effect.mp3', 0.07], [42.3, 'user-vine-boom.mp3', 0.22]]};
@@ -567,7 +567,7 @@ const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afk.m
   props: [[19.4, 'emoji-ios/1f62d.png', 0.9], [49.2, 'emoji-ios/1f480.png', 1.1]],
   acts: [[37.3, '*LEAVES THE CHAIR*', 1.3], [42.1, '*EMPTY CHAIR*', 1.2]],
   title: 'Tim went AFK for food… in the [final circle]', emoji: '1f62d', words: timAfkW as W[], hi: ['afk', 'food', 'die', 'zone', 'watch', 'luck', 'fighting'],
-  punch: [], // user 12-20: random little shakes = no punch-ins (default for future clips)
+  punch: [], // user 12-20: shake ONLY on the narrative peak, never while just talking
   flash: [[18.52, '#ffffff'], [49.15, '#3DFF5A']],
   endTag: {from: 50.0, text: '*THE CHAIR WON*', emoji: '1f480', cx: 300, cy: 540, z: 0.85},
   sfx: [[18.5, 'g-ding-sfx.mp3', 0.12], [39.0, 'g-akward-sfx.mp3', 0.12], [49.15, 'g-correct-sfx.mp3', 0.13]]};
