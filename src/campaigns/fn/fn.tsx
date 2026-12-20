@@ -24,6 +24,9 @@ import timWinW from './tim_win.words.json';
 import timLiveW from './tim_live.words.json';
 import timAdW from './tim_ad.words.json';
 import timBrocW from './tim_broc.words.json';
+import timXmasW from './tim_xmas.words.json';
+import timRankedW from './tim_ranked.words.json';
+import timSprintW from './tim_sprint.words.json';
 import jxChestW from './jx_chest.words.json';
 import jxMutedW from './jx_muted.words.json';
 import jxNickW from './jx_nick.words.json';
@@ -46,7 +49,7 @@ type Cfg = {
   gameX: number; gameXs?: number[]; gameH?: number; camY?: number; camX?: number; camW?: number; srcW?: number; srcH?: number; // gameplay crop centre x (source px), facecam crop box; source size (Caedrel 1920×1080, OhnePixel 2560×1440)
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
-  anims?: [number, 'sauceBroc' | 'butterMicro', number][]; // animated sticker scenes under the subtitles (user 12-19)
+  anims?: [number, 'sauceBroc' | 'butterMicro' | 'giftXbox', number][]; // animated sticker scenes under the subtitles (user 12-19)
   props?: [number, string, number][]; // [source s, staticFile path, dur] cut-out visual aid under the subtitles (user 12-19)
   ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number, number?]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
@@ -63,7 +66,7 @@ const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9*']/g, '');
 
 // ===== animated sticker scenes (user 12-19): ONLY real PNG cut-outs + Apple emoji moved around — nothing drawn/generated =====
 const STK = 'drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 10px 14px rgba(0,0,0,.55))';
-const Scene: React.FC<{kind: 'sauceBroc' | 'butterMicro'; t: number; d: number}> = ({kind, t, d}) => {
+const Scene: React.FC<{kind: 'sauceBroc' | 'butterMicro' | 'giftXbox'; t: number; d: number}> = ({kind, t, d}) => {
   const inK = interpolate(t, [0, 0.12, 0.2], [0.3, 1.1, 1], clamp); const op = interpolate(t, [0, 0.05, d - 0.15, d], [0, 1, 1, 0], clamp);
   if (kind === 'sauceBroc') {
     // real bottle PNG slides in from the right and tips; 🩸 drops fall from the neck and stick on the real broccoli
@@ -85,6 +88,21 @@ const Scene: React.FC<{kind: 'sauceBroc' | 'butterMicro'; t: number; d: number}>
         <Img src={staticFile('img/tim/hotsauce_bottle.png')} style={{width: 330, height: 134, objectFit: 'contain'}} />
       </div>
     </div>;
+  }
+  if (kind === 'giftXbox') {
+    // 🎁 pops in and shakes harder → white flash → swaps to the real Xbox PNG bouncing in
+    const OPEN = 0.9; const shake = t < OPEN ? Math.sin(t * 50) * interpolate(t, [0.2, OPEN], [2, 14], clamp) : 0;
+    const gK = t < OPEN ? inK * interpolate(t, [0.6, OPEN], [1, 1.15], clamp) : 0;
+    const xK = interpolate(t, [OPEN, OPEN + 0.12, OPEN + 0.22], [0.3, 1.12, 1], clamp);
+    const flash = interpolate(t, [OPEN, OPEN + 0.04, OPEN + 0.22], [0, 0.8, 0], clamp);
+    return <>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1420, height: 470, opacity: op}}>
+        {t < OPEN && <Img src={staticFile('emoji-ios/1f381.png')} style={{position: 'absolute', left: 540 - 150, top: 90, width: 300, height: 300, transform: `scale(${gK}) rotate(${shake}deg)`, filter: STK}} />}
+        {t >= OPEN && <Img src={staticFile('img/tim/xbox.png')} style={{position: 'absolute', left: 540 - 190, top: 80, width: 380, height: 354, objectFit: 'contain', transform: `scale(${xK}) rotate(${Math.sin(t * 6) * 2}deg)`, filter: STK}} />}
+        {t >= OPEN && [[-230, 40], [230, 70], [-180, 300], [200, 290]].map(([dx, dy], i) => <Img key={i} src={staticFile('emoji-ios/1f384.png')} style={{position: 'absolute', left: 540 + dx - 40, top: dy, width: 80, height: 80, transform: `scale(${interpolate(t, [OPEN + 0.05 * i, OPEN + 0.15 + 0.05 * i], [0, 1], clamp)})`}} />)}
+      </div>
+      {flash > 0 && <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: '#fff', opacity: flash}} />}
+    </>;
   }
   // butterMicro: real butter PNG arcs into a real open-microwave PNG → it hums (warm tint + shake) → ding + white flash → butter squashes into a melted puddle
   const fly = interpolate(t, [0.1, 0.6], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
@@ -465,6 +483,34 @@ const TIMBROC: Cfg = {...TIMB, src: 'jx/tim_broc.mp4',
   flash: [[21.42, '#ffffff'], [30.65, '#FF3B3B'], [47.85, '#3DFF5A']],
   endTag: {from: 46.4, text: '*BUTTER > HOT SAUCE*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
   sfx: [[21.4, 'g-ding-sfx.mp3', 0.12], [30.65, 'g-akward-sfx.mp3', 0.18], [44.9, 'g-ding-sfx.mp3', 0.1], [47.85, 'g-correct-sfx.mp3', 0.16]]};
-const C = {TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+// XMAS (user 12-20 substance): "So we're getting him his own Xbox set up for Christmas" → his first console memory → "smell that box"
+const TIMXMAS: Cfg = {...TIMB, src: 'jx/tim_xmas.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[13.8, 20.65], [21.3, 31.75], [35.6, 38.55], [42.7, 46.0]],
+  anims: [[14.3, 'giftXbox', 2.3]],
+  props: [[29.6, 'emoji-ios/1f3ae.png', 1.1], [45.1, 'emoji-ios/1f381.png', 0.9]],
+  acts: [[21.4, '*FLASHBACK*', 1.2], [35.7, '*ALL DIGITAL NOW*', 1.4]],
+  title: 'Tim is getting his son his own [Xbox] for Christmas', emoji: '1f384', words: timXmasW as W[], hi: ['xbox', 'christmas', 'fortnite', 'console', 'n64', 'digital', 'unwrap', 'smell', 'box', 'sick'],
+  punch: [13.9, 16.6, 19.4, 21.4, 23.5, 26.3, 28.6, 31.0, 35.7, 37.5, 42.8, 44.4],
+  flash: [[13.82, '#ffffff'], [15.2, '#ffffff'], [45.95, '#3DFF5A']],
+  endTag: {from: 44.9, text: '*THE BOX SMELL*', emoji: '1f62d', cx: 260, cy: 500, z: 0.85},
+  sfx: [[13.8, 'g-ding-sfx.mp3', 0.12], [15.2, 'g-correct-sfx.mp3', 0.1], [45.95, 'g-ding-sfx.mp3', 0.1]]};
+// RANKED (user 12-20 substance): "Ranked in this mode would go crazy" → keep the loot, add rank → community likes it
+const TIMRANKED: Cfg = {...TIMB, src: 'jx/tim_ranked.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[8.8, 10.25], [92.4, 95.75], [97.0, 106.4], [110.4, 121.6]],
+  props: [[9.2, 'emoji-ios/1f3c6.png', 1.0], [94.0, 'emoji-ios/1f3c6.png', 0.9], [114.1, 'emoji-ios/1f44d.png', 1.2]],
+  acts: [[97.1, '*TWO WEEKS OLD*', 1.4], [118.2, '*COMMUNITY LIKES IT*', 1.4]],
+  title: 'Tim says [ranked] first person would go crazy', emoji: '1f3c6', words: timRankedW as W[], hi: ['ranked', 'crazy', 'loot', 'rank', 'fun', 'update', 'positive', 'community', 'focus'],
+  punch: [8.9, 92.5, 94.0, 97.1, 99.6, 102.3, 105.0, 110.5, 113.0, 116.0, 118.6, 120.3],
+  flash: [[8.82, '#ffffff'], [114.1, '#3DFF5A']],
+  endTag: {from: 119.9, text: '*ADD RANKED*', emoji: '1f3c6', cx: 260, cy: 500, z: 0.85},
+  sfx: [[8.8, 'g-ding-sfx.mp3', 0.12], [114.05, 'g-correct-sfx.mp3', 0.14]]};
+// SPRINT (user 12-20 substance): "You sprint and jump and you get a little boost" → "changed the game for me" → "I'm getting emotional"
+const TIMSPRINT: Cfg = {...TIMB, src: 'jx/tim_sprint.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[6.1, 13.0], [16.1, 23.2], [30.2, 32.0]],
+  props: [[7.1, 'emoji-ios/1f3c3.png', 1.0], [17.5, 'emoji-ios/1f4a8.png', 0.9], [22.4, 'emoji-ios/1f62d.png', 1.0]],
+  acts: [[10.3, '*GAME CHANGER*', 1.3]],
+  title: 'Tim found the [sprint] jump… and got emotional', emoji: '1f62d', words: timSprintW as W[], hi: ['sprint', 'jump', 'boost', 'game', 'big', 'emotional', 'love'],
+  punch: [6.2, 7.1, 8.4, 10.3, 11.8, 16.2, 17.5, 19.6, 21.9, 30.4],
+  flash: [[6.12, '#ffffff'], [10.25, '#ffffff'], [22.4, '#FF3B3B']],
+  endTag: {from: 30.3, text: '*SPRINT DIFF*', emoji: '1f62d', cx: 260, cy: 500, z: 0.85},
+  sfx: [[6.1, 'g-ding-sfx.mp3', 0.12], [9.75, 'g-correct-sfx.mp3', 0.12], [22.95, 'g-akward-sfx.mp3', 0.16]]};
+const C = {TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
