@@ -27,6 +27,7 @@ import timBrocW from './tim_broc.words.json';
 import timXmasW from './tim_xmas.words.json';
 import timRankedW from './tim_ranked.words.json';
 import timSprintW from './tim_sprint.words.json';
+import timUnoW from './tim_uno.words.json';
 import jxChestW from './jx_chest.words.json';
 import jxMutedW from './jx_muted.words.json';
 import jxNickW from './jx_nick.words.json';
@@ -511,6 +512,14 @@ const TIMSPRINT: Cfg = {...TIMB, src: 'jx/tim_sprint.mp4', music: ['whop-joyful-
   flash: [[6.12, '#ffffff'], [10.25, '#ffffff'], [22.4, '#FF3B3B']],
   endTag: {from: 30.3, text: '*SPRINT DIFF*', emoji: '1f62d', cx: 260, cy: 500, z: 0.85},
   sfx: [[6.1, 'g-ding-sfx.mp3', 0.12], [9.75, 'g-correct-sfx.mp3', 0.12], [22.95, 'g-akward-sfx.mp3', 0.16]]};
-const C = {TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[13.0, 25.5], [30.6, 38.3]],
+  props: [[25.3, 'emoji-ios/1f480.png', 1.0], [36.6, 'emoji-ios/1f62d.png', 1.0]],
+  acts: [[19.0, '*GETS THE KILL*', 1.4], [23.9, '*GETS ELIMINATED*', 1.3]],
+  title: 'Tim got the kill… then got [uno reversed]', emoji: '1f480', words: timUnoW as W[], hi: ['uno', 'reverse', 'no', 'sponsor', 'killed', 'name', '158'],
+  punch: [13.1, 16.0, 21.9, 22.8, 25.1, 30.7, 33.2, 35.2],
+  flash: [[13.02, '#ffffff'], [25.05, '#FF3B3B']],
+  endTag: {from: 35.0, text: '*UNO REVERSED*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
+  sfx: [[13.0, 'g-ding-sfx.mp3', 0.12], [17.8, 'g-riser-loud.mp3', 0.10], [25.25, 'user-vine-boom.mp3', 0.22]]};
+const C = {TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
