@@ -28,6 +28,9 @@ import timXmasW from './tim_xmas.words.json';
 import timRankedW from './tim_ranked.words.json';
 import timSprintW from './tim_sprint.words.json';
 import timUnoW from './tim_uno.words.json';
+import timClutchW from './tim_clutch.words.json';
+import timWarnW from './tim_warn.words.json';
+import timInvisW from './tim_invis.words.json';
 import jxChestW from './jx_chest.words.json';
 import jxMutedW from './jx_muted.words.json';
 import jxNickW from './jx_nick.words.json';
@@ -520,6 +523,30 @@ const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno.mp
   flash: [[13.02, '#ffffff'], [25.05, '#FF3B3B']],
   endTag: {from: 33.4, text: '*UNO REVERSED*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
   sfx: [[13.0, 'g-ding-sfx.mp3', 0.12], [17.8, 'g-riser-loud.mp3', 0.10], [25.25, 'user-vine-boom.mp3', 0.22]]};
-const C = {TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_clutch.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[19.0, 29.3], [36.0, 37.4], [38.8, 39.9], [42.0, 43.7], [45.3, 46.2], [49.4, 51.2]],
+  props: [[24.4, 'emoji-ios/1f3c6.png', 1.0], [45.4, 'emoji-ios/1f525.png', 0.9]],
+  acts: [[19.6, '*FINAL 1V1*', 1.3], [26.1, '*TWO IN A ROW*', 1.3]],
+  title: 'Can Tim clutch the [1v1]… or choke?', emoji: '1f633', words: timClutchW as W[], hi: ['1v1', 'clutch', 'choke', 'row', 'post', 'champion', 'skin'],
+  punch: [19.1, 21.5, 24.3, 26.0, 28.0, 36.1, 38.9, 42.1, 45.4, 49.5],
+  flash: [[19.02, '#ffffff'], [25.05, '#3DFF5A']],
+  endTag: {from: 49.4, text: '*RETIRED CHAMPION*', emoji: '1f3c6', cx: 1680, cy: 540, z: 0.85},
+  sfx: [[19.0, 'g-ding-sfx.mp3', 0.12], [25.05, 'g-correct-sfx.mp3', 0.12]]};
+const TIMWARN: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_warn.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[10.0, 14.2], [24.6, 27.3], [40.5, 50.7]],
+  props: [[42.4, 'emoji-ios/1f480.png', 1.0], [46.5, 'emoji-ios/1f633.png', 0.9]],
+  acts: [[24.7, '*THE GUY IS CRACKED*', 1.3], [41.8, '*GETS ELIMINATED*', 1.3], [46.6, '*HE HAD A REBOOT*', 1.4]],
+  title: 'He warned us it wasn\'t going to be [pretty]', emoji: '1f480', words: timWarnW as W[], hi: ['warn', 'pretty', 'cracked', 'no', 'life', 'epic', 'hooray'],
+  punch: [10.1, 12.7, 24.7, 26.2, 40.6, 42.3, 43.3, 44.4, 46.5, 48.6],
+  flash: [[10.02, '#FF3B3B'], [42.3, '#FF3B3B'], [46.45, '#ffffff']],
+  endTag: {from: 49.2, text: '*STILL ALIVE*', emoji: '1f62d', cx: 300, cy: 200, z: 0.85},
+  sfx: [[10.0, 'g-akward-sfx.mp3', 0.14], [42.3, 'user-vine-boom.mp3', 0.22]]};
+const TIMINVIS: Cfg = {...TIMB, camX: 20, camY: 410, camW: 440, src: 'jx/tim_invis.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[15.8, 18.8], [21.6, 23.3], [25.1, 26.8], [29.6, 37.0], [38.1, 39.2], [42.0, 43.9]],
+  props: [[31.2, 'emoji-ios/1f633.png', 1.0], [35.8, 'emoji-ios/1f3c6.png', 1.0]],
+  acts: [[21.7, '*SOMEONE GOT KILLED*', 1.3], [29.7, '*SCOPES IN*', 1.1], [35.7, '*WIN #35*', 1.2]],
+  title: 'There\'s no way he\'s over here… he was [invisible]', emoji: '1f633', words: timInvisW as W[], hi: ['no', 'way', 'invisible', 'wow', '35', 'row', 'post'],
+  punch: [15.9, 18.0, 21.7, 25.2, 29.7, 30.7, 31.6, 34.8, 38.2, 42.1],
+  flash: [[15.82, '#ffffff'], [31.2, '#ffffff'], [35.6, '#3DFF5A']],
+  endTag: {from: 42.0, text: '*35 IN A ROW*', emoji: '1f3c6', cx: 300, cy: 560, z: 0.85},
+  sfx: [[15.8, 'g-ding-sfx.mp3', 0.12], [31.2, 'user-vine-boom.mp3', 0.2], [35.6, 'g-correct-sfx.mp3', 0.12]]};
+const C = {TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;

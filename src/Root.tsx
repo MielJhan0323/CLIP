@@ -500,6 +500,9 @@ export const RemotionRoot = () => (
   <Composition id="FnTimRanked" component={FN.TimRanked} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimRanked / 1000) * 30)} />
   <Composition id="FnTimSprint" component={FN.TimSprint} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimSprint / 1000) * 30)} />
   <Composition id="FnTimUno" component={FN.TimUno} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimUno / 1000) * 30)} />
+  <Composition id="FnTimClutch" component={FN.TimClutch} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimClutch / 1000) * 30)} />
+  <Composition id="FnTimWarn" component={FN.TimWarn} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimWarn / 1000) * 30)} />
+  <Composition id="FnTimInvis" component={FN.TimInvis} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimInvis / 1000) * 30)} />
   <Composition id="ModoBeastSnakes" component={Modo.BeastSnakes} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastSnakes / 1000) * 30)} />
   <Composition id="ModoBeastButton" component={Modo.BeastButton} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastButton / 1000) * 30)} />
   <Composition id="FnJxMuted" component={FN.JxMuted} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxMuted / 1000) * 30)} />
