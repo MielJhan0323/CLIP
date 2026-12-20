@@ -252,9 +252,9 @@ const BEAST_GLAD = mk({...BW3, src: 'beast/e2_4.mp4', words: BE24 as Wd[], music
 // BEAST JOUST (user 12-20: stick fight, almost hits the button, team panics). Hook = "Be careful with the button." Reactions kept, one continuous take.
 const BEAST_JOUST = mk({...BW3, src: 'beast/e2_10.mp4', words: BE210 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
   segs: [[16.3, 39.4]],
-  shots: [FF(16.3, 773), FF(17.0, 563), FF(19.5, 633), FF(20.5, 863), FF(21.5, 1250), FF(22.5, 900), FF(24.5, 1250), FF(27.5, 1183), FF(28.5, 1373), FF(30.0, 1550), FF(31.5, 1343), FF(34.0, 960), FF(36.0, 650), FF(37.5, 1000)],
+  shots: [FF(16.3, 773), FF(17.0, 563), FF(19.4, 420), FF(20.5, 863), FF(21.5, 1250), FF(22.0, 850), FF(24.4, 760), FF(27.5, 1183), FF(28.5, 1373), FF(30.0, 1550), FF(31.5, 1343), FF(34.0, 960), FF(36.0, 650), FF(37.5, 1000)],
   tparts: [['Be careful with the '], ['button', '#e5161d'], ['… then this happened']], title: ['Be careful with the ', 'button', '… then this happened'], emoji: '1f633',
-  acts: [{t: 18.3, text: '*NOT THE BUTTON*', st: 'checking_orange', d: 2.0}],
+  acts: [{t: 19.4, text: '*THE BUTTON*', st: 'checking_orange', d: 1.0}, {t: 24.5, text: '*INCHES AWAY*', st: 'checking_orange', d: 1.4}],
   flashes: [{t: 16.32, col: '#ffffff'}, {t: 26.9, col: '#ff2a2a'}, {t: 34.75, col: '#ff2a2a'}], black: [26.9],
   punch: [],
   sfx: [{t: 16.3, f: 'g-ding-sfx', v: 0.14, d: 0.35}, {t: 22.2, f: 'g-riser-loud', v: 0.45, d: 2.1}, {t: 26.9, f: 'user-vine-boom', v: 0.5, d: 0.5}, {t: 34.75, f: 'g-fahhh-sfx', v: 0.16, d: 0.45}],
