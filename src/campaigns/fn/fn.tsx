@@ -204,7 +204,7 @@ const Clip = ({c}: {c: Cfg}) => {
       </div>; })()}
     {/* Jynxzi 12-13: editor *action* callouts (deagzzz money_lime / checking_orange) above the seam, independent of speech captions */}
     {(c.acts ?? []).map(([s0, txt, d], i) => { const a = at(s0); if (a < 0 || o < a || o >= a + d) return null;
-      return <div key={`act${i}`} style={{position: 'absolute', left: 0, right: 0, top: SEAM - 175}}>{c.txt === 'capcut' ? <div style={{textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 50, color: '#fff', WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textTransform: 'uppercase', opacity: interpolate(o - a, [d - 0.15, d], [1, 0], clamp)}}>{txt.slice(0, Math.max(1, Math.floor((o - a) / 0.045) + 1))}</div> : <DeagText st={{...DEAG[['checking_orange', 'cyan_italic', 'money_lime', 'pink_italic'][i % 4]], anim: 'type', stag: 0.045, fade: 0.06, exit: 0.15}} words={txt.split(' ')} t={o - a} life={d} sizeMul={0.95} />}</div>; })}
+      return <div key={`act${i}`} style={{position: 'absolute', left: 0, right: 0, top: c.titleSeam ? SEAM + 118 : SEAM - 175}}> {/* user 12-20: typed *lines* sit BELOW the title, never on the facecam */}{c.txt === 'capcut' ? <div style={{textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 50, color: '#fff', WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textTransform: 'uppercase', opacity: interpolate(o - a, [d - 0.15, d], [1, 0], clamp)}}>{txt.slice(0, Math.max(1, Math.floor((o - a) / 0.045) + 1))}</div> : <DeagText st={{...DEAG[['checking_orange', 'cyan_italic', 'money_lime', 'pink_italic'][i % 4]], anim: 'type', stag: 0.045, fade: 0.06, exit: 0.15}} words={txt.split(' ')} t={o - a} life={d} sizeMul={0.95} />}</div>; })}
     {c.nameTag && (() => { const a = at(c.nameTag.at); return a >= 0 && o >= a && o < a + 1.3 ? <ArrowName o={o - a} x={c.nameTag.x} y={c.nameTag.y} name={c.nameTag.name} /> : null; })()}
     {flash && <AbsoluteFill style={{background: flash.col, mixBlendMode: flash.col === '#FFFFFF' ? 'screen' : 'color', opacity: interpolate(o - flash.p, [0, 0.1, 0.35], flash.col === '#FFFFFF' ? [0.45, 0.45, 0] : [0.85, 0.85, 0], clamp)}} />}
     {/* user ref 12-08 (gm3_thor_v4): thin white seam, yellow glowing title at the very top, 1–2-word LEMON MILK captions ON the seam, a new bright colour per chunk, white outline */}
@@ -239,7 +239,7 @@ const Clip = ({c}: {c: Cfg}) => {
       const st = act ? DEAG[idx % 2 ? 'checking_orange' : 'money_lime'] : DEAG[CAPTION_ROT[idx % CAPTION_ROT.length]];
       const words = cur.t.map((w) => w.replace(/[.,]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t'));
       const hiI = words.findIndex((w) => c.hi.includes(clean(w)));
-      return <div style={{position: 'absolute', left: 0, right: 0, top: (act ? SEAM - 140 : c.titleSeam ? 1340 : SEAM) - 36}}>
+      return <div style={{position: 'absolute', left: 0, right: 0, top: (act ? (c.titleSeam ? SEAM + 150 : SEAM - 140) : c.titleSeam ? 1340 : SEAM) - 36}}>
         <DeagText st={st} words={words} t={o - cur.a} life={cur.b - cur.a} sizeMul={1.3} acc={(i) => i === (hiI >= 0 ? hiI : words.length - 1)} />
       </div>; })()}
     {(c.anims ?? []).map(([s0, kind, d], i) => { const a = at(s0); if (a < 0 || o < a || o > a + d) return null; return <Scene key={`anim${i}`} kind={kind} t={o - a} d={d} />; })}
@@ -522,7 +522,7 @@ const TIMSPRINT: Cfg = {...TIMB, src: 'jx/tim_sprint.mp4', music: ['whop-joyful-
   flash: [[6.12, '#ffffff'], [10.25, '#ffffff'], [22.4, '#FF3B3B']],
   endTag: {from: 30.3, text: '*SPRINT DIFF*', emoji: '1f62d', cx: 260, cy: 500, z: 0.85},
   sfx: [[6.1, 'g-ding-sfx.mp3', 0.12], [9.75, 'g-correct-sfx.mp3', 0.12], [22.95, 'g-akward-sfx.mp3', 0.16]]};
-const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[13.0, 25.5], [30.7, 34.85]],
+const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno.mp4', music: ['rat-dance-full.mp3', 0.045, 41.3], segs: [[13.0, 25.5], [30.7, 34.85]],
   props: [[25.3, 'emoji-ios/1f480.png', 1.0]],
   acts: [[19.0, '*GETS THE KILL*', 1.4], [23.9, '*GETS ELIMINATED*', 1.3]],
   title: 'Tim got the kill… then got [uno reversed]', emoji: '1f480', words: timUnoW as W[], hi: ['uno', 'reverse', 'no', 'sponsor', 'killed', 'name', '158'],
@@ -530,7 +530,7 @@ const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno.mp
   flash: [[13.02, '#ffffff'], [25.05, '#FF3B3B']],
   endTag: {from: 33.4, text: '*UNO REVERSED*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
   sfx: [[13.0, 'g-ding-sfx.mp3', 0.12], [17.8, 'g-riser-loud.mp3', 0.10], [25.25, 'user-vine-boom.mp3', 0.22]]};
-const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_clutch.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[19.0, 29.3], [36.0, 37.4], [38.8, 39.9], [42.0, 43.7], [45.3, 46.2], [49.4, 51.2]],
+const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_clutch.mp4', music: ['rat-dance-full.mp3', 0.045, 41.3], segs: [[19.0, 29.3], [36.0, 37.4], [38.8, 39.9], [42.0, 43.7], [45.3, 46.2], [49.4, 51.2]],
   props: [[24.4, 'emoji-ios/1f3c6.png', 1.0], [45.4, 'emoji-ios/1f525.png', 0.9]],
   acts: [[19.6, '*FINAL 1V1*', 1.3], [26.1, '*TWO IN A ROW*', 1.3]],
   title: 'Can Tim clutch the [1v1]… or choke?', emoji: '1f633', words: timClutchW as W[], hi: ['1v1', 'clutch', 'choke', 'row', 'post', 'champion', 'skin'],
@@ -538,7 +538,7 @@ const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_
   flash: [[19.02, '#ffffff'], [25.05, '#3DFF5A']],
   endTag: {from: 49.4, text: '*RETIRED CHAMPION*', emoji: '1f3c6', cx: 1680, cy: 540, z: 0.85},
   sfx: [[19.0, 'g-ding-sfx.mp3', 0.12], [25.05, 'g-correct-sfx.mp3', 0.12]]};
-const TIMWARN: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_warn.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[10.0, 14.2], [39.5, 43.8], [41.8, 43.0, 0.5], [43.8, 50.7]], monoSlow: true, ominous: [10.6, 14.15],
+const TIMWARN: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_warn.mp4', music: ['rat-dance-full.mp3', 0.045, 41.3], segs: [[10.0, 14.2], [39.5, 43.8], [41.8, 43.0, 0.5], [43.8, 50.7]], monoSlow: true, ominous: [10.6, 14.15],
   props: [[42.4, 'emoji-ios/1f480.png', 1.0], [46.5, 'emoji-ios/1f633.png', 0.9]],
   acts: [[41.8, '*GETS ELIMINATED*', 1.3], [46.6, '*HE HAD A REBOOT*', 1.4]],
   title: 'He warned us it wasn\'t going to be [pretty]', emoji: '1f480', words: timWarnW as W[], hi: ['warn', 'pretty', 'cracked', 'no', 'life', 'epic', 'hooray'],
@@ -556,7 +556,7 @@ const TIMINVIS: Cfg = {...TIMB, camX: 20, camY: 410, camW: 440, src: 'jx/tim_inv
   endTag: {from: 42.0, text: '*35 IN A ROW*', emoji: '1f3c6', cx: 300, cy: 560, z: 0.85},
   sfx: [[15.8, 'g-ding-sfx.mp3', 0.12], [31.2, 'user-vine-boom.mp3', 0.2], [35.6, 'g-correct-sfx.mp3', 0.12]]};
 // AFK (user 12-20, ref tim-chair): "That's on me going AFK to get my food" in the final circle → empty chair → #1 Infinite Royale
-const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afk.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[18.5, 22.2], [30.8, 33.1], [34.2, 39.2], [42.0, 44.3], [48.3, 52.2]],
+const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afk.mp4', music: ['rat-dance-full.mp3', 0.045, 41.3], segs: [[18.5, 22.2], [30.8, 33.1], [34.2, 39.2], [42.0, 44.3], [48.3, 52.2]],
   props: [[19.4, 'emoji-ios/1f62d.png', 0.9], [49.2, 'emoji-ios/1f480.png', 1.1]],
   acts: [[37.3, '*LEAVES THE CHAIR*', 1.3], [42.1, '*EMPTY CHAIR*', 1.2]],
   title: 'Tim went AFK for food… in the [final circle]', emoji: '1f62d', words: timAfkW as W[], hi: ['afk', 'food', 'die', 'zone', 'watch', 'luck', 'fighting'],
