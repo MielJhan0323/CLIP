@@ -16,6 +16,7 @@ import BE25 from './beast_e2_5.words.json';
 import BE21 from './beast_e2_1.words.json';
 import BE15 from './beast_e1_5.words.json';
 import BE24 from './beast_e2_4.words.json';
+import BE210 from './beast_e2_10.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -248,5 +249,16 @@ const BEAST_GLAD = mk({...BW3, src: 'beast/e2_4.mp4', words: BE24 as Wd[], music
   sfx: [{t: 0.0, f: 'g-ding-sfx', v: 0.14, d: 0.9}, {t: 16.95, f: 'g-fahhh-sfx', v: 0.16, d: 0.5}],
   end: '*DON\'T LOOK DOWN*', endEmoji: '1f480'});
 
-export const Modo = {BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+// BEAST JOUST (user 12-20: stick fight, almost hits the button, team panics). Hook = "Be careful with the button." Reactions kept, one continuous take.
+const BEAST_JOUST = mk({...BW3, src: 'beast/e2_10.mp4', words: BE210 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
+  segs: [[16.3, 39.4]],
+  shots: [FF(16.3, 773), FF(17.0, 563), FF(19.5, 633), FF(20.5, 863), FF(21.5, 1250), FF(22.5, 900), FF(24.5, 1250), FF(27.5, 1183), FF(28.5, 1373), FF(30.0, 1550), FF(31.5, 1343), FF(34.0, 960), FF(36.0, 650), FF(37.5, 1000)],
+  tparts: [['Be careful with the '], ['button', '#e5161d'], ['… then this happened']], title: ['Be careful with the ', 'button', '… then this happened'], emoji: '1f633',
+  acts: [{t: 18.3, text: '*NOT THE BUTTON*', st: 'checking_orange', d: 2.0}],
+  flashes: [{t: 16.32, col: '#ffffff'}, {t: 26.9, col: '#ff2a2a'}, {t: 34.75, col: '#ff2a2a'}], black: [26.9],
+  punch: [],
+  sfx: [{t: 16.3, f: 'g-ding-sfx', v: 0.14, d: 0.35}, {t: 22.2, f: 'g-riser-loud', v: 0.45, d: 2.1}, {t: 26.9, f: 'user-vine-boom', v: 0.5, d: 0.5}, {t: 34.75, f: 'g-fahhh-sfx', v: 0.16, d: 0.45}],
+  end: '*SO CLOSE*', endEmoji: '1f62d'});
+
+export const Modo = {BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
