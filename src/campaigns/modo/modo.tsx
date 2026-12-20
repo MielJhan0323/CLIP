@@ -17,6 +17,8 @@ import BE21 from './beast_e2_1.words.json';
 import BE15 from './beast_e1_5.words.json';
 import BE24 from './beast_e2_4.words.json';
 import BE210 from './beast_e2_10.words.json';
+import BE35 from './beast_e3_5.words.json';
+import BE19 from './beast_e1_9.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -260,5 +262,27 @@ const BEAST_JOUST = mk({...BW3, src: 'beast/e2_10.mp4', words: BE210 as Wd[], mu
   sfx: [{t: 16.3, f: 'g-ding-sfx', v: 0.14, d: 0.35}, {t: 13.4, f: 'g-riser-loud', v: 0.45, d: 2.5}, {t: 15.95, f: 'user-vine-boom', v: 0.5, d: 0.35}, {t: 27.3, f: 'g-ding-sfx', v: 0.12, d: 0.3}],
   end: '*SO CLOSE*', endEmoji: '1f62d'});
 
-export const Modo = {BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+// BEAST FRIEND (user 12-20: relatable): best friend hypes him up so he forgets the button. Hook = "Francis, did you not hit the button?"
+const BEAST_FRIEND = mk({...BW3, src: 'beast/e3_5.mp4', words: BE35 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
+  segs: [[27.2, 31.85], [4.1, 7.95], [9.0, 9.85], [12.2, 15.2], [15.7, 19.05], [31.8, 34.6], [34.8, 35.85], [39.9, 42.95]],
+  shots: [FF(4.1, 303), FF(6.0, 900), FF(9.0, 960), FF(12.2, 960), FF(15.7, 960), FF(17.5, 960), FF(19.0, 960), FF(27.2, 980), FF(28.4, 820), FF(30.3, 330), FF(30.7, 1320), FF(31.1, 1600), FF(31.8, 1063), FF(33.0, 960), FF(34.8, 1003), FF(39.9, 960), FF(41.5, 960)],
+  tparts: [['His '], ['best friend', '#1e6bff'], [' made him miss the '], ['button', '#e5161d']], title: ['His best friend made him miss the ', 'button', ''], emoji: '1f480',
+  acts: [{t: 4.2, text: '*THE DISTRACTION*', st: 'checking_orange', d: 1.6}, {t: 31.9, text: '*IT WAS A PLAN*', st: 'checking_orange', d: 1.6}],
+  flashes: [{t: 27.22, col: '#ffffff'}, {t: 34.45, col: '#ff2a2a'}, {t: 42.9, col: '#ffffff'}], black: [34.45],
+  punch: [],
+  sfx: [{t: 27.2, f: 'g-ding-sfx', v: 0.14, d: 0.35}, {t: 34.45, f: 'user-vine-boom', v: 0.5, d: 0.35}, {t: 42.9, f: 'g-akward-sfx', v: 0.2, d: 0.6}],
+  end: '*TRUST NO ONE*', endEmoji: '1f480'});
+
+// BEAST TARGET (user 12-20: relatable): "When people start seeing the money it automatically puts the target on you."
+const BEAST_TARGET = mk({...BW3, src: 'beast/e1_9.mp4', words: BE19 as Wd[], music: ['rat-dance-full.mp3', 0, 0],
+  segs: [[25.1, 29.3], [18.0, 25.0], [29.2, 37.3]],
+  shots: [FF(18.0, 1093), FF(20.0, 1593), FF(22.0, 973), FF(24.0, 1053), FF(25.1, 960), FF(27.0, 960), FF(29.2, 960), FF(31.0, 960), FF(33.0, 960), FF(35.0, 913)],
+  tparts: [['Money', '#12a83a'], [' puts a '], ['target', '#e5161d'], [' on your back']], title: ['', 'Money', ' puts a target on your back'], emoji: '1f440',
+  acts: [{t: 18.1, text: '*REAL MONEY*', st: 'money_lime', d: 1.5}, {t: 34.3, text: '*TARGET LOCKED*', st: 'checking_orange', d: 1.5}],
+  flashes: [{t: 25.12, col: '#ffffff'}, {t: 34.0, col: '#3dff5a'}, {t: 37.15, col: '#ff2a2a'}], black: [],
+  punch: [],
+  sfx: [{t: 25.1, f: 'g-akward-sfx', v: 0.16, d: 0.4}, {t: 34.0, f: 'g-money-sfx', v: 0.2, d: 0.4}, {t: 37.15, f: 'g-akward-sfx', v: 0.2, d: 0.5}],
+  end: '*WATCH YOUR BACK*', endEmoji: '1f440'});
+
+export const Modo = {BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
