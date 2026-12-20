@@ -10,3 +10,4 @@
 - 12-19 user: visual aids should be ANIMATED sticker scenes, not static pops (Tim broc: hot sauce bottle pours drops onto broccoli; butter flies into a microwave → DING → melted). `anims` in fn.tsx (Scene component); drawn bottle/microwave + real broccoli cut-out + butter sticker.
 - 12-19 user: visual aids = REAL PNG cut-outs only (pngimg.com: microwave_open, butter_block, hotsauce_bottle) + Apple emoji (🩸), moved with transforms. No drawn SVG/CSS objects.
 - 12-20: Uno reverse = VOD 3:18:20 (11900). Late-stream facecam is top-left: camX 20 camY 50 camW 440. Remotion 'Failed to fetch … disk space is low' = REALLY low disk (11 GB free failed, 18 GB ok) → clear scratch before rendering.
+- 12-20 user: clips 16–18 s on average (not 20+).

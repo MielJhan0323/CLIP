@@ -485,19 +485,19 @@ const TIMBROC: Cfg = {...TIMB, src: 'jx/tim_broc.mp4',
   endTag: {from: 46.4, text: '*BUTTER > HOT SAUCE*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
   sfx: [[21.4, 'g-ding-sfx.mp3', 0.12], [30.65, 'g-akward-sfx.mp3', 0.18], [44.9, 'g-ding-sfx.mp3', 0.1], [47.85, 'g-correct-sfx.mp3', 0.16]]};
 // XMAS (user 12-20 substance): "So we're getting him his own Xbox set up for Christmas" → his first console memory → "smell that box"
-const TIMXMAS: Cfg = {...TIMB, src: 'jx/tim_xmas.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[13.8, 20.65], [21.3, 31.75], [35.6, 38.55], [42.7, 46.0]],
+const TIMXMAS: Cfg = {...TIMB, src: 'jx/tim_xmas.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[13.8, 17.6], [22.3, 30.9], [35.6, 39.2], [43.85, 46.2]],
   anims: [[14.3, 'giftXbox', 2.3]],
   props: [[29.6, 'emoji-ios/1f3ae.png', 1.1], [45.1, 'emoji-ios/1f381.png', 0.9]],
-  acts: [[21.4, '*FLASHBACK*', 1.2], [35.7, '*ALL DIGITAL NOW*', 1.4]],
+  acts: [[22.4, '*FLASHBACK*', 1.2], [35.7, '*ALL DIGITAL NOW*', 1.4]],
   title: 'Tim is getting his son his own [Xbox] for Christmas', emoji: '1f384', words: timXmasW as W[], hi: ['xbox', 'christmas', 'fortnite', 'console', 'n64', 'digital', 'unwrap', 'smell', 'box', 'sick'],
   punch: [13.9, 16.6, 19.4, 21.4, 23.5, 26.3, 28.6, 31.0, 35.7, 37.5, 42.8, 44.4],
   flash: [[13.82, '#ffffff'], [15.2, '#ffffff'], [45.95, '#3DFF5A']],
   endTag: {from: 44.9, text: '*THE BOX SMELL*', emoji: '1f62d', cx: 260, cy: 500, z: 0.85},
   sfx: [[13.8, 'g-ding-sfx.mp3', 0.12], [15.2, 'g-correct-sfx.mp3', 0.1], [45.95, 'g-ding-sfx.mp3', 0.1]]};
 // RANKED (user 12-20 substance): "Ranked in this mode would go crazy" → keep the loot, add rank → community likes it
-const TIMRANKED: Cfg = {...TIMB, src: 'jx/tim_ranked.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[8.8, 10.25], [92.4, 95.75], [97.0, 106.4], [110.4, 121.6]],
+const TIMRANKED: Cfg = {...TIMB, src: 'jx/tim_ranked.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[8.8, 10.25], [92.4, 95.75], [99.75, 102.8], [112.2, 121.8]],
   props: [[9.2, 'emoji-ios/1f3c6.png', 1.0], [94.0, 'emoji-ios/1f3c6.png', 0.9], [114.1, 'emoji-ios/1f44d.png', 1.2]],
-  acts: [[97.1, '*TWO WEEKS OLD*', 1.4], [118.2, '*COMMUNITY LIKES IT*', 1.4]],
+  acts: [[99.8, '*TWO WEEKS OLD*', 1.4], [118.2, '*COMMUNITY LIKES IT*', 1.4]],
   title: 'Tim says [ranked] first person would go crazy', emoji: '1f3c6', words: timRankedW as W[], hi: ['ranked', 'crazy', 'loot', 'rank', 'fun', 'update', 'positive', 'community', 'focus'],
   punch: [8.9, 92.5, 94.0, 97.1, 99.6, 102.3, 105.0, 110.5, 113.0, 116.0, 118.6, 120.3],
   flash: [[8.82, '#ffffff'], [114.1, '#3DFF5A']],
@@ -512,13 +512,13 @@ const TIMSPRINT: Cfg = {...TIMB, src: 'jx/tim_sprint.mp4', music: ['whop-joyful-
   flash: [[6.12, '#ffffff'], [10.25, '#ffffff'], [22.4, '#FF3B3B']],
   endTag: {from: 30.3, text: '*SPRINT DIFF*', emoji: '1f62d', cx: 260, cy: 500, z: 0.85},
   sfx: [[6.1, 'g-ding-sfx.mp3', 0.12], [9.75, 'g-correct-sfx.mp3', 0.12], [22.95, 'g-akward-sfx.mp3', 0.16]]};
-const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[13.0, 25.5], [30.6, 38.3]],
-  props: [[25.3, 'emoji-ios/1f480.png', 1.0], [36.6, 'emoji-ios/1f62d.png', 1.0]],
+const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[13.0, 25.5], [30.7, 34.85]],
+  props: [[25.3, 'emoji-ios/1f480.png', 1.0]],
   acts: [[19.0, '*GETS THE KILL*', 1.4], [23.9, '*GETS ELIMINATED*', 1.3]],
   title: 'Tim got the kill… then got [uno reversed]', emoji: '1f480', words: timUnoW as W[], hi: ['uno', 'reverse', 'no', 'sponsor', 'killed', 'name', '158'],
   punch: [13.1, 16.0, 21.9, 22.8, 25.1, 30.7, 33.2, 35.2],
   flash: [[13.02, '#ffffff'], [25.05, '#FF3B3B']],
-  endTag: {from: 35.0, text: '*UNO REVERSED*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
+  endTag: {from: 33.4, text: '*UNO REVERSED*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
   sfx: [[13.0, 'g-ding-sfx.mp3', 0.12], [17.8, 'g-riser-loud.mp3', 0.10], [25.25, 'user-vine-boom.mp3', 0.22]]};
 const C = {TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
