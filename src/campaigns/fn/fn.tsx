@@ -28,6 +28,7 @@ import timXmasW from './tim_xmas.words.json';
 import timRankedW from './tim_ranked.words.json';
 import timSprintW from './tim_sprint.words.json';
 import timUnoW from './tim_uno.words.json';
+import timUno2W from './tim_uno2.words.json';
 import timClutchW from './tim_clutch.words.json';
 import timWarnW from './tim_warn.words.json';
 import timInvisW from './tim_invis.words.json';
@@ -522,15 +523,15 @@ const TIMSPRINT: Cfg = {...TIMB, src: 'jx/tim_sprint.mp4', music: ['whop-joyful-
   flash: [[6.12, '#ffffff'], [10.25, '#ffffff'], [22.4, '#FF3B3B']],
   endTag: {from: 30.3, text: '*SPRINT DIFF*', emoji: '1f62d', cx: 260, cy: 500, z: 0.85},
   sfx: [[6.1, 'g-ding-sfx.mp3', 0.12], [9.75, 'g-correct-sfx.mp3', 0.12], [22.95, 'g-akward-sfx.mp3', 0.16]]};
-const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno.mp4', music: ['rat-dance-full.mp3', 0.045, 41.3], segs: [[13.0, 25.5], [30.7, 34.85]],
-  props: [[25.3, 'emoji-ios/1f480.png', 1.0]],
-  acts: [[19.0, '*GETS THE KILL*', 1.4], [23.9, '*GETS ELIMINATED*', 1.3]],
-  title: 'Tim got the kill… then got [uno reversed]', emoji: '1f480', words: timUnoW as W[], hi: ['uno', 'reverse', 'no', 'sponsor', 'killed', 'name', '158'],
-  punch: [13.1, 16.0, 21.9, 22.8, 25.1, 30.7, 33.2, 35.2],
-  flash: [[13.02, '#ffffff'], [25.05, '#FF3B3B']],
-  endTag: {from: 33.4, text: '*UNO REVERSED*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
-  sfx: [[13.0, 'g-ding-sfx.mp3', 0.12], [17.8, 'g-riser-loud.mp3', 0.10], [25.25, 'user-vine-boom.mp3', 0.22]]};
-const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_clutch.mp4', music: ['rat-dance-full.mp3', 0.045, 41.3], segs: [[19.0, 29.3], [36.0, 37.4], [38.8, 39.9], [42.0, 43.7], [45.3, 46.2], [49.4, 51.2]],
+const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno2.mp4', music: ['rat-dance-full.mp3', 0.09, 41.3], segs: [[6.6, 9.9], [55.8, 68.6], [73.9, 75.95]], // user 12-20: like ref — open on the 1st death, then the uno reverse = 2nd death
+  props: [[8.2, 'emoji-ios/1f62d.png', 0.9], [68.3, 'emoji-ios/1f480.png', 1.0]],
+  acts: [[7.0, '*ELIMINATED*', 1.2], [60.4, '*GOES FOR REVENGE*', 1.4], [64.3, '*GETS THE KILL*', 1.2]],
+  title: 'Tim got uno reversed… [two times]', emoji: '1f62d', words: timUno2W as W[], hi: ['nooo', 'uno', 'reverse', 'no', 'killed', 'name', '158', 'nice'],
+  punch: [6.7, 8.1, 55.9, 59.3, 64.4, 65.9, 68.1, 74.0],
+  flash: [[6.62, '#FF3B3B'], [68.1, '#FF3B3B']],
+  endTag: {from: 74.6, text: '*DOUBLE REVERSED*', emoji: '1f480', cx: 260, cy: 200, z: 0.85},
+  sfx: [[6.6, 'g-akward-sfx.mp3', 0.13], [61.0, 'g-riser-loud.mp3', 0.09], [68.3, 'user-vine-boom.mp3', 0.22]]};
+const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_clutch.mp4', music: ['rat-dance-full.mp3', 0.09, 41.3], segs: [[19.0, 29.3], [36.0, 37.4], [38.8, 39.9], [42.0, 43.7], [45.3, 46.2], [49.4, 51.2]],
   props: [[24.4, 'emoji-ios/1f3c6.png', 1.0], [45.4, 'emoji-ios/1f525.png', 0.9]],
   acts: [[19.6, '*FINAL 1V1*', 1.3], [26.1, '*TWO IN A ROW*', 1.3]],
   title: 'Can Tim clutch the [1v1]… or choke?', emoji: '1f633', words: timClutchW as W[], hi: ['1v1', 'clutch', 'choke', 'row', 'post', 'champion', 'skin'],
@@ -538,7 +539,7 @@ const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_
   flash: [[19.02, '#ffffff'], [25.05, '#3DFF5A']],
   endTag: {from: 49.4, text: '*RETIRED CHAMPION*', emoji: '1f3c6', cx: 1680, cy: 540, z: 0.85},
   sfx: [[19.0, 'g-ding-sfx.mp3', 0.12], [25.05, 'g-correct-sfx.mp3', 0.12]]};
-const TIMWARN: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_warn.mp4', music: ['rat-dance-full.mp3', 0.045, 41.3], segs: [[10.0, 14.2], [39.5, 43.8], [41.8, 43.0, 0.5], [43.8, 50.7]], monoSlow: true, ominous: [10.6, 14.15],
+const TIMWARN: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_warn.mp4', music: ['rat-dance-full.mp3', 0.09, 41.3], segs: [[10.0, 14.2], [39.5, 43.8], [41.8, 43.0, 0.75], [43.8, 50.7]], monoSlow: true, ominous: [10.6, 14.15],
   props: [[42.4, 'emoji-ios/1f480.png', 1.0], [46.5, 'emoji-ios/1f633.png', 0.9]],
   acts: [[41.8, '*GETS ELIMINATED*', 1.3], [46.6, '*HE HAD A REBOOT*', 1.4]],
   title: 'He warned us it wasn\'t going to be [pretty]', emoji: '1f480', words: timWarnW as W[], hi: ['warn', 'pretty', 'cracked', 'no', 'life', 'epic', 'hooray'],
@@ -556,11 +557,11 @@ const TIMINVIS: Cfg = {...TIMB, camX: 20, camY: 410, camW: 440, src: 'jx/tim_inv
   endTag: {from: 42.0, text: '*35 IN A ROW*', emoji: '1f3c6', cx: 300, cy: 560, z: 0.85},
   sfx: [[15.8, 'g-ding-sfx.mp3', 0.12], [31.2, 'user-vine-boom.mp3', 0.2], [35.6, 'g-correct-sfx.mp3', 0.12]]};
 // AFK (user 12-20, ref tim-chair): "That's on me going AFK to get my food" in the final circle → empty chair → #1 Infinite Royale
-const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afk.mp4', music: ['rat-dance-full.mp3', 0.045, 41.3], segs: [[18.5, 22.2], [30.8, 33.1], [34.2, 39.2], [42.0, 44.3], [48.3, 52.2]],
+const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afk.mp4', music: ['rat-dance-full.mp3', 0.09, 41.3], segs: [[18.5, 22.2], [30.8, 33.1], [34.2, 39.2], [42.0, 44.3], [48.3, 52.2]],
   props: [[19.4, 'emoji-ios/1f62d.png', 0.9], [49.2, 'emoji-ios/1f480.png', 1.1]],
   acts: [[37.3, '*LEAVES THE CHAIR*', 1.3], [42.1, '*EMPTY CHAIR*', 1.2]],
   title: 'Tim went AFK for food… in the [final circle]', emoji: '1f62d', words: timAfkW as W[], hi: ['afk', 'food', 'die', 'zone', 'watch', 'luck', 'fighting'],
-  punch: [18.6, 20.8, 30.9, 32.6, 34.3, 37.3, 42.1, 43.6, 48.4, 49.2],
+  punch: [], // user 12-20: random little shakes = no punch-ins (default for future clips)
   flash: [[18.52, '#ffffff'], [49.15, '#3DFF5A']],
   endTag: {from: 50.0, text: '*THE CHAIR WON*', emoji: '1f480', cx: 300, cy: 540, z: 0.85},
   sfx: [[18.5, 'g-ding-sfx.mp3', 0.12], [39.0, 'g-akward-sfx.mp3', 0.12], [49.15, 'g-correct-sfx.mp3', 0.13]]};
