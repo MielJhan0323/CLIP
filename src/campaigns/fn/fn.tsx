@@ -3,6 +3,7 @@
 // gameplay half, *action* captions, punch-ins every ~2 s, one colour flash per key moment, matched single-hit SFX. Stream footage only, no logos,
 // no reveal stamp / progress bar / slanted text.
 import {loadFont} from '@remotion/fonts';
+import {pop, SAFE, COLORS, CAPTION} from '../../styles/capcutTheme';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, Easing, random, staticFile, useCurrentFrame} from 'remotion';
 import thorW from './thor.words.json';
 import lockW from './lock.words.json';
@@ -56,6 +57,7 @@ type Cfg = {
   punch?: number[]; flash?: [number, string][]; sfx?: [number, string, number][]; // source seconds
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
   anims?: [number, 'sauceBroc' | 'butterMicro' | 'giftXbox', number][]; // animated sticker scenes under the subtitles (user 12-19)
+  cc?: boolean; // CapCut anti-AI rules (user 12-20): spring pops, white captions w/ active word yellow/green, safe zones
   monoSlow?: boolean; faceFull?: {pieces: number[]; x: number; y: number; h: number}; ominous?: [number, number]; vo?: [number, string, number][]; // vo = [piece index, sfx file, vol] voice callback played from that piece's start // slow-mo pieces in B&W (callback replay); src range that slowly desaturates + vignettes + ducks music (foreshadowing, user 12-20)
   props?: [number, string, number][]; // [source s, staticFile path, dur] cut-out visual aid under the subtitles (user 12-19)
   ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number, number?]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
@@ -138,11 +140,11 @@ const Clip = ({c}: {c: Cfg}) => {
   const {pieces, total, at} = plan(c);
   // captions: words mapped to output time, chunks of ≤ 2 words (break on gaps > 350 ms)
   const ws = c.words.map((w) => ({t: c.fix?.[w.text] ?? w.text, a: at(w.startMs / 1000)})).filter((w) => w.a >= 0);
-  const chunks: {t: string[]; a: number; b: number}[] = [];
+  const chunks: {t: string[]; a: number; b: number; ts: number[]}[] = [];
   ws.forEach((w, i) => {
     const last = chunks[chunks.length - 1];
-    if (last && last.t.length < 2 && w.a - ws[i - 1].a < 0.35 && !w.t.startsWith('*')) last.t.push(w.t);
-    else chunks.push({t: [w.t], a: w.a, b: 0});
+    if (last && last.t.length < (c.cc ? 3 : 2) && w.a - ws[i - 1].a < 0.35 && !w.t.startsWith('*')) { last.t.push(w.t); last.ts.push(w.a); }
+    else chunks.push({t: [w.t], a: w.a, b: 0, ts: [w.a]});
   });
   chunks.forEach((ch, i) => (ch.b = Math.min(chunks[i + 1]?.a ?? total, ch.a + 1.4)));
   const inFF = !!c.faceFull && pieces.some((q, qi) => c.faceFull!.pieces.includes(qi) && o >= q.o && o < q.o + q.d); // full-face replay: no title/seam/captions
@@ -219,7 +221,7 @@ const Clip = ({c}: {c: Cfg}) => {
     {inFF ? null : c.seam ? <div style={{position: 'absolute', left: 0, right: 0, top: SEAM - 6, height: 12, background: '#fff', boxShadow: `0 0 14px 4px ${c.seam}, 0 0 34px 8px ${c.seam}`, opacity: 0.85 + 0.15 * Math.sin(f * 0.35)}} />
       : <div style={{position: 'absolute', left: 0, right: 0, top: SEAM - 3, height: 6, background: '#fff'}} />}
     {/* user 12-13 ref (DbknXY-Mp5Y): seam title = wide white rounded box, black bold sentence-case, 2 lines, emoji at end, no highlight */}
-    {c.titleSeam && !inFF && <div style={{position: 'absolute', left: 40, right: 40, top: SEAM - 82, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 700, fontSize: 54, lineHeight: 1.42, color: '#000', transform: `scale(${interpolate(o, [0, 0.1, 0.18], [0.85, 1.03, 1], clamp)})`}}>
+    {c.titleSeam && !inFF && <div style={{position: 'absolute', left: 40, right: 40, top: SEAM - 82, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 700, fontSize: 54, lineHeight: 1.42, color: '#000', transform: `scale(${c.cc ? 0.85 + 0.15 * pop(f, FPS, 'POP') : interpolate(o, [0, 0.1, 0.18], [0.85, 1.03, 1], clamp)})`}}>
       {/* user 12-13: less AI → native TikTok/CapCut "text background" look: per-line white bg hugging the words, no shadow */}
       <span style={{display: 'inline-block', background: '#fff', borderRadius: 18, padding: '12px 26px 14px', maxWidth: '100%'}}> {/* user 12-14: ONE whole white bg behind the full text hook */}
         {(() => { const t = `${tA}${tHi}${tB}`.trim(); const i = t.lastIndexOf(' '); return <>{t.slice(0, i + 1)}<span style={{whiteSpace: 'nowrap'}}>{t.slice(i + 1)} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, verticalAlign: '-10px'}} /></span></>; })()}
@@ -243,7 +245,15 @@ const Clip = ({c}: {c: Cfg}) => {
         transform: `scale(${k})`, WebkitTextStroke: '10px #000', paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
         {cur.t.map((w, i) => { const x = w.replace(/[.,]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t'); return <span key={i} style={{color: c.hi.includes(clean(w)) ? '#FFE14D' : '#fff'}}>{x}{i < cur.t.length - 1 ? ' ' : ''}</span>; })}
       </div>; })()}
-    {cur && c.txt !== 'gm3' && c.txt !== 'capcut' && (() => { const idx = chunks.indexOf(cur); const act = cur.t[0].startsWith('*');
+    {cur && c.cc && (() => { const idx = chunks.indexOf(cur); const acc = idx % 2 ? COLORS.green : COLORS.yellow; let tilt = 0;
+      return <div style={{position: 'absolute', left: SAFE.right, right: SAFE.right, top: SAFE.captionCenterY - 48, textAlign: 'center', lineHeight: 1.1, color: COLORS.white, ...CAPTION}}>
+        {cur.t.map((w, i) => { const x = w.replace(/[.,]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t'); const wf = Math.round((cur.ts[i] - cur.a) * FPS);
+          const on = Math.round((o - cur.a) * FPS) >= wf; const active = on && (i === cur.t.length - 1 || Math.round((o - cur.a) * FPS) < Math.round((cur.ts[i + 1] - cur.a) * FPS));
+          const k = on ? pop(Math.round((o - cur.a) * FPS), FPS, 'POP', wf) : 0; const power = c.hi.includes(clean(w)); if (power) tilt = tilt > 0 ? -3 : 3;
+          return <span key={i} style={{display: 'inline-block', margin: '0 10px', opacity: on ? 1 : 0, color: active ? acc : COLORS.white,
+            transform: `scale(${(0.7 + 0.3 * k) * (active ? 1.12 : 1)}) rotate(${power ? tilt : 0}deg)`}}>{x}</span>; })}
+      </div>; })()}
+    {cur && !c.cc && c.txt !== 'gm3' && c.txt !== 'capcut' && (() => { const idx = chunks.indexOf(cur); const act = cur.t[0].startsWith('*');
       const st = act ? DEAG[idx % 2 ? 'checking_orange' : 'money_lime'] : DEAG[CAPTION_ROT[idx % CAPTION_ROT.length]];
       const words = cur.t.map((w) => w.replace(/[.,]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t'));
       const hiI = words.findIndex((w) => c.hi.includes(clean(w)));
@@ -252,8 +262,8 @@ const Clip = ({c}: {c: Cfg}) => {
       </div>; })()}
     {(c.anims ?? []).map(([s0, kind, d], i) => { const a = at(s0); if (a < 0 || o < a || o > a + d) return null; return <Scene key={`anim${i}`} kind={kind} t={o - a} d={d} />; })}
     {(c.props ?? []).map(([s0, img, d], i) => { const a = at(s0); if (a < 0 || o < a || o > a + d) return null; const t = o - a;
-      const k = interpolate(t, [0, 0.1, 0.18, d - 0.12, d], [0.3, 1.12, 1, 1, 0.6], clamp); const op = interpolate(t, [0, 0.05, d - 0.1, d], [0, 1, 1, 0], clamp);
-      return <Img key={`prop${i}`} src={staticFile(img)} style={{position: 'absolute', left: 540 - 160, top: 1440, width: 320, height: 320, objectFit: 'contain', opacity: op,
+      const k = c.cc ? pop(Math.round(t * FPS), FPS, 'POP') * interpolate(t, [d - 0.12, d], [1, 0.6], clamp) : interpolate(t, [0, 0.1, 0.18, d - 0.12, d], [0.3, 1.12, 1, 1, 0.6], clamp); const op = interpolate(t, [0, 0.05, d - 0.1, d], [0, 1, 1, 0], clamp);
+      return <Img key={`prop${i}`} src={staticFile(img)} style={{position: 'absolute', left: 540 - (c.cc ? 130 : 160), top: c.cc ? 1920 - SAFE.bottom - 260 : 1440, width: c.cc ? 260 : 320, height: c.cc ? 260 : 320, objectFit: 'contain', opacity: op,
         transform: `scale(${k}) rotate(${Math.sin(t * 6) * 4}deg) translateY(${Math.sin(t * 5) * 6}px)`,
         filter: 'drop-shadow(0 0 0 #fff) drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 10px 14px rgba(0,0,0,.55))'}} />; })}
     {c.endTag && (() => { const E = c.endTag; const a = at(E.from); if (a < 0 || o < a) return null; const t = o - a; const EB = E.b && c.camB ? c.camB : undefined; const eSrc = EB ? EB.src : c.src, eOff = EB ? EB.off : 0, eW = EB ? EB.srcW : SW, eH = EB ? EB.srcH : SH;
@@ -475,7 +485,7 @@ const TIMWIN: Cfg = {...JX, camX: 150, camY: 405, camW: 320, music: ['rat-dance-
   endTag: {from: 49.9, text: '*RIP THE WIN STREAK*', emoji: '1f480', cx: 260, cy: 500, z: 0.85},
   sfx: [[79.2, 'g-ding-sfx.mp3', 0.12], [19.3, 'g-swoosh-sound-effects-1.mp3', 0.14], [25.45, 'g-money-sfx.mp3', 0.16], [86.55, 'g-akward-sfx.mp3', 0.18]] /* every SFX sits after the last word of a line, never on speech */};
 // ===== TIM BATCH (user 12-19): strong first line + FP gameplay; SFX only between lines; swears cut out of segs =====
-const TIMB = {...JX, camX: 150, camY: 405, camW: 320, music: ['rat-dance-full.mp3', 0.04, 107.5] as [string, number, number]};
+const TIMB = {...JX, cc: true, camX: 150, camY: 405, camW: 320, music: ['rat-dance-full.mp3', 0.04, 107.5] as [string, number, number]};
 // 250 DAMAGE: "120… 143… 178… 35. How does he have health?… How did he live that? Was that not more than 250?"
 const TIMLIVE: Cfg = {...TIMB, src: 'jx/tim_live.mp4', segs: [[28.0, 49.9]],
   acts: [[33.75, '*HOW IS HE ALIVE?*', 1.4]],
