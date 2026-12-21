@@ -606,7 +606,7 @@ const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afkc.
   segs: [[18.56, 22.2], [23.8, 26.4], [30.94, 33.1], [34.34, 37.1], [42.12, 45.7], [46.9, 51.3], [72.25, 77.9]],
   title: 'tim left mid-game to get his [food]', emoji: '1f62d', words: timAfkCW as W[], hi: ['afk', 'food', 'die', 'zone', 'watch', 'luck', 'fighting', 'ball'],
   punch: [49.3, 76.75], flash: [[18.56, '#3DFF5A'], [49.3, '#FF2A2A'], [76.75, '#FF2A2A']],
-  sfx: [[18.56, 'g-akward-sfx.mp3', 0.5], [26.35, 'g-fahhh-sfx.mp3', 0.45], [49.3, 'user-vine-boom.mp3', 0.2], [76.75, 'g-tuco-get-out.mp3', 0.6]]};
+  sfx: [[18.56, 'g-akward-sfx.mp3', 0.5], [26.35, 'g-fahhh-sfx.mp3', 0.45], [44.2, 'g-akward-sfx.mp3', 0.45], [49.3, 'user-vine-boom.mp3', 0.2], [76.75, 'g-tuco-get-out.mp3', 0.6]]};
 // 12-20 batch: crazy gameplay first + B-roll/tension doc (§7C tense = punch-in 1→1.14 + music dip, release on payoff)
 const TIMPOST: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_post.mp4', segs: [[33.4, 37.5], [49.6, 57.3], [63.0, 66.2], [67.5, 70.4]],
   props: [[55.0, 'emoji-ios/1f3c6.png', 1.0], [69.8, 'emoji-ios/1f60e.png', 0.9]],
