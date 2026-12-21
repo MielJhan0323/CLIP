@@ -35,6 +35,7 @@ import timWarnW from './tim_warn.words.json';
 import timInvisW from './tim_invis.words.json';
 import timAfkW from './tim_afk.words.json';
 import timToyW from './tim_toy.words.json';
+import timToyCW from './tim_toyc.words.json';
 import timStance2W from './tim_stance2.words.json';
 import timFppW from './tim_fpp.words.json';
 import timMeetW from './tim_meet.words.json';
@@ -720,13 +721,13 @@ const TIMCOWBOYS: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, music: ['rat-
   endTag: {from: 28.0, text: '*COWBOYS POSTY*', emoji: '1f60e', cx: 1680, cy: 170, z: 0.85},
   sfx: [[7.7, 'g-ding-sfx.mp3', 0.12], [11.5, 'g-akward-sfx.mp3', 0.11], [22.4, 'g-correct-sfx.mp3', 0.12]]};
 // 12-21 ref batch (user refs: toy car, look-alike, first-person Post, meet Post)
-const TIMTOY: Cfg = {...TIMB, camX: 10, camY: 350, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_toy.mp4', segs: [[13.4, 21.1], [23.4, 25.7], [31.9, 39.3]],
-  props: [[20.4, 'emoji-ios/1f633.png', 0.9], [37.2, 'emoji-ios/1f62d.png', 0.9]],
-  acts: [[16.0, '*INFINITE TOY CAR*', 1.3], [34.9, '*RED TOY CAR*', 1.1]],
-  title: 'Tim found an [infinite toy car] in Fortnite', emoji: '1f62d', words: timToyW as W[], hi: ['bot', 'infinite', 'toy', 'car', 'real', 'nico', 'red', 'scope', 'bridge'],
-  punch: [20.5], tense: [17.9, 20.5], flash: [[13.42, '#ffffff'], [20.5, '#ffd400']],
-  endTag: {from: 37.6, text: '*TOY CAR SNIPER*', emoji: '1f62d', cx: 230, cy: 510, z: 0.85},
-  sfx: [[13.4, 'g-ding-sfx.mp3', 0.12], [21.1, 'g-anime-wow-sound-effect.mp3', 0.10], [39.25, 'g-akward-sfx.mp3', 0.11]]};
+const TIMTOY: Cfg = {...TIMB, camX: 10, camY: 350, camW: 460, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_toyc.mp4',
+  // 12-21 clone of ref2 "Tim finds an INFINITE toy car" on the TIMSTANCE2 winner recipe: same lines in the same order (rotating line is VOD ~2890, appended at 52 s)
+  segs: [[13.42, 21.85], [34.6, 39.9], [52.0, 57.8]],
+  camOv: [null, null, [10, 405, 460]],
+  title: "there's an infinite [toy car]?!", emoji: '1f62d', words: timToyCW as W[], hi: ['bot', 'infinite', 'toy', 'car', 'real', 'nico', 'red', 'rotating', 'rc'],
+  punch: [39.2, 56.4], flash: [[13.42, '#3DFF5A'], [39.2, '#FF2A2A'], [56.4, '#FF2A2A']],
+  sfx: [[13.42, 'g-akward-sfx.mp3', 0.5], [21.0, 'g-fahhh-sfx.mp3', 0.45], [39.2, 'user-vine-boom.mp3', 0.2], [56.4, 'g-tuco-get-out.mp3', 0.6]]};
 const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, gameX: 480, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_stance2.mp4',
   // 12-21 clone of ref1 "bro really showed it at the end" (user: COPY THE REFERENCES): same lines in same order, cuts only after words end,
   // awkward flash-in, fahhh on "bro?", vine boom + red flash on "difference", Tim + skin do the pose, tuco GET OUT + red flash on the last "bro"
