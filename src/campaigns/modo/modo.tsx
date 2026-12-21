@@ -20,6 +20,7 @@ import BE210 from './beast_e2_10.words.json';
 import BE35 from './beast_e3_5.words.json';
 import BE19 from './beast_e1_9.words.json';
 import BT1 from './bt_ep1.words.json';
+import BT2 from './bt_ep2.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -301,5 +302,18 @@ const BT_SPAT = mk({src: 'bt/ep1.mp4', words: BT1 as Wd[], capWord: true, introZ
     {t: 897.2, f: 'g-riser-loud', v: 0.25, d: 2.8}, {t: 900.05, f: 'user-gunshot', v: 0.45, d: 0.7}],
   end: '*SHE HID IT*', endEmoji: '1f62d'});
 
-export const Modo = {BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+// BAD TASTE WORMS (12-21): 1:1 clone of ref2 "He Ate WORMS & Hid It" (audio-mapped): mealworms → interesting faces → reveal 3-2-1 → "I ate worms, baby".
+const BT_WORMS = mk({src: 'bt/ep2.mp4', words: BT2 as Wd[], capWord: true, introZoom: true, whiteTop: 380, logo: 'img/bt_logo.png',
+  music: ['ts-pmo.mp3', 0.2, 0],
+  segs: [[85.25, 90.25], [153.05, 155.4], [311.85, 320.0], [320.35, 322.1], [333.95, 337.1]],
+  shots: [FF(85.25, 900), {t: 87.0, cx: 960, k: 1.5}, FF(88.4, 700), FF(153.05, 1350), FF(311.85, 880), FF(314.4, 1050), FF(316.0, 1200), {t: 317.0, cx: 960, k: 1.5},
+    FF(320.9, 780), FF(333.95, 1000), FF(335.45, 1000)],
+  tparts: [['He found '], ['WORMS', '#e5161d'], [' in his food and had to '], ['hide it', '#12a83a']], title: ['He found ', 'WORMS', ' in his food and had to hide it'], emoji: '1f62d',
+  acts: [], flashes: [{t: 85.27, col: '#3dff5a'}, {t: 88.6, col: '#ff2a2a'}, {t: 317.95, col: '#ffffff'}, {t: 319.55, col: '#ff2a2a'}, {t: 335.95, col: '#ff2a2a'}], black: [317.95],
+  punch: [317.95, 319.55, 335.95],
+  sfx: [{t: 85.25, f: 'g-akward-sfx', v: 0.5, d: 0.8}, {t: 88.6, f: 'g-fahhh-sfx', v: 0.45, d: 0.5}, {t: 314.3, f: 'g-riser-loud', v: 0.22, d: 3.3},
+    {t: 317.95, f: 'user-gunshot', v: 1.0, d: 0.6}, {t: 319.55, f: 'user-vine-boom', v: 0.5, d: 0.75}, {t: 335.95, f: 'g-tuco-get-out', v: 0.6, d: 1.03}],
+  end: '*ATE ALL THE WORMS*', endEmoji: '1f62d'});
+
+export const Modo = {BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
