@@ -743,13 +743,14 @@ const TIMFPP: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance
   punch: [56.4], tense: [54.0, 56.4], flash: [[4.52, '#ffffff'], [56.4, '#ff2a2a']],
   endTag: {from: 57.8, text: '*WHY HE\'S SPONSORED*', emoji: '1f480', cx: 230, cy: 540, z: 0.85},
   sfx: [[4.5, 'g-ding-sfx.mp3', 0.12], [50.2, 'g-riser-sfx.mp3', 0.08], [56.3, 'user-vine-boom.mp3', 0.15]]};
-const TIMMEET: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_meet.mp4', segs: [[9.6, 15.4], [16.4, 26.4]],
-  props: [[17.0, 'emoji-ios/1f633.png', 0.9], [23.6, 'emoji-ios/1f60e.png', 0.9]],
-  acts: [[13.6, '*INFINITE SHOWDOWN*', 1.2], [18.6, '*MEETS POST*', 1.1]],
-  title: 'Tim met [Post Malone] in Fortnite', emoji: '1f62d', words: timMeetW as W[], hi: ['post', 'malone', 'show', 'infinite', 'showdown', 'me', 'cool', 'meet'],
-  punch: [18.6], tense: [16.4, 18.6], flash: [[9.62, '#ffffff'], [18.6, '#3DFF5A']],
-  endTag: {from: 25.0, text: '*POST MEETS POST*', emoji: '1f60e', cx: 230, cy: 540, z: 0.85},
-  sfx: [[9.6, 'g-ding-sfx.mp3', 0.12], [15.4, 'g-swoosh-sound-effects-1.mp3', 0.12], [21.2, 'g-correct-sfx.mp3', 0.12]]};
+const TIMMEET: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_meet.mp4',
+  // 12-21 clone of ref4 "TimTheTatMan meets Post Malone in Fortnite First Person" on the TIMSTANCE2 recipe: one continuous take like the ref,
+  // Post pop on "it's the Post Malone", green flash + vine boom on "Hey Post!", ding + green flash on the last "Post"
+  segs: [[9.68, 25.48]],
+  props: [[10.35, 'img/tim/post_skin.png', 1.0]],
+  title: 'tim met [post malone] in first person', emoji: '1f62d', words: timMeetW as W[], hi: ['post', 'malone', 'show', 'infinite', 'showdown', 'me', 'cool', 'meet'],
+  punch: [17.25, 25.1], flash: [[9.68, '#3DFF5A'], [17.25, '#3DFF5A'], [25.1, '#3DFF5A']],
+  sfx: [[9.68, 'g-akward-sfx.mp3', 0.5], [17.25, 'user-vine-boom.mp3', 0.2], [25.1, 'g-ding-sfx.mp3', 0.35]]};
 const C = {TimToy: TIMTOY, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
