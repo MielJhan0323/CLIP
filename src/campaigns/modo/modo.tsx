@@ -65,7 +65,7 @@ const mk = (c: Cfg) => {
     const WT = c.whiteTop ?? 0, vc = WT ? WT + (1920 - WT) / 2 : 960; // white block on top (user 12-19): footage moved down under it
     const x = 540 - shot.cx * k, y = (c.sq ? 540 : vc) - cy * k; // sq = ref2 layout: black bg, 1080×1080 footage window at y 420
     const phi = ph.findIndex((p) => o >= p.a && o < p.b);
-    const flash = c.flashes.reduce((m, fl) => { const e = o - at(fl.t); return e >= 0 && e < 0.3 ? {a: 0.75 * (1 - e / 0.3), col: fl.col} : m; }, {a: 0, col: '#fff'});
+    const flash = c.flashes.reduce((m, fl) => { const e = o - at(fl.t); const fd = c.logoTop && fl.col === '#ffffff' ? 0.1 : 0.3; return e >= 0 && e < fd ? {a: (fd < 0.3 ? 0.9 : 0.75) * (1 - e / fd), col: fl.col} : m; }, {a: 0, col: '#fff'}); // logoTop: white flash = quick & abrupt (user 12-21)
     // CapCut 'black flash 2' (ref 6.4–7.2 s): frame dips to near-black over 0.3 s, snaps back on the hit
     const blk = (c.black ?? []).reduce((m, bt) => { const e = at(bt) - o; return e > 0 && e <= 0.3 ? Math.max(m, 0.85 * (1 - e / 0.3)) : m; }, 0);
     const isBw = (c.bw ?? []).some(([a, b]) => src >= a && src < b);
@@ -103,7 +103,7 @@ const mk = (c: Cfg) => {
         const txt = w.t.replace(/[^A-Za-z0-9$%'\-]/g, '').toLowerCase().replace(/^-+|-+$/g, ''); if (!txt) return null;
         const e = o - w.o; const bl = interpolate(e, [0, 0.1], [7, 0], clamp); const sc = interpolate(e, [0, 0.1], [1.12, 1], clamp);
         const NUM: Record<string, string> = {three: '3', two: '2', one: '1'}; const num = c.capKey ? NUM[txt] : undefined; const kc = c.capKey?.[txt];
-        const col = c.capKey ? (kc ?? '#ffffff') : /\$|\d/.test(txt) ? '#3dff5a' : ['#fff200', '#22e6f2', '#ffffff'][wi % 3];
+        const col = kc ?? (/\$|\d/.test(txt) ? '#3dff5a' : ['#fff200', '#22e6f2', '#ffffff'][wi % 3]);
         return <div style={{position: 'absolute', left: 0, right: 0, top: num ? 1130 : c.sq ? 1180 : 1250, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: num ? 190 : kc ? 104 : c.capKey ? 80 : 92, textTransform: kc ? 'uppercase' : 'none',
           color: col, WebkitTextStroke: '3px #000', paintOrder: 'stroke fill', textShadow: '0 0 12px rgba(0,0,0,.75), 0 4px 10px rgba(0,0,0,.6)',
           transform: `scale(${sc})`, filter: `blur(${bl}px)`}}>{num ?? txt}</div>; })()}
@@ -315,23 +315,22 @@ const BT_SPAT = mk({src: 'bt/ep1.mp4', words: BT1 as Wd[], capWord: true, introZ
   end: '*SHE HID IT*', endEmoji: '1f62d'});
 
 // BAD TASTE WORMS (12-21): 1:1 clone of ref2 "He Ate WORMS & Hid It" (audio-mapped): mealworms → interesting faces → reveal 3-2-1 → "I ate worms, baby".
-const BT_WORMS = mk({src: 'bt/worms_v5.mp4', words: BTW5 as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
+const BT_WORMS = mk({src: 'bt/worms_v6.mp4', words: BTW5 as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
   // 1:1 clone of ref2 (12-21 dense frame analysis): ep2 85.0–90.2 | 152.95–155.45 | 312.75–320.85 | kitchen 322.24–323.8 | 333.84–335.95 @1.12× pitched up,
   // graded to the ref curves, + 0.5× replay of the arms-up reaction (17.48, slowed audio kept) + suit-man laugh (20.64). Top-only white header like the refs.
-  music: ['ts-pmo.mp3', 0.3, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 16.27, 3.17],
-  capKey: {mealworms: '#e5161d', bad: '#e5161d', taste: '#e5161d', worms: '#e5161d', baby: '#ffe81a'},
+  music: ['ts-pmo.mp3', 0.4, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 16.27, 3.17],
+  capKey: {},
   segs: [[0, 20.36]],
   shots: [{t: 0, cx: 960, k: 1.38}, {t: 1.6, cx: 963, k: 1.38}, {t: 3.07, cx: 941, k: 1.38}, {t: 4.0, cx: 1000, k: 1.38}, {t: 4.33, cx: 1449, k: 1.38},
     {t: 6.43, cx: 1153, k: 1.38}, {t: 7.71, cx: 978, k: 1.38}, {t: 9.08, cx: 1403, k: 1.38}, {t: 10.11, cx: 960, k: 1.38}, {t: 10.73, cx: 560, k: 2.4, cy: 300},
     {t: 12.41, cx: 900, k: 1.38}, {t: 13.2, cx: 960, k: 1.38}, {t: 14.5, cx: 1121, k: 1.38}, {t: 16.27, cx: 1121, k: 1.7}, {t: 19.43, cx: 1154, k: 1.38}, {t: 20.13, cx: 960, k: 1.38}],
   tparts: [['He Found '], ['WORMS', '#e5161d'], [' In His Food And Had To '], ['Hide It', '#12a83a']], title: ['He Found ', 'WORMS', ' In His Food And Had To Hide It'], emoji: '1f62d',
-  rings: [{t: 4.33, d: 2.0, x: 540, y: 971, r: 190}, {t: 10.73, d: 1.65, x: 557, y: 1093, r: 170}],
   acts: [{t: 3.07, text: '*SHOCKED*', st: 'checking_orange', d: 0.9}, {t: 4.45, text: '*CHEWING WORMS*', st: 'checking_orange', d: 1.85},
     {t: 12.41, text: '*JAW DROPS*', st: 'checking_orange', d: 0.79}, {t: 13.2, text: '*HOSTS LOSE IT*', st: 'checking_orange', d: 1.25}],
-  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 2.53, col: '#ff2a2a'}, {t: 4.28, col: '#ff2a2a'}, {t: 4.33, col: '#ffffff'}, {t: 10.73, col: '#ffffff'}, {t: 12.05, col: '#ff2a2a'}, {t: 14.5, col: '#ffffff'}, {t: 16.27, col: '#ffffff'}, {t: 19.3, col: '#ff2a2a'}], black: [4.33, 10.73, 14.5, 16.27],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 2.53, col: '#ff2a2a'}, {t: 10.73, col: '#ffffff'}, {t: 19.3, col: '#ff2a2a'}], black: [],
   punch: [],
-  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.5, d: 1.49}, {t: 2.53, f: 'g-shock-sfx', v: 0.45, d: 1.46}, {t: 4.28, f: 'g-fahhh-sfx', v: 0.35, d: 2.32}, {t: 5.4, f: 'g-riser-loud', v: 0.22, d: 5.33},
-    {t: 10.73, f: 'user-gunshot', v: 1.0, d: 3.71}, {t: 12.05, f: 'user-vine-boom', v: 0.5, d: 1.31}, {t: 19.3, f: 'user-tuco-get-out', v: 0.6, d: 1.04}],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 2.53, f: 'g-shock-sfx', v: 0.7, d: 1.46}, {t: 4.28, f: 'g-fahhh-sfx', v: 0.6, d: 2.32}, {t: 5.4, f: 'g-riser-loud', v: 0.35, d: 5.33},
+    {t: 10.73, f: 'user-gunshot', v: 1.0, d: 3.71}, {t: 12.05, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 19.3, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
   end: '', endEmoji: '1f62d'});
 
 export const Modo = {BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
