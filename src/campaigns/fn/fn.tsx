@@ -34,6 +34,7 @@ import timClutchW from './tim_clutch.words.json';
 import timWarnW from './tim_warn.words.json';
 import timInvisW from './tim_invis.words.json';
 import timAfkW from './tim_afk.words.json';
+import timAfkCW from './tim_afkc.words.json';
 import timToyW from './tim_toy.words.json';
 import timToyCW from './tim_toyc.words.json';
 import timStance2W from './tim_stance2.words.json';
@@ -600,14 +601,12 @@ const TIMINVIS: Cfg = {...TIMB, camX: 20, camY: 410, camW: 440, src: 'jx/tim_inv
   endTag: {from: 42.0, text: '*35 IN A ROW*', emoji: '1f3c6', cx: 300, cy: 560, z: 0.85},
   sfx: [[15.8, 'g-ding-sfx.mp3', 0.12], [31.2, 'user-vine-boom.mp3', 0.2], [35.6, 'g-correct-sfx.mp3', 0.12]]};
 // AFK (user 12-20, ref tim-chair): "That's on me going AFK to get my food" in the final circle → empty chair → #1 Infinite Royale
-const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afk.mp4', music: ['rat-dance-full.mp3', 0.09, 41.3], segs: [[18.5, 22.2], [30.8, 33.1], [34.2, 39.2], [42.0, 44.3], [48.3, 52.2]],
-  props: [[19.4, 'emoji-ios/1f62d.png', 0.9], [49.2, 'emoji-ios/1f480.png', 1.1]],
-  acts: [[37.3, '*LEAVES THE CHAIR*', 1.3], [42.1, '*EMPTY CHAIR*', 1.2]],
-  title: 'Tim went AFK for food… in the [final circle]', emoji: '1f62d', words: timAfkW as W[], hi: ['afk', 'food', 'die', 'zone', 'watch', 'luck', 'fighting'],
-  punch: [], // user 12-20: shake ONLY on the narrative peak, never while just talking
-  flash: [[18.52, '#ffffff'], [49.15, '#3DFF5A']],
-  endTag: {from: 50.0, text: '*THE CHAIR WON*', emoji: '1f480', cx: 300, cy: 540, z: 0.85},
-  sfx: [[18.5, 'g-ding-sfx.mp3', 0.12], [39.0, 'g-akward-sfx.mp3', 0.12], [49.15, 'g-correct-sfx.mp3', 0.13]]};
+const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afkc.mp4', music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number],
+  // 12-21 clone of ref3 "Tim left to get his food and his squad WON without him" on the TIMSTANCE2 winner recipe; Tim's return (VOD ~7066) appended at 70 s
+  segs: [[18.56, 22.2], [23.8, 26.4], [30.94, 33.1], [34.34, 37.1], [42.12, 45.7], [46.9, 51.3], [72.25, 77.9]],
+  title: 'tim left mid-game to get his [food]', emoji: '1f62d', words: timAfkCW as W[], hi: ['afk', 'food', 'die', 'zone', 'watch', 'luck', 'fighting', 'ball'],
+  punch: [49.3, 76.75], flash: [[18.56, '#3DFF5A'], [49.3, '#FF2A2A'], [76.75, '#FF2A2A']],
+  sfx: [[18.56, 'g-akward-sfx.mp3', 0.5], [26.35, 'g-fahhh-sfx.mp3', 0.45], [49.3, 'user-vine-boom.mp3', 0.2], [76.75, 'g-tuco-get-out.mp3', 0.6]]};
 // 12-20 batch: crazy gameplay first + B-roll/tension doc (§7C tense = punch-in 1→1.14 + music dip, release on payoff)
 const TIMPOST: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_post.mp4', segs: [[33.4, 37.5], [49.6, 57.3], [63.0, 66.2], [67.5, 70.4]],
   props: [[55.0, 'emoji-ios/1f3c6.png', 1.0], [69.8, 'emoji-ios/1f60e.png', 0.9]],
