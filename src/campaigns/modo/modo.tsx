@@ -23,6 +23,7 @@ import BT1 from './bt_ep1.words.json';
 import BT2 from './bt_ep2.words.json';
 import BTW from './bt_worms_fx.words.json';
 import BTW3 from './bt_worms_v3.words.json';
+import BTW5 from './bt_worms_v5.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -314,23 +315,23 @@ const BT_SPAT = mk({src: 'bt/ep1.mp4', words: BT1 as Wd[], capWord: true, introZ
   end: '*SHE HID IT*', endEmoji: '1f62d'});
 
 // BAD TASTE WORMS (12-21): 1:1 clone of ref2 "He Ate WORMS & Hid It" (audio-mapped): mealworms → interesting faces → reveal 3-2-1 → "I ate worms, baby".
-const BT_WORMS = mk({src: 'bt/worms_v3.mp4', words: BTW3 as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
+const BT_WORMS = mk({src: 'bt/worms_v5.mp4', words: BTW5 as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
   // 1:1 clone of ref2 (12-21 dense frame analysis): ep2 85.0–90.2 | 152.95–155.45 | 312.75–320.85 | kitchen 322.24–323.8 | 333.84–335.95 @1.12× pitched up,
   // graded to the ref curves, + 0.5× replay of the arms-up reaction (17.48, slowed audio kept) + suit-man laugh (20.64). Top-only white header like the refs.
-  music: ['ts-pmo.mp3', 0.3, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 17.48, 3.17],
+  music: ['ts-pmo.mp3', 0.3, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 16.27, 3.17],
   capKey: {mealworms: '#e5161d', bad: '#e5161d', taste: '#e5161d', worms: '#e5161d', baby: '#ffe81a'},
-  segs: [[0, 21.64]],
-  shots: [{t: 0, cx: 960, k: 1.38}, {t: 1.71, cx: 963, k: 1.38}, {t: 3.29, cx: 941, k: 1.38}, {t: 4.29, cx: 1000, k: 1.38}, {t: 4.64, cx: 1449, k: 1.38},
-    {t: 6.91, cx: 1153, k: 1.38}, {t: 8.28, cx: 978, k: 1.38}, {t: 9.74, cx: 1403, k: 1.38}, {t: 10.85, cx: 960, k: 1.38}, {t: 11.4, cx: 560, k: 2.4, cy: 300},
-    {t: 13.31, cx: 900, k: 1.38}, {t: 14.18, cx: 960, k: 1.38}, {t: 15.58, cx: 1121, k: 1.38}, {t: 17.48, cx: 1121, k: 1.7}, {t: 20.64, cx: 1154, k: 1.38}, {t: 21.38, cx: 960, k: 1.38}],
+  segs: [[0, 20.36]],
+  shots: [{t: 0, cx: 960, k: 1.38}, {t: 1.6, cx: 963, k: 1.38}, {t: 3.07, cx: 941, k: 1.38}, {t: 4.0, cx: 1000, k: 1.38}, {t: 4.33, cx: 1449, k: 1.38},
+    {t: 6.43, cx: 1153, k: 1.38}, {t: 7.71, cx: 978, k: 1.38}, {t: 9.08, cx: 1403, k: 1.38}, {t: 10.11, cx: 960, k: 1.38}, {t: 10.73, cx: 560, k: 2.4, cy: 300},
+    {t: 12.41, cx: 900, k: 1.38}, {t: 13.2, cx: 960, k: 1.38}, {t: 14.5, cx: 1121, k: 1.38}, {t: 16.27, cx: 1121, k: 1.7}, {t: 19.43, cx: 1154, k: 1.38}, {t: 20.13, cx: 960, k: 1.38}],
   tparts: [['He Found '], ['WORMS', '#e5161d'], [' In His Food And Had To '], ['Hide It', '#12a83a']], title: ['He Found ', 'WORMS', ' In His Food And Had To Hide It'], emoji: '1f62d',
-  rings: [{t: 4.64, d: 2.2, x: 540, y: 971, r: 190}, {t: 11.4, d: 1.9, x: 557, y: 1093, r: 170}],
-  acts: [{t: 3.29, text: '*SHOCKED*', st: 'checking_orange', d: 0.95}, {t: 4.75, text: '*CHEWING WORMS*', st: 'checking_orange', d: 2.0},
-    {t: 13.31, text: '*JAW DROPS*', st: 'checking_orange', d: 0.85}, {t: 14.18, text: '*HOSTS LOSE IT*', st: 'checking_orange', d: 1.35}],
-  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 2.72, col: '#ff2a2a'}, {t: 4.64, col: '#ffffff'}, {t: 11.4, col: '#ffffff'}, {t: 13.33, col: '#ff2a2a'}, {t: 15.58, col: '#ffffff'}, {t: 17.48, col: '#ffffff'}, {t: 20.64, col: '#ff2a2a'}], black: [],
+  rings: [{t: 4.33, d: 2.0, x: 540, y: 971, r: 190}, {t: 10.73, d: 1.65, x: 557, y: 1093, r: 170}],
+  acts: [{t: 3.07, text: '*SHOCKED*', st: 'checking_orange', d: 0.9}, {t: 4.45, text: '*CHEWING WORMS*', st: 'checking_orange', d: 1.85},
+    {t: 12.41, text: '*JAW DROPS*', st: 'checking_orange', d: 0.79}, {t: 13.2, text: '*HOSTS LOSE IT*', st: 'checking_orange', d: 1.25}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 2.53, col: '#ff2a2a'}, {t: 4.28, col: '#ff2a2a'}, {t: 4.33, col: '#ffffff'}, {t: 10.73, col: '#ffffff'}, {t: 12.05, col: '#ff2a2a'}, {t: 14.5, col: '#ffffff'}, {t: 16.27, col: '#ffffff'}, {t: 19.3, col: '#ff2a2a'}], black: [4.33, 10.73, 14.5, 16.27],
   punch: [],
-  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.5, d: 0.8}, {t: 2.72, f: 'g-shock-sfx', v: 0.45, d: 0.55}, {t: 3.3, f: 'g-fahhh-sfx', v: 0.4, d: 0.5}, {t: 8.5, f: 'g-riser-loud', v: 0.22, d: 2.85},
-    {t: 11.4, f: 'user-gunshot', v: 1.0, d: 0.6}, {t: 13.33, f: 'user-vine-boom', v: 0.5, d: 0.75}, {t: 20.64, f: 'user-tuco-get-out', v: 0.6, d: 1.0}],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.5, d: 1.49}, {t: 2.53, f: 'g-shock-sfx', v: 0.45, d: 1.46}, {t: 4.28, f: 'g-fahhh-sfx', v: 0.35, d: 2.32}, {t: 5.4, f: 'g-riser-loud', v: 0.22, d: 5.33},
+    {t: 10.73, f: 'user-gunshot', v: 1.0, d: 3.71}, {t: 12.05, f: 'user-vine-boom', v: 0.5, d: 1.31}, {t: 19.3, f: 'user-tuco-get-out', v: 0.6, d: 1.04}],
   end: '', endEmoji: '1f62d'});
 
 export const Modo = {BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
