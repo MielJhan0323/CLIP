@@ -202,7 +202,6 @@ const Clip = ({c}: {c: Cfg}) => {
         <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} muted playbackRate={p.r}
           style={{position: 'absolute', width: SW * k, height: SH * k, left: 540 - F.x * k, top: 960 - F.y * k, maxWidth: 'none'}} /></div>; })()}
       {p.r !== 1 && <Audio src={staticFile(`${c.src.replace('.mp4', '')}_slow_${p.a}.wav`)} />}
-      {p.r === 1 && !!c.gameOff?.[i] && <Audio src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} />}
     </Sequence> : <Sequence key={i} from={Math.round(p.o * FPS)} durationInFrames={Math.round(p.d * FPS)}>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, transform: `scale(${camZ})`, transformOrigin: '50% 40%', filter: vf(p)}}>
@@ -219,6 +218,7 @@ const Clip = ({c}: {c: Cfg}) => {
         <div style={{position: 'absolute', inset: 0, transform: `translate(${shake[0]}px, ${shake[1]}px) scale(${gk})`, transformOrigin: '50% 45%', filter: vf(p)}}>
           <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round((p.a + (c.gameOff?.[i] ?? 0)) * FPS)} playbackRate={p.r} muted={p.r !== 1 || !!c.gameOff?.[i]}
             style={{position: 'absolute', width: SW * gScale, height: SH * gScale, left: -((c.gameXs?.[i] ?? c.gameX) - cropW / 2) * gScale, top: 0, maxWidth: 'none'}} />
+          {p.r === 1 && !!c.gameOff?.[i] && <Audio src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} />}
         </div>
       </div>
       {p.r !== 1 && <Audio src={staticFile(`${c.src.replace('.mp4', '')}_slow_${p.a}.wav`)} />}
@@ -730,8 +730,8 @@ const TIMTOY: Cfg = {...TIMB, camX: 10, camY: 350, camW: 460, music: ['rat-dance
 const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, gameX: 480, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_stance2.mp4',
   // 12-21 clone of ref1 "bro really showed it at the end" (user: COPY THE REFERENCES): same lines in same order, cuts only after words end,
   // awkward flash-in, fahhh on "bro?", vine boom + red flash on "difference", Tim + skin do the pose, tuco GET OUT + red flash on the last "bro"
-  segs: [[4.06, 6.85], [15.54, 17.75], [17.94, 21.95], [30.44, 32.7], [38.6, 44.85]],
-  camOv: [null, null, null, [300, 0, 1320], null], gameOff: [0, 0, 0, 7.1, 0],
+  segs: [[4.06, 6.85], [15.54, 17.75], [17.94, 21.95], [30.44, 32.66], [36.3, 37.3], [39.8, 44.85]],
+  camOv: [null, null, null, [300, 0, 1320], null, null], gameOff: [0, 0, 0, 7.1, 0, 0],
   title: 'bro really [showed] it at the end', emoji: '1f480', words: timStance2W as W[], hi: ['post', 'alike', 'malone', '200', 'pound', 'difference', 'skinny', 'mimic', 'stance'],
   punch: [20.3, 43.75], flash: [[4.06, '#3DFF5A'], [20.36, '#FF2A2A'], [43.82, '#FF2A2A']],
   sfx: [[4.06, 'g-akward-sfx.mp3', 0.5], [6.7, 'g-fahhh-sfx.mp3', 0.45], [20.36, 'user-vine-boom.mp3', 0.2], [43.82, 'g-tuco-get-out.mp3', 0.6]]};
