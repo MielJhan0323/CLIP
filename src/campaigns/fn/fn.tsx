@@ -40,6 +40,8 @@ import timToyCW from './tim_toyc.words.json';
 import timStance2W from './tim_stance2.words.json';
 import timFppW from './tim_fpp.words.json';
 import timMeetW from './tim_meet.words.json';
+import timSpellW from './tim_spell.words.json';
+import timFkW from './tim_fk.words.json';
 import timStanceW from './tim_stance.words.json';
 import timChatW from './tim_chat.words.json';
 import timStageW from './tim_stage.words.json';
@@ -580,22 +582,18 @@ const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno2.m
   punch: [7.75, 69.6], flash: [[7.0, '#3DFF5A'], [59.2, '#3DFF5A'], [64.4, '#3DFF5A'], [69.6, '#FF2A2A']],
   endTag: {from: 69.6, text: '*REVERSED AGAIN*', emoji: '1f480', cx: 240, cy: 170, z: 0.85},
   sfx: [[7.0, 'g-akward-sfx.mp3', 0.5], [7.75, 'user-vine-boom.mp3', 0.2], [59.2, 'g-ding-sfx.mp3', 0.35], [64.4, 'g-ding-sfx.mp3', 0.35], [69.6, 'user-vine-boom.mp3', 0.22]]};
-const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_clutch.mp4', music: ['rat-dance-full.mp3', 0.09, 41.3], segs: [[19.0, 29.3], [36.0, 37.4], [38.8, 39.9], [42.0, 43.7], [45.3, 46.2], [49.4, 51.2]],
-  props: [[24.4, 'emoji-ios/1f3c6.png', 1.0], [45.4, 'emoji-ios/1f525.png', 0.9]],
-  acts: [[19.6, '*FINAL 1V1*', 1.3], [26.1, '*TWO IN A ROW*', 1.3]],
-  title: 'Can Tim clutch the [1v1]… or choke?', emoji: '1f633', words: timClutchW as W[], hi: ['1v1', 'clutch', 'choke', 'row', 'post', 'champion', 'skin'],
-  punch: [24.3], // user 12-20: shake ONLY on the narrative peak, never while just talking
-  flash: [[19.02, '#ffffff'], [25.05, '#3DFF5A']],
-  endTag: {from: 49.4, text: '*RETIRED CHAMPION*', emoji: '1f3c6', cx: 1680, cy: 540, z: 0.85},
-  sfx: [[19.0, 'g-ding-sfx.mp3', 0.12], [25.05, 'g-correct-sfx.mp3', 0.12]]};
-const TIMWARN: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_warn.mp4', music: ['rat-dance-full.mp3', 0.09, 41.3], segs: [[10.0, 14.2], [39.5, 43.8], [12.5, 14.2, 0.75], [43.8, 50.7]], monoSlow: true, faceFull: {pieces: [2], x: 212, y: 200, h: 250}, ominous: [10.6, 14.15],
-  props: [[42.4, 'emoji-ios/1f480.png', 1.0], [46.5, 'emoji-ios/1f633.png', 0.9]],
-  acts: [[41.8, '*GETS ELIMINATED*', 1.3], [46.6, '*HE HAD A REBOOT*', 1.4]],
-  title: 'He warned us it wasn\'t going to be [pretty]', emoji: '1f480', words: timWarnW as W[], hi: ['warn', 'pretty', 'cracked', 'no', 'life', 'epic', 'hooray'],
-  punch: [42.3], // user 12-20: shake ONLY on the narrative peak, never while just talking
-  flash: [[10.02, '#FF3B3B'], [42.3, '#FF3B3B'], [46.45, '#ffffff']],
-  endTag: {from: 49.2, text: '*STILL ALIVE*', emoji: '1f62d', cx: 300, cy: 200, z: 0.85},
-  sfx: [[10.0, 'g-akward-sfx.mp3', 0.14], [14.0, 'g-sudden-suspense-sound-effect.mp3', 0.07], [42.3, 'user-vine-boom.mp3', 0.22]]};
+const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_clutch.mp4', music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number],
+  // 12-21 rebuilt on the TIMSTANCE2 recipe: viewer-judge question (clutch or choke?) → win → ends on "Post skin", loops into the opening "with the Post Malone skin"
+  segs: [[18.95, 29.4], [36.1, 37.4], [42.0, 43.7], [45.3, 46.2], [49.36, 51.25]],
+  title: 'can tim [clutch] the 1v1… or choke?', emoji: '1f633', words: timClutchW as W[], hi: ['1v1', 'clutch', 'choke', 'row', 'post', 'champion', 'skin'],
+  punch: [24.3], flash: [[18.95, '#FFFFFF'], [24.3, '#3DFF5A'], [45.3, '#3DFF5A']],
+  sfx: [[18.95, 'g-ding-sfx.mp3', 0.35], [24.25, 'user-vine-boom.mp3', 0.2], [45.3, 'g-ding-sfx.mp3', 0.3]]};
+const TIMWARN: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_warn.mp4', music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number],
+  // 12-21 rebuilt on the TIMSTANCE2 recipe: cocky line → dies → his own line replayed (B&W face, user 12-20) → "I have a life… hooray"
+  segs: [[10.0, 14.2], [39.5, 43.8], [12.5, 14.2, 0.75], [43.8, 50.7]], monoSlow: true, faceFull: {pieces: [2], x: 212, y: 200, h: 250}, ominous: [10.6, 14.15],
+  title: 'he warned us it wasn\'t going to be [pretty]', emoji: '1f480', words: timWarnW as W[], hi: ['warn', 'pretty', 'cracked', 'no', 'life', 'epic', 'hooray'],
+  punch: [43.3, 50.6], flash: [[10.0, '#3DFF5A'], [43.3, '#FF2A2A'], [50.6, '#FF2A2A']],
+  sfx: [[10.0, 'g-akward-sfx.mp3', 0.5], [14.15, 'g-fahhh-sfx.mp3', 0.45], [43.3, 'user-vine-boom.mp3', 0.2], [50.6, 'g-tuco-get-out.mp3', 0.6]]};
 const TIMINVIS: Cfg = {...TIMB, camX: 20, camY: 410, camW: 440, src: 'jx/tim_invis.mp4', music: ['whop-joyful---chess.mp3', 0.05], segs: [[15.8, 18.8], [21.6, 23.3], [25.1, 26.8], [29.6, 37.0], [38.1, 39.2], [42.0, 43.9]],
   props: [[31.2, 'emoji-ios/1f633.png', 1.0], [35.8, 'emoji-ios/1f3c6.png', 1.0]],
   acts: [[21.7, '*SOMEONE GOT KILLED*', 1.3], [29.7, '*SCOPES IN*', 1.1], [35.7, '*WIN #35*', 1.2]],
@@ -755,6 +753,19 @@ const TIMMEET: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-danc
   title: 'tim met [post malone] in first person', emoji: '1f62d', words: timMeetW as W[], hi: ['post', 'malone', 'show', 'infinite', 'showdown', 'me', 'cool', 'meet'],
   punch: [17.25, 25.1], flash: [[9.68, '#3DFF5A'], [17.25, '#3DFF5A'], [25.1, '#3DFF5A']],
   sfx: [[9.68, 'g-akward-sfx.mp3', 0.5], [17.25, 'user-vine-boom.mp3', 0.2], [25.1, 'g-ding-sfx.mp3', 0.35]]};
-const C = {TimToy: TIMTOY, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+// 12-21 look-alike-formula batch (user: 4 new, hype + relatable)
+const TIMFK: Cfg = {...TIMB, camX: 1440, camY: 370, camW: 460, gameX: 960, src: 'jx/tim_fk.mp4', music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number],
+  // calls his shot → kill → "imagine if I fell to my death" → "I told you guys I'm good" → jumps off the edge, saved by a shockwave
+  segs: [[15.0, 16.95], [18.5, 24.0], [37.7, 42.3], [59.35, 65.0]],
+  title: 'tim called his [first kill]… then this happened', emoji: '1f480', words: timFkW as W[], hi: ['first', 'kill', 'post', 'malone', 'bang', 'death', 'embarrassing', 'good', 'shockwave'],
+  punch: [18.66, 42.2], flash: [[15.0, '#3DFF5A'], [18.66, '#FFFFFF'], [42.2, '#FF2A2A'], [64.15, '#FF2A2A']],
+  sfx: [[15.0, 'g-akward-sfx.mp3', 0.5], [18.66, 'g-ding-sfx.mp3', 0.35], [22.25, 'g-fahhh-sfx.mp3', 0.4], [42.22, 'user-vine-boom.mp3', 0.2], [64.15, 'g-tuco-get-out.mp3', 0.6]]};
+const TIMSPELL: Cfg = {...TIMB, camX: 1460, camY: 10, camW: 460, gameH: 1080, gameX: 980, src: 'jx/tim_spell.mp4', music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number],
+  // opens on the question ("am I spelling that wrong?"), then the search fails, ends on "am I not intelligent?"
+  segs: [[26.1, 27.75], [9.6, 12.75], [18.85, 22.05], [30.7, 36.5], [39.95, 42.6]],
+  title: 'tim can\'t spell [congratulations]', emoji: '1f480', words: timSpellW as W[], hi: ['spelling', 'wrong', 'post', 'congratulations', 'rockstar', 'conga', 'intelligent'],
+  punch: [36.4, 42.45], flash: [[26.1, '#3DFF5A'], [27.6, '#FF2A2A'], [36.4, '#FF2A2A'], [42.45, '#FF2A2A']],
+  sfx: [[26.1, 'g-akward-sfx.mp3', 0.5], [27.6, 'g-fahhh-sfx.mp3', 0.4], [36.4, 'user-vine-boom.mp3', 0.2], [42.45, 'g-tuco-get-out.mp3', 0.6]]};
+const C = {TimFk: TIMFK, TimSpell: TIMSPELL, TimToy: TIMTOY, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
