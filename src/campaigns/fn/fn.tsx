@@ -34,6 +34,16 @@ import timClutchW from './tim_clutch.words.json';
 import timWarnW from './tim_warn.words.json';
 import timInvisW from './tim_invis.words.json';
 import timAfkW from './tim_afk.words.json';
+import timStanceW from './tim_stance.words.json';
+import timChatW from './tim_chat.words.json';
+import timStageW from './tim_stage.words.json';
+import timRunW from './tim_run.words.json';
+import timNinetiesW from './tim_nineties.words.json';
+import timPoeW from './tim_poe.words.json';
+import timBpW from './tim_bp.words.json';
+import timPickW from './tim_pick.words.json';
+import timOgW from './tim_og.words.json';
+import timCowboysW from './tim_cowboys.words.json';
 import timPostW from './tim_post.words.json';
 import timDoomW from './tim_doom.words.json';
 import timPumpW from './tim_pump.words.json';
@@ -632,6 +642,77 @@ const TIMTWIST: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, music: ['rat-d
   flash: [[15.62, '#ffffff'], [23.55, '#ff2a2a']],
   endTag: {from: 65.6, text: '*TWISTED LOBBY*', emoji: '1f480', cx: 1670, cy: 540, z: 0.85},
   sfx: [[15.6, 'g-ding-sfx.mp3', 0.12], [23.5, 'g-akward-sfx.mp3', 0.12], [65.35, 'user-vine-boom.mp3', 0.15]]};
-const C = {TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+// 12-21 batch of 10 (crazy/funny first)
+const TIMSTANCE: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_stance.mp4', segs: [[14.0, 21.6], [23.5, 27.8], [29.3, 32.8]],
+  props: [[18.0, 'emoji-ios/1f60e.png', 0.9], [31.0, 'emoji-ios/1f480.png', 1.0]],
+  acts: [[16.0, '*COPIES THE POSE*', 1.2], [25.6, '*CHAT RESPONDS*', 1.1]],
+  title: 'Tim swears he looks just like [Post Malone]', emoji: '1f480', words: timStanceW as W[], hi: ['stance', 'post', 'buckle', 'one-for-one', 'shirt', 'malone', 'large'],
+  punch: [31.2], tense: [29.4, 31.2], flash: [[14.02, '#ffffff'], [31.2, '#ff2a2a']],
+  endTag: {from: 31.3, text: '*LARGE MALONE*', emoji: '1f480', cx: 1680, cy: 170, z: 0.85},
+  sfx: [[14.0, 'g-ding-sfx.mp3', 0.12], [27.75, 'g-akward-sfx.mp3', 0.12], [31.15, 'user-vine-boom.mp3', 0.15]]};
+const TIMCHAT: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_chat.mp4', segs: [[6.0, 11.3], [13.6, 15.0], [17.3, 28.7]],
+  props: [[13.8, 'emoji-ios/1f62d.png', 0.9], [27.4, 'emoji-ios/1f480.png', 1.0]],
+  acts: [[6.2, '*CHAT IS COOKING HIM*', 1.3], [20.4, '*SPONSORED STREAM*', 1.2]],
+  title: 'Chat started roasting Tim… during the [Epic sponsor]', emoji: '1f480', words: timChatW as W[], hi: ['baloney', 'fired', 'serious', 'buffet', 'control', 'sponsored', 'epic', 'cooked'],
+  punch: [27.3], tense: [25.4, 27.3], flash: [[6.02, '#ffffff'], [13.62, '#ff2a2a']],
+  endTag: {from: 27.3, text: '*COOKED*', emoji: '1f62d', cx: 1680, cy: 170, z: 0.85},
+  sfx: [[6.0, 'g-akward-sfx.mp3', 0.12], [13.55, 'user-vine-boom.mp3', 0.14], [28.6, 'g-fahhh-sfx.mp3', 0.10]]};
+const TIMSTAGE: Cfg = {...TIMB, camX: 1440, camY: 410, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_stage.mp4', segs: [[15.9, 20.0], [6.2, 12.0], [19.8, 26.6]],
+  props: [[16.6, 'emoji-ios/1f480.png', 1.0], [22.2, 'emoji-ios/1f62d.png', 0.9]],
+  acts: [[10.4, '*GAME CRASHES*', 1.2], [25.3, '*STONEY TIME*', 1.0]],
+  title: 'Tim broke the game during the [Epic sponsor]', emoji: '1f480', words: timStageW as W[], hi: ['broken', 'main', 'stage', 'epic', 'sponsor', 'working', 'tried', 'insane', 'stony'],
+  punch: [10.4], tense: [8.4, 10.4], flash: [[15.92, '#ffffff'], [10.4, '#ff2a2a']],
+  endTag: {from: 25.0, text: '*WE TRIED*', emoji: '1f480', cx: 1660, cy: 540, z: 0.85},
+  sfx: [[15.9, 'g-akward-sfx.mp3', 0.12], [10.35, 'user-vine-boom.mp3', 0.15], [21.6, 'g-studio-audience-awwww-sound-fx.mp3', 0.09]]};
+const TIMRUN: Cfg = {...TIMB, camX: 10, camY: 10, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_run.mp4', segs: [[17.5, 26.0], [33.0, 36.2], [44.3, 45.5], [49.2, 53.5]],
+  props: [[22.4, 'emoji-ios/1f3c3.png', 0.9], [34.8, 'emoji-ios/1f631.png', 0.9]],
+  acts: [[19.6, '*RUNS FOR HIS LIFE*', 1.3], [49.4, '*NEW MOVEMENT*', 1.1]],
+  title: 'Run, [Post Malone], run', emoji: '1f62d', words: timRunW as W[], hi: ['run', 'post', 'malone', 'scared', 'push', 'gosh', 'movement'],
+  punch: [21.8], tense: [19.5, 21.8], flash: [[17.52, '#ffffff'], [21.8, '#ffd400']],
+  endTag: {from: 51.0, text: '*RUN POST RUN*', emoji: '1f62d', cx: 230, cy: 170, z: 0.85},
+  sfx: [[17.5, 'g-ding-sfx.mp3', 0.12], [26.0, 'g-swoosh-sound-effects-1.mp3', 0.12], [36.1, 'g-akward-sfx.mp3', 0.11]]};
+const TIMNINETIES: Cfg = {...TIMB, camX: 10, camY: 395, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_nineties.mp4', segs: [[2.3, 8.8], [23.6, 27.4], [32.2, 33.6], [56.9, 62.8]],
+  props: [[7.2, 'emoji-ios/1f3c6.png', 0.9], [32.6, 'emoji-ios/1f480.png', 1.0]],
+  acts: [[7.0, '*WAS THREE YEARS OLD*', 1.3], [57.0, '*CHAT DID THE MATH*', 1.2]],
+  title: 'Tim says he saw the Cowboys win… in [1993]', emoji: '1f480', words: timNinetiesW as W[], hi: ['super', 'bowl', '1993', 'three', 'dad', '90s', 'unc', '40', 'fun'],
+  punch: [32.3], tense: [26.0, 32.3], flash: [[2.32, '#ffffff'], [32.3, '#ff2a2a']],
+  endTag: {from: 60.0, text: '*UNC CONFIRMED*', emoji: '1f480', cx: 230, cy: 545, z: 0.85},
+  sfx: [[2.3, 'g-ding-sfx.mp3', 0.12], [32.25, 'user-vine-boom.mp3', 0.15], [59.6, 'g-akward-sfx.mp3', 0.12]]};
+const TIMPOE: Cfg = {...TIMB, camX: 1440, camY: 350, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_poe.mp4', segs: [[19.3, 23.1], [25.3, 26.1], [29.0, 32.8], [36.3, 37.4], [39.5, 41.9]],
+  props: [[25.4, 'emoji-ios/1f633.png', 0.9], [40.2, 'emoji-ios/1f480.png', 1.1]],
+  acts: [[25.5, '*IT\'S HIS FRIEND*', 1.2], [36.4, '*POE VANISHED*', 1.1]],
+  title: 'Tim found his friend Poe… then did [this]', emoji: '1f480', words: timPoeW as W[], hi: ['fella', 'underneath', 'poe', 'vibing', 'earlier', 'gotta', 'pumped', 'face'],
+  punch: [39.6], tense: [36.3, 39.6], flash: [[19.32, '#ffffff'], [39.6, '#ff2a2a']],
+  endTag: {from: 40.6, text: '*SORRY POE*', emoji: '1f480', cx: 1660, cy: 480, z: 0.85},
+  sfx: [[19.3, 'g-ding-sfx.mp3', 0.12], [32.8, 'g-sudden-suspense-sound-effect.mp3', 0.07], [39.5, 'user-vine-boom.mp3', 0.15]]};
+const TIMBP: Cfg = {...TIMB, camX: 10, camY: 10, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_bp.mp4', segs: [[7.8, 22.0], [28.8, 30.1]],
+  props: [[13.2, 'emoji-ios/1f92f.png', 0.9], [19.6, 'emoji-ios/1f525.png', 0.9]],
+  acts: [[8.6, '*BLACK PANTHER CLAWS*', 1.3], [13.4, '*BECOMES BP*', 1.1]],
+  title: 'Tim found [Black Panther\'s claws] in first person', emoji: '1f633', words: timBpW as W[], hi: ['panther\'s', 'claws', 'work', 'gosh', 'bp', 'sick', 'dude'],
+  punch: [18.1], tense: [15.6, 18.1], flash: [[7.82, '#ffffff'], [18.1, '#ffd400']],
+  endTag: {from: 28.8, text: '*KIND OF SICK*', emoji: '1f525', cx: 230, cy: 170, z: 0.85},
+  sfx: [[7.8, 'g-ding-sfx.mp3', 0.12], [16.5, 'g-anime-wow-sound-effect.mp3', 0.10], [22.0, 'g-swoosh-sound-effects-1.mp3', 0.12]]};
+const TIMPICK: Cfg = {...TIMB, camX: 1440, camY: 350, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_pick.mp4', segs: [[15.3, 19.0], [7.6, 12.7], [19.0, 25.4]],
+  props: [[16.6, 'emoji-ios/1f480.png', 1.0], [22.6, 'emoji-ios/1f60e.png', 0.9]],
+  acts: [[7.8, '*MOMENTS EARLIER*', 1.2], [21.4, '*POSTY JERSEY*', 1.1]],
+  title: 'Tim picked the [wrong skin] during the Post Malone ad', emoji: '1f480', words: timPickW as W[], hi: ['thor', 'picked', 'reload', 'streak', 'posty', 'jersey'],
+  punch: [16.4], tense: [15.4, 16.4], flash: [[15.32, '#ffffff'], [16.4, '#ff2a2a']],
+  endTag: {from: 24.2, text: '*CRISIS AVERTED*', emoji: '1f60e', cx: 1660, cy: 480, z: 0.85},
+  sfx: [[15.3, 'g-akward-sfx.mp3', 0.12], [12.6, 'g-swoosh-sound-effects-1.mp3', 0.12], [24.25, 'g-correct-sfx.mp3', 0.13]]};
+const TIMOG: Cfg = {...TIMB, camX: 10, camY: 395, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_og.mp4', segs: [[5.9, 12.0], [16.0, 24.0], [30.1, 33.8]],
+  props: [[11.0, 'emoji-ios/1f633.png', 0.9], [32.6, 'emoji-ios/1f3ae.png', 0.9]],
+  acts: [[10.6, '*12 YEARS AGO*', 1.2], [30.3, '*FULL CIRCLE*', 1.1]],
+  title: 'Tim did a Fortnite sponsor [12 years ago]… and he\'s back', emoji: '1f633', words: timOgW as W[], hi: ['sponsored', 'epic', '12', 'years', 'surreal', 'later', 'sponsorship', 'first', 'person'],
+  punch: [30.2], tense: [22.7, 24.0], flash: [[5.92, '#ffffff'], [30.2, '#ffd400']],
+  endTag: {from: 31.8, text: '*FULL CIRCLE*', emoji: '1f3ae', cx: 230, cy: 545, z: 0.85},
+  sfx: [[5.9, 'g-ding-sfx.mp3', 0.12], [24.0, 'g-swoosh-sound-effects-1.mp3', 0.12], [33.75, 'g-correct-sfx.mp3', 0.12]]};
+const TIMCOWBOYS: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_cowboys.mp4', segs: [[7.7, 11.5], [14.9, 25.3], [26.0, 29.8]],
+  props: [[10.0, 'emoji-ios/1f60e.png', 0.9], [23.4, 'emoji-ios/1f525.png', 0.9]],
+  acts: [[8.0, '*GOES SHIRTLESS*', 1.1], [26.2, '*COWBOYS FIT*', 1.1]],
+  title: 'Tim turned Post Malone into a [Cowboys fan]', emoji: '1f60e', words: timCowboysW as W[], hi: ['shirtless', 'similar', 'cowboys', 'fan', 'variant', 'post', 'hundred', 'backwards', 'hat'],
+  punch: [23.0], tense: [21.9, 23.0], flash: [[7.72, '#ffffff'], [23.0, '#3DFF5A']],
+  endTag: {from: 28.0, text: '*COWBOYS POSTY*', emoji: '1f60e', cx: 1680, cy: 170, z: 0.85},
+  sfx: [[7.7, 'g-ding-sfx.mp3', 0.12], [11.5, 'g-akward-sfx.mp3', 0.11], [22.4, 'g-correct-sfx.mp3', 0.12]]};
+const C = {TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
