@@ -72,7 +72,7 @@ const mk = (c: Cfg) => {
     const fadeOut = interpolate(o, [total - 0.45, total], [0, 0.85], clamp);
     const tA = o < 0.15 ? 1 - o / 0.15 : 0; // opener flash-in
     const [t1, hi, t2] = c.title;
-    return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    return <AbsoluteFill style={{background: c.sq ? '#fff' : '#000', overflow: 'hidden'}}>
       <div style={c.sq ? {position: 'absolute', left: 0, top: 420, width: 1080, height: 1080, overflow: 'hidden'} : {position: 'absolute', inset: 0}}>
       {c.segs.map(([a, b], i) => <Sequence key={i} from={Math.round(offs[i] * FPS)} durationInFrames={Math.round((b - a) * FPS)}>
         <div style={{position: 'absolute', left: x, top: y, width: 1920 * k, height: 1080 * k, filter: c.dark ? 'brightness(0.82) contrast(1.15) saturate(1.12)' : grade}}>
@@ -81,7 +81,7 @@ const mk = (c: Cfg) => {
         </div></Sequence>)}
       {c.dark && <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%)'}} />}
       </div>
-      {c.sq && <div style={{position: 'absolute', left: 50, right: 50, top: 250, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 60, lineHeight: 1.22, color: '#fff'}}>
+      {c.sq && <div style={{position: 'absolute', left: 50, right: 50, top: 250, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 60, lineHeight: 1.22, color: '#111'}}>
         {(c.tparts ?? []).map(([tx, col], i) => <span key={i} style={col ? {color: col} : {}}>{tx}</span>)} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 56, height: 56, verticalAlign: '-8px'}} /></div>}
       {WT > 0 && !c.sq && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: WT, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 60px 0'}}>
         <div style={{textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: c.tparts ? 66 : 56, lineHeight: 1.25, color: '#111'}}>
@@ -317,7 +317,7 @@ const BT_WORMS = mk({src: 'bt/worms_fx.mp4', words: BTW as Wd[], capWord: true, 
   shots: [{t: 0, cx: 960, k: 1}, {t: 1.49, cx: 963, k: 1}, {t: 3.06, cx: 941, k: 1}, {t: 4.06, cx: 1078, k: 1}, {t: 4.6, cx: 1380, k: 1},
     {t: 6.87, cx: 1153, k: 1}, {t: 9.04, cx: 978, k: 1}, {t: 10.5, cx: 1380, k: 1}, {t: 11.61, cx: 930, k: 1}, {t: 14.07, cx: 1020, k: 1}, {t: 14.93, cx: 727, k: 1},
     {t: 16.13, cx: 1121, k: 1}, {t: 17.93, cx: 1121, k: 1.25}, {t: 21.03, cx: 1154, k: 1}, {t: 21.78, cx: 960, k: 1}],
-  tparts: [['He found '], ['WORMS', '#e5161d'], [' in his food and had to '], ['hide it', '#3dd65a']], title: ['He found ', 'WORMS', ' in his food and had to hide it'], emoji: '1f62d',
+  tparts: [['He found '], ['WORMS', '#e5161d'], [' in his food and had to '], ['hide it', '#12a83a']], title: ['He found ', 'WORMS', ' in his food and had to hide it'], emoji: '1f62d',
   acts: [], flashes: [{t: 0.02, col: '#3dff5a'}, {t: 2.99, col: '#ff2a2a'}, {t: 12.31, col: '#ffffff'}, {t: 13.74, col: '#ff2a2a'}, {t: 17.93, col: '#ffffff'}, {t: 21.03, col: '#ff2a2a'}], black: [12.31],
   punch: [],
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.5, d: 0.8}, {t: 2.99, f: 'g-fahhh-sfx', v: 0.45, d: 0.5}, {t: 9.05, f: 'g-riser-loud', v: 0.22, d: 2.9},
