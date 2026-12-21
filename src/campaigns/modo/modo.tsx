@@ -22,6 +22,7 @@ import BE19 from './beast_e1_9.words.json';
 import BT1 from './bt_ep1.words.json';
 import BT2 from './bt_ep2.words.json';
 import BTW from './bt_worms_fx.words.json';
+import BTW3 from './bt_worms_v3.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -35,7 +36,7 @@ type Shot = {t: number; cx: number; k: number; cy?: number};
 const PANEL = (t: number): Shot => ({t, cx: 282, k: 1.92, cy: 414}); // logo sits under the title
 type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, string]; emoji: string;
   acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[]; bw?: [number, number][]; endEmoji?: string;
-  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean; whiteTop?: number; logo?: string; noDrift?: boolean; sq?: boolean; dark?: boolean; noEnd?: boolean; swap?: [string, number, number, number, number]; capWord?: boolean; tparts?: [string, string?][]};
+  punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean; whiteTop?: number; logo?: string; noDrift?: boolean; sq?: boolean; dark?: boolean; noEnd?: boolean; swap?: [string, number, number, number, number]; capKey?: Record<string, string>; rings?: {t: number; d: number; x: number; y: number; r: number}[]; actTop?: number; logoTop?: boolean; capWord?: boolean; tparts?: [string, string?][]};
 
 const mk = (c: Cfg) => {
   const offs: number[] = []; let acc = 0; for (const [a, b] of c.segs) { offs.push(acc); acc += b - a; }
@@ -83,7 +84,7 @@ const mk = (c: Cfg) => {
       </div>
       {c.sq && <div style={{position: 'absolute', left: 50, right: 50, top: 250, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 60, lineHeight: 1.22, color: '#111'}}>
         {(c.tparts ?? []).map(([tx, col], i) => <span key={i} style={col ? {color: col} : {}}>{tx}</span>)} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 56, height: 56, verticalAlign: '-8px'}} /></div>}
-      {WT > 0 && !c.sq && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: WT, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 60px 0'}}>
+      {WT > 0 && !c.sq && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: WT, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: c.logoTop ? '150px 50px 0' : '40px 60px 0'}}>
         <div style={{textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: c.tparts ? 66 : 56, lineHeight: 1.25, color: '#111'}}>
           {c.tparts ? c.tparts.map(([tx, col], i) => <span key={i} style={col ? {color: col} : {}}>{tx}</span>) : <>{t1}<span style={{color: '#e5161d'}}>{hi}</span>{t2}</>} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, verticalAlign: '-9px'}} /></div></div>}
       {/* TikTok-style title (white bg per line) */}
@@ -92,18 +93,21 @@ const mk = (c: Cfg) => {
           {t1}<span style={{color: c.plainTitle ? '#ffe81a' : '#e8b900'}}>{hi}</span>{t2} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 46, height: 46, verticalAlign: '-8px'}} /></span></div>}
       {/* typed *action* lines */}
       {c.acts.map((ac, i) => { const a = at(ac.t), d = ac.d ?? 1.6; if (o < a || o > a + d) return null;
-        return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center'}}>
+        return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: c.actTop ?? 470, textAlign: 'center'}}>
           <DeagText st={/^\*/.test(ac.text) ? {...DEAG[ac.st], anim: 'type', stag: 0.06, fade: 0.07} : DEAG[ac.st]} words={ac.text.split(' ')} t={o - a} life={d} sizeMul={0.95} /></div>; })}
       {/* captions like ref (Clix podcast edit): words build in one by one, white caps, ONE keyword coloured + glow, lower-middle */}
       {/* capWord (user 12-19 CapCut ref): ONE lowercase word at a time, Montserrat 800, yellow/cyan/white rotation, black outline + soft shadow, blur-in */}
-      {c.capWord && o < total - 1.6 && (() => { const aw = ph.flatMap((p) => p.w); let wi = -1; aw.forEach((w, i) => { if (w.o <= o) wi = i; });
+      {c.capWord && (c.noEnd || o < total - 1.6) && (() => { const aw = ph.flatMap((p) => p.w); let wi = -1; aw.forEach((w, i) => { if (w.o <= o) wi = i; });
         if (wi < 0) return null; const w = aw[wi]; const nx = aw[wi + 1]?.o ?? total; if (o > Math.min(nx, w.o + 0.8)) return null;
         const txt = w.t.replace(/[^A-Za-z0-9$%'\-]/g, '').toLowerCase().replace(/^-+|-+$/g, ''); if (!txt) return null;
         const e = o - w.o; const bl = interpolate(e, [0, 0.1], [7, 0], clamp); const sc = interpolate(e, [0, 0.1], [1.12, 1], clamp);
-        const col = /\$|\d/.test(txt) ? '#3dff5a' : ['#fff200', '#22e6f2', '#ffffff'][wi % 3];
-        return <div style={{position: 'absolute', left: 0, right: 0, top: c.sq ? 1180 : 1250, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 92,
+        const NUM: Record<string, string> = {three: '3', two: '2', one: '1'}; const num = c.capKey ? NUM[txt] : undefined; const kc = c.capKey?.[txt];
+        const col = c.capKey ? (kc ?? '#ffffff') : /\$|\d/.test(txt) ? '#3dff5a' : ['#fff200', '#22e6f2', '#ffffff'][wi % 3];
+        return <div style={{position: 'absolute', left: 0, right: 0, top: num ? 1130 : c.sq ? 1180 : 1250, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: num ? 190 : kc ? 104 : c.capKey ? 80 : 92, textTransform: kc ? 'uppercase' : 'none',
           color: col, WebkitTextStroke: '3px #000', paintOrder: 'stroke fill', textShadow: '0 0 12px rgba(0,0,0,.75), 0 4px 10px rgba(0,0,0,.6)',
-          transform: `scale(${sc})`, filter: `blur(${bl}px)`}}>{txt}</div>; })()}
+          transform: `scale(${sc})`, filter: `blur(${bl}px)`}}>{num ?? txt}</div>; })()}
+      {(c.rings ?? []).map((rg, i) => { const e = o - rg.t; if (e < 0 || e > rg.d) return null; const sc = interpolate(e, [0, 0.12, 0.2], [1.4, 0.95, 1], clamp);
+        return <div key={'rg' + i} style={{position: 'absolute', left: rg.x - rg.r, top: rg.y - rg.r, width: rg.r * 2, height: rg.r * 2, borderRadius: '50%', border: '9px solid #ff1a1a', boxShadow: '0 0 14px rgba(0,0,0,.6)', transform: `scale(${sc})`}} />; })}
       {!c.capWord && phi >= 0 && o < total - 1.6 && (() => { const p = ph[phi]; const ws = p.w.map((w) => ({t: w.t.replace(/[^A-Za-z0-9$%',.\-]/g, '').toUpperCase(), o: w.o})).filter((w) => w.t);
         const money = ws.findIndex((w) => /\$|\d/.test(w.t)); const key = money >= 0 ? money : ws.reduce((m, w, i) => (w.t.length > ws[m].t.length ? i : m), 0);
         const col = money >= 0 ? '#5dff3a' : c.capCol ?? ['#ffe81a', '#5dff3a', '#2ee8ff'][phi % 3];
@@ -117,7 +121,7 @@ const mk = (c: Cfg) => {
       {endA && !c.noEnd && <div style={{position: 'absolute', left: 0, right: 0, top: 1150, textAlign: 'center'}}>
         <Img src={staticFile(`emoji-ios/${c.endEmoji ?? '1f480'}.png`)} style={{width: 150, height: 150, transform: `scale(${interpolate(o - (total - 1.6), [0, 0.1, 0.18], [0.5, 1.1, 1], clamp)})`}} />
         <div style={{marginTop: 20}}><DeagText st={{...DEAG.checking_orange, anim: 'type', stag: 0.06, fade: 0.07}} words={c.end.split(' ')} t={o - (total - 1.6)} life={1.6} sizeMul={0.9} lite /></div></div>}
-      {c.logo && <Img src={staticFile(c.logo)} style={{position: 'absolute', left: 540 - 190, top: c.sq ? 110 : 1440, width: 380}} />}
+      {c.logo && <Img src={staticFile(c.logo)} style={{position: 'absolute', left: 540 - (c.logoTop ? 165 : 190), top: c.logoTop ? 36 : c.sq ? 110 : 1440, width: c.logoTop ? 330 : 380}} />}
       {fadeOut > 0 && <AbsoluteFill style={{background: '#000', opacity: fadeOut}} />}
       {blk > 0 && <AbsoluteFill style={{background: '#000', opacity: blk}} />}
       {flash.a > 0 && <AbsoluteFill style={{background: flash.col, opacity: flash.a, mixBlendMode: 'screen'}} />}
@@ -310,18 +314,23 @@ const BT_SPAT = mk({src: 'bt/ep1.mp4', words: BT1 as Wd[], capWord: true, introZ
   end: '*SHE HID IT*', endEmoji: '1f62d'});
 
 // BAD TASTE WORMS (12-21): 1:1 clone of ref2 "He Ate WORMS & Hid It" (audio-mapped): mealworms → interesting faces → reveal 3-2-1 → "I ate worms, baby".
-const BT_WORMS = mk({src: 'bt/worms_fx.mp4', words: BTW as Wd[], capWord: true, introZoom: true, sq: true, dark: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true,
-  // source = ep2 85.25–90.35 | 153.05–155.55 | 311.85–322.2 | 333.95–335.95 at 1.12× (pitched up) + 0.5× slow replay of the arms-up reaction (17.93) + suit-man laugh (21.03)
-  music: ['ts-pmo.mp3', 0.3, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 17.93, 3.1],
-  segs: [[0, 22.03]],
-  shots: [{t: 0, cx: 960, k: 1}, {t: 1.49, cx: 963, k: 1}, {t: 3.06, cx: 941, k: 1}, {t: 4.06, cx: 1078, k: 1}, {t: 4.6, cx: 1380, k: 1},
-    {t: 6.87, cx: 1153, k: 1}, {t: 9.04, cx: 978, k: 1}, {t: 10.5, cx: 1380, k: 1}, {t: 11.61, cx: 930, k: 1}, {t: 14.07, cx: 1020, k: 1}, {t: 14.93, cx: 727, k: 1},
-    {t: 16.13, cx: 1121, k: 1}, {t: 17.93, cx: 1121, k: 1.25}, {t: 21.03, cx: 1154, k: 1}, {t: 21.78, cx: 960, k: 1}],
-  tparts: [['He found '], ['WORMS', '#e5161d'], [' in his food and had to '], ['hide it', '#12a83a']], title: ['He found ', 'WORMS', ' in his food and had to hide it'], emoji: '1f62d',
-  acts: [], flashes: [{t: 0.02, col: '#3dff5a'}, {t: 2.99, col: '#ff2a2a'}, {t: 12.31, col: '#ffffff'}, {t: 13.74, col: '#ff2a2a'}, {t: 17.93, col: '#ffffff'}, {t: 21.03, col: '#ff2a2a'}], black: [12.31],
+const BT_WORMS = mk({src: 'bt/worms_v3.mp4', words: BTW3 as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
+  // 1:1 clone of ref2 (12-21 dense frame analysis): ep2 85.0–90.2 | 152.95–155.45 | 312.75–320.85 | kitchen 322.24–323.8 | 333.84–335.95 @1.12× pitched up,
+  // graded to the ref curves, + 0.5× replay of the arms-up reaction (17.48, slowed audio kept) + suit-man laugh (20.64). Top-only white header like the refs.
+  music: ['ts-pmo.mp3', 0.3, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 17.48, 3.17],
+  capKey: {mealworms: '#e5161d', bad: '#e5161d', taste: '#e5161d', worms: '#e5161d', baby: '#ffe81a'},
+  segs: [[0, 21.64]],
+  shots: [{t: 0, cx: 960, k: 1.38}, {t: 1.71, cx: 963, k: 1.38}, {t: 3.29, cx: 941, k: 1.38}, {t: 4.29, cx: 1000, k: 1.38}, {t: 4.64, cx: 1449, k: 1.38},
+    {t: 6.91, cx: 1153, k: 1.38}, {t: 8.28, cx: 978, k: 1.38}, {t: 9.74, cx: 1403, k: 1.38}, {t: 10.85, cx: 960, k: 1.38}, {t: 11.4, cx: 560, k: 2.4, cy: 300},
+    {t: 13.31, cx: 900, k: 1.38}, {t: 14.18, cx: 960, k: 1.38}, {t: 15.58, cx: 1121, k: 1.38}, {t: 17.48, cx: 1121, k: 1.7}, {t: 20.64, cx: 1154, k: 1.38}, {t: 21.38, cx: 960, k: 1.38}],
+  tparts: [['He Found '], ['WORMS', '#e5161d'], [' In His Food And Had To '], ['Hide It', '#12a83a']], title: ['He Found ', 'WORMS', ' In His Food And Had To Hide It'], emoji: '1f62d',
+  rings: [{t: 4.64, d: 2.2, x: 540, y: 971, r: 190}, {t: 11.4, d: 1.9, x: 557, y: 1093, r: 170}],
+  acts: [{t: 3.29, text: '*SHOCKED*', st: 'checking_orange', d: 0.95}, {t: 4.75, text: '*CHEWING WORMS*', st: 'checking_orange', d: 2.0},
+    {t: 13.31, text: '*JAW DROPS*', st: 'checking_orange', d: 0.85}, {t: 14.18, text: '*HOSTS LOSE IT*', st: 'checking_orange', d: 1.35}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 2.72, col: '#ff2a2a'}, {t: 4.64, col: '#ffffff'}, {t: 11.4, col: '#ffffff'}, {t: 13.33, col: '#ff2a2a'}, {t: 15.58, col: '#ffffff'}, {t: 17.48, col: '#ffffff'}, {t: 20.64, col: '#ff2a2a'}], black: [],
   punch: [],
-  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.5, d: 0.8}, {t: 2.99, f: 'g-fahhh-sfx', v: 0.45, d: 0.5}, {t: 9.05, f: 'g-riser-loud', v: 0.22, d: 2.9},
-    {t: 12.31, f: 'user-gunshot', v: 1.0, d: 0.6}, {t: 13.74, f: 'user-vine-boom', v: 0.5, d: 0.75}, {t: 21.03, f: 'user-tuco-get-out', v: 0.6, d: 1.0}],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.5, d: 0.8}, {t: 2.72, f: 'g-shock-sfx', v: 0.45, d: 0.55}, {t: 3.3, f: 'g-fahhh-sfx', v: 0.4, d: 0.5}, {t: 8.5, f: 'g-riser-loud', v: 0.22, d: 2.85},
+    {t: 11.4, f: 'user-gunshot', v: 1.0, d: 0.6}, {t: 13.33, f: 'user-vine-boom', v: 0.5, d: 0.75}, {t: 20.64, f: 'user-tuco-get-out', v: 0.6, d: 1.0}],
   end: '', endEmoji: '1f62d'});
 
 export const Modo = {BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
