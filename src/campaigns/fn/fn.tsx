@@ -604,6 +604,7 @@ const TIMINVIS: Cfg = {...TIMB, camX: 20, camY: 410, camW: 440, src: 'jx/tim_inv
 const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afkc.mp4', music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number],
   // 12-21 clone of ref3 "Tim left to get his food and his squad WON without him" on the TIMSTANCE2 winner recipe; Tim's return (VOD ~7066) appended at 70 s
   segs: [[18.56, 22.2], [23.8, 26.4], [30.94, 33.1], [34.34, 37.1], [42.12, 45.7], [46.9, 51.3], [72.25, 77.9]],
+  props: [[44.2, 'emoji-ios/1f62c.png', 1.0]],
   title: 'tim left mid-game to get his [food]', emoji: '1f62d', words: timAfkCW as W[], hi: ['afk', 'food', 'die', 'zone', 'watch', 'luck', 'fighting', 'ball'],
   punch: [49.3, 76.75], flash: [[18.56, '#3DFF5A'], [49.3, '#FF2A2A'], [76.75, '#FF2A2A']],
   sfx: [[18.56, 'g-akward-sfx.mp3', 0.5], [26.35, 'g-fahhh-sfx.mp3', 0.45], [44.2, 'g-akward-sfx.mp3', 0.45], [49.3, 'user-vine-boom.mp3', 0.2], [76.75, 'g-tuco-get-out.mp3', 0.6]]};
