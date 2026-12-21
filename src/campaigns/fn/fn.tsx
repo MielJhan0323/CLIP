@@ -79,7 +79,7 @@ type Cfg = {
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
   anims?: [number, 'sauceBroc' | 'butterMicro' | 'giftXbox', number][]; // animated sticker scenes under the subtitles (user 12-19)
   cc?: boolean; // CapCut anti-AI rules (user 12-20): spring pops, white captions w/ active word yellow/green, safe zones
-  monoSlow?: boolean; tense?: [number, number]; noStep?: boolean; camOv?: ([number, number, number] | null)[]; gameOff?: number[]; faceFull?: {pieces: number[]; x: number; y: number; h: number}; ominous?: [number, number]; vo?: [number, string, number][]; // camOv = per-piece facecam crop [x,y,w]; gameOff = per-piece gameplay time offset (audio stays on piece time); vo = [piece index, sfx file, vol] voice callback played from that piece's start // slow-mo pieces in B&W (callback replay); src range that slowly desaturates + vignettes + ducks music (foreshadowing, user 12-20)
+  monoSlow?: boolean; tense?: [number, number]; noStep?: boolean; camOv?: ([number, number, number] | null)[]; gameOff?: number[]; blurAt?: [number, number]; faceFull?: {pieces: number[]; x: number; y: number; h: number}; ominous?: [number, number]; vo?: [number, string, number][]; // camOv = per-piece facecam crop [x,y,w]; gameOff = per-piece gameplay time offset (audio stays on piece time); vo = [piece index, sfx file, vol] voice callback played from that piece's start // slow-mo pieces in B&W (callback replay); src range that slowly desaturates + vignettes + ducks music (foreshadowing, user 12-20)
   props?: [number, string, number][]; // [source s, staticFile path, dur] cut-out visual aid under the subtitles (user 12-19)
   ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number, number?]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
@@ -195,8 +195,10 @@ const Clip = ({c}: {c: Cfg}) => {
   const out = {WebkitTextStroke: '10px black', paintOrder: 'stroke fill'} as const;
   const om = c.ominous ? [at(c.ominous[0]), at(c.ominous[1])] : null;
   const tzA = c.tense ? [at(c.tense[0]), at(c.tense[1])] : null;
+  const bz = c.blurAt ? [at(c.blurAt[0]), at(c.blurAt[1])] : null; // user 12-21: blur the screen on the opening scream
+  const blurK = bz && bz[0] >= 0 ? interpolate(o, [bz[0], bz[0] + 0.08, bz[1] - 0.25, bz[1]], [0, 1, 1, 0], clamp) : 0;
   const omK = om && om[0] >= 0 ? interpolate(o, [om[0], om[1] - 0.3, om[1]], [0, 1, 0], clamp) : 0;
-  const vf = (p: {r: number}) => (c.monoSlow && p.r !== 1 ? 'grayscale(1) contrast(1.25) brightness(0.9)' : omK > 0 ? `saturate(${1 - 0.55 * omK}) brightness(${1 - 0.12 * omK})` : 'none');
+  const vf = (p: {r: number}) => (c.monoSlow && p.r !== 1 ? 'grayscale(1) contrast(1.25) brightness(0.9)' : omK > 0 ? `saturate(${1 - 0.55 * omK}) brightness(${1 - 0.12 * omK})` : blurK > 0 ? `blur(${14 * blurK}px)` : 'none');
   return <AbsoluteFill style={{background: '#000', fontFamily: 'Montserrat', fontWeight: 800}}>
     {pieces.map((p, i) => c.faceFull?.pieces.includes(i) ? <Sequence key={i} from={Math.round(p.o * FPS)} durationInFrames={Math.round(p.d * FPS)}>
       {/* user 12-20: callback replay = his face filling the whole frame, centred */}
@@ -571,7 +573,7 @@ const TIMSPRINT: Cfg = {...TIMB, src: 'jx/tim_sprint.mp4', music: ['whop-joyful-
 const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno2.mp4', music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number],
   // 12-21 clone of the user's uno ref (tim-uno-outline-mix) on the TIMSTANCE2 recipe: 1st death → "oh nice movement T" … uno reverse → 2nd death, faded 💀 ending
   // SFX found in the ref by cross-correlation: awkward 0.0, vine boom on the NOOO, dings on 158 + let's go, vine boom on the ending
-  segs: [[7.0, 10.05], [56.0, 71.1]],
+  segs: [[7.0, 10.05], [56.0, 71.1]], blurAt: [7.9, 9.8],
   acts: [[61.4, '*RECHALLENGES*', 1.4]],
   title: 'bro got [uno reversed] two times', emoji: '1f62d', words: timUno2W as W[], hi: ['nooo', 'uno', 'reverse', 'no', '158', 'nice', 'movement'],
   punch: [7.75, 69.6], flash: [[7.0, '#3DFF5A'], [59.2, '#3DFF5A'], [64.4, '#3DFF5A'], [69.6, '#FF2A2A']],
