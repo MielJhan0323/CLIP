@@ -77,7 +77,7 @@ type Cfg = {
   camB?: {src: string; off: number; srcW: number; srcH: number; camX: number; camY: number; camW: number; on: [number, number][]}; // 2nd streamer's webcam (synced: their src t = our src t + off), shown over `on` source ranges (user 12-08: cam switches to whoever talks)
   anims?: [number, 'sauceBroc' | 'butterMicro' | 'giftXbox', number][]; // animated sticker scenes under the subtitles (user 12-19)
   cc?: boolean; // CapCut anti-AI rules (user 12-20): spring pops, white captions w/ active word yellow/green, safe zones
-  monoSlow?: boolean; tense?: [number, number]; noStep?: boolean; faceFull?: {pieces: number[]; x: number; y: number; h: number}; ominous?: [number, number]; vo?: [number, string, number][]; // vo = [piece index, sfx file, vol] voice callback played from that piece's start // slow-mo pieces in B&W (callback replay); src range that slowly desaturates + vignettes + ducks music (foreshadowing, user 12-20)
+  monoSlow?: boolean; tense?: [number, number]; noStep?: boolean; camOv?: ([number, number, number] | null)[]; gameOff?: number[]; faceFull?: {pieces: number[]; x: number; y: number; h: number}; ominous?: [number, number]; vo?: [number, string, number][]; // camOv = per-piece facecam crop [x,y,w]; gameOff = per-piece gameplay time offset (audio stays on piece time); vo = [piece index, sfx file, vol] voice callback played from that piece's start // slow-mo pieces in B&W (callback replay); src range that slowly desaturates + vignettes + ducks music (foreshadowing, user 12-20)
   props?: [number, string, number][]; // [source s, staticFile path, dur] cut-out visual aid under the subtitles (user 12-19)
   ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number, number?]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
@@ -202,11 +202,13 @@ const Clip = ({c}: {c: Cfg}) => {
         <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} muted playbackRate={p.r}
           style={{position: 'absolute', width: SW * k, height: SH * k, left: 540 - F.x * k, top: 960 - F.y * k, maxWidth: 'none'}} /></div>; })()}
       {p.r !== 1 && <Audio src={staticFile(`${c.src.replace('.mp4', '')}_slow_${p.a}.wav`)} />}
+      {p.r === 1 && !!c.gameOff?.[i] && <Audio src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} />}
     </Sequence> : <Sequence key={i} from={Math.round(p.o * FPS)} durationInFrames={Math.round(p.d * FPS)}>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: SEAM, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, transform: `scale(${camZ})`, transformOrigin: '50% 40%', filter: vf(p)}}>
-        <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} muted playbackRate={p.r}
-          style={{position: 'absolute', width: SW * cScale, height: SH * cScale, left: -camX * cScale + shake[0], top: -camY * cScale + shake[1], maxWidth: 'none'}} />
+        {(() => { const ov = c.camOv?.[i]; const cx = ov ? ov[0] : camX, cy = ov ? ov[1] : camY, ck = ov ? 1080 / ov[2] : cScale;
+          return <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} muted playbackRate={p.r}
+          style={{position: 'absolute', width: SW * ck, height: SH * ck, left: -cx * ck + shake[0], top: -cy * ck + shake[1], maxWidth: 'none'}} />; })()}
         </div>
       </div>
       {c.camB && (() => { const B = c.camB; const st = p.a + (o - p.o) * p.r; if (!B.on.some(([x, y]) => st >= x && st < y)) return null; const k = 1080 / B.camW;
@@ -215,7 +217,7 @@ const Clip = ({c}: {c: Cfg}) => {
             style={{position: 'absolute', width: B.srcW * k, height: B.srcH * k, left: -B.camX * k + shake[0], top: -B.camY * k + shake[1], maxWidth: 'none'}} /></div>; })()}
       <div style={{position: 'absolute', left: 0, top: SEAM, width: 1080, height: 1920 - SEAM, overflow: 'hidden'}}>
         <div style={{position: 'absolute', inset: 0, transform: `translate(${shake[0]}px, ${shake[1]}px) scale(${gk})`, transformOrigin: '50% 45%', filter: vf(p)}}>
-          <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} playbackRate={p.r} muted={p.r !== 1}
+          <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round((p.a + (c.gameOff?.[i] ?? 0)) * FPS)} playbackRate={p.r} muted={p.r !== 1 || !!c.gameOff?.[i]}
             style={{position: 'absolute', width: SW * gScale, height: SH * gScale, left: -((c.gameXs?.[i] ?? c.gameX) - cropW / 2) * gScale, top: 0, maxWidth: 'none'}} />
         </div>
       </div>
@@ -725,13 +727,17 @@ const TIMTOY: Cfg = {...TIMB, camX: 10, camY: 350, camW: 460, music: ['rat-dance
   punch: [20.5], tense: [17.9, 20.5], flash: [[13.42, '#ffffff'], [20.5, '#ffd400']],
   endTag: {from: 37.6, text: '*TOY CAR SNIPER*', emoji: '1f62d', cx: 230, cy: 510, z: 0.85},
   sfx: [[13.4, 'g-ding-sfx.mp3', 0.12], [21.1, 'g-anime-wow-sound-effect.mp3', 0.10], [39.25, 'g-akward-sfx.mp3', 0.11]]};
-const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_stance2.mp4', segs: [[4.1, 6.8], [15.4, 17.6], [17.9, 21.9], [29.3, 32.7], [42.3, 45.6]],
-  props: [[19.2, 'emoji-ios/1f480.png', 1.0], [44.0, 'emoji-ios/1f60e.png', 1.0]],
-  acts: [[29.6, '*COPIES THE STANCE*', 1.3], [43.9, '*FULL FLEX*', 1.0]],
-  title: 'Tim asked chat if he looks like [Post Malone]', emoji: '1f480', words: timStance2W as W[], hi: ['post', 'alike', 'malone', '200', 'pound', 'difference', 'skinny', 'mimic', 'stance'],
-  punch: [43.9], tense: [42.3, 43.9], flash: [[4.12, '#ffffff'], [21.85, '#ff2a2a']],
-  endTag: {from: 44.0, text: '*BRO REALLY SHOWED IT*', emoji: '1f480', cx: 1680, cy: 170, z: 0.85},
-  sfx: [[4.1, 'g-ding-sfx.mp3', 0.12], [21.9, 'user-vine-boom.mp3', 0.15], [32.7, 'g-sudden-suspense-sound-effect.mp3', 0.07]]};
+const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, gameX: 480, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_stance2.mp4',
+  // polished single edit (user 12-21: quality over quantity), recut to match ref "bro really showed it at the end":
+  // gameplay crop on the skin only; full-screen-cam piece gets its own facecam crop on Tim + plays the skin underneath (gameOff); ends on Tim + skin doing the pose together
+  segs: [[4.1, 6.8], [15.4, 17.6], [17.9, 21.9], [29.3, 32.7], [38.6, 44.9]],
+  camOv: [null, null, null, [420, 120, 1080], null], gameOff: [0, 0, 0, 7.1, 0],
+  props: [[19.2, 'emoji-ios/1f480.png', 0.9]],
+  acts: [[29.5, '*COPIES THE STANCE*', 1.3], [40.2, '*HITS THE POSE*', 1.1]],
+  title: 'Tim thinks he looks like [Post Malone]… wait for the end', emoji: '1f480', words: timStance2W as W[], hi: ['post', 'alike', 'malone', '200', 'pound', 'difference', 'skinny', 'mimic', 'stance'],
+  punch: [42.4], tense: [40.6, 42.4], flash: [[4.12, '#ffffff'], [21.85, '#ff2a2a'], [43.9, '#ff2a2a']],
+  endTag: {from: 43.9, text: '*BRO REALLY SHOWED IT*', emoji: '1f480', cx: 1680, cy: 170, z: 0.85},
+  sfx: [[4.1, 'g-ding-sfx.mp3', 0.12], [21.9, 'user-vine-boom.mp3', 0.15], [43.85, 'user-vine-boom.mp3', 0.15]]};
 const TIMFPP: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_fpp.mp4', segs: [[4.5, 15.1], [47.7, 50.2], [53.9, 59.3]],
   props: [[13.4, 'emoji-ios/1f60e.png', 0.9], [58.4, 'emoji-ios/1f480.png', 1.1]],
   acts: [[48.2, '*SHOWS WHY HE\'S SPONSORED*', 1.4], [56.6, '*SELF ELIMINATED*', 1.2]],
