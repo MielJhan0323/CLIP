@@ -17,3 +17,14 @@
 - 12-20 user: NO punch-in shakes by default (read as random jolts) — `punch: []` unless a moment truly needs one. Foreshadow replay at 0.75× (0.5× too slow). Rat Dance vol 0.09.
 - 12-20 user: foreshadow callback = replay of the COCKY LINE itself (his face full-frame, centred, B&W, 0.75×, title/captions hidden) right after the death — `faceFull`.
 - 12-20 user: shakes only when they match the narrative (death/kill/win). Talking = zero shakes.
+
+## ⭐ WINNER RECIPE — "bro really showed it at the end" (TimStance2, 12-21, user approved: "remember the elements, we will reproduce this")
+Config = `TIMSTANCE2` in `src/campaigns/fn/fn.tsx`. Clone this for every new Tim clip.
+- **Copy the reference 1:1**: same moment, same lines in the same order, same SFX spots. Find the ref's SFX by cross-correlating its audio with `public/sfx` (ref1 had a vine boom on "difference" and g-tuco-get-out at the end).
+- **Length** 15–18 s (this one is 17.3). Every cut starts and ends after whole words; check with ASR on the render.
+- **Dead time** (getting up, walking): keep about 1 s of the walk, then cut straight to the payoff. Never the whole transition.
+- **SFX** (kit only, never on speech): g-akward-sfx at frame 0 (0.5) · g-fahhh-sfx on the first "bro?" (0.45) · user-vine-boom on the big number/claim (0.2) · g-tuco-get-out on the last line (0.6).
+- **Flashes**: green at the start; red on fahhh, vine boom and the ending. Punch-in only on the vine boom and the ending.
+- **Text**: small lowercase white title ("bro really [showed] it at the end 💀"), single-word colour captions in the middle. No typed lines, no skull pop-ups, no dark zoom ending.
+- **Facecam**: per-piece `camOv` keeps his face in frame when the stream layout changes, and `gameOff` keeps the skin/gameplay underneath while his voice plays.
+- **Music**: rat-dance, low (0.05).

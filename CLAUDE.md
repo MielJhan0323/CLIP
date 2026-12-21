@@ -14,6 +14,7 @@
 - **SFX = whop ai resource kit only (`public/sfx/g-*`) + user-supplied files. No generated-sounding SFX. Every clip opens with a flash-in + awkward or ding (vary). Flash on every money/ding/awkward hit.**
 - **TEXTPRO = the deagzzz colour text system** (`src/campaigns/fn/deag.tsx`, spec `vault/02 Style Guide/DEAGZZZ_TEXT_STYLES_PROMPT.md` + user ref pic). ALWAYS ON for every clip: rotating colour captions, typed *action* lines w/ typing SFX, slam ending. Never swap for plain text.
 - **VIRAL EDITING = named editing style (user 12-19):** `vault/02 Style Guide/Viral editing/VIRAL EDITING (style).md` (refs inside). Use when user says "viral editing".
+- **Tim ⭐ WINNER = TIMSTANCE2 recipe** (`vault/05 Campaigns/TimTheTatman FortniteFP/Brief.md`, bottom): copy the ref 1:1, awkward→fahhh→vine boom→tuco, no chopped words, ~1 s of dead time max.
 - Setup (fresh container): see `vault/03 Workflow/WORKFLOW (follow this).md` step 1. Never bypass YouTube bot check.
 
 ---
