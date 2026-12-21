@@ -730,11 +730,11 @@ const TIMTOY: Cfg = {...TIMB, camX: 10, camY: 350, camW: 460, music: ['rat-dance
 const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, gameX: 480, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_stance2.mp4',
   // 12-21 clone of ref1 "bro really showed it at the end" (user: COPY THE REFERENCES): same lines in same order, cuts only after words end,
   // awkward flash-in, fahhh on "bro?", vine boom + red flash on "difference", Tim + skin do the pose, tuco GET OUT + red flash on the last "bro"
-  segs: [[4.06, 6.85], [15.54, 17.75], [17.94, 21.95], [30.44, 32.7], [38.6, 44.2]],
+  segs: [[4.06, 6.85], [15.54, 17.75], [17.94, 21.95], [30.44, 32.7], [38.6, 44.85]],
   camOv: [null, null, null, [300, 0, 1320], null], gameOff: [0, 0, 0, 7.1, 0],
   title: 'bro really [showed] it at the end', emoji: '1f480', words: timStance2W as W[], hi: ['post', 'alike', 'malone', '200', 'pound', 'difference', 'skinny', 'mimic', 'stance'],
   punch: [20.3, 43.75], flash: [[4.06, '#3DFF5A'], [20.36, '#FF2A2A'], [43.82, '#FF2A2A']],
-  sfx: [[4.06, 'g-akward-sfx.mp3', 0.2], [6.7, 'g-fahhh-sfx.mp3', 0.2], [20.36, 'user-vine-boom.mp3', 0.2], [43.82, 'g-tuco-get-out.mp3', 0.3]]};
+  sfx: [[4.06, 'g-akward-sfx.mp3', 0.5], [6.7, 'g-fahhh-sfx.mp3', 0.45], [20.36, 'user-vine-boom.mp3', 0.2], [43.82, 'g-tuco-get-out.mp3', 0.6]]};
 const TIMFPP: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_fpp.mp4', segs: [[4.5, 15.1], [47.7, 50.2], [53.9, 59.3]],
   props: [[13.4, 'emoji-ios/1f60e.png', 0.9], [58.4, 'emoji-ios/1f480.png', 1.1]],
   acts: [[48.2, '*SHOWS WHY HE\'S SPONSORED*', 1.4], [56.6, '*SELF ELIMINATED*', 1.2]],
