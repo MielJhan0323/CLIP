@@ -28,3 +28,4 @@ Config = `TIMSTANCE2` in `src/campaigns/fn/fn.tsx`. Clone this for every new Tim
 - **Text**: small lowercase white title ("bro really [showed] it at the end 💀"), single-word colour captions in the middle. No typed lines, no skull pop-ups, no dark zoom ending.
 - **Facecam**: per-piece `camOv` keeps his face in frame when the stream layout changes, and `gameOff` keeps the skin/gameplay underneath while his voice plays.
 - **Music**: rat-dance, low (0.05).
+- ⭐ 12-21 TIMTOY (infinite toy car, ref2 clone) also approved. Same recipe holds; if the ref's last beat is from later in the stream, download it and append it to the source (tim_toyc.mp4 = toy + VOD ~2885–2898).
