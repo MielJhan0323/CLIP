@@ -568,14 +568,15 @@ const TIMSPRINT: Cfg = {...TIMB, src: 'jx/tim_sprint.mp4', music: ['whop-joyful-
   flash: [[6.12, '#ffffff'], [10.25, '#ffffff'], [22.4, '#FF3B3B']],
   endTag: {from: 30.3, text: '*SPRINT DIFF*', emoji: '1f62d', cx: 260, cy: 500, z: 0.85},
   sfx: [[6.1, 'g-ding-sfx.mp3', 0.12], [9.75, 'g-correct-sfx.mp3', 0.12], [22.95, 'g-akward-sfx.mp3', 0.16]]};
-const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno2.mp4', music: ['rat-dance-full.mp3', 0.09, 41.3], segs: [[6.6, 9.9], [55.8, 68.6], [73.9, 75.95]], // user 12-20: like ref — open on the 1st death, then the uno reverse = 2nd death
-  props: [[8.2, 'emoji-ios/1f62d.png', 0.9], [68.3, 'emoji-ios/1f480.png', 1.0]],
-  acts: [[7.0, '*ELIMINATED*', 1.2], [60.4, '*GOES FOR REVENGE*', 1.4], [64.3, '*GETS THE KILL*', 1.2]],
-  title: 'Tim got uno reversed… [two times]', emoji: '1f62d', words: timUno2W as W[], hi: ['nooo', 'uno', 'reverse', 'no', 'killed', 'name', '158', 'nice'],
-  punch: [8.1, 68.1], // user 12-20: shake ONLY on the narrative peak, never while just talking
-  flash: [[6.62, '#FF3B3B'], [68.1, '#FF3B3B']],
-  endTag: {from: 74.6, text: '*DOUBLE REVERSED*', emoji: '1f480', cx: 260, cy: 200, z: 0.85},
-  sfx: [[6.6, 'g-akward-sfx.mp3', 0.13], [61.0, 'g-riser-loud.mp3', 0.09], [68.3, 'user-vine-boom.mp3', 0.22]]};
+const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno2.mp4', music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number],
+  // 12-21 clone of the user's uno ref (tim-uno-outline-mix) on the TIMSTANCE2 recipe: 1st death → "oh nice movement T" … uno reverse → 2nd death, faded 💀 ending
+  // SFX found in the ref by cross-correlation: awkward 0.0, vine boom on the NOOO, dings on 158 + let's go, vine boom on the ending
+  segs: [[7.0, 10.05], [56.0, 71.1]],
+  acts: [[61.4, '*RECHALLENGES*', 1.4]],
+  title: 'bro got [uno reversed] two times', emoji: '1f62d', words: timUno2W as W[], hi: ['nooo', 'uno', 'reverse', 'no', '158', 'nice', 'movement'],
+  punch: [7.75, 69.6], flash: [[7.0, '#3DFF5A'], [59.2, '#3DFF5A'], [64.4, '#3DFF5A'], [69.6, '#FF2A2A']],
+  endTag: {from: 69.6, text: '*REVERSED AGAIN*', emoji: '1f480', cx: 240, cy: 170, z: 0.85},
+  sfx: [[7.0, 'g-akward-sfx.mp3', 0.5], [7.75, 'user-vine-boom.mp3', 0.2], [59.2, 'g-ding-sfx.mp3', 0.35], [64.4, 'g-ding-sfx.mp3', 0.35], [69.6, 'user-vine-boom.mp3', 0.22]]};
 const TIMCLUTCH: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, src: 'jx/tim_clutch.mp4', music: ['rat-dance-full.mp3', 0.09, 41.3], segs: [[19.0, 29.3], [36.0, 37.4], [38.8, 39.9], [42.0, 43.7], [45.3, 46.2], [49.4, 51.2]],
   props: [[24.4, 'emoji-ios/1f3c6.png', 1.0], [45.4, 'emoji-ios/1f525.png', 0.9]],
   acts: [[19.6, '*FINAL 1V1*', 1.3], [26.1, '*TWO IN A ROW*', 1.3]],
