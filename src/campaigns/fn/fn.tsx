@@ -678,7 +678,7 @@ const TIMNINETIES: Cfg = {...TIMB, camX: 10, camY: 395, camW: 460, music: ['rat-
   punch: [32.3], tense: [26.0, 32.3], flash: [[2.32, '#ffffff'], [32.3, '#ff2a2a']],
   endTag: {from: 60.0, text: '*UNC CONFIRMED*', emoji: '1f480', cx: 230, cy: 545, z: 0.85},
   sfx: [[2.3, 'g-ding-sfx.mp3', 0.12], [32.25, 'user-vine-boom.mp3', 0.15], [59.6, 'g-akward-sfx.mp3', 0.12]]};
-const TIMPOE: Cfg = {...TIMB, camX: 1440, camY: 350, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_poe.mp4', segs: [[19.3, 23.1], [25.3, 26.1], [29.0, 32.8], [36.3, 37.4], [39.5, 41.9]],
+const TIMPOE: Cfg = {...TIMB, camX: 1440, camY: 350, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_poe.mp4', segs: [[19.3, 23.1], [25.3, 26.1], [29.0, 41.9]],
   props: [[25.4, 'emoji-ios/1f633.png', 0.9], [40.2, 'emoji-ios/1f480.png', 1.1]],
   acts: [[25.5, '*IT\'S HIS FRIEND*', 1.2], [36.4, '*POE VANISHED*', 1.1]],
   title: 'Tim found his friend Poe… then did [this]', emoji: '1f480', words: timPoeW as W[], hi: ['fella', 'underneath', 'poe', 'vibing', 'earlier', 'gotta', 'pumped', 'face'],
