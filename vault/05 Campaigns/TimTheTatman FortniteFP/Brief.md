@@ -29,3 +29,4 @@ Config = `TIMSTANCE2` in `src/campaigns/fn/fn.tsx`. Clone this for every new Tim
 - **Facecam**: per-piece `camOv` keeps his face in frame when the stream layout changes, and `gameOff` keeps the skin/gameplay underneath while his voice plays.
 - **Music**: rat-dance, low (0.05).
 - ⭐ 12-21 TIMTOY (infinite toy car, ref2 clone) also approved. Same recipe holds; if the ref's last beat is from later in the stream, download it and append it to the source (tim_toyc.mp4 = toy + VOD ~2885–2898).
+- 12-21 performance: look-alike beat toy car / AFK / uno (unconfirmed by Studio data yet). Likely why: (1) hook a non-gamer gets in 1 s (do I look like Post Malone?) (2) viewer can judge it themselves = built-in comments (3) payoff is Tim's own body on the facecam, not a game mechanic (4) celebrity name (5) one simple arc, 17 s. Pick next clips by these 5; avoid clips that need Fortnite knowledge to get the joke.
