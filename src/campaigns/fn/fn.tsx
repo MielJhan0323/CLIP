@@ -196,9 +196,10 @@ const Clip = ({c}: {c: Cfg}) => {
   const om = c.ominous ? [at(c.ominous[0]), at(c.ominous[1])] : null;
   const tzA = c.tense ? [at(c.tense[0]), at(c.tense[1])] : null;
   const bz = c.blurAt ? [at(c.blurAt[0]), at(c.blurAt[1])] : null; // user 12-21: blur the screen on the opening scream
-  const blurK = bz && bz[0] >= 0 ? interpolate(o, [bz[0], bz[0] + 0.08, bz[1] - 0.25, bz[1]], [0, 1, 1, 0], clamp) : 0;
+  const blurK = bz && bz[0] >= 0 ? interpolate(o, [bz[0], bz[1] - 0.25, bz[1]], [1, 1, 0], clamp) : 0;
   const omK = om && om[0] >= 0 ? interpolate(o, [om[0], om[1] - 0.3, om[1]], [0, 1, 0], clamp) : 0;
-  const vf = (p: {r: number}) => (c.monoSlow && p.r !== 1 ? 'grayscale(1) contrast(1.25) brightness(0.9)' : omK > 0 ? `saturate(${1 - 0.55 * omK}) brightness(${1 - 0.12 * omK})` : blurK > 0 ? `blur(${14 * blurK}px)` : 'none');
+  const vf = (p: {r: number}) => (c.monoSlow && p.r !== 1 ? 'grayscale(1) contrast(1.25) brightness(0.9)' : omK > 0 ? `saturate(${1 - 0.55 * omK}) brightness(${1 - 0.12 * omK})` : 'none');
+  const vfG = (p: {r: number}) => blurK > 0 ? `${vf(p) === 'none' ? '' : vf(p) + ' '}blur(${14 * blurK}px)` : vf(p); // blur = gameplay only
   return <AbsoluteFill style={{background: '#000', fontFamily: 'Montserrat', fontWeight: 800}}>
     {pieces.map((p, i) => c.faceFull?.pieces.includes(i) ? <Sequence key={i} from={Math.round(p.o * FPS)} durationInFrames={Math.round(p.d * FPS)}>
       {/* user 12-20: callback replay = his face filling the whole frame, centred */}
@@ -219,7 +220,7 @@ const Clip = ({c}: {c: Cfg}) => {
           <OffthreadVideo src={staticFile(B.src)} startFrom={Math.round((p.a + B.off) * FPS)} muted playbackRate={p.r}
             style={{position: 'absolute', width: B.srcW * k, height: B.srcH * k, left: -B.camX * k + shake[0], top: -B.camY * k + shake[1], maxWidth: 'none'}} /></div>; })()}
       <div style={{position: 'absolute', left: 0, top: SEAM, width: 1080, height: 1920 - SEAM, overflow: 'hidden'}}>
-        <div style={{position: 'absolute', inset: 0, transform: `translate(${shake[0]}px, ${shake[1]}px) scale(${gk})`, transformOrigin: '50% 45%', filter: vf(p)}}>
+        <div style={{position: 'absolute', inset: 0, transform: `translate(${shake[0]}px, ${shake[1]}px) scale(${gk})`, transformOrigin: '50% 45%', filter: vfG(p)}}>
           <OffthreadVideo src={staticFile(c.src)} startFrom={Math.round((p.a + (c.gameOff?.[i] ?? 0)) * FPS)} playbackRate={p.r} muted={p.r !== 1 || !!c.gameOff?.[i]}
             style={{position: 'absolute', width: SW * gScale, height: SH * gScale, left: -((c.gameXs?.[i] ?? c.gameX) - cropW / 2) * gScale, top: 0, maxWidth: 'none'}} />
           {p.r === 1 && !!c.gameOff?.[i] && <Audio src={staticFile(c.src)} startFrom={Math.round(p.a * FPS)} />}
@@ -573,7 +574,7 @@ const TIMSPRINT: Cfg = {...TIMB, src: 'jx/tim_sprint.mp4', music: ['whop-joyful-
 const TIMUNO: Cfg = {...TIMB, camX: 20, camY: 50, camW: 440, src: 'jx/tim_uno2.mp4', music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number],
   // 12-21 clone of the user's uno ref (tim-uno-outline-mix) on the TIMSTANCE2 recipe: 1st death → "oh nice movement T" … uno reverse → 2nd death, faded 💀 ending
   // SFX found in the ref by cross-correlation: awkward 0.0, vine boom on the NOOO, dings on 158 + let's go, vine boom on the ending
-  segs: [[7.0, 10.05], [56.0, 71.1]], blurAt: [7.9, 9.8],
+  segs: [[7.0, 10.05], [56.0, 71.1]], blurAt: [7.0, 9.8],
   acts: [[61.4, '*RECHALLENGES*', 1.4]],
   title: 'bro got [uno reversed] two times', emoji: '1f62d', words: timUno2W as W[], hi: ['nooo', 'uno', 'reverse', 'no', '158', 'nice', 'movement'],
   punch: [7.75, 69.6], flash: [[7.0, '#3DFF5A'], [59.2, '#3DFF5A'], [64.4, '#3DFF5A'], [69.6, '#FF2A2A']],
