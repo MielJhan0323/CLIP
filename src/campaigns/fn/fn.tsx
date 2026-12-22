@@ -743,8 +743,8 @@ const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, 
 const TIMFPP: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_fpp.mp4',
   // 12-22 clone of ref "Shows Off His Post Malone Skin Then Eliminates Post Malone" on the TIMSTANCE2 recipe: same lines in the same order,
   // green flash on "why I'm sponsored", typed *BLASTING*, red flash on "also Post Malone", vine boom on "killed myself"
-  segs: [[6.0, 14.96], [46.4, 51.3], [52.6, 59.9]],
-  acts: [[50.3, '*BLASTING*', 1.0]],
+  segs: [[6.0, 8.3], [12.3, 14.96], [46.4, 50.6], [53.2, 59.9]],
+  acts: [[53.3, '*BLASTING*', 0.9]],
   title: 'tim showed off his post malone skin… then [this] happened', emoji: '1f480', words: timFppW as W[], hi: ['first', 'person', 'post', 'malone', 'boots', 'cowboys', 'tattoos', 'sponsored', 'killed', 'myself'],
   punch: [55.65, 59.25], flash: [[6.0, '#3DFF5A'], [49.7, '#3DFF5A'], [55.65, '#FF2A2A'], [59.25, '#FF2A2A']],
   sfx: [[6.0, 'g-akward-sfx.mp3', 0.5], [50.1, 'g-riser-sfx.mp3', 0.25], [55.65, 'user-vine-boom.mp3', 0.25], [59.25, 'user-tuco-get-out.mp3', 0.7]]};
