@@ -42,6 +42,7 @@ import timFppW from './tim_fpp.words.json';
 import timMeetW from './tim_meet.words.json';
 import timSpellW from './tim_spell.words.json';
 import timMealW from './tim_meal.words.json';
+import timMeal2W from './tim_meal2.words.json';
 import timFkW from './tim_fk.words.json';
 import timStanceW from './tim_stance.words.json';
 import timChatW from './tim_chat.words.json';
@@ -767,14 +768,14 @@ const TIMSPELL: Cfg = {...TIMB, camX: 1460, camY: 10, camW: 460, gameH: 1080, ga
   title: 'tim can\'t spell [congratulations]', emoji: '1f480', words: timSpellW as W[], hi: ['spelling', 'wrong', 'post', 'congratulations', 'rockstar', 'conga', 'intelligent'],
   punch: [36.4, 42.45], flash: [[26.1, '#3DFF5A'], [27.6, '#FF2A2A'], [36.4, '#FF2A2A'], [42.45, '#FF2A2A']],
   sfx: [[26.1, 'g-akward-sfx.mp3', 0.5], [27.6, 'g-fahhh-sfx.mp3', 0.3], [36.4, 'user-vine-boom.mp3', 0.25], [42.45, 'user-tuco-get-out.mp3', 0.7]]};
-const TIMMEAL: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, gameX: 480, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_meal.mp4',
+const TIMMEAL: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, gameX: 480, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_meal2.mp4',
   // 12-22 look-alike part 2 (same moment, 1 min later): "almost a one for one" → chat roasts him with names → spells P-O-S-T-M-E-A-L-O-N-E, "I will find you"
-  segs: [[6.6, 8.75], [47.75, 52.55], [64.15, 65.65], [71.05, 72.95], [85.25, 86.55], [104.5, 110.7]],
-  acts: [[47.85, '*CHAT TURNS ON HIM*', 1.4], [104.6, '*SPELLS IT OUT*', 1.3]],
-  props: [[86.0, 'emoji-ios/1f480.png', 0.9]],
-  title: 'chat started calling him [post meal-one]', emoji: '1f62d', words: timMealW as W[], hi: ['one', 'burger', 'malone', 'eat', 'stop', 'baloney', 'buffet', 'cooked', 'find'],
-  punch: [86.0, 110.4], flash: [[6.6, '#3DFF5A'], [48.4, '#FF2A2A'], [86.0, '#FF2A2A'], [110.4, '#FF2A2A']],
-  sfx: [[6.6, 'g-akward-sfx.mp3', 0.5], [52.3, 'g-fahhh-sfx.mp3', 0.3], [86.0, 'user-vine-boom.mp3', 0.25], [110.4, 'user-tuco-get-out.mp3', 0.7]]};
+  segs: [[0, 2.82], [9.42, 11.57], [50.57, 55.37], [66.97, 68.47], [73.87, 75.77], [88.07, 89.37], [107.32, 113.52]],
+  acts: [[50.67, '*CHAT TURNS ON HIM*', 1.4], [107.42, '*SPELLS IT OUT*', 1.3]],
+  props: [[88.82, 'emoji-ios/1f480.png', 0.9]],
+  title: 'chat started calling him [post meal-one]', emoji: '1f62d', words: timMeal2W as W[], hi: ['one', 'burger', 'malone', 'eat', 'stop', 'baloney', 'buffet', 'cooked', 'find'],
+  punch: [88.82, 113.22], flash: [[0.02, '#3DFF5A'], [2.7, '#FF2A2A'], [51.22, '#FF2A2A'], [88.82, '#FF2A2A'], [113.22, '#FF2A2A']],
+  sfx: [[0.02, 'g-akward-sfx.mp3', 0.5], [2.7, 'g-fahhh-sfx.mp3', 0.3], [88.82, 'user-vine-boom.mp3', 0.25], [113.22, 'user-tuco-get-out.mp3', 0.7]]};
 const C = {TimMeal: TIMMEAL, TimFk: TIMFK, TimSpell: TIMSPELL, TimToy: TIMTOY, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
