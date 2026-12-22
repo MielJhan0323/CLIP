@@ -740,13 +740,14 @@ const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, 
   title: 'bro really [showed] it at the end', emoji: '1f480', words: timStance2W as W[], hi: ['post', 'alike', 'malone', '200', 'pound', 'difference', 'skinny', 'mimic', 'stance'],
   punch: [20.3, 43.75], flash: [[4.06, '#3DFF5A'], [20.36, '#FF2A2A'], [43.82, '#FF2A2A']],
   sfx: [[4.06, 'g-akward-sfx.mp3', 0.5], [6.7, 'g-fahhh-sfx.mp3', 0.45], [20.36, 'user-vine-boom.mp3', 0.2], [43.82, 'g-tuco-get-out.mp3', 0.6]]};
-const TIMFPP: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_fpp.mp4', segs: [[4.5, 15.1], [47.7, 50.2], [53.9, 59.3]],
-  props: [[13.4, 'emoji-ios/1f60e.png', 0.9], [58.4, 'emoji-ios/1f480.png', 1.1]],
-  acts: [[48.2, '*SHOWS WHY HE\'S SPONSORED*', 1.4], [56.6, '*SELF ELIMINATED*', 1.2]],
-  title: 'First-person Post Malone… then he [took himself out]', emoji: '1f480', words: timFppW as W[], hi: ['first', 'person', 'post', 'malone', 'boots', 'cowboys', 'tattoos', 'sponsored', 'killed', 'myself'],
-  punch: [56.4], tense: [54.0, 56.4], flash: [[4.52, '#ffffff'], [56.4, '#ff2a2a']],
-  endTag: {from: 57.8, text: '*WHY HE\'S SPONSORED*', emoji: '1f480', cx: 230, cy: 540, z: 0.85},
-  sfx: [[4.5, 'g-ding-sfx.mp3', 0.12], [50.2, 'g-riser-sfx.mp3', 0.08], [56.3, 'user-vine-boom.mp3', 0.15]]};
+const TIMFPP: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_fpp.mp4',
+  // 12-22 clone of ref "Shows Off His Post Malone Skin Then Eliminates Post Malone" on the TIMSTANCE2 recipe: same lines in the same order,
+  // green flash on "why I'm sponsored", typed *BLASTING*, red flash on "also Post Malone", vine boom on "killed myself"
+  segs: [[6.0, 14.96], [46.4, 51.3], [52.6, 59.9]],
+  acts: [[50.3, '*BLASTING*', 1.0]],
+  title: 'tim showed off his post malone skin… then [this] happened', emoji: '1f480', words: timFppW as W[], hi: ['first', 'person', 'post', 'malone', 'boots', 'cowboys', 'tattoos', 'sponsored', 'killed', 'myself'],
+  punch: [55.65, 59.25], flash: [[6.0, '#3DFF5A'], [49.7, '#3DFF5A'], [55.65, '#FF2A2A'], [59.25, '#FF2A2A']],
+  sfx: [[6.0, 'g-akward-sfx.mp3', 0.5], [50.1, 'g-riser-sfx.mp3', 0.25], [55.65, 'user-vine-boom.mp3', 0.25], [59.25, 'user-tuco-get-out.mp3', 0.7]]};
 const TIMMEET: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_meet.mp4',
   // 12-21 clone of ref4 "TimTheTatMan meets Post Malone in Fortnite First Person" on the TIMSTANCE2 recipe: one continuous take like the ref,
   // Post pop on "it's the Post Malone", green flash + vine boom on "Hey Post!", ding + green flash on the last "Post"
