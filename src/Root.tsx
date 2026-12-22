@@ -482,6 +482,7 @@ export const RemotionRoot = () => (
   <Composition id="FnJxInf" component={FN.JxInf} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxInf / 1000) * 30)} />
   <Composition id="FnJxSiege" component={FN.JxSiege} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxSiege / 1000) * 30)} />
   <Composition id="ModoBtWorms" component={Modo.BtWorms} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtWorms / 1000) * 30)} />
+  <Composition id="ModoBtGarlic" component={Modo.BtGarlic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtGarlic / 1000) * 30)} />
   <Composition id="ModoBtSpat" component={Modo.BtSpat} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtSpat / 1000) * 30)} />
   <Composition id="ModoDemo" component={Modo.Demo} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.Demo / 1000) * 30)} />
   <Composition id="ModoBeastQueen" component={Modo.BeastQueen} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastQueen / 1000) * 30)} />

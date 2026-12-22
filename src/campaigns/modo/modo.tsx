@@ -24,6 +24,7 @@ import BT2 from './bt_ep2.words.json';
 import BTW from './bt_worms_fx.words.json';
 import BTW3 from './bt_worms_v3.words.json';
 import BTW5 from './bt_worms_v5.words.json';
+import BTG from './bt_garlic.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -333,5 +334,24 @@ const BT_WORMS = mk({src: 'bt/worms_v6.mp4', words: BTW5 as Wd[], capWord: true,
     {t: 10.73, f: 'user-gunshot', v: 1.0, d: 3.71}, {t: 12.05, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 19.3, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
   end: '', endEmoji: '1f62d'});
 
-export const Modo = {BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+const BT_GARLIC = mk({src: 'bt/garlic_v1.mp4', words: BTG as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
+  // 12-22 clone of ref5 "The dumpling was raw Garlic??" on the BT_WORMS v6 recipe: ep2 739.85–750 | reveal 926.3–929.35 | 932.72–934.7 | 959.88–964.8 @1.2× pitched,
+  // demucs vocals, + 0.5× replay of William raising his glass (927.3–929, Let Me Know slowed)
+  music: ['ts-pmo.mp3', 0.4, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 16.78, 3.4],
+  capKey: {},
+  segs: [[0, 20.17]],
+  shots: [{t: 0, cx: 960, k: 1.38}, {t: 0.225, cx: 725, k: 1.38}, {t: 1.69, cx: 1030, k: 1.38}, {t: 3.06, cx: 1396, k: 1.38}, {t: 4.63, cx: 1030, k: 1.38},
+    {t: 7.06, cx: 600, k: 1.38}, {t: 8.517, cx: 1026, k: 1.38}, {t: 9.417, cx: 888, k: 1.38}, {t: 9.917, cx: 916, k: 1.38}, {t: 10.65, cx: 895, k: 1.38},
+    {t: 11.009, cx: 960, k: 1.38}, {t: 12.04, cx: 1040, k: 1.38}, {t: 12.676, cx: 1150, k: 1.38}, {t: 14.91, cx: 975, k: 1.38}, {t: 16.11, cx: 640, k: 1.38},
+    {t: 16.776, cx: 1026, k: 1.7}, {t: 17.056, cx: 888, k: 1.7}, {t: 18.256, cx: 905, k: 1.7}],
+  tparts: [['This Dumpling Was '], ['RAW GARLIC', '#e5161d'], [' And He Had To '], ['Act Normal', '#12a83a']], title: ['This Dumpling Was ', 'RAW GARLIC', ' And He Had To Act Normal'], emoji: '1f62d',
+  acts: [{t: 7.1, text: '*COVERS MOUTH*', st: 'checking_orange', d: 1.3}, {t: 9.45, text: '*SHOCKED*', st: 'checking_orange', d: 0.9},
+    {t: 17.1, text: "*THIS AIN'T REAL*", st: 'checking_orange', d: 2.2}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 7.48, col: '#ff2a2a'}, {t: 8.52, col: '#ffffff'}, {t: 19.6, col: '#ff2a2a'}], black: [],
+  punch: [],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 7.48, f: 'g-fahhh-sfx', v: 0.6, d: 2.32}, {t: 8.52, f: 'user-gunshot', v: 1.0, d: 3.71},
+    {t: 15.2, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 19.1, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
+  end: '', endEmoji: '1f62d'});
+
+export const Modo = {BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
