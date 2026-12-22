@@ -756,10 +756,10 @@ const TIMMEET: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-danc
 // 12-21 look-alike-formula batch (user: 4 new, hype + relatable)
 const TIMFK: Cfg = {...TIMB, camX: 1440, camY: 370, camW: 460, gameX: 960, src: 'jx/tim_fk.mp4', music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number],
   // calls his shot → kill → "imagine if I fell to my death" → "I told you guys I'm good" → jumps off the edge, saved by a shockwave
-  segs: [[15.0, 16.95], [18.5, 24.0], [37.7, 42.3], [59.35, 65.0]],
+  segs: [[15.0, 17.05], [18.5, 24.1], [37.7, 42.4], [59.35, 65.0]],
   title: 'tim called his [first kill]… then this happened', emoji: '1f480', words: timFkW as W[], hi: ['first', 'kill', 'post', 'malone', 'bang', 'death', 'embarrassing', 'good', 'shockwave'],
   punch: [18.66, 42.2], flash: [[15.0, '#3DFF5A'], [18.66, '#FFFFFF'], [42.2, '#FF2A2A'], [64.15, '#FF2A2A']],
-  sfx: [[15.0, 'g-akward-sfx.mp3', 0.5], [18.66, 'g-ding-sfx.mp3', 0.35], [22.25, 'g-fahhh-sfx.mp3', 0.4], [42.22, 'user-vine-boom.mp3', 0.2], [64.15, 'g-tuco-get-out.mp3', 0.6]]};
+  sfx: [[15.0, 'g-akward-sfx.mp3', 0.5], [18.66, 'g-ding-sfx.mp3', 0.35], [22.25, 'g-fahhh-sfx.mp3', 0.4], [42.22, 'user-vine-boom.mp3', 0.25], [64.15, 'user-tuco-get-out.mp3', 0.7]]};
 const TIMSPELL: Cfg = {...TIMB, camX: 1460, camY: 10, camW: 460, gameH: 1080, gameX: 980, src: 'jx/tim_spell.mp4', music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number],
   // opens on the question ("am I spelling that wrong?"), then the search fails, ends on "am I not intelligent?"
   segs: [[26.1, 27.75], [9.6, 12.75], [18.85, 22.05], [30.7, 36.5], [39.95, 42.6]],
