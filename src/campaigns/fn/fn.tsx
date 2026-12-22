@@ -613,14 +613,15 @@ const TIMAFK: Cfg = {...TIMB, camX: 10, camY: 410, camW: 460, src: 'jx/tim_afkc.
   punch: [49.3, 76.75], flash: [[18.56, '#3DFF5A'], [49.3, '#FF2A2A'], [76.75, '#FF2A2A']],
   sfx: [[18.56, 'g-akward-sfx.mp3', 0.5], [26.35, 'g-fahhh-sfx.mp3', 0.45], [44.2, 'g-akward-sfx.mp3', 0.45], [49.3, 'user-vine-boom.mp3', 0.2], [76.75, 'g-tuco-get-out.mp3', 0.6]]};
 // 12-20 batch: crazy gameplay first + B-roll/tension doc (§7C tense = punch-in 1→1.14 + music dip, release on payoff)
-const TIMPOST: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_post.mp4', segs: [[33.4, 37.5], [49.6, 57.3], [63.0, 66.2], [67.5, 70.4]],
-  props: [[55.0, 'emoji-ios/1f3c6.png', 1.0], [69.8, 'emoji-ios/1f60e.png', 0.9]],
-  acts: [[50.0, '*PUSHES IN*', 1.1], [63.2, '*CALLED IT*', 1.1]],
-  title: 'Tim said he\'d win as [Post Malone]… then this', emoji: '1f633', words: timPostW as W[], hi: ['win', 'victory', 'royale', 'post', 'malone', 'doubt', 'epic', 'way'],
-  punch: [53.0], tense: [50.6, 53.0],
-  flash: [[33.42, '#ffffff'], [53.0, '#3DFF5A']],
-  endTag: {from: 67.6, text: '*NEVER IN DOUBT*', emoji: '1f525', cx: 1670, cy: 540, z: 0.85},
-  sfx: [[33.4, 'g-ding-sfx.mp3', 0.12], [52.4, 'g-riser-loud.mp3', 0.10], [53.0, 'g-correct-sfx.mp3', 0.14]]};
+const TIMPOST: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_post.mp4',
+  // 12-22 rebuilt on the TIMSTANCE2 recipe + more SFX/VFX: calls the Victory Royale as Post Malone → fight (riser) → WIN (gunshot, white flash, trophy) → "never in doubt" → "Epic didn't see that coming… no way"
+  segs: [[33.4, 37.5], [49.6, 57.3], [63.0, 66.3], [67.6, 71.8]],
+  acts: [[50.0, '*LOCKED IN*', 0.9], [53.25, '*CALLED IT*', 1.0]],
+  props: [[53.1, 'emoji-ios/1f3c6.png', 1.0], [63.3, 'emoji-ios/1f60e.png', 0.9]],
+  title: 'tim said he\'d win as [post malone]… then this', emoji: '1f633', words: timPostW as W[], hi: ['win', 'victory', 'royale', 'post', 'malone', 'doubt', 'epic', 'way'],
+  punch: [53.0, 66.05, 71.6], flash: [[33.4, '#3DFF5A'], [37.3, '#FF2A2A'], [53.0, '#FFFFFF'], [66.05, '#FF2A2A'], [71.6, '#FF2A2A']],
+  sfx: [[33.4, 'g-akward-sfx.mp3', 0.5], [37.3, 'g-fahhh-sfx.mp3', 0.3], [51.0, 'g-riser-sfx.mp3', 0.3], [52.95, 'user-gunshot.mp3', 0.6], [57.1, 'g-money-sfx.mp3', 0.3],
+    [66.05, 'user-vine-boom.mp3', 0.25], [69.75, 'g-ding-sfx.mp3', 0.3], [71.6, 'user-tuco-get-out.mp3', 0.7]]};
 const TIMDOOM: Cfg = {...TIMB, camX: 1450, camY: 410, camW: 440, music: ['rat-dance-full.mp3', 0.09, 41.3] as [string, number, number], src: 'jx/tim_doom.mp4', segs: [[28.6, 30.1], [32.9, 37.4], [38.7, 45.8], [59.4, 62.9]],
   props: [[34.0, 'emoji-ios/1f480.png', 1.0], [60.2, 'emoji-ios/1f631.png', 0.9]],
   acts: [[29.0, '*SAYS BYE TO DOOM*', 1.2], [39.0, '*SUPER DOOM*', 1.1]],
