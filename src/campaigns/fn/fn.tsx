@@ -321,7 +321,7 @@ const Clip = ({c}: {c: Cfg}) => {
     {c.src.startsWith('jx/') && pieces.slice(1).map((p, i) => i % 2 ? null : <Sequence key={`cw${i}`} from={Math.max(0, Math.round(p.o * FPS) - 3)} durationInFrames={30}><Audio src={staticFile('sfx/whoosh-wind.mp3')} volume={0.16} /></Sequence>)}
     {(c.vo ?? []).map(([pi, file, v], i) => pieces[pi] ? <Sequence key={`vo${i}`} from={Math.round(pieces[pi].o * FPS)} durationInFrames={Math.round(pieces[pi].d * FPS)}><Audio src={staticFile(`sfx/${file}`)} volume={v} /></Sequence> : null)}
     {(c.acts ?? []).map(([s0, txt], i) => { const a = at(s0); return a < 0 ? null : <Sequence key={`as${i}`} from={Math.round(a * FPS)} durationInFrames={Math.round(Math.max(0.5, txt.length * 0.045) * FPS)}><Audio src={staticFile('sfx/g-typing-sfx.mp3')} volume={0.65} /></Sequence>; })}
-    {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={c.src.startsWith('jx/') ? 45 : 150}><Audio src={staticFile(`sfx/${file}`)} volume={(fr) => c.src.startsWith('jx/') ? v * interpolate(fr, [33, 45], [1, 0], clamp) : v} /></Sequence>; })}
+    {(c.sfx ?? []).map(([s, file, v], i) => { const p = at(s); return p < 0 ? null : <Sequence key={i} from={Math.round(p * FPS)} durationInFrames={150}><Audio src={staticFile(`sfx/${file}`)} volume={v} /* never cut SFX: full file length (user 12-21) */ /></Sequence>; })}
   </AbsoluteFill>;
 };
 
@@ -765,7 +765,7 @@ const TIMSPELL: Cfg = {...TIMB, camX: 1460, camY: 10, camW: 460, gameH: 1080, ga
   segs: [[26.1, 27.75], [9.6, 12.75], [18.85, 22.05], [30.7, 36.5], [39.95, 42.6]],
   title: 'tim can\'t spell [congratulations]', emoji: '1f480', words: timSpellW as W[], hi: ['spelling', 'wrong', 'post', 'congratulations', 'rockstar', 'conga', 'intelligent'],
   punch: [36.4, 42.45], flash: [[26.1, '#3DFF5A'], [27.6, '#FF2A2A'], [36.4, '#FF2A2A'], [42.45, '#FF2A2A']],
-  sfx: [[26.1, 'g-akward-sfx.mp3', 0.5], [27.6, 'g-fahhh-sfx.mp3', 0.4], [36.4, 'user-vine-boom.mp3', 0.2], [42.45, 'g-tuco-get-out.mp3', 0.6]]};
+  sfx: [[26.1, 'g-akward-sfx.mp3', 0.5], [27.6, 'g-fahhh-sfx.mp3', 0.3], [36.4, 'user-vine-boom.mp3', 0.25], [42.45, 'user-tuco-get-out.mp3', 0.7]]};
 const C = {TimFk: TIMFK, TimSpell: TIMSPELL, TimToy: TIMTOY, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
