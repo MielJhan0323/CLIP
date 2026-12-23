@@ -737,11 +737,11 @@ const TIMTOY: Cfg = {...TIMB, camX: 10, camY: 350, camW: 460, music: ['rat-dance
 const TIMTOY2: Cfg = {...TIMB, camX: 10, camY: 350, camW: 460, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_toyc.mp4',
   // 12-23 new toy-car edit (max virality): cold open on the disbelief line "how is there an infinite toy car bro? is this real?",
   // then red one → toy car → infinite eliminated (vine boom), "infinite showdown", ends on the rotating rc (tuco)
-  segs: [[17.85, 21.16], [34.8, 41.95], [42.75, 44.05], [51.95, 56.6]],
-  camOv: [null, null, null, [10, 405, 460]],
+  segs: [[13.4, 14.48], [15.3, 21.16], [37.55, 41.95], [42.75, 44.05], [53.1, 56.6]], // 12-23 user: show him going down to the toy car (swear at 15.0 skipped); middle + end trimmed to keep length
+  camOv: [null, null, null, null, [10, 405, 460]],
   title: 'how is there an [infinite] toy car?!', emoji: '1f62d', words: timToyCW as W[], hi: ['infinite', 'toy', 'car', 'real', 'red', 'eliminated', 'showdown', 'rotating', 'rc'],
-  punch: [40.92, 56.1], flash: [[17.85, '#3DFF5A'], [21.0, '#FF2A2A'], [40.92, '#FF2A2A'], [56.4, '#FF2A2A']],
-  sfx: [[17.85, 'g-akward-sfx.mp3', 0.5], [21.0, 'g-fahhh-sfx.mp3', 0.45], [40.92, 'user-vine-boom.mp3', 0.2], [56.4, 'g-tuco-get-out.mp3', 0.6]]};
+  punch: [40.92, 56.1], flash: [[13.4, '#3DFF5A'], [21.0, '#FF2A2A'], [40.92, '#FF2A2A'], [56.4, '#FF2A2A']],
+  sfx: [[13.4, 'g-akward-sfx.mp3', 0.5], [21.0, 'g-fahhh-sfx.mp3', 0.45], [40.92, 'user-vine-boom.mp3', 0.2], [56.4, 'g-tuco-get-out.mp3', 0.6]]};
 const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, gameX: 480, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_stance2.mp4',
   // 12-21 clone of ref1 "bro really showed it at the end" (user: COPY THE REFERENCES): same lines in same order, cuts only after words end,
   // awkward flash-in, fahhh on "bro?", vine boom + red flash on "difference", Tim + skin do the pose, tuco GET OUT + red flash on the last "bro"
