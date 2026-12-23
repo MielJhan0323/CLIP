@@ -24,6 +24,7 @@ import BT2 from './bt_ep2.words.json';
 import BTW from './bt_worms_fx.words.json';
 import BTW3 from './bt_worms_v3.words.json';
 import BTW5 from './bt_worms_v5.words.json';
+import NANAK from './nana_kevin.words.json';
 import BTG from './bt_garlic.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
@@ -353,5 +354,19 @@ const BT_GARLIC = mk({src: 'bt/garlic_v1.mp4', words: BTG as Wd[], capWord: true
     {t: 15.2, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 19.1, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
   end: '', endEmoji: '1f62d'});
 
-export const Modo = {BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+const NANA_KEVIN = mk({src: 'nana/kevin_v2.mp4', words: NANAK as Wd[], capWord: true, introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1620,
+  // 12-22 Nana Hats Format A (LOL moment): Shark Tank 141.84–159.7 @1.2× pitched, demucs vocals, + founder grin; no slow-mo (user 12-22), no music (brief bans non-library music)
+  music: ['ts-pmo.mp3', 0.3, 0],
+  capKey: {},
+  segs: [[0, 15.700000]],
+  shots: [{t: 0, cx: 965, k: 1.38}, {t: 0.41, cx: 836, k: 1.38}, {t: 2.63, cx: 960, k: 1.38}, {t: 4.74, cx: 877, k: 1.38}, {t: 5.66, cx: 907, k: 1.38},
+    {t: 7.08, cx: 836, k: 1.38}, {t: 10.38, cx: 917, k: 1.38}, {t: 12.78, cx: 845, k: 1.38}, {t: 13.47, cx: 845, k: 1.38}, {t: 14.61, cx: 900, k: 1.38}, {t: 14.88, cx: 895, k: 1.38}],
+  tparts: [['Kevin Wanted '], ['Nana Hats', '#e5161d'], [' Cheaper… Then Came '], ['The Comeback', '#12a83a']], title: ['Kevin Wanted ', 'Nana Hats', ' Cheaper… Then Came The Comeback'], emoji: '1f62d',
+  acts: [{t: 2.7, text: '*KEVIN DOING MATH*', st: 'checking_orange', d: 1.5}, {t: 13.55, text: "*LORI IS GONE*", st: 'checking_orange', d: 1.3}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 13.07, col: '#ff2a2a'}, {t: 14.6, col: '#ff2a2a'}], black: [],
+  punch: [13.07],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 13.07, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 14.6, f: 'user-tuco-get-out', v: 0.9, d: 1.04}],
+  end: '', endEmoji: '1f62d'});
+
+export const Modo = {NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};

@@ -42,6 +42,7 @@ import timFppW from './tim_fpp.words.json';
 import timMeetW from './tim_meet.words.json';
 import timSpellW from './tim_spell.words.json';
 import timMealW from './tim_meal.words.json';
+import timKidsW from './tim_kids.words.json';
 import timMeal2W from './tim_meal2.words.json';
 import timFkW from './tim_fk.words.json';
 import timStanceW from './tim_stance.words.json';
@@ -778,6 +779,15 @@ const TIMMEAL: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, gam
   title: 'chat started calling him [post meal-one]', emoji: '1f62d', words: timMeal2W as W[], hi: ['one', 'burger', 'malone', 'eat', 'stop', 'baloney', 'buffet', 'cooked', 'find'],
   punch: [88.82, 113.22], flash: [[0.02, '#3DFF5A'], [2.7, '#FF2A2A'], [51.22, '#FF2A2A'], [88.82, '#FF2A2A'], [113.22, '#FF2A2A']],
   sfx: [[0.02, 'g-akward-sfx.mp3', 0.5], [2.7, 'g-fahhh-sfx.mp3', 0.3], [51.95, 'g-shock-sfx.mp3', 0.35], [53.9, 'g-ceeday-huh-sound-effect-1.mp3', 0.4], [55.17, 'g-minecraft-hit-soundmp3converter.mp3', 0.4], [68.3, 'g-anime-wow-sound-effect.mp3', 0.3], [75.66, 'g-ding-sfx.mp3', 0.35], [88.82, 'user-vine-boom.mp3', 0.25], [108.0, 'g-riser-sfx.mp3', 0.25], [113.22, 'user-tuco-get-out.mp3', 0.7]]};
-const C = {TimMeal: TIMMEAL, TimFk: TIMFK, TimSpell: TIMSPELL, TimToy: TIMTOY, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+const TIMKIDS: Cfg = {...TIMB, camX: 10, camY: 400, camW: 460, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_kids.mp4',
+  // 12-22 FP gameplay (user: FP required): Twitch kids stream-snipe the squad → first-person fight → revenge → "styled on by a 40-year-old" (VOD ~5090–5178)
+  segs: [[10.62, 14.1], [14.65, 16.65], [19.45, 21.35], [55.8, 60.0], [60.35, 62.25], [62.7, 64.55], [67.15, 72.3]],
+  acts: [[14.7, '*STREAM SNIPERS*', 1.2], [55.9, '*REVENGE TIME*', 1.2]],
+  props: [[64.0, 'emoji-ios/1f525.png', 0.8], [71.5, 'emoji-ios/1f480.png', 0.9]],
+  title: 'twitch kids stream sniped tim… [big mistake]', emoji: '1f480', words: timKidsW as W[], hi: ['kids', 'twitch', 'kill', 'redemption', 'them', 'yes', 'christmas', 'styled', '40-year-old'],
+  punch: [60.0, 72.15], flash: [[10.62, '#3DFF5A'], [14.05, '#FF2A2A'], [60.0, '#FF2A2A'], [64.5, '#FFFFFF'], [72.15, '#FF2A2A']],
+  sfx: [[10.62, 'g-akward-sfx.mp3', 0.5], [14.05, 'g-fahhh-sfx.mp3', 0.3], [55.85, 'g-riser-sfx.mp3', 0.3], [60.0, 'user-gunshot.mp3', 0.5], [64.5, 'g-ding-sfx.mp3', 0.3],
+    [70.75, 'user-vine-boom.mp3', 0.25], [72.15, 'user-tuco-get-out.mp3', 0.7]]};
+const C = {TimKids: TIMKIDS, TimMeal: TIMMEAL, TimFk: TIMFK, TimSpell: TIMSPELL, TimToy: TIMTOY, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;

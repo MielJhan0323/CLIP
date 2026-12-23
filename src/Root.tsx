@@ -483,6 +483,7 @@ export const RemotionRoot = () => (
   <Composition id="FnJxSiege" component={FN.JxSiege} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.JxSiege / 1000) * 30)} />
   <Composition id="ModoBtWorms" component={Modo.BtWorms} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtWorms / 1000) * 30)} />
   <Composition id="ModoBtGarlic" component={Modo.BtGarlic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtGarlic / 1000) * 30)} />
+  <Composition id="ModoNanaKevin" component={Modo.NanaKevin} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaKevin / 1000) * 30)} />
   <Composition id="ModoBtSpat" component={Modo.BtSpat} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtSpat / 1000) * 30)} />
   <Composition id="ModoDemo" component={Modo.Demo} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.Demo / 1000) * 30)} />
   <Composition id="ModoBeastQueen" component={Modo.BeastQueen} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastQueen / 1000) * 30)} />
@@ -524,6 +525,7 @@ export const RemotionRoot = () => (
   <Composition id="FnTimMeet" component={FN.TimMeet} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimMeet / 1000) * 30)} />
   <Composition id="FnTimFk" component={FN.TimFk} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimFk / 1000) * 30)} />
   <Composition id="FnTimSpell" component={FN.TimSpell} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimSpell / 1000) * 30)} />
+  <Composition id="FnTimKids" component={FN.TimKids} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimKids / 1000) * 30)} />
   <Composition id="FnTimMeal" component={FN.TimMeal} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimMeal / 1000) * 30)} />
   <Composition id="FnTimAfk" component={FN.TimAfk} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimAfk / 1000) * 30)} />
   <Composition id="FnTimClutch" component={FN.TimClutch} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimClutch / 1000) * 30)} />
