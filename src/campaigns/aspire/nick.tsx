@@ -12,8 +12,8 @@ export const ASP_NICK_MAMAS = makeAsp({src: SRC, title: 'Nick Cannon Wants His K
     [84.0, 0.514, 0.308, 0.258], [84.67, 0.74, 0.27, 0.13], [87.96, 0.509, 0.357, 0.296], [91.84, 0.8, 0.27, 0.13]],
   keys: {MONEY: G, MOTHERS: PK, CHILDREN: PK, CLASS: Y, TEACH: Y, GRADUATE: Y, BILLIONAIRES: G, TEST: RD, NICK: BL, CANNON: BL, MAMAS: PK},
   outline: {dir: 'aspire/fx/nick', n: 66, until: 1900, behind: 'MORE $', color: G, size: 260},
-  tags: [[4300, 'MORE MONEY THAN ME?', G], [9600, 'DO YOU HAVE A CLASS?', Y], [15480, 'I WANT TO TEST IT', RD], [24200, 'BILLIONAIRES', G]],
-  flashes: [[4300, G], [15480, RD], [24200, G]], leaks: [15400], punch: [[24200, 26100]],
-  sfx: [[24150, 'Cha-Ching_ Money SOUND ( HD ) THE LUCKY SOUND(1080P_HD).mp4', 0.3]], music: 'experience-einaudi.mp3'}, tw);
+  // user 12-23: no flashes / light leaks, no *tags* (redundant with captions); hook text only
+  punch: [[24200, 26100]],
+  sfx: [[24150, 'Correct Ding - Sound effect (HD)(1080P_HD).mp4', 0.25]], music: 'Investigations.mp3'}, tw);
 
 export const AspNickMamas = ASP_NICK_MAMAS.Comp;
