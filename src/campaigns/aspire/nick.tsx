@@ -4,6 +4,9 @@ import TW from './nick_teaser.words.json';
 import WM from './nick_mariah.words.json';
 import WH from './nick_headache.words.json';
 import WG from './nick_goal.words.json';
+import WE from './nick_energy.words.json';
+import W4 from './nick_fouram.words.json';
+import WB from './nick_bedroom.words.json';
 import {G, PK, RD, Y, BL, makeAsp} from './aspire';
 
 const tw = TW as {text: string; startMs: number; endMs: number}[];
@@ -39,3 +42,22 @@ export const ASP_NICK_GOAL = makeAsp({src: 'aspire/nick/goal.mp4', title: 'Nick 
   punch: [[5900, 7300], [24300, 26000]], music: 'interstellar-piano.mp3'}, WG as W);
 
 export const AspNickMariah = ASP_NICK_MARIAH.Comp, AspNickHeadache = ASP_NICK_HEADACHE.Comp, AspNickGoal = ASP_NICK_GOAL.Comp;
+
+// 12-23 batch 2 (minimal style: title + coloured captions + logo + music; no hook pop-up, flashes, tags or outline)
+export const ASP_NICK_ENERGY = makeAsp({src: 'aspire/nick/energy.mp4', title: 'Nick Cannon: It\'s Not About [Time] Management, It\'s About {Energy}', segs: [[0, 16.8]],
+  shots: [[0.0, 0.605, 0.436, 0.47], [3.83, 0.509, 0.369, 0.361], [5.0, 0.523, 0.35, 0.316]],
+  keys: {TIME: Y, MANAGEMENT: BL, ENERGY: G, PASSION: PK, WHEREVER: Y, WORK: G, PROBLEM: RD, CHALLENGE: RD, ARISES: RD, FOCUS: Y, ALWAYS: BL, THINGS: PK},
+  punch: [[1900, 3900]], music: 'interstellar-piano.mp3'}, WE as W);
+
+export const ASP_NICK_FOURAM = makeAsp({src: 'aspire/nick/fouram.mp4', title: 'Nick Cannon\'s Day With 12 Kids Starts At [4 A.M.]', segs: [[0, 26.3]],
+  shots: [[0.0, 0.5, 0.35, 0.3], [3.73, 0.36, 0.332, 0.227], [5.63, 0.5, 0.35, 0.3], [14.77, 0.365, 0.34, 0.224], [16.6, 0.51, 0.438, 0.415], [19.83, 0.53, 0.3, 0.3], [26.1, 0.47, 0.285, 0.269]],
+  keys: {'4': Y, 'A.M': Y, EARLY: RD, FOUR: Y, SIX: Y, TIME: G, MORNING: BL, JOG: G, WORKOUT: G, MEDITATION: PK, SCHOOL: BL, DROP: BL, CAR: Y, CHILDREN: PK, SAME: RD, THREE: Y,
+    DIFFERENT: RD, SCHOOLS: BL, DONUTS: PK, STARBUCKS: G, FRUIT: Y, PLATES: Y},
+  punch: [[0, 1400]], music: 'Investigations.mp3'}, W4 as W);
+
+export const ASP_NICK_BEDROOM = makeAsp({src: 'aspire/nick/bedroom.mp4', title: 'Emma Asked Nick Cannon Where He [Sleeps] With {12 Kids}', segs: [[0, 21.7]],
+  shots: [[0.0, 0.524, 0.41, 0.359], [2.37, 0.6, 0.35, 0.3], [4.73, 0.446, 0.289, 0.261], [8.53, 0.5, 0.5, 0.5], [10.03, 0.5, 0.374, 0.349], [13.0, 0.62, 0.35, 0.3], [13.9, 0.468, 0.34, 0.259], [17.13, 0.492, 0.325, 0.274]],
+  keys: {ROOM: Y, HOMES: BL, MASTER: PK, BEDROOM: PK, MARIAH: PK, UNDERSTAND: Y, CARVE: RD, REMOVE: RD, CONVERSATION: Y, FIVE: G, GIRLFRIENDS: PK, WIVES: RD, FOUR: G, SPACES: BL},
+  punch: [[17000, 21600]], music: 'Monkeys_Spinning_Monkeys.mp3'}, WB as W);
+
+export const AspNickEnergy = ASP_NICK_ENERGY.Comp, AspNickFouram = ASP_NICK_FOURAM.Comp, AspNickBedroom = ASP_NICK_BEDROOM.Comp;
