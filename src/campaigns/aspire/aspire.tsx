@@ -23,7 +23,7 @@ export type AspCfg = {
   leaks?: number[]; // out-ms of light-leak transitions
   punch?: [atMs: number, toMs: number][]; // close-up punch-in windows
   sfx?: [atMs: number, file: string, vol: number][]; // files in packs/vipfx/speed_sfx
-  music?: string; snow?: boolean; src?: string; // video file (default speed_ep)
+  music?: string; snow?: boolean; src?: string; raw?: boolean; // raw = no colour grade/gradient, plain white captions (user 12-23 minor editing) // video file (default speed_ep)
   xs?: [src: number, x: number][]; // camera framing keyframes by source time (overrides seg x)
   shots?: [src: number, cx: number, cy: number, fh: number][]; // face track per camera shot (scripts/face_track.py): face centre + face height, 0–1 of source
   // intro trick (user ref: speed's outline at the start): first seg, person cut-out (scripts/person_cutout.py) with a white outline + glow,
@@ -91,7 +91,7 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
     return <AbsoluteFill style={{background: '#000'}}>
       {/* footage — full-frame 9:16 crop of the 16:9 episode, pack CC */}
       <div style={{position: 'absolute', left: 0, right: 0, top: VT, height: VH, overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `scale(${zoom}) translateX(${shake}px)`, transformOrigin: '50% 38%', filter: `contrast(1.14) saturate(1.28) brightness(1.03)${ol && si === 0 && o < ol.until ? ` grayscale(${olK}) blur(${(2.5 * olK).toFixed(2)}px)` : ''}`}}>
+      <AbsoluteFill style={{transform: `scale(${zoom}) translateX(${shake}px)`, transformOrigin: '50% 38%', filter: `${c.raw ? '' : 'contrast(1.14) saturate(1.28) brightness(1.03)'}${ol && si === 0 && o < ol.until ? ` grayscale(${olK}) blur(${(2.5 * olK).toFixed(2)}px)` : ''}`}}>
         {c.segs.map(([a, b, x], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={Math.max(1, f(starts[i] + (b - a) * 1000) - f(starts[i]))}>
           <div style={{position: 'absolute', ...(sh && i === si ? faceBox(sh, mult) : {top: 0, height: VH, width: VH * 16 / 9, left: Math.max(1080 - VH * 16 / 9, Math.min(0, 540 - (xAt(c, i === si ? a + inSeg / 1000 : a) ?? x ?? 0.5) * VH * 16 / 9))})}}>
             <OffthreadVideo src={staticFile(c.src ?? V)} trimBefore={Math.round(a * FPS)} style={{width: '100%', height: '100%'}} /></div>
@@ -108,7 +108,7 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
             <Img src={staticFile(`${ol.dir}/cut_${String(Math.min(ol.n - 1, Math.floor(o * FPS / 1000))).padStart(3, '0')}.png`)} style={{position: 'absolute', width: '100%', height: '100%'}} />
           </div></AbsoluteFill></>}
       {/* soft warm/cool gradient (no darkening vignette — user 2026-12-05) */}
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,170,90,0.10), rgba(0,0,0,0) 45%, rgba(70,110,255,0.10))', mixBlendMode: 'soft-light'}} />
+      {!c.raw && <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(255,170,90,0.10), rgba(0,0,0,0) 45%, rgba(70,110,255,0.10))', mixBlendMode: 'soft-light'}} />}
       {fl && <AbsoluteFill style={{background: fl[1], mixBlendMode: 'hard-light', opacity: interpolate(o - fl[0], [0, 90, 420], [0.72, 0.72, 0], clamp)}} />}
       {(c.leaks ?? []).map((t, i) => <Sequence key={i} from={Math.max(0, f(t - 350))} durationInFrames={f(1000)}>
         <AbsoluteFill style={{mixBlendMode: 'screen'}}><OffthreadVideo src={staticFile(`packs/vipfx/${LEAKS[i % LEAKS.length]}`)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill></Sequence>)}
@@ -146,7 +146,7 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
         textShadow: glow(tag[2]), transform: `scale(${interpolate(o - tag[0], [0, 120], [1.25, 1], clamp)})`, opacity: interpolate(o - tag[0], [0, 80], [0, 1], clamp)}}>*{tag[1]}*</div>}
       {/* captions: build word by word, key words coloured + glow */}
       {p && <div style={{position: 'absolute', left: 190, right: 190, top: 1360, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 60, lineHeight: '72px', color: 'white'}}>
-        {p.words.filter(([t]) => o >= t).map(([t, w], i) => { const k = c.keys?.[w.replace(/[.?!,]/g, '').toUpperCase()];
+        {p.words.filter(([t]) => o >= t).map(([t, w], i) => { const k = c.raw ? undefined : c.keys?.[w.replace(/[.?!,]/g, '').toUpperCase()];
           return <span key={i} style={{display: 'inline-block', marginRight: 20, color: k ?? 'white', textShadow: k ? glow(k) : '0 4px 10px rgba(0,0,0,0.95), 0 0 2px #000',
             letterSpacing: interpolate(o - t, [0, 140], [6, 0], clamp), transform: `scale(${interpolate(o - t, [0, 120], [1.08, 1], clamp)})`, transformOrigin: 'left center'}}>{w}</span>; })}</div>}
       {c.music && <Audio src={staticFile(`music/${c.music}`)} volume={(fr) => 1.5 * musicGain(c.music!) * Math.min(1, fr / 9, (f(total) - fr) / 24)} />}

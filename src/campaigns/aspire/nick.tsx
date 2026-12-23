@@ -7,6 +7,9 @@ import WG from './nick_goal.words.json';
 import WE from './nick_energy.words.json';
 import W4 from './nick_fouram.words.json';
 import WB from './nick_bedroom.words.json';
+import WO from './nick_owned.words.json';
+import WD from './nick_daughter.words.json';
+import WMI from './nick_million.words.json';
 import {G, PK, RD, Y, BL, makeAsp} from './aspire';
 
 const tw = TW as {text: string; startMs: number; endMs: number}[];
@@ -61,3 +64,15 @@ export const ASP_NICK_BEDROOM = makeAsp({src: 'aspire/nick/bedroom.mp4', title: 
   punch: [[17000, 21600]], music: 'Monkeys_Spinning_Monkeys.mp3'}, WB as W);
 
 export const AspNickEnergy = ASP_NICK_ENERGY.Comp, AspNickFouram = ASP_NICK_FOURAM.Comp, AspNickBedroom = ASP_NICK_BEDROOM.Comp;
+
+// 12-23 batch 3: raw = no colour grade + plain white subtitles (user: remove the filter, bland subtitles, minor editing)
+export const ASP_NICK_MILLION = makeAsp({raw: true, src: 'aspire/nick/million.mp4', title: 'Nick Cannon\'s Overhead Was [$1 Million] A {Month}', segs: [[0, 18.5]],
+  shots: [[0.0, 0.799, 0.292, 0.131], [2.2, 0.436, 0.288, 0.254], [3.53, 0.5, 0.5, 0.5], [5.77, 0.448, 0.299, 0.248], [8.73, 0.228, 0.261, 0.122], [10.47, 0.593, 0.473, 0.478], [13.87, 0.495, 0.306, 0.265], [14.87, 0.584, 0.43, 0.464], [15.87, 0.457, 0.272, 0.259], [17.37, 0.569, 0.337, 0.296]], music: 'Investigations.mp3'}, WMI as W);
+
+export const ASP_NICK_OWNED = makeAsp({raw: true, src: 'aspire/nick/owned.mp4', title: 'MTV Loved Nick Cannon\'s Show… But [He Owned It]', segs: [[0, 22.45]],
+  shots: [[0.0, 0.46, 0.474, 0.426], [0.57, 0.538, 0.459, 0.473], [22.0, 0.474, 0.277, 0.239]], music: 'experience-einaudi.mp3'}, WO as W);
+
+export const ASP_NICK_DAUGHTER = makeAsp({raw: true, src: 'aspire/nick/daughter.mp4', title: 'What If Nick Cannon\'s Daughter Met [A Man Like Him]?', segs: [[0, 29.6]],
+  shots: [[0.0, 0.41, 0.347, 0.257], [3.17, 0.546, 0.41, 0.265], [10.05, 0.402, 0.332, 0.263], [11.55, 0.534, 0.423, 0.468], [21.18, 0.465, 0.308, 0.259], [23.92, 0.527, 0.452, 0.478], [29.38, 0.422, 0.319, 0.254]], music: 'interstellar-piano.mp3'}, WD as W);
+
+export const AspNickMillion = ASP_NICK_MILLION.Comp, AspNickOwned = ASP_NICK_OWNED.Comp, AspNickDaughter = ASP_NICK_DAUGHTER.Comp;
