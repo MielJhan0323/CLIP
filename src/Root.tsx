@@ -49,6 +49,7 @@ import {B46, B46_MS, B47, B47_MS, B48, B48_MS} from './jorho/batch46';
 import {B49, B49_MS} from './jorho/batch49';
 import {B50, B50_MS} from './jorho/batch50';
 import {Modo, MODO_MS} from './campaigns/modo/modo';
+import {Fomo, FOMO_MS} from './campaigns/fomo/fomo';
 import {GD, GD_MS} from './byb/guessdoc';
 import {FN, FN_MS} from './campaigns/fn/fn';
 import {B42, B42_MS} from './jorho/batch42';
@@ -484,6 +485,7 @@ export const RemotionRoot = () => (
   <Composition id="ModoBtWorms" component={Modo.BtWorms} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtWorms / 1000) * 30)} />
   <Composition id="ModoBtGarlic" component={Modo.BtGarlic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtGarlic / 1000) * 30)} />
   <Composition id="ModoNanaKevin" component={Modo.NanaKevin} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaKevin / 1000) * 30)} />
+  <Composition id="FomoSeyongRewards" component={Fomo.SeyongRewards} fps={30} width={1080} height={1920} durationInFrames={Math.round((FOMO_MS.SeyongRewards / 1000) * 30)} />
   <Composition id="ModoNanaSociety" component={Modo.NanaSociety} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaSociety / 1000) * 30)} />
   <Composition id="ModoNanaPeel" component={Modo.NanaPeel} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaPeel / 1000) * 30)} />
   <Composition id="ModoNanaMark" component={Modo.NanaMark} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaMark / 1000) * 30)} />
