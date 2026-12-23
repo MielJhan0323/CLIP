@@ -38,3 +38,8 @@ ALWAYS send a caption + description with every clip sent (singles too), separate
 - Speed Realized He Was Famous At 19 In Europe
 - How Speed Built 200 Million Followers
 Used episode moments (src s): 860–944, 1151–1180, 2001–2025, 648–695, 287–315, 337–355, 399–411, 488–496, 529–547, 212–237.
+
+## Nick Cannon episode (12-23, Clipping Culture brief)
+- Only Nick Cannon episode footage (12 GB 4K on Dropbox → audio public/aspire/nick/ep.wav, cold open cut public/aspire/nick/teaser.mp4). Logo same as Speed (aspire/logos/logo1.png).
+- Caption IG/TT: @aspirewithemmagrede @emmagrede; YT: @emmagrede; TikTok + #aspirewithemmagrede. Rotate CTA (none / "Full episode on YouTube, Apple Podcasts, Spotify or wherever you listen." / "Watch the full conversation on YouTube."). No rage bait, no made-up facts. Music allowed if voice stays clear.
+- ASP_NICK_MAMAS (src/campaigns/aspire/nick.tsx): "mothers of my children make more money than me?" → class joke → "help my baby mamas become billionaires".
