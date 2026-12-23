@@ -23,7 +23,7 @@ export type AspCfg = {
   leaks?: number[]; // out-ms of light-leak transitions
   punch?: [atMs: number, toMs: number][]; // close-up punch-in windows
   sfx?: [atMs: number, file: string, vol: number][]; // files in packs/vipfx/speed_sfx
-  music?: string; snow?: boolean;
+  music?: string; snow?: boolean; src?: string; // video file (default speed_ep)
   xs?: [src: number, x: number][]; // camera framing keyframes by source time (overrides seg x)
   shots?: [src: number, cx: number, cy: number, fh: number][]; // face track per camera shot (scripts/face_track.py): face centre + face height, 0–1 of source
   // intro trick (user ref: speed's outline at the start): first seg, person cut-out (scripts/person_cutout.py) with a white outline + glow,
@@ -94,7 +94,7 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
       <AbsoluteFill style={{transform: `scale(${zoom}) translateX(${shake}px)`, transformOrigin: '50% 38%', filter: `contrast(1.14) saturate(1.28) brightness(1.03)${ol && si === 0 && o < ol.until ? ` grayscale(${olK}) blur(${(2.5 * olK).toFixed(2)}px)` : ''}`}}>
         {c.segs.map(([a, b, x], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={Math.max(1, f(starts[i] + (b - a) * 1000) - f(starts[i]))}>
           <div style={{position: 'absolute', ...(sh && i === si ? faceBox(sh, mult) : {top: 0, height: VH, width: VH * 16 / 9, left: Math.max(1080 - VH * 16 / 9, Math.min(0, 540 - (xAt(c, i === si ? a + inSeg / 1000 : a) ?? x ?? 0.5) * VH * 16 / 9))})}}>
-            <OffthreadVideo src={staticFile(V)} trimBefore={Math.round(a * FPS)} style={{width: '100%', height: '100%'}} /></div>
+            <OffthreadVideo src={staticFile(c.src ?? V)} trimBefore={Math.round(a * FPS)} style={{width: '100%', height: '100%'}} /></div>
         </Sequence>)}
       </AbsoluteFill>
       {/* intro outline trick: word behind him, cut-out with white outline + glow on top */}
@@ -120,7 +120,7 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
         transform: `translateX(${interpolate(o - card[0], [0, 220], [-520, 0], {...clamp, easing: (t) => 1 - Math.pow(1 - t, 3)})}px) rotate(${interpolate(o - card[0], [0, 260], [-12, -4], clamp)}deg)`,
         opacity: interpolate(o - card[0] - card[1], [-180, 0], [1, 0], clamp)}}>
         <div style={{width: 436, height: 245, overflow: 'hidden', borderRadius: 6}}>
-          <Sequence from={f(card[0])} layout="none"><OffthreadVideo src={staticFile(V)} muted trimBefore={Math.round(card[2] * FPS)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence></div>
+          <Sequence from={f(card[0])} layout="none"><OffthreadVideo src={staticFile(c.src ?? V)} muted trimBefore={Math.round(card[2] * FPS)} style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence></div>
         {card[3] && <div style={{position: 'absolute', left: 0, right: 0, bottom: -52, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 30, color: Y, textShadow: glow(Y)}}>{card[3]}</div>}
       </div>}
       {/* payment card: what he's talking about */}
