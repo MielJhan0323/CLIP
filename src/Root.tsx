@@ -485,6 +485,7 @@ export const RemotionRoot = () => (
   <Composition id="ModoBtWorms" component={Modo.BtWorms} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtWorms / 1000) * 30)} />
   <Composition id="ModoBtGarlic" component={Modo.BtGarlic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtGarlic / 1000) * 30)} />
   <Composition id="ModoNanaKevin" component={Modo.NanaKevin} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaKevin / 1000) * 30)} />
+  <Composition id="ModoNanaKevinRat" component={Modo.NanaKevinRat} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaKevinRat / 1000) * 30)} />
   <Composition id="FomoSeyongRewards" component={Fomo.SeyongRewards} fps={30} width={1080} height={1920} durationInFrames={Math.round((FOMO_MS.SeyongRewards / 1000) * 30)} />
   <Composition id="ModoNanaSociety" component={Modo.NanaSociety} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaSociety / 1000) * 30)} />
   <Composition id="ModoNanaPeel" component={Modo.NanaPeel} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaPeel / 1000) * 30)} />
