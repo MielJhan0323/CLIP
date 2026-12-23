@@ -7,3 +7,5 @@
 - Deal IS shown (Lori + Peter, 15% for $150k? → "you have a deal" ~509 s) — may say a deal was made only with that footage.
 - Built on BT_WORMS recipe (white top title, 1.2× pitched, demucs, slow replay of the laugh using her real laugh slowed, awkward→vine boom→tuco).
 - NANA_KEVIN v1 (modo.tsx): 141.84–159.7 Kevin "sock without the magnet cheaper?" → "no offense Kevin" → Lori laugh replay + grin. 19.5 s.
+- 12-23 user: NO slow-mo replay for Nana Hats; keep 1.2× voices; ts-pmo music 0.3 (user wants music despite brief's library rule — flag the risk).
+- NANA_SOCIETY (patent → "banana preservation society?" → laughs → Daymond out), NANA_PEEL ("throw Lori under the bus" → banana peel → Queen banter → "you have a deal"), NANA_MARK (Mark Cuban "crazy idea… putting hats on bananas, congratulations"). Builder: scratchpad/nana/build.py <name> '[[a,b],…]' <pad s>.

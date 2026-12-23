@@ -484,6 +484,9 @@ export const RemotionRoot = () => (
   <Composition id="ModoBtWorms" component={Modo.BtWorms} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtWorms / 1000) * 30)} />
   <Composition id="ModoBtGarlic" component={Modo.BtGarlic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtGarlic / 1000) * 30)} />
   <Composition id="ModoNanaKevin" component={Modo.NanaKevin} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaKevin / 1000) * 30)} />
+  <Composition id="ModoNanaSociety" component={Modo.NanaSociety} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaSociety / 1000) * 30)} />
+  <Composition id="ModoNanaPeel" component={Modo.NanaPeel} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaPeel / 1000) * 30)} />
+  <Composition id="ModoNanaMark" component={Modo.NanaMark} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.NanaMark / 1000) * 30)} />
   <Composition id="ModoBtSpat" component={Modo.BtSpat} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtSpat / 1000) * 30)} />
   <Composition id="ModoDemo" component={Modo.Demo} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.Demo / 1000) * 30)} />
   <Composition id="ModoBeastQueen" component={Modo.BeastQueen} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastQueen / 1000) * 30)} />

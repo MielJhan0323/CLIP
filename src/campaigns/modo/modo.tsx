@@ -25,6 +25,9 @@ import BTW from './bt_worms_fx.words.json';
 import BTW3 from './bt_worms_v3.words.json';
 import BTW5 from './bt_worms_v5.words.json';
 import NANAK from './nana_kevin.words.json';
+import NANAS from './nana_society.words.json';
+import NANAP from './nana_peel.words.json';
+import NANAM from './nana_mark.words.json';
 import BTG from './bt_garlic.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
@@ -368,5 +371,36 @@ const NANA_KEVIN = mk({src: 'nana/kevin_v2.mp4', words: NANAK as Wd[], capWord: 
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 13.07, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 14.6, f: 'user-tuco-get-out', v: 0.9, d: 1.04}],
   end: '', endEmoji: '1f62d'});
 
-export const Modo = {NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+const NANA_SOCIETY = mk({src: 'nana/society.mp4', words: NANAS as Wd[], capWord: true, introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1620, music: ['ts-pmo.mp3', 0.3, 0], capKey: {}, black: [], end: '', endEmoji: '1f62d',
+  // 12-23 Format A: patent → "a lot of banana preservation devices" → "is there a banana preservation society?" → Sharks laugh → Daymond out (310.62–331.95 @1.2×, 1.1 s hold)
+  segs: [[0, 18.88]],
+  shots: [{t: 0, cx: 887, k: 1.38}, {t: 1.467, cx: 960, k: 1.38}, {t: 3.933, cx: 719, k: 1.38}, {t: 5.267, cx: 960, k: 1.38}, {t: 6.267, cx: 912, k: 1.38}, {t: 7.0, cx: 893, k: 1.38},
+    {t: 8.167, cx: 914, k: 1.38}, {t: 8.967, cx: 826, k: 1.38}, {t: 10.3, cx: 878, k: 1.38}, {t: 11.033, cx: 960, k: 1.38}, {t: 13.5, cx: 817, k: 1.38}, {t: 14.767, cx: 899, k: 1.38}, {t: 16.267, cx: 1031, k: 1.38}],
+  tparts: [['Shark Asked If There\'s A '], ['Banana Preservation Society', '#e5161d'], [' For '], ['Nana Hats', '#12a83a']], title: ['Shark Asked If There\'s A ', 'Banana Preservation Society', ' For Nana Hats'], emoji: '1f62d',
+  acts: [{t: 10.4, text: '*SHARKS LOSE IT*', st: 'checking_orange', d: 1.6}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 10.07, col: '#ff2a2a'}, {t: 17.2, col: '#ff2a2a'}], punch: [10.07],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 10.07, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 17.2, f: 'user-tuco-get-out', v: 0.9, d: 1.04}]});
+
+const NANA_PEEL = mk({src: 'nana/peel.mp4', words: NANAP as Wd[], capWord: true, introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1620, music: ['ts-pmo.mp3', 0.3, 0], capKey: {}, black: [], end: '', endEmoji: '1f62d',
+  // 12-23 Format A: Mark "throw Lori under the bus" → Lori "she slipped on a banana peel" → Queen / British Empire banter → "you guys have a deal" (457.0–485.2 + 509.4–512.4 @1.2×; deal is shown)
+  segs: [[0, 26.01]],
+  shots: [{t: 0, cx: 934, k: 1.38}, {t: 1.233, cx: 926, k: 1.38}, {t: 3.133, cx: 916, k: 1.38}, {t: 4.967, cx: 960, k: 1.38}, {t: 6.933, cx: 846, k: 1.38}, {t: 8.1, cx: 977, k: 1.38},
+    {t: 9.833, cx: 894, k: 1.38}, {t: 11.0, cx: 960, k: 1.38}, {t: 13.667, cx: 960, k: 1.38}, {t: 15.233, cx: 866, k: 1.38}, {t: 15.933, cx: 931, k: 1.38}, {t: 17.167, cx: 853, k: 1.38},
+    {t: 18.2, cx: 960, k: 1.38}, {t: 20.933, cx: 1050, k: 1.38}, {t: 22.8, cx: 1014, k: 1.38}, {t: 23.5, cx: 961, k: 1.38}, {t: 24.667, cx: 828, k: 1.38}, {t: 25.167, cx: 1035, k: 1.38}],
+  tparts: [['They Tried To Throw '], ['Lori Under The Bus', '#e5161d'], [' Over '], ['Nana Hats', '#12a83a']], title: ['They Tried To Throw ', 'Lori Under The Bus', ' Over Nana Hats'], emoji: '1f62d',
+  acts: [{t: 6.6, text: '*LORI CLAPS BACK*', st: 'checking_orange', d: 1.4}, {t: 23.7, text: '*DEAL*', st: 'money_lime', d: 1.2}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 4.3, col: '#ff2a2a'}, {t: 24.96, col: '#ff2a2a'}], punch: [4.3],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 4.3, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 24.96, f: 'user-tuco-get-out', v: 0.9, d: 1.04}]});
+
+const NANA_MARK = mk({src: 'nana/mark.mp4', words: NANAM as Wd[], capWord: true, introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1620, music: ['ts-pmo.mp3', 0.3, 0], capKey: {}, black: [], end: '', endEmoji: '1f62d',
+  // 12-23 Format A (wholesome): Mark Cuban "every single person who watched this show…" → $600k sold → "putting hats on bananas, congratulations" (266.2–299.2 @1.2×, 1.1 s hold)
+  segs: [[0, 28.61]],
+  shots: [{t: 0, cx: 724, k: 1.38}, {t: 1.267, cx: 900, k: 1.38}, {t: 6.233, cx: 839, k: 1.38}, {t: 11.267, cx: 1011, k: 1.38}, {t: 15.267, cx: 1094, k: 1.38}, {t: 17.767, cx: 1130, k: 1.38},
+    {t: 19.767, cx: 726, k: 1.38}, {t: 23.6, cx: 980, k: 1.38}],
+  tparts: [['Mark Cuban Told The '], ['Nana Hats', '#e5161d'], [' Founder '], ['This', '#12a83a']], title: ['Mark Cuban Told The ', 'Nana Hats', ' Founder This'], emoji: '1f633',
+  acts: [{t: 5.3, text: '*CRAZY IDEA*', st: 'checking_orange', d: 1.2}, {t: 13.45, text: '*$600K SOLD*', st: 'money_lime', d: 1.6}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 13.45, col: '#3dff5a'}, {t: 26.0, col: '#ff2a2a'}, {t: 27.5, col: '#ff2a2a'}], punch: [13.45, 26.0],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 13.45, f: 'g-money-sfx', v: 0.3, d: 3.08}, {t: 26.0, f: 'user-vine-boom', v: 0.7, d: 1.31}, {t: 27.5, f: 'user-tuco-get-out', v: 0.9, d: 1.04}]});
+
+export const Modo = {NanaSociety: NANA_SOCIETY.Comp, NanaPeel: NANA_PEEL.Comp, NanaMark: NANA_MARK.Comp, NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {NanaSociety: Math.round(NANA_SOCIETY.total * 1000), NanaPeel: Math.round(NANA_PEEL.total * 1000), NanaMark: Math.round(NANA_MARK.total * 1000), NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
