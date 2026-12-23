@@ -531,6 +531,7 @@ export const RemotionRoot = () => (
   <Composition id="FnTimOg" component={FN.TimOg} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimOg / 1000) * 30)} />
   <Composition id="FnTimCowboys" component={FN.TimCowboys} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimCowboys / 1000) * 30)} />
   <Composition id="FnTimToy" component={FN.TimToy} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimToy / 1000) * 30)} />
+  <Composition id="FnTimToy2" component={FN.TimToy2} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimToy2 / 1000) * 30)} />
   <Composition id="FnTimStance2" component={FN.TimStance2} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimStance2 / 1000) * 30)} />
   <Composition id="FnTimFpp" component={FN.TimFpp} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimFpp / 1000) * 30)} />
   <Composition id="FnTimMeet" component={FN.TimMeet} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimMeet / 1000) * 30)} />
