@@ -47,7 +47,7 @@ const phrases = (segs: Seg[], tw: TW[]): Ph[] => {
     for (const w of tw) {
       const s = w.startMs / 1000; if (s < a || s >= b) continue;
       const t = acc + (s - a) * 1000, e = acc + (Math.min(w.endMs / 1000, b) - a) * 1000;
-      const txt = w.text.toUpperCase().replace(/[",]/g, ''); if (!txt) continue;
+      const txt = w.text.trim().toUpperCase().replace(/[",]/g, ''); if (!txt) continue;
       if (!cur || cur.words.length >= 4 || chars + txt.length > 16 || t - prevEnd > 350) { cur = {start: t, end: t, words: []}; out.push(cur); chars = 0; }
       cur.words.push([t, txt]); chars += txt.length + 1; cur.end = Math.max(cur.end, e); prevEnd = cur.end;
       if (/[.?!]$/.test(txt)) cur = null;
@@ -146,7 +146,7 @@ export const makeAsp = (c: AspCfg, tw: TW[]) => {
         textShadow: glow(tag[2]), transform: `scale(${interpolate(o - tag[0], [0, 120], [1.25, 1], clamp)})`, opacity: interpolate(o - tag[0], [0, 80], [0, 1], clamp)}}>*{tag[1]}*</div>}
       {/* captions: build word by word, key words coloured + glow */}
       {p && <div style={{position: 'absolute', left: 190, right: 190, top: 1360, textAlign: 'center', fontFamily: LM, fontStyle: 'italic', fontWeight: 700, fontSize: 60, lineHeight: '72px', color: 'white'}}>
-        {p.words.filter(([t]) => o >= t).map(([t, w], i) => { const k = c.keys?.[w.replace(/[.?!]/g, '')];
+        {p.words.filter(([t]) => o >= t).map(([t, w], i) => { const k = c.keys?.[w.replace(/[.?!,]/g, '').toUpperCase()];
           return <span key={i} style={{display: 'inline-block', marginRight: 20, color: k ?? 'white', textShadow: k ? glow(k) : '0 4px 10px rgba(0,0,0,0.95), 0 0 2px #000',
             letterSpacing: interpolate(o - t, [0, 140], [6, 0], clamp), transform: `scale(${interpolate(o - t, [0, 120], [1.08, 1], clamp)})`, transformOrigin: 'left center'}}>{w}</span>; })}</div>}
       {c.music && <Audio src={staticFile(`music/${c.music}`)} volume={(fr) => 1.5 * musicGain(c.music!) * Math.min(1, fr / 9, (f(total) - fr) / 24)} />}

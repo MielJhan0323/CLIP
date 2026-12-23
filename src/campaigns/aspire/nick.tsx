@@ -24,7 +24,7 @@ type W = {text: string; startMs: number; endMs: number}[];
 // user 12-23 style: no flashes / light leaks / *tags*; hook text + captions + logo (outline intro removed 12-23); playful or calm music to fit the moment
 export const ASP_NICK_MARIAH = makeAsp({src: 'aspire/nick/mariah.mp4', title: 'Nick Cannon Says He\'s The Breadwinner… Then Remembers [Mariah]', segs: [[0, 23.75]],
   shots: [[0.0, 0.582, 0.357, 0.269], [0.3, 0.461, 0.318, 0.259], [2.3, 0.599, 0.427, 0.431], [8.8, 0.496, 0.367, 0.363], [11.03, 0.557, 0.337, 0.302], [13.27, 0.555, 0.422, 0.477], [20.77, 0.8, 0.27, 0.13]],
-  keys: {BREADWINNER: G, MARIAH: PK, "MARIAH'S": PK, FINANCIALLY: G, LESSONS: Y, BALANCE: BL, FORGOT: RD},
+  keys: {BREADWINNER: G, ALL: Y, SITUATIONS: BL, MOST: Y, THEM: Y, "WON'T": RD, MARIAH: PK, "MARIAH'S": PK, "RIGHT": PK, FORGOT: RD, "THAT": RD, ONE: RD, AMAZING: G, BALANCE: BL, JOKING: Y, EARLIER: Y, TAUGHT: PK, MUCH: PK, STUFF: PK, HANDLE: G, FINANCIALLY: G, LESSONS: Y, PEOPLE: BL, NEED: BL},
   punch: [[8300, 10000]], music: 'Sneaky_Snitch.mp3'}, WM as W);
 
 export const ASP_NICK_HEADACHE = makeAsp({src: 'aspire/nick/headache.mp4', title: 'Nick Cannon Has 12 Kids… And Says He Needs [Parenting] {Too}', segs: [[0, 30.95]],
