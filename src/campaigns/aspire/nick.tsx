@@ -85,7 +85,7 @@ export const AspNickMillion = ASP_NICK_MILLION.Comp, AspNickOwned = ASP_NICK_OWN
 
 // 12-24 batch 4 (raw style)
 export const ASP_NICK_HUNDRED = makeAsp({raw: true, src: 'aspire/nick/hundred.mp4', title: 'Nick Cannon Says He Needs [$100 Million] A Year', segs: [[0, 29.25]],
-  shots: [[0.0, 0.468, 0.302, 0.254], [8.63, 0.774, 0.907, 0.148], [12.87, 0.459, 0.306, 0.262], [17.37, 0.499, 0.347, 0.28], [23.77, 0.486, 0.409, 0.441]], music: 'Investigations.mp3'}, WH1 as W);
+  shots: [[0.0, 0.468, 0.302, 0.254], [8.63, 0.56, 0.3, 0.25], [12.87, 0.459, 0.306, 0.262], [17.37, 0.55, 0.32, 0.28], [23.77, 0.54, 0.32, 0.28]], music: 'Investigations.mp3'}, WH1 as W);
 
 export const ASP_NICK_FEARLESS = makeAsp({raw: true, src: 'aspire/nick/fearless.mp4', title: 'Nick Cannon Has [Fearless] Tattooed On His Shoulder', segs: [[0, 21.45]],
   shots: [[0.0, 0.405, 0.361, 0.263], [0.13, 0.564, 0.432, 0.437], [1.43, 0.407, 0.368, 0.25], [2.93, 0.543, 0.544, 0.307], [6.9, 0.422, 0.338, 0.258], [8.4, 0.545, 0.476, 0.496], [20.73, 0.406, 0.338, 0.231]], music: 'experience-einaudi.mp3'}, WF as W);
