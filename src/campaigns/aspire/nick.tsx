@@ -17,6 +17,8 @@ import WAG from './nick_agt.words.json';
 import WKR from './nick_kris.words.json';
 import WHA from './nick_happy.words.json';
 import WD2 from './nick_daughter2.words.json';
+import WRO from './nick_rolls.words.json';
+import WLO from './nick_loyal.words.json';
 import {G, PK, RD, Y, BL, makeAsp} from './aspire';
 
 const tw = TW as {text: string; startMs: number; endMs: number}[];
@@ -112,3 +114,15 @@ export const AspNickAgt = ASP_NICK_AGT.Comp, AspNickKris = ASP_NICK_KRIS.Comp, A
 export const ASP_NICK_DAUGHTER2 = makeAsp({raw: true, src: 'aspire/nick/daughter2.mp4', title: 'Nick Cannon On Raising His Daughter: ["You Know I Can\'t Judge You"]', segs: [[0, 26.95]],
   shots: [[0.0, 0.41, 0.346, 0.257], [2.95, 0.509, 0.356, 0.325], [13.98, 0.452, 0.281, 0.265], [16.92, 0.514, 0.316, 0.324], [26.65, 0.439, 0.447, 0.387]], music: 'experience-einaudi.mp3'}, WD2 as W);
 export const AspNickDaughter2 = ASP_NICK_DAUGHTER2.Comp;
+
+// 12-24 batch 6: colourful subtitles back (user: "lets try the non bland again")
+export const ASP_NICK_ROLLS = makeAsp({src: 'aspire/nick/rolls.mp4', title: 'Nick Cannon: I Don\'t Need [7 Rolls Royces] {Anymore}', segs: [[0, 17.6]],
+  shots: [[0.0, 0.536, 0.473, 0.444], [2.8, 0.469, 0.342, 0.257], [4.87, 0.478, 0.462, 0.426], [13.37, 0.421, 0.482, 0.363], [14.07, 0.48, 0.296, 0.252], [15.17, 0.495, 0.429, 0.477]],
+  keys: {SEVEN: Y, ROLLS: Y, ROYCES: Y, ANYMORE: RD, FISCALLY: G, RESPONSIBLE: G, SINGLE: PK, MONEY: G, SPENDING: RD, WHATEVER: BL, "CAN'T": RD, PREPARE: Y, OTHERS: BL},
+  punch: [[0, 2600]], music: 'Investigations.mp3'}, WRO as W);
+
+export const ASP_NICK_LOYAL = makeAsp({src: 'aspire/nick/loyal.mp4', title: 'If Nick Cannon Lost Everything, Only [2 People] Would {Stay}', segs: [[0, 30.38]],
+  shots: [[0.0, 0.511, 0.39, 0.257], [3.27, 0.521, 0.524, 0.415], [4.77, 0.53, 0.546, 0.378], [7.97, 0.586, 0.552, 0.422], [8.1, 0.5, 0.356, 0.265], [10.23, 0.484, 0.471, 0.414], [19.17, 0.527, 0.47, 0.37], [21.87, 0.502, 0.32, 0.258], [23.57, 0.442, 0.456, 0.463], [24.57, 0.511, 0.449, 0.387], [24.67, 0.254, 0.269, 0.124], [25.77, 0.463, 0.477, 0.44], [28.6, 0.516, 0.42, 0.363]],
+  keys: {LOST: RD, EVERYTHING: RD, TWO: Y, PEOPLE: Y, MOTHERS: PK, MONEY: G, EMPIRE: Y, STILL: BL, THERE: BL, OTHER: PK, BRITTANY: Y, BELL: Y, RIGHT: G},
+  punch: [[24000, 26500]], music: 'interstellar-piano.mp3'}, WLO as W);
+export const AspNickRolls = ASP_NICK_ROLLS.Comp, AspNickLoyal = ASP_NICK_LOYAL.Comp;
