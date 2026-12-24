@@ -13,6 +13,9 @@ import WMI from './nick_million.words.json';
 import WH1 from './nick_hundred.words.json';
 import WF from './nick_fearless.words.json';
 import WBO from './nick_boss.words.json';
+import WAG from './nick_agt.words.json';
+import WKR from './nick_kris.words.json';
+import WHA from './nick_happy.words.json';
 import {G, PK, RD, Y, BL, makeAsp} from './aspire';
 
 const tw = TW as {text: string; startMs: number; endMs: number}[];
@@ -91,3 +94,15 @@ export const ASP_NICK_BOSS = makeAsp({raw: true, src: 'aspire/nick/boss.mp4', ti
   shots: [[0.0, 0.552, 0.444, 0.309], [1.17, 0.421, 0.29, 0.254], [3.07, 0.509, 0.341, 0.297], [12.6, 0.414, 0.319, 0.257], [14.53, 0.538, 0.41, 0.474], [20.27, 0.435, 0.322, 0.257], [22.53, 0.515, 0.346, 0.32]], music: 'interstellar-piano.mp3'}, WBO as W);
 
 export const AspNickHundred = ASP_NICK_HUNDRED.Comp, AspNickFearless = ASP_NICK_FEARLESS.Comp, AspNickBoss = ASP_NICK_BOSS.Comp;
+
+// 12-24 batch 5 (raw style)
+export const ASP_NICK_AGT = makeAsp({raw: true, src: 'aspire/nick/agt.mp4', title: 'Nick Cannon Quit Being TV\'s [Highest Paid Host]', segs: [[0, 27.65]],
+  shots: [[0.0, 0.558, 0.351, 0.309], [3.22, 0.516, 0.288, 0.289], [10.85, 0.539, 0.385, 0.424], [15.88, 0.482, 0.284, 0.248], [17.82, 0.531, 0.323, 0.312], [18.62, 0.424, 0.352, 0.256], [19.58, 0.532, 0.44, 0.502], [24.68, 0.261, 0.273, 0.12], [26.15, 0.401, 0.331, 0.265]], music: 'Investigations.mp3'}, WAG as W);
+
+export const ASP_NICK_KRIS = makeAsp({raw: true, src: 'aspire/nick/kris.mp4', title: 'Nick Cannon Is The Biggest Fan Of [Kris Jenner]', segs: [[0, 23.75]],
+  shots: [[0.0, 0.551, 0.503, 0.351], [1.43, 0.531, 0.446, 0.487], [20.0, 0.471, 0.442, 0.387], [22.73, 0.521, 0.421, 0.471]], music: 'experience-einaudi.mp3'}, WKR as W);
+
+export const ASP_NICK_HAPPY = makeAsp({raw: true, src: 'aspire/nick/happy.mp4', title: 'Money Doesn\'t Make You Happy… [Happy Makes You Money]', segs: [[0, 15.75]],
+  shots: [[0.0, 0.497, 0.348, 0.285], [0.63, 0.433, 0.332, 0.269], [3.55, 0.501, 0.367, 0.276], [5.95, 0.442, 0.342, 0.259], [8.65, 0.488, 0.517, 0.415], [11.78, 0.454, 0.479, 0.371], [13.92, 0.49, 0.347, 0.28]], music: 'interstellar-piano.mp3'}, WHA as W);
+
+export const AspNickAgt = ASP_NICK_AGT.Comp, AspNickKris = ASP_NICK_KRIS.Comp, AspNickHappy = ASP_NICK_HAPPY.Comp;

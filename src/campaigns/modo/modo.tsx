@@ -27,6 +27,9 @@ import BTW5 from './bt_worms_v5.words.json';
 import NANAK from './nana_kevin.words.json';
 import NANAS from './nana_society.words.json';
 import NANAP from './nana_peel.words.json';
+import NANAK2 from './nana_king.words.json';
+import NANAC from './nana_couch.words.json';
+import NANAF from './nana_fly.words.json';
 import NANAM from './nana_mark.words.json';
 import BTG from './bt_garlic.words.json';
 
@@ -416,5 +419,32 @@ const NANA_MARK = mk({src: 'nana/mark.mp4', words: NANAM as Wd[], capWord: true,
   flashes: [{t: 0.02, col: '#3dff5a'}, {t: 13.45, col: '#3dff5a'}, {t: 26.0, col: '#ff2a2a'}, {t: 27.5, col: '#ff2a2a'}], punch: [13.45, 26.0],
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 13.45, f: 'g-money-sfx', v: 0.3, d: 3.08}, {t: 26.0, f: 'user-vine-boom', v: 0.7, d: 1.31}, {t: 27.5, f: 'user-tuco-get-out', v: 0.9, d: 1.04}]});
 
-export const Modo = {NanaKevinRat: NANA_KEVIN_RAT.Comp, NanaSociety: NANA_SOCIETY.Comp, NanaPeel: NANA_PEEL.Comp, NanaMark: NANA_MARK.Comp, NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {NanaKevinRat: Math.round(NANA_KEVIN_RAT.total * 1000), NanaSociety: Math.round(NANA_SOCIETY.total * 1000), NanaPeel: Math.round(NANA_PEEL.total * 1000), NanaMark: Math.round(NANA_MARK.total * 1000), NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+const NANA_KING = mk({src: 'nana/king.mp4', words: NANAK2 as Wd[], capWord: true, introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1620, music: ['Fluffing_a_Duck.mp3', 0.22, 0], capKey: {}, black: [], end: '', endEmoji: '1f62d',
+  // 12-24 pitch: "that's where Nana Hats comes in… which one of you sharks wants to join me, the Nana King" (59.3–87.35 @1.2×, 1 s hold)
+  segs: [[0, 24.4]],
+  shots: [{t: 0.0, cx: 994, k: 1.38}, {t: 0.8, cx: 1117, k: 1.38}, {t: 2.033, cx: 960, k: 1.38}, {t: 3.933, cx: 827, k: 1.38}, {t: 5.333, cx: 960, k: 1.38}, {t: 6.767, cx: 950, k: 1.38}, {t: 7.967, cx: 960, k: 1.38}, {t: 9.0, cx: 980, k: 1.38}, {t: 10.033, cx: 960, k: 1.38}, {t: 11.4, cx: 1204, k: 1.38}, {t: 12.367, cx: 924, k: 1.38}, {t: 15.0, cx: 960, k: 1.38}, {t: 16.2, cx: 960, k: 1.38}, {t: 18.633, cx: 729, k: 1.38}],
+  tparts: [['He Called Himself The '], ['Nana King', '#e5161d'], [' On '], ['Shark Tank', '#12a83a']], title: ['He Called Himself The ', 'Nana King', ' On Shark Tank'], emoji: '1f451',
+  acts: [{t: 12.2, text: '*12 HATS*', st: 'money_lime', d: 1.4}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 20.45, col: '#ff2a2a'}, {t: 23.4, col: '#ff2a2a'}], punch: [20.45],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 20.45, f: 'user-vine-boom', v: 0.7, d: 1.31}, {t: 23.4, f: 'user-tuco-get-out', v: 0.9, d: 1.04}]});
+
+const NANA_COUCH = mk({src: 'nana/couch.mp4', words: NANAC as Wd[], capWord: true, introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1620, music: ['Monkeys_Spinning_Monkeys.mp3', 0.22, 0], capKey: {}, black: [], end: '', endEmoji: '1f633',
+  // 12-24 founder story: idea in 2016 → 2020 → first 15,000 units from his living room couch → $483K → projecting $600K, making $240K → "Wow"
+  segs: [[0, 26.43]],
+  shots: [{t: 0.0, cx: 844, k: 1.38}, {t: 0.5, cx: 960, k: 1.38}, {t: 1.633, cx: 960, k: 1.38}, {t: 2.433, cx: 887, k: 1.38}, {t: 3.2, cx: 960, k: 1.38}, {t: 4.2, cx: 978, k: 1.38}, {t: 5.667, cx: 1081, k: 1.38}, {t: 10.067, cx: 960, k: 1.38}, {t: 14.4, cx: 1027, k: 1.38}, {t: 18.833, cx: 839, k: 1.38}, {t: 19.2, cx: 1200, k: 1.38}, {t: 21.1, cx: 842, k: 1.38}, {t: 21.8, cx: 1019, k: 1.38}, {t: 25.233, cx: 866, k: 1.38}],
+  tparts: [['He Launched '], ['Nana Hats', '#e5161d'], [' From His '], ['Living Room Couch', '#12a83a']], title: ['He Launched ', 'Nana Hats', ' From His Living Room Couch'], emoji: '1f633',
+  acts: [{t: 18.7, text: '*15,000 UNITS*', st: 'checking_orange', d: 1.3}, {t: 20.95, text: '*$483K*', st: 'money_lime', d: 1.5}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 20.95, col: '#3dff5a'}, {t: 25.15, col: '#ff2a2a'}], punch: [20.95, 25.15],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 20.95, f: 'g-money-sfx', v: 0.3, d: 3.08}, {t: 25.15, f: 'user-vine-boom', v: 0.7, d: 1.31}]});
+
+const NANA_FLY = mk({src: 'nana/fly.mp4', words: NANAF as Wd[], capWord: true, introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1620, music: ['Sneaky_Snitch.mp3', 0.22, 0], capKey: {}, black: [], end: '', endEmoji: '1f62d',
+  // 12-24 Peter offers half → Mark "I do the other half… two continents" → 15% + 15% → Lori "very very very aggressive, you haven't heard from the fruit fly"
+  segs: [[0, 30.0]],
+  shots: [{t: 0.0, cx: 1008, k: 1.38}, {t: 0.767, cx: 835, k: 1.38}, {t: 2.0, cx: 904, k: 1.38}, {t: 3.167, cx: 877, k: 1.38}, {t: 4.333, cx: 936, k: 1.38}, {t: 5.433, cx: 960, k: 1.38}, {t: 6.633, cx: 999, k: 1.38}, {t: 7.933, cx: 540, k: 1.38}, {t: 10.767, cx: 960, k: 1.38}, {t: 13.467, cx: 1010, k: 1.38}, {t: 15.2, cx: 1026, k: 1.38}, {t: 15.967, cx: 940, k: 1.38}, {t: 16.933, cx: 1380, k: 1.38}, {t: 19.1, cx: 960, k: 1.38}, {t: 20.367, cx: 1040, k: 1.38}, {t: 21.267, cx: 1016, k: 1.38}, {t: 22.133, cx: 796, k: 1.38}, {t: 24.567, cx: 876, k: 1.38}, {t: 26.067, cx: 909, k: 1.38}, {t: 27.667, cx: 912, k: 1.38}],
+  tparts: [['Lori Called Herself The '], ['Fruit Fly', '#e5161d'], [' For '], ['Nana Hats', '#12a83a']], title: ['Lori Called Herself The ', 'Fruit Fly', ' For Nana Hats'], emoji: '1f62d',
+  acts: [{t: 5.0, text: '*MARK JUMPS IN*', st: 'checking_orange', d: 1.3}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 28.5, col: '#ff2a2a'}, {t: 29.0, col: '#ff2a2a'}], punch: [28.5],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 28.5, f: 'user-vine-boom', v: 0.7, d: 1.31}, {t: 29.0, f: 'user-tuco-get-out', v: 0.9, d: 1.04}]});
+
+export const Modo = {NanaKing: NANA_KING.Comp, NanaCouch: NANA_COUCH.Comp, NanaFly: NANA_FLY.Comp, NanaKevinRat: NANA_KEVIN_RAT.Comp, NanaSociety: NANA_SOCIETY.Comp, NanaPeel: NANA_PEEL.Comp, NanaMark: NANA_MARK.Comp, NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {NanaKing: Math.round(NANA_KING.total * 1000), NanaCouch: Math.round(NANA_COUCH.total * 1000), NanaFly: Math.round(NANA_FLY.total * 1000), NanaKevinRat: Math.round(NANA_KEVIN_RAT.total * 1000), NanaSociety: Math.round(NANA_SOCIETY.total * 1000), NanaPeel: Math.round(NANA_PEEL.total * 1000), NanaMark: Math.round(NANA_MARK.total * 1000), NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
