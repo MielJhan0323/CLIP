@@ -16,6 +16,7 @@ import WBO from './nick_boss.words.json';
 import WAG from './nick_agt.words.json';
 import WKR from './nick_kris.words.json';
 import WHA from './nick_happy.words.json';
+import WD2 from './nick_daughter2.words.json';
 import {G, PK, RD, Y, BL, makeAsp} from './aspire';
 
 const tw = TW as {text: string; startMs: number; endMs: number}[];
@@ -106,3 +107,8 @@ export const ASP_NICK_HAPPY = makeAsp({raw: true, src: 'aspire/nick/happy.mp4', 
   shots: [[0.0, 0.497, 0.348, 0.285], [0.63, 0.433, 0.332, 0.269], [3.55, 0.501, 0.367, 0.276], [5.95, 0.442, 0.342, 0.259], [8.65, 0.488, 0.517, 0.415], [11.78, 0.454, 0.479, 0.371], [13.92, 0.49, 0.347, 0.28]], music: 'interstellar-piano.mp3'}, WHA as W);
 
 export const AspNickAgt = ASP_NICK_AGT.Comp, AspNickKris = ASP_NICK_KRIS.Comp, AspNickHappy = ASP_NICK_HAPPY.Comp;
+
+// 12-24 daughter part 2: the girls question → credit to Mariah, focused on school, 4 more girls, "you know I can't judge you"
+export const ASP_NICK_DAUGHTER2 = makeAsp({raw: true, src: 'aspire/nick/daughter2.mp4', title: 'Nick Cannon On Raising His Daughter: ["You Know I Can\'t Judge You"]', segs: [[0, 26.95]],
+  shots: [[0.0, 0.41, 0.346, 0.257], [2.95, 0.509, 0.356, 0.325], [13.98, 0.452, 0.281, 0.265], [16.92, 0.514, 0.316, 0.324], [26.65, 0.439, 0.447, 0.387]], music: 'experience-einaudi.mp3'}, WD2 as W);
+export const AspNickDaughter2 = ASP_NICK_DAUGHTER2.Comp;
