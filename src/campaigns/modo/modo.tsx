@@ -32,6 +32,7 @@ import NANAC from './nana_couch.words.json';
 import NANAF from './nana_fly.words.json';
 import NANAM from './nana_mark.words.json';
 import BTG from './bt_garlic.words.json';
+import BTC from './bt_chilli.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -341,6 +342,25 @@ const BT_WORMS = mk({src: 'bt/worms_v6.mp4', words: BTW5 as Wd[], capWord: true,
     {t: 10.73, f: 'user-gunshot', v: 1.0, d: 3.71}, {t: 12.05, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 19.3, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
   end: '', endEmoji: '1f62d'});
 
+const BT_CHILLI = mk({src: 'bt/chilli.mp4', words: BTC as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
+  // 12-25 Ep 3 (Clipfarm brief): "six hottest chillies" 736.3–745.25 | James "lovely textures… default" 1072.2–1077.45 | reveal 3-2-1 → "No!" 1104.2–1112.95
+  // | 0.5× replay of James's reaction 1110.6–1112.4 (Let Me Know slowed) | "You're crying… not incapacitated" 1121.4–1128.3 @1.2× pitched, demucs vocals
+  music: ['ts-pmo.mp3', 0.4, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 19.13, 3.6],
+  capKey: {},
+  segs: [[0, 29.13]],
+  shots: [{t: 0, cx: 1100, k: 1.38}, {t: 1.067, cx: 960, k: 1.38}, {t: 2.833, cx: 960, k: 1.38}, {t: 4.767, cx: 960, k: 1.38}, {t: 7.433, cx: 600, k: 1.38},
+    {t: 9.267, cx: 720, k: 1.38}, {t: 11.867, cx: 840, k: 1.38}, {t: 13.267, cx: 960, k: 1.38}, {t: 16.4, cx: 720, k: 1.38}, {t: 17.533, cx: 1300, k: 1.38},
+    {t: 17.9, cx: 600, k: 1.38}, {t: 19.167, cx: 960, k: 1.38}, {t: 19.967, cx: 720, k: 1.7}, {t: 22.767, cx: 1020, k: 1.38}, {t: 23.8, cx: 860, k: 1.38},
+    {t: 24.7, cx: 960, k: 1.38}, {t: 26.767, cx: 1120, k: 1.38}],
+  tparts: [['He Ate The '], ['6 Hottest Chillies', '#e5161d'], [' And Called It '], ['Lovely', '#12a83a']], title: ['He Ate The ', '6 Hottest Chillies', ' And Called It Lovely'], emoji: '1f62d',
+  acts: [{t: 4.8, text: '*6 HOTTEST CHILLIES*', st: 'checking_orange', d: 2.0}, {t: 9.3, text: '*STRAIGHT FACE*', st: 'checking_orange', d: 1.4},
+    {t: 15.5, text: '*HE HAD IT*', st: 'checking_orange', d: 1.2}, {t: 22.8, text: '*CRYING*', st: 'checking_orange', d: 0.9}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 7.3, col: '#ff2a2a'}, {t: 15.0, col: '#ffffff'}, {t: 28.4, col: '#ff2a2a'}], black: [],
+  punch: [],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 7.3, f: 'g-fahhh-sfx', v: 0.5, d: 2.32}, {t: 9.67, f: 'g-riser-loud', v: 0.3, d: 5.33},
+    {t: 15.0, f: 'user-gunshot', v: 1.0, d: 3.71}, {t: 22.75, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 28.4, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
+  end: '', endEmoji: '1f62d'});
+
 const BT_GARLIC = mk({src: 'bt/garlic_v1.mp4', words: BTG as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
   // 12-22 clone of ref5 "The dumpling was raw Garlic??" on the BT_WORMS v6 recipe: ep2 739.85–750 | reveal 926.3–929.35 | 932.72–934.7 | 959.88–964.8 @1.2× pitched,
   // demucs vocals, + 0.5× replay of William raising his glass (927.3–929, Let Me Know slowed)
@@ -446,5 +466,5 @@ const NANA_FLY = mk({src: 'nana/fly.mp4', words: NANAF as Wd[], capWord: true, i
   flashes: [{t: 0.02, col: '#3dff5a'}, {t: 28.5, col: '#ff2a2a'}, {t: 29.0, col: '#ff2a2a'}], punch: [28.5],
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 28.5, f: 'user-vine-boom', v: 0.7, d: 1.31}, {t: 29.0, f: 'user-tuco-get-out', v: 0.9, d: 1.04}]});
 
-export const Modo = {NanaKing: NANA_KING.Comp, NanaCouch: NANA_COUCH.Comp, NanaFly: NANA_FLY.Comp, NanaKevinRat: NANA_KEVIN_RAT.Comp, NanaSociety: NANA_SOCIETY.Comp, NanaPeel: NANA_PEEL.Comp, NanaMark: NANA_MARK.Comp, NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {NanaKing: Math.round(NANA_KING.total * 1000), NanaCouch: Math.round(NANA_COUCH.total * 1000), NanaFly: Math.round(NANA_FLY.total * 1000), NanaKevinRat: Math.round(NANA_KEVIN_RAT.total * 1000), NanaSociety: Math.round(NANA_SOCIETY.total * 1000), NanaPeel: Math.round(NANA_PEEL.total * 1000), NanaMark: Math.round(NANA_MARK.total * 1000), NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+export const Modo = {BtChilli: BT_CHILLI.Comp, NanaKing: NANA_KING.Comp, NanaCouch: NANA_COUCH.Comp, NanaFly: NANA_FLY.Comp, NanaKevinRat: NANA_KEVIN_RAT.Comp, NanaSociety: NANA_SOCIETY.Comp, NanaPeel: NANA_PEEL.Comp, NanaMark: NANA_MARK.Comp, NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {BtChilli: Math.round(BT_CHILLI.total * 1000), NanaKing: Math.round(NANA_KING.total * 1000), NanaCouch: Math.round(NANA_COUCH.total * 1000), NanaFly: Math.round(NANA_FLY.total * 1000), NanaKevinRat: Math.round(NANA_KEVIN_RAT.total * 1000), NanaSociety: Math.round(NANA_SOCIETY.total * 1000), NanaPeel: Math.round(NANA_PEEL.total * 1000), NanaMark: Math.round(NANA_MARK.total * 1000), NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
