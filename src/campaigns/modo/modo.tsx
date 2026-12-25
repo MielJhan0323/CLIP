@@ -36,6 +36,8 @@ import BTC from './bt_chilli.words.json';
 import BTB from './bt_beer.words.json';
 import BTN from './bt_natto.words.json';
 import BTO from './bt_nobody.words.json';
+import BTP from './bt_plate.words.json';
+import BTM from './bt_mezcal.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -404,6 +406,34 @@ const BT_NOBODY = mk({src: 'bt/nobody.mp4', words: BTO as Wd[], capWord: true, i
     {t: 17.5, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 27.4, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
   end: '', endEmoji: '1f62d'});
 
+const BT_PLATE = mk({src: 'bt/plate.mp4', words: BTP as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
+  // 12-25 Ep 3: "would you like to see the chillies" 779.75–792.3 | 0.5× replay of the shocked face 784.5–786 | chilli names 792.7–802.5 | "I just want to survive" 802.6–810.2
+  music: ['ts-pmo.mp3', 0.4, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 10.46, 3.0],
+  capKey: {}, segs: [[0, 28.59]],
+  shots: [{t: 0, cx: 960, k: 1.38}, {t: 2.533, cx: 1024, k: 1.38}, {t: 4.1, cx: 1080, k: 1.38}, {t: 5.267, cx: 1150, k: 1.38}, {t: 8.767, cx: 1250, k: 1.38},
+    {t: 9.8, cx: 960, k: 1.38}, {t: 10.467, cx: 1100, k: 1.38}, {t: 13.433, cx: 960, k: 1.38}, {t: 15.067, cx: 960, k: 1.38}, {t: 18.4, cx: 960, k: 1.38},
+    {t: 20.1, cx: 871, k: 1.38}, {t: 21.5, cx: 960, k: 1.38}, {t: 22.833, cx: 963, k: 1.38}, {t: 23.433, cx: 960, k: 1.38}, {t: 25.767, cx: 960, k: 1.38}, {t: 27.8, cx: 971, k: 1.38}],
+  tparts: [['They Showed Them The '], ['Chillies', '#e5161d'], [' And Everyone '], ['Panicked', '#12a83a']], title: ['They Showed Them The ', 'Chillies', ' And Everyone Panicked'], emoji: '1f62d',
+  acts: [{t: 6.0, text: '*GLOVES ON*', st: 'checking_orange', d: 1.2}, {t: 14.8, text: '*DEATH SPIRAL CHILLIES*', st: 'checking_orange', d: 1.8}, {t: 26.6, text: '*JUST SURVIVE*', st: 'checking_orange', d: 1.2}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 5.15, col: '#ff2a2a'}, {t: 10.46, col: '#ff2a2a'}, {t: 27.9, col: '#ff2a2a'}], black: [],
+  punch: [],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 5.15, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 10.46, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 27.9, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
+  end: '', endEmoji: '1f62d'});
+
+const BT_MEZCAL = mk({src: 'bt/mezcal.mp4', words: BTM as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
+  // 12-25 Ep 3 midway cheers: "£500 worth of Mezcal" 661.45–674 | 0.5× replay of the kitchen crew 673–674.5 | "take this bottle back… missing out" 674–687.5 | "fill it with Mezcal?" 689.7–692.85
+  music: ['ts-pmo.mp3', 0.4, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 10.46, 3.0],
+  capKey: {}, segs: [[0, 27.99]],
+  shots: [{t: 0, cx: 1380, k: 1.38}, {t: 4.433, cx: 960, k: 1.38}, {t: 6.9, cx: 1150, k: 1.38}, {t: 9.3, cx: 960, k: 1.38}, {t: 14.0, cx: 960, k: 1.38},
+    {t: 16.267, cx: 1380, k: 1.38}, {t: 18.267, cx: 960, k: 1.38}, {t: 21.967, cx: 1380, k: 1.38}, {t: 24.767, cx: 960, k: 1.38}, {t: 25.2, cx: 900, k: 1.38}],
+  tparts: [['She Brought '], ['£500 Mezcal', '#e5161d'], [" And Didn't "], ['Share It', '#12a83a']], title: ['She Brought ', '£500 Mezcal', " And Didn't Share It"], emoji: '1f62d',
+  acts: [{t: 7.3, text: '*£500 MEZCAL*', st: 'money_lime', d: 1.2}, {t: 10.6, text: '*CHEFS WATCHING*', st: 'checking_orange', d: 1.4}, {t: 21.0, text: '*NO SHARING*', st: 'checking_orange', d: 1.2}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 8.5, col: '#3dff5a'}, {t: 10.46, col: '#ff2a2a'}, {t: 24.9, col: '#ff2a2a'}, {t: 27.25, col: '#ff2a2a'}], black: [],
+  punch: [],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 8.5, f: 'g-money-sfx', v: 0.3, d: 3.08}, {t: 10.46, f: 'user-vine-boom', v: 0.8, d: 1.31},
+    {t: 24.9, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 27.25, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
+  end: '', endEmoji: '1f62d'});
+
 const BT_GARLIC = mk({src: 'bt/garlic_v1.mp4', words: BTG as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
   // 12-22 clone of ref5 "The dumpling was raw Garlic??" on the BT_WORMS v6 recipe: ep2 739.85–750 | reveal 926.3–929.35 | 932.72–934.7 | 959.88–964.8 @1.2× pitched,
   // demucs vocals, + 0.5× replay of William raising his glass (927.3–929, Let Me Know slowed)
@@ -509,5 +539,5 @@ const NANA_FLY = mk({src: 'nana/fly.mp4', words: NANAF as Wd[], capWord: true, i
   flashes: [{t: 0.02, col: '#3dff5a'}, {t: 28.5, col: '#ff2a2a'}, {t: 29.0, col: '#ff2a2a'}], punch: [28.5],
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 28.5, f: 'user-vine-boom', v: 0.7, d: 1.31}, {t: 29.0, f: 'user-tuco-get-out', v: 0.9, d: 1.04}]});
 
-export const Modo = {BtBeer: BT_BEER.Comp, BtNatto: BT_NATTO.Comp, BtNobody: BT_NOBODY.Comp, BtChilli: BT_CHILLI.Comp, NanaKing: NANA_KING.Comp, NanaCouch: NANA_COUCH.Comp, NanaFly: NANA_FLY.Comp, NanaKevinRat: NANA_KEVIN_RAT.Comp, NanaSociety: NANA_SOCIETY.Comp, NanaPeel: NANA_PEEL.Comp, NanaMark: NANA_MARK.Comp, NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {BtBeer: Math.round(BT_BEER.total * 1000), BtNatto: Math.round(BT_NATTO.total * 1000), BtNobody: Math.round(BT_NOBODY.total * 1000), BtChilli: Math.round(BT_CHILLI.total * 1000), NanaKing: Math.round(NANA_KING.total * 1000), NanaCouch: Math.round(NANA_COUCH.total * 1000), NanaFly: Math.round(NANA_FLY.total * 1000), NanaKevinRat: Math.round(NANA_KEVIN_RAT.total * 1000), NanaSociety: Math.round(NANA_SOCIETY.total * 1000), NanaPeel: Math.round(NANA_PEEL.total * 1000), NanaMark: Math.round(NANA_MARK.total * 1000), NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+export const Modo = {BtPlate: BT_PLATE.Comp, BtMezcal: BT_MEZCAL.Comp, BtBeer: BT_BEER.Comp, BtNatto: BT_NATTO.Comp, BtNobody: BT_NOBODY.Comp, BtChilli: BT_CHILLI.Comp, NanaKing: NANA_KING.Comp, NanaCouch: NANA_COUCH.Comp, NanaFly: NANA_FLY.Comp, NanaKevinRat: NANA_KEVIN_RAT.Comp, NanaSociety: NANA_SOCIETY.Comp, NanaPeel: NANA_PEEL.Comp, NanaMark: NANA_MARK.Comp, NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {BtPlate: Math.round(BT_PLATE.total * 1000), BtMezcal: Math.round(BT_MEZCAL.total * 1000), BtBeer: Math.round(BT_BEER.total * 1000), BtNatto: Math.round(BT_NATTO.total * 1000), BtNobody: Math.round(BT_NOBODY.total * 1000), BtChilli: Math.round(BT_CHILLI.total * 1000), NanaKing: Math.round(NANA_KING.total * 1000), NanaCouch: Math.round(NANA_COUCH.total * 1000), NanaFly: Math.round(NANA_FLY.total * 1000), NanaKevinRat: Math.round(NANA_KEVIN_RAT.total * 1000), NanaSociety: Math.round(NANA_SOCIETY.total * 1000), NanaPeel: Math.round(NANA_PEEL.total * 1000), NanaMark: Math.round(NANA_MARK.total * 1000), NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
