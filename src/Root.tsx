@@ -505,6 +505,10 @@ export const RemotionRoot = () => (
   <Composition id="ModoBtWorms" component={Modo.BtWorms} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtWorms / 1000) * 30)} />
   <Composition id="ModoBtGarlic" component={Modo.BtGarlic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtGarlic / 1000) * 30)} />
   <Composition id="ModoBtChilli" component={Modo.BtChilli} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtChilli / 1000) * 30)} />
+  <Composition id="ModoBtMayo" component={Modo.BtMayo} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtMayo / 1000) * 30)} />
+  <Composition id="ModoBtReview" component={Modo.BtReview} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtReview / 1000) * 30)} />
+  <Composition id="ModoBtSub" component={Modo.BtSub} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtSub / 1000) * 30)} />
+  <Composition id="ModoBtTap" component={Modo.BtTap} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtTap / 1000) * 30)} />
   <Composition id="ModoBtHoff" component={Modo.BtHoff} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtHoff / 1000) * 30)} />
   <Composition id="ModoBtStatic" component={Modo.BtStatic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtStatic / 1000) * 30)} />
   <Composition id="ModoBtEars" component={Modo.BtEars} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtEars / 1000) * 30)} />
