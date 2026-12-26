@@ -439,15 +439,15 @@ const BT_MEZCAL = mk({src: 'bt/mezcal.mp4', words: BTM as Wd[], capWord: true, i
   end: '', endEmoji: '1f62d'});
 
 const BT_HOFF = mk({src: 'bt/hoff.mp4', words: BTH as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
-  // 12-26 Ep 3: chugging 126.6-133.45 | 0.5x replay James drinking 130-131.6 | polished that off 169-174.55 | deep fear he has the bad one 229.1-235.75
-  music: ['ts-pmo.mp3', 0.4, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 5.71, 3.2],
-  capKey: {}, segs: [[0, 19.71]],
-  shots: [{t: 0.0, cx: 580, k: 1.38}, {t: 0.1, cx: 966, k: 1.38}, {t: 0.967, cx: 1377, k: 1.38}, {t: 2.0, cx: 1380, k: 1.38}, {t: 2.867, cx: 960, k: 1.38}, {t: 5.067, cx: 871, k: 1.38}, {t: 5.733, cx: 1189, k: 1.38}, {t: 5.8, cx: 960, k: 1.38}, {t: 8.933, cx: 747, k: 1.38}, {t: 9.9, cx: 1380, k: 1.38}, {t: 11.3, cx: 974, k: 1.38}, {t: 12.067, cx: 1380, k: 1.38}, {t: 13.567, cx: 960, k: 1.38}, {t: 14.233, cx: 568, k: 1.38}, {t: 15.733, cx: 960, k: 1.38}, {t: 16.867, cx: 1029, k: 1.38}],
+  // 12-26 Ep 3: chugging 126.6-133.45 | (no slow replay, user 12-26) | polished that off 169-174.55 | deep fear he has the bad one 229.1-235.75
+  music: ['ts-pmo.mp3', 0.4, 0],
+  capKey: {}, segs: [[0, 16.51]],
+  shots: [{t: 0.0, cx: 580, k: 1.38}, {t: 0.1, cx: 966, k: 1.38}, {t: 0.967, cx: 1377, k: 1.38}, {t: 2.0, cx: 1380, k: 1.38}, {t: 2.867, cx: 960, k: 1.38}, {t: 5.067, cx: 739, k: 1.38}, {t: 6.7, cx: 1380, k: 1.38}, {t: 8.1, cx: 974, k: 1.38}, {t: 8.867, cx: 1380, k: 1.38}, {t: 10.367, cx: 960, k: 1.38}, {t: 11.033, cx: 568, k: 1.38}, {t: 12.533, cx: 960, k: 1.38}, {t: 13.667, cx: 1029, k: 1.38}],
   tparts: [["He Downed His "], ["Beer Dal", "#e5161d"], [" Not Knowing If It Was "], ["75% Alcohol", "#12a83a"]], title: ["He Downed His ", "Beer Dal", " Not Knowing If It Was 75% Alcohol"], emoji: '1f62d',
-  acts: [{t: 4.0, text: "*CHUGS IT*", st: 'checking_orange', d: 1.0}, {t: 11.3, text: "*POLISHED OFF*", st: 'checking_orange', d: 1.2}, {t: 14.5, text: "*DEEP FEAR*", st: 'checking_orange', d: 1.2}],
-  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 3.96, col: '#ff2a2a'}, {t: 5.71, col: '#ff2a2a'}, {t: 18.95, col: '#ff2a2a'}], black: [],
+  acts: [{t: 4.0, text: "*CHUGS IT*", st: 'checking_orange', d: 1.0}, {t: 8.1, text: "*POLISHED OFF*", st: 'checking_orange', d: 1.2}, {t: 11.3, text: "*DEEP FEAR*", st: 'checking_orange', d: 1.2}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 3.96, col: '#ff2a2a'}, {t: 5.71, col: '#ff2a2a'}, {t: 15.78, col: '#ff2a2a'}], black: [],
   punch: [],
-  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 3.96, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 5.71, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 18.95, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 3.96, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 5.71, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 15.78, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
   end: '', endEmoji: '1f62d'});
 
 const BT_STATIC = mk({src: 'bt/static.mp4', words: BTS as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
