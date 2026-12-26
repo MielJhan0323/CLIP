@@ -38,6 +38,10 @@ import BTN from './bt_natto.words.json';
 import BTO from './bt_nobody.words.json';
 import BTP from './bt_plate.words.json';
 import BTM from './bt_mezcal.words.json';
+import BTH from './bt_hoff.words.json';
+import BTS from './bt_static.words.json';
+import BTE from './bt_ears.words.json';
+import BTL from './bt_loser.words.json';
 
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
@@ -434,6 +438,54 @@ const BT_MEZCAL = mk({src: 'bt/mezcal.mp4', words: BTM as Wd[], capWord: true, i
     {t: 24.9, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 27.25, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
   end: '', endEmoji: '1f62d'});
 
+const BT_HOFF = mk({src: 'bt/hoff.mp4', words: BTH as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
+  // 12-26 Ep 3: chugging 126.6-133.45 | 0.5x replay James drinking 130-131.6 | polished that off 169-174.55 | deep fear he has the bad one 229.1-235.75
+  music: ['ts-pmo.mp3', 0.4, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 5.71, 3.2],
+  capKey: {}, segs: [[0, 19.71]],
+  shots: [{t: 0.0, cx: 580, k: 1.38}, {t: 0.1, cx: 966, k: 1.38}, {t: 0.967, cx: 1377, k: 1.38}, {t: 2.0, cx: 1380, k: 1.38}, {t: 2.867, cx: 960, k: 1.38}, {t: 5.067, cx: 871, k: 1.38}, {t: 5.733, cx: 1189, k: 1.38}, {t: 5.8, cx: 960, k: 1.38}, {t: 8.933, cx: 747, k: 1.38}, {t: 9.9, cx: 1380, k: 1.38}, {t: 11.3, cx: 974, k: 1.38}, {t: 12.067, cx: 1380, k: 1.38}, {t: 13.567, cx: 960, k: 1.38}, {t: 14.233, cx: 568, k: 1.38}, {t: 15.733, cx: 960, k: 1.38}, {t: 16.867, cx: 1029, k: 1.38}],
+  tparts: [["He Downed His "], ["Beer Dal", "#e5161d"], [" Not Knowing If It Was "], ["75% Alcohol", "#12a83a"]], title: ["He Downed His ", "Beer Dal", " Not Knowing If It Was 75% Alcohol"], emoji: '1f62d',
+  acts: [{t: 4.0, text: "*CHUGS IT*", st: 'checking_orange', d: 1.0}, {t: 11.3, text: "*POLISHED OFF*", st: 'checking_orange', d: 1.2}, {t: 14.5, text: "*DEEP FEAR*", st: 'checking_orange', d: 1.2}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 3.96, col: '#ff2a2a'}, {t: 5.71, col: '#ff2a2a'}, {t: 18.95, col: '#ff2a2a'}], black: [],
+  punch: [],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 3.96, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 5.71, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 18.95, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
+  end: '', endEmoji: '1f62d'});
+
+const BT_STATIC = mk({src: 'bt/static.mp4', words: BTS as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
+  // 12-26 Ep 3: Szechuan round: licking static 457.2-461.3 | cant talk 450.3-451.85 | buzz/hot flush 461.6-467.1 | lip shake 476-477.5 | 0.5x replay 478-479.6 | Becky pinching 479.4-486.3
+  music: ['ts-pmo.mp3', 0.4, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 10.54, 3.2],
+  capKey: {}, segs: [[0, 20.17]],
+  shots: [{t: 0.0, cx: 970, k: 1.38}, {t: 1.833, cx: 1380, k: 1.38}, {t: 3.433, cx: 921, k: 1.38}, {t: 4.7, cx: 960, k: 1.38}, {t: 5.0, cx: 960, k: 1.38}, {t: 6.267, cx: 960, k: 1.38}, {t: 9.133, cx: 1380, k: 1.38}, {t: 9.333, cx: 960, k: 1.38}, {t: 9.6, cx: 1379, k: 1.38}, {t: 11.233, cx: 804, k: 1.38}, {t: 13.633, cx: 707, k: 1.38}, {t: 13.8, cx: 791, k: 1.38}, {t: 13.9, cx: 709, k: 1.38}, {t: 15.0, cx: 960, k: 1.38}, {t: 16.1, cx: 1094, k: 1.38}, {t: 18.167, cx: 960, k: 1.38}, {t: 19.533, cx: 1380, k: 1.38}],
+  tparts: [["Their Tongues Were "], ["Buzzing", "#e5161d"], [" And Everyone Called It A "], ["Bluff", "#12a83a"]], title: ["Their Tongues Were ", "Buzzing", " And Everyone Called It A Bluff"], emoji: '1f62d',
+  acts: [{t: 3.5, text: "*CAN'T TALK*", st: 'checking_orange', d: 1.0}, {t: 8.4, text: "*HOT FLUSH*", st: 'checking_orange', d: 0.9}, {t: 14.0, text: "*PINCHING HERSELF*", st: 'checking_orange', d: 1.6}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 1.6, col: '#ff2a2a'}, {t: 10.54, col: '#ff2a2a'}, {t: 19.45, col: '#ff2a2a'}], black: [],
+  punch: [],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 1.6, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 10.54, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 19.45, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
+  end: '', endEmoji: '1f62d'});
+
+const BT_EARS = mk({src: 'bt/ears.mp4', words: BTE as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
+  // 12-26 Ep 3: blindfold round: superpowers 1035.9-1039.9 | voice quivers 1040.9-1048.35 | sweet sound of perspiration 1048.4-1051.75 | starting to sweat 1001.9-1006.3
+  music: ['ts-pmo.mp3', 0.4, 0],
+  capKey: {}, segs: [[0, 16.62]],
+  shots: [{t: 0.0, cx: 1380, k: 1.38}, {t: 3.3, cx: 960, k: 1.38}, {t: 3.8, cx: 860, k: 1.38}, {t: 8.0, cx: 960, k: 1.38}, {t: 9.0, cx: 860, k: 1.38}, {t: 9.6, cx: 638, k: 1.38}, {t: 11.0, cx: 1380, k: 1.38}, {t: 12.333, cx: 960, k: 1.38}],
+  tparts: [["He Got Blindfolded And Gained "], ["Superpowers", "#e5161d"], [" In His "], ["Ears", "#12a83a"]], title: ["He Got Blindfolded And Gained ", "Superpowers", " In His Ears"], emoji: '1f62d',
+  acts: [{t: 1.9, text: "*SUPERPOWERS*", st: 'checking_orange', d: 1.2}, {t: 6.0, text: "*LISTENING*", st: 'checking_orange', d: 1.2}, {t: 14.1, text: "*SWEATING*", st: 'checking_orange', d: 1.0}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 3.2, col: '#ff2a2a'}, {t: 12.2, col: '#ff2a2a'}, {t: 15.9, col: '#ff2a2a'}], black: [],
+  punch: [],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 3.2, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 12.2, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 15.9, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
+  end: '', endEmoji: '1f62d'});
+
+const BT_LOSER = mk({src: 'bt/loser.mp4', words: BTL as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
+  // 12-26 Ep 3: results: massive loser its us minus seven 1437.1-1446.95 | not a fix 1447.2-1453.1 | three ladies 1458.8-1464.3 | 0.5x replay 1462.9-1464.4 | James wins 1465.3-1468.9 | I suffered 1473.4-1477.35
+  music: ['ts-pmo.mp3', 0.4, 0], swap: ['let-me-know-slowed.mp3', 0.35, 0, 17.71, 3.2],
+  capKey: {}, segs: [[0, 27.65]],
+  shots: [{t: 0.0, cx: 960, k: 1.38}, {t: 1.1, cx: 944, k: 1.38}, {t: 4.267, cx: 960, k: 1.38}, {t: 5.633, cx: 960, k: 1.38}, {t: 8.2, cx: 960, k: 1.38}, {t: 13.133, cx: 616, k: 1.38}, {t: 13.333, cx: 960, k: 1.38}, {t: 15.9, cx: 1027, k: 1.38}, {t: 16.8, cx: 840, k: 1.38}, {t: 17.733, cx: 1025, k: 1.38}, {t: 18.3, cx: 594, k: 1.38}, {t: 20.533, cx: 1380, k: 1.38}, {t: 20.733, cx: 960, k: 1.38}, {t: 22.167, cx: 960, k: 1.38}, {t: 23.733, cx: 960, k: 1.38}, {t: 24.633, cx: 960, k: 1.38}, {t: 25.967, cx: 1009, k: 1.38}],
+  tparts: [["The Hosts Lost Their Own "], ["Game Show", "#e5161d"], [" With "], ["-7 Points", "#12a83a"]], title: ["The Hosts Lost Their Own ", "Game Show", " With -7 Points"], emoji: '1f62d',
+  acts: [{t: 5.0, text: "*-7 POINTS*", st: 'checking_orange', d: 1.2}, {t: 9.8, text: "*NOT A FIX*", st: 'checking_orange', d: 1.0}, {t: 21.4, text: "*JAMES WINS*", st: 'checking_orange', d: 1.2}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 3.62, col: '#ff2a2a'}, {t: 7.05, col: '#ff2a2a'}, {t: 17.71, col: '#ffffff'}, {t: 26.95, col: '#ff2a2a'}], black: [],
+  punch: [],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 3.62, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 7.05, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 26.95, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
+  end: '', endEmoji: '1f62d'});
+
 const BT_GARLIC = mk({src: 'bt/garlic_v1.mp4', words: BTG as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
   // 12-22 clone of ref5 "The dumpling was raw Garlic??" on the BT_WORMS v6 recipe: ep2 739.85–750 | reveal 926.3–929.35 | 932.72–934.7 | 959.88–964.8 @1.2× pitched,
   // demucs vocals, + 0.5× replay of William raising his glass (927.3–929, Let Me Know slowed)
@@ -539,5 +591,5 @@ const NANA_FLY = mk({src: 'nana/fly.mp4', words: NANAF as Wd[], capWord: true, i
   flashes: [{t: 0.02, col: '#3dff5a'}, {t: 28.5, col: '#ff2a2a'}, {t: 29.0, col: '#ff2a2a'}], punch: [28.5],
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 28.5, f: 'user-vine-boom', v: 0.7, d: 1.31}, {t: 29.0, f: 'user-tuco-get-out', v: 0.9, d: 1.04}]});
 
-export const Modo = {BtPlate: BT_PLATE.Comp, BtMezcal: BT_MEZCAL.Comp, BtBeer: BT_BEER.Comp, BtNatto: BT_NATTO.Comp, BtNobody: BT_NOBODY.Comp, BtChilli: BT_CHILLI.Comp, NanaKing: NANA_KING.Comp, NanaCouch: NANA_COUCH.Comp, NanaFly: NANA_FLY.Comp, NanaKevinRat: NANA_KEVIN_RAT.Comp, NanaSociety: NANA_SOCIETY.Comp, NanaPeel: NANA_PEEL.Comp, NanaMark: NANA_MARK.Comp, NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {BtPlate: Math.round(BT_PLATE.total * 1000), BtMezcal: Math.round(BT_MEZCAL.total * 1000), BtBeer: Math.round(BT_BEER.total * 1000), BtNatto: Math.round(BT_NATTO.total * 1000), BtNobody: Math.round(BT_NOBODY.total * 1000), BtChilli: Math.round(BT_CHILLI.total * 1000), NanaKing: Math.round(NANA_KING.total * 1000), NanaCouch: Math.round(NANA_COUCH.total * 1000), NanaFly: Math.round(NANA_FLY.total * 1000), NanaKevinRat: Math.round(NANA_KEVIN_RAT.total * 1000), NanaSociety: Math.round(NANA_SOCIETY.total * 1000), NanaPeel: Math.round(NANA_PEEL.total * 1000), NanaMark: Math.round(NANA_MARK.total * 1000), NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+export const Modo = {BtHoff: BT_HOFF.Comp, BtStatic: BT_STATIC.Comp, BtEars: BT_EARS.Comp, BtLoser: BT_LOSER.Comp, BtPlate: BT_PLATE.Comp, BtMezcal: BT_MEZCAL.Comp, BtBeer: BT_BEER.Comp, BtNatto: BT_NATTO.Comp, BtNobody: BT_NOBODY.Comp, BtChilli: BT_CHILLI.Comp, NanaKing: NANA_KING.Comp, NanaCouch: NANA_COUCH.Comp, NanaFly: NANA_FLY.Comp, NanaKevinRat: NANA_KEVIN_RAT.Comp, NanaSociety: NANA_SOCIETY.Comp, NanaPeel: NANA_PEEL.Comp, NanaMark: NANA_MARK.Comp, NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {BtHoff: Math.round(BT_HOFF.total * 1000), BtStatic: Math.round(BT_STATIC.total * 1000), BtEars: Math.round(BT_EARS.total * 1000), BtLoser: Math.round(BT_LOSER.total * 1000), BtPlate: Math.round(BT_PLATE.total * 1000), BtMezcal: Math.round(BT_MEZCAL.total * 1000), BtBeer: Math.round(BT_BEER.total * 1000), BtNatto: Math.round(BT_NATTO.total * 1000), BtNobody: Math.round(BT_NOBODY.total * 1000), BtChilli: Math.round(BT_CHILLI.total * 1000), NanaKing: Math.round(NANA_KING.total * 1000), NanaCouch: Math.round(NANA_COUCH.total * 1000), NanaFly: Math.round(NANA_FLY.total * 1000), NanaKevinRat: Math.round(NANA_KEVIN_RAT.total * 1000), NanaSociety: Math.round(NANA_SOCIETY.total * 1000), NanaPeel: Math.round(NANA_PEEL.total * 1000), NanaMark: Math.round(NANA_MARK.total * 1000), NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
