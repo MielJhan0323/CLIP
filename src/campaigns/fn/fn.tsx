@@ -38,6 +38,7 @@ import timAfkCW from './tim_afkc.words.json';
 import timToyW from './tim_toy.words.json';
 import timToyCW from './tim_toyc.words.json';
 import timStance2W from './tim_stance2.words.json';
+import qjStealW from './qj_steal.words.json';
 import timFppW from './tim_fpp.words.json';
 import timMeetW from './tim_meet.words.json';
 import timSpellW from './tim_spell.words.json';
@@ -750,6 +751,13 @@ const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, 
   title: 'bro really [showed] it at the end', emoji: '1f480', words: timStance2W as W[], hi: ['post', 'alike', 'malone', '200', 'pound', 'difference', 'skinny', 'mimic', 'stance'],
   punch: [20.3, 43.75], flash: [[4.06, '#3DFF5A'], [20.36, '#FF2A2A'], [43.82, '#FF2A2A']],
   sfx: [[4.06, 'g-akward-sfx.mp3', 0.5], [6.7, 'g-fahhh-sfx.mp3', 0.45], [20.36, 'user-vine-boom.mp3', 0.2], [43.82, 'g-tuco-get-out.mp3', 0.6]]};
+// 12-27 UEFN campaign (Sydeon/QuarterJade/Masayoshi) demo: TIMSTANCE2 recipe on Steal the Brainrot, flashes/SFX from user ref (green/purple/white flash, vine boom, ding)
+const QJSTEAL: Cfg = {...TIMB, camX: 0, camY: 465, camW: 420, gameX: 1000, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/qj_steal.mp4',
+  segs: [[35.5, 40.0], [41.6, 50.6], [60.7, 63.0]],
+  acts: [[39.0, '*HE RAGE QUITS*', 1.0]],
+  title: 'QuarterJade stole his only brainrot… then he [left the server]', emoji: '1f62d', words: qjStealW as W[], hi: ['stole', 'dude', 'left', 'server', 'only', 'one', 'sorry', 'ruined', 'christmas'],
+  punch: [39.8, 48.45], flash: [[35.5, '#3DFF5A'], [39.8, '#B44DFF'], [48.45, '#FFFFFF'], [62.75, '#FF2A2A']],
+  sfx: [[35.5, 'g-akward-sfx.mp3', 0.5], [39.8, 'user-vine-boom.mp3', 0.25], [48.45, 'jorho-ting.mp3', 0.35], [62.75, 'user-tuco-get-out.mp3', 0.7]]};
 const TIMFPP: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_fpp.mp4',
   // 12-22 clone of ref "Shows Off His Post Malone Skin Then Eliminates Post Malone" on the TIMSTANCE2 recipe: same lines in the same order,
   // green flash on "why I'm sponsored", typed *BLASTING*, red flash on "also Post Malone", vine boom on "killed myself"
@@ -796,6 +804,6 @@ const TIMKIDS: Cfg = {...TIMB, camX: 10, camY: 400, camW: 460, music: ['rat-danc
   punch: [60.0, 72.15], flash: [[10.62, '#3DFF5A'], [14.05, '#FF2A2A'], [60.0, '#FF2A2A'], [64.5, '#FFFFFF'], [72.15, '#FF2A2A']],
   sfx: [[10.62, 'g-akward-sfx.mp3', 0.5], [14.05, 'g-fahhh-sfx.mp3', 0.3], [55.85, 'g-riser-sfx.mp3', 0.3], [60.0, 'user-gunshot.mp3', 0.5], [64.5, 'g-ding-sfx.mp3', 0.3],
     [70.75, 'user-vine-boom.mp3', 0.25], [72.15, 'user-tuco-get-out.mp3', 0.7]]};
-const C = {TimKids: TIMKIDS, TimMeal: TIMMEAL, TimFk: TIMFK, TimSpell: TIMSPELL, TimToy: TIMTOY, TimToy2: TIMTOY2, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+const C = {QjSteal: QJSTEAL, TimKids: TIMKIDS, TimMeal: TIMMEAL, TimFk: TIMFK, TimSpell: TIMSPELL, TimToy: TIMTOY, TimToy2: TIMTOY2, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
