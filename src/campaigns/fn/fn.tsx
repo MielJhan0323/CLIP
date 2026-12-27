@@ -3,6 +3,7 @@
 // gameplay half, *action* captions, punch-ins every ~2 s, one colour flash per key moment, matched single-hit SFX. Stream footage only, no logos,
 // no reveal stamp / progress bar / slanted text.
 import {loadFont} from '@remotion/fonts';
+loadFont({family: 'Anton', url: staticFile('fonts/anton-400-normal.woff2'), weight: '400'});
 import {pop, SAFE, COLORS, CAPTION} from '../../styles/capcutTheme';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, Easing, random, staticFile, useCurrentFrame} from 'remotion';
 import thorW from './thor.words.json';
@@ -86,6 +87,7 @@ type Cfg = {
   anims?: [number, 'sauceBroc' | 'butterMicro' | 'giftXbox', number][]; // animated sticker scenes under the subtitles (user 12-19)
   cc?: boolean; // CapCut anti-AI rules (user 12-20): spring pops, white captions w/ active word yellow/green, safe zones
   monoSlow?: boolean; tense?: [number, number]; noStep?: boolean; camOv?: ([number, number, number] | null)[]; gameOff?: number[]; blurAt?: [number, number]; faceFull?: {pieces: number[]; x: number; y: number; h: number}; ominous?: [number, number]; vo?: [number, string, number][]; // camOv = per-piece facecam crop [x,y,w]; gameOff = per-piece gameplay time offset (audio stays on piece time); vo = [piece index, sfx file, vol] voice callback played from that piece's start // slow-mo pieces in B&W (callback replay); src range that slowly desaturates + vignettes + ducks music (foreshadowing, user 12-20)
+  uefn?: Record<string, string>; // 12-27 Sydeon ref style: Anton caps seam title (word → colour), one small yellow word caption under it
   props?: [number, string, number][]; // [source s, staticFile path, dur] cut-out visual aid under the subtitles (user 12-19)
   ssj?: [number, number][]; endTag?: {from: number; text: string; emoji: string; cx: number; cy: number; b?: boolean; hype?: boolean; z?: number}; acts?: [number, string, number][]; camZoom?: [number, number][]; music?: [string, number, number?]; nameTag?: {at: number; name: string; x: number; y: number}; ssjXY?: [number, number]; ssjCut?: {dir: string; from: number; n: number; crop?: [number, number, number, number]}; seam?: string; titleSeam?: boolean; txt?: 'gm3' | 'capcut'; // person cut-out (scripts/person_cutout.py on the facecam crop) drawn OVER the aura so the face stays clear // user 12-08 "when they grunt add super saiyan sfx and vfx": gold aura + lightning + shake over source ranges; aura centre in frame px
 };
@@ -258,7 +260,16 @@ const Clip = ({c}: {c: Cfg}) => {
     {inFF ? null : c.seam ? <div style={{position: 'absolute', left: 0, right: 0, top: SEAM - 6, height: 12, background: '#fff', boxShadow: `0 0 14px 4px ${c.seam}, 0 0 34px 8px ${c.seam}`, opacity: 0.85 + 0.15 * Math.sin(f * 0.35)}} />
       : <div style={{position: 'absolute', left: 0, right: 0, top: SEAM - 3, height: 6, background: '#fff'}} />}
     {/* user 12-13 ref (DbknXY-Mp5Y): seam title = wide white rounded box, black bold sentence-case, 2 lines, emoji at end, no highlight */}
-    {c.titleSeam && !inFF && <div style={{position: 'absolute', left: 40, right: 40, top: SEAM - 82, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 700, fontSize: 54, lineHeight: 1.42, color: '#000', transform: `scale(${c.cc ? 0.85 + 0.15 * pop(f, FPS, 'POP') : interpolate(o, [0, 0.1, 0.18], [0.85, 1.03, 1], clamp)})`}}>
+    {c.uefn && !inFF && <div style={{position: 'absolute', left: 30, right: 30, top: SEAM - 70, textAlign: 'center', fontFamily: 'Anton', fontSize: 66, lineHeight: 1.08, color: '#fff', textTransform: 'uppercase',
+      WebkitTextStroke: '9px #000', paintOrder: 'stroke fill', letterSpacing: 0.5}}>
+      {c.title.replace(/[[\]]/g, '').split(' ').map((w, i) => <span key={i} style={{color: c.uefn![clean(w)] ?? '#fff'}}>{w} </span>)}
+      <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 60, height: 60, verticalAlign: '-8px'}} />
+    </div>}
+    {c.uefn && cur && (() => { const k = o - cur.a; let wi = 0; cur.ts.forEach((x, i) => { if (k >= x - cur.a - 0.02) wi = i; });
+      const w = cur.t[wi].replace(/[.,!?]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t'); const wk = interpolate(k - (cur.ts[wi] - cur.a), [0, 0.06, 0.12], [0.75, 1.08, 1], clamp);
+      return <div style={{position: 'absolute', left: 0, right: 0, top: SEAM + 120, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 60, color: wi % 3 === 2 ? '#7CFF4F' : '#FFE14D',
+        WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textTransform: 'lowercase', transform: `scale(${wk})`}}>{w}</div>; })()}
+    {c.titleSeam && !c.uefn && !inFF && <div style={{position: 'absolute', left: 40, right: 40, top: SEAM - 82, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 700, fontSize: 54, lineHeight: 1.42, color: '#000', transform: `scale(${c.cc ? 0.85 + 0.15 * pop(f, FPS, 'POP') : interpolate(o, [0, 0.1, 0.18], [0.85, 1.03, 1], clamp)})`}}>
       {/* user 12-13: less AI → native TikTok/CapCut "text background" look: per-line white bg hugging the words, no shadow */}
       <span style={{display: 'inline-block', background: '#fff', borderRadius: 18, padding: '12px 26px 14px', maxWidth: '100%'}}> {/* user 12-14: ONE whole white bg behind the full text hook */}
         {(() => { const t = `${tA}${tHi}${tB}`.trim(); const i = t.lastIndexOf(' '); return <>{t.slice(0, i + 1)}<span style={{whiteSpace: 'nowrap'}}>{t.slice(i + 1)} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, verticalAlign: '-10px'}} /></span></>; })()}
@@ -290,7 +301,7 @@ const Clip = ({c}: {c: Cfg}) => {
           return <span key={i} style={{display: 'inline-block', margin: '0 10px', opacity: on ? 1 : 0, color: active ? acc : COLORS.white,
             transform: `scale(${(0.7 + 0.3 * k) * (active ? 1.12 : 1)}) rotate(${power ? tilt : 0}deg)`}}>{x}</span>; })}
       </div>; })()}
-    {cur && !c.cc && c.txt !== 'gm3' && c.txt !== 'capcut' && (() => { const idx = chunks.indexOf(cur); const act = cur.t[0].startsWith('*');
+    {cur && !c.uefn && !c.cc && c.txt !== 'gm3' && c.txt !== 'capcut' && (() => { const idx = chunks.indexOf(cur); const act = cur.t[0].startsWith('*');
       const st = act ? DEAG[idx % 2 ? 'checking_orange' : 'money_lime'] : DEAG[CAPTION_ROT[idx % CAPTION_ROT.length]];
       const words = cur.t.map((w) => w.replace(/[.,]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t'));
       const hiI = words.findIndex((w) => c.hi.includes(clean(w)));
@@ -754,9 +765,9 @@ const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, 
 // 12-27 UEFN campaign (Sydeon/QuarterJade/Masayoshi) demo: TIMSTANCE2 recipe on Steal the Brainrot, flashes/SFX from user ref (green/purple/white flash, vine boom, ding)
 const QJSTEAL: Cfg = {...TIMB, camX: 0, camY: 465, camW: 420, gameX: 1000, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/qj_steal.mp4',
   segs: [[35.5, 40.0], [41.6, 50.6], [60.7, 63.0]],
-  acts: [[39.0, '*HE RAGE QUITS*', 1.0]],
-  title: 'QuarterJade stole his only brainrot… then he [left the server]', emoji: '1f62d', words: qjStealW as W[], hi: ['stole', 'dude', 'left', 'server', 'only', 'one', 'sorry', 'ruined', 'christmas'],
-  punch: [39.8, 48.45], flash: [[35.5, '#3DFF5A'], [39.8, '#B44DFF'], [48.45, '#FFFFFF'], [62.75, '#FF2A2A']],
+  uefn: {stole: '#FFE14D', only: '#FFE14D', brainrot: '#FFE14D', left: '#FF2A2A'},
+  title: 'QuarterJade stole his only brainrot and he left', emoji: '1f62d', words: qjStealW as W[], hi: ['stole', 'dude', 'left', 'server', 'only', 'one', 'sorry', 'ruined', 'christmas'],
+  punch: [39.8, 48.45], flash: [[35.5, '#FFFFFF'], [39.8, '#B44DFF'], [44.0, '#FF2A2A'], [48.45, '#FFFFFF'], [62.75, '#FF2A2A']],
   sfx: [[35.5, 'g-akward-sfx.mp3', 0.5], [39.8, 'user-vine-boom.mp3', 0.25], [48.45, 'jorho-ting.mp3', 0.35], [62.75, 'user-tuco-get-out.mp3', 0.7]]};
 const TIMFPP: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_fpp.mp4',
   // 12-22 clone of ref "Shows Off His Post Malone Skin Then Eliminates Post Malone" on the TIMSTANCE2 recipe: same lines in the same order,
