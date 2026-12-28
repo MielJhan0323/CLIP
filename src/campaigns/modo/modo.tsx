@@ -4,6 +4,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {loadFont} from '@remotion/fonts';
+import {PhraseCaps, buildPhrases} from '../shared/PhraseCaps';
 import {DEAG, CAPTION_ROT, DeagText} from '../fn/deag';
 import W0 from '../modo_words.json';
 import BE28 from './beast_e2_8.words.json';
@@ -44,6 +45,7 @@ import CSAMQ from './bt_clash_samsungq.words.json';
 import CS61 from './bt_clash_61.words.json';
 import CSKV from './bt_clash_korver.words.json';
 import CSRV from './bt_clash_reveal.words.json';
+import CSMS from './bt_clash_miss.words.json';
 import BTS from './bt_static.words.json';
 import BTE from './bt_ears.words.json';
 import BTL from './bt_loser.words.json';
@@ -70,13 +72,14 @@ type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, str
   acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[]; bw?: [number, number][]; endEmoji?: string;
   punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean; whiteTop?: number; logo?: string; noDrift?: boolean; sq?: boolean; dark?: boolean; noEnd?: boolean; swap?: [string, number, number, number, number]; capKey?: Record<string, string>; rings?: {t: number; d: number; x: number; y: number; r: number}[]; actTop?: number; logoTop?: boolean; capWord?: boolean; tparts?: [string, string?][]};
 
-const mk = (c: Cfg) => {
+const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number, number][]}) => {
   const offs: number[] = []; let acc = 0; for (const [a, b] of c.segs) { offs.push(acc); acc += b - a; }
   const total = acc;
   const at = (s: number) => { for (let i = 0; i < c.segs.length; i++) { const [a, b] = c.segs[i]; if (s >= a - 0.05 && s <= b + 0.05) return offs[i] + Math.max(0, s - a); } return -1; };
   const words0 = (c.words ?? WORDS).filter((w) => c.segs.some(([a, b]) => w.startMs / 1000 >= a && w.endMs / 1000 <= b + 0.05)).map((w) => ({...w, o: at(w.startMs / 1000), e: at(w.endMs / 1000)}));
   const words = words0;
   // phrases ≤ 3 words (user 12-19: shorter lines), break on pause > 0.45 s or end punctuation
+  const phr = c.capPhrase ? buildPhrases(words.map((w) => ({t: w.text, o: w.o, e: w.e})), total) : [];
   const ph: {w: {t: string; o: number}[]; a: number; b: number}[] = [];
   words.forEach((w, i) => { const l = ph[ph.length - 1]; const p = words[i - 1];
     if (l && l.w.length < 3 && w.o - p.e < 0.45 && !/[.?!]$/.test(p.text)) l.w.push({t: w.text, o: w.o}); else ph.push({w: [{t: w.text, o: w.o}], a: w.o, b: 0}); });
@@ -96,7 +99,7 @@ const mk = (c: Cfg) => {
     const WT = c.whiteTop ?? 0, vc = WT ? WT + (1920 - WT) / 2 : 960; // white block on top (user 12-19): footage moved down under it
     const x = 540 - shot.cx * k, y = (c.sq ? 540 : vc) - cy * k; // sq = ref2 layout: black bg, 1080×1080 footage window at y 420
     const phi = ph.findIndex((p) => o >= p.a && o < p.b);
-    const flash = c.flashes.reduce((m, fl) => { const e = o - at(fl.t); const fd = c.logoTop && fl.col === '#ffffff' ? 0.1 : 0.3; return e >= 0 && e < fd ? {a: (fd < 0.3 ? 0.9 : 0.75) * (1 - e / fd), col: fl.col} : m; }, {a: 0, col: '#fff'}); // logoTop: white flash = quick & abrupt (user 12-21)
+    const flash = c.flashes.reduce((m, fl) => { const e = o - at(fl.t); const fd = c.refLook && fl.col === '#ff2a2a' ? 0.33 : c.logoTop && fl.col === '#ffffff' ? 0.1 : 0.3; return e >= 0 && e < fd ? {a: (fd < 0.3 ? 0.9 : 0.75) * (1 - e / fd), col: fl.col} : m; }, {a: 0, col: '#fff'}); // logoTop: white flash = quick & abrupt (user 12-21)
     // CapCut 'black flash 2' (ref 6.4–7.2 s): frame dips to near-black over 0.3 s, snaps back on the hit
     const blk = (c.black ?? []).reduce((m, bt) => { const e = at(bt) - o; return e > 0 && e <= 0.3 ? Math.max(m, 0.85 * (1 - e / 0.3)) : m; }, 0);
     const isBw = (c.bw ?? []).some(([a, b]) => src >= a && src < b);
@@ -116,9 +119,9 @@ const mk = (c: Cfg) => {
       </div>
       {c.sq && <div style={{position: 'absolute', left: 50, right: 50, top: 250, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 60, lineHeight: 1.22, color: '#111'}}>
         {(c.tparts ?? []).map(([tx, col], i) => <span key={i} style={col ? {color: col} : {}}>{tx}</span>)} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 56, height: 56, verticalAlign: '-8px'}} /></div>}
-      {WT > 0 && !c.sq && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: WT, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: c.logoTop ? '150px 50px 0' : '40px 60px 0'}}>
-        <div style={{textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: c.tparts ? 66 : 56, lineHeight: 1.25, color: '#111'}}>
-          {c.tparts ? c.tparts.map(([tx, col], i) => <span key={i} style={col ? {color: col} : {}}>{tx}</span>) : <>{t1}<span style={{color: '#e5161d'}}>{hi}</span>{t2}</>} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, verticalAlign: '-9px'}} /></div></div>}
+      {WT > 0 && !c.sq && <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: WT, background: c.refLook ? '#000' : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: c.logoTop ? '150px 50px 0' : '40px 60px 0'}}>
+        <div style={{textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: c.tparts ? 66 : 56, lineHeight: 1.25, color: c.refLook ? '#fff' : '#111'}}>
+          {c.tparts ? c.tparts.map(([tx, col], i) => <span key={i} style={col ? {color: c.refLook ? (col === '#e5161d' ? '#ff2a2a' : '#3dff5a') : col} : {}}>{tx}</span>) : <>{t1}<span style={{color: '#e5161d'}}>{hi}</span>{t2}</>} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 52, height: 52, verticalAlign: '-9px'}} /></div></div>}
       {/* TikTok-style title (white bg per line) */}
       {!WT && !c.sq && <div style={{position: 'absolute', left: 60, right: 60, top: 150, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 50, lineHeight: 1.32, opacity: interpolate(o, [0, 0.12], [0, 1], clamp)}}>
         <span style={c.plainTitle ? {color: '#fff', textShadow: '0 3px 8px rgba(0,0,0,.85)'} : {background: '#fff', color: '#111', borderRadius: 10, padding: '4px 16px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>
@@ -129,7 +132,8 @@ const mk = (c: Cfg) => {
           <DeagText st={/^\*/.test(ac.text) ? {...DEAG[ac.st], anim: 'type', stag: 0.06, fade: 0.07} : DEAG[ac.st]} words={ac.text.split(' ')} t={o - a} life={d} sizeMul={0.95} /></div>; })}
       {/* captions like ref (Clix podcast edit): words build in one by one, white caps, ONE keyword coloured + glow, lower-middle */}
       {/* capWord (user 12-19 CapCut ref): ONE lowercase word at a time, Montserrat 800, yellow/cyan/white rotation, black outline + soft shadow, blur-in */}
-      {c.capWord && (c.noEnd || o < total - 1.6) && (() => { const aw = ph.flatMap((p) => p.w); let wi = -1; aw.forEach((w, i) => { if (w.o <= o) wi = i; });
+      {c.capPhrase && <PhraseCaps phrases={phr} o={o} top={1225} />}
+      {c.capWord && !c.capPhrase && (c.noEnd || o < total - 1.6) && (() => { const aw = ph.flatMap((p) => p.w); let wi = -1; aw.forEach((w, i) => { if (w.o <= o) wi = i; });
         if (wi < 0) return null; const w = aw[wi]; const nx = aw[wi + 1]?.o ?? total; if (o > Math.min(nx, w.o + 0.8)) return null;
         const txt = w.t.replace(/[^A-Za-z0-9$%'\-]/g, '').toLowerCase().replace(/^-+|-+$/g, ''); if (!txt) return null;
         const e = o - w.o; const bl = interpolate(e, [0, 0.1], [7, 0], clamp); const sc = interpolate(e, [0, 0.1], [1.12, 1], clamp);
@@ -140,7 +144,7 @@ const mk = (c: Cfg) => {
           transform: `scale(${sc})`, filter: `blur(${bl}px)`}}>{num ?? txt}</div>; })()}
       {(c.rings ?? []).map((rg, i) => { const e = o - rg.t; if (e < 0 || e > rg.d) return null; const sc = interpolate(e, [0, 0.12, 0.2], [1.4, 0.95, 1], clamp);
         return <div key={'rg' + i} style={{position: 'absolute', left: rg.x - rg.r, top: rg.y - rg.r, width: rg.r * 2, height: rg.r * 2, borderRadius: '50%', border: '9px solid #ff1a1a', boxShadow: '0 0 14px rgba(0,0,0,.6)', transform: `scale(${sc})`}} />; })}
-      {!c.capWord && phi >= 0 && o < total - 1.6 && (() => { const p = ph[phi]; const ws = p.w.map((w) => ({t: w.t.replace(/[^A-Za-z0-9$%',.\-]/g, '').toUpperCase(), o: w.o})).filter((w) => w.t);
+      {!c.capWord && !c.capPhrase && phi >= 0 && o < total - 1.6 && (() => { const p = ph[phi]; const ws = p.w.map((w) => ({t: w.t.replace(/[^A-Za-z0-9$%',.\-]/g, '').toUpperCase(), o: w.o})).filter((w) => w.t);
         const money = ws.findIndex((w) => /\$|\d/.test(w.t)); const key = money >= 0 ? money : ws.reduce((m, w, i) => (w.t.length > ws[m].t.length ? i : m), 0);
         const col = money >= 0 ? '#5dff3a' : c.capCol ?? ['#ffe81a', '#5dff3a', '#2ee8ff'][phi % 3];
         const big = money >= 0 && ws.length === 1;
@@ -156,7 +160,9 @@ const mk = (c: Cfg) => {
       {c.logo && <Img src={staticFile(c.logo)} style={{position: 'absolute', left: 540 - (c.logoTop ? 165 : 190), top: c.logoTop ? 36 : c.sq ? 110 : 1440, width: c.logoTop ? 330 : 380}} />}
       {fadeOut > 0 && <AbsoluteFill style={{background: '#000', opacity: fadeOut}} />}
       {blk > 0 && <AbsoluteFill style={{background: '#000', opacity: blk}} />}
-      {flash.a > 0 && <AbsoluteFill style={{background: flash.col, opacity: flash.a, mixBlendMode: 'screen'}} />}
+      {flash.a > 0 && <AbsoluteFill style={{top: c.refLook ? WT : 0, background: flash.col, opacity: c.refLook && flash.col === '#ff2a2a' ? Math.min(1, flash.a * 1.15) : flash.a, mixBlendMode: c.refLook && flash.col === '#ff2a2a' ? 'multiply' : 'screen'}} />}
+      {/* 12-28 ref f31b700d: strobe flicker (exposure dips every other 2 frames) on hype beats */}
+      {(c.flicker ?? []).some(([a, b]) => o >= a && o < b) && Math.floor(o * FPS / 2) % 2 === 1 && <AbsoluteFill style={{background: '#000', opacity: 0.13}} />}
       {tA > 0 && <AbsoluteFill style={{background: '#fff', opacity: tA}} />}
       {/* audio */}
       <Audio src={staticFile(`music/${c.music[0]}`)} startFrom={Math.round(c.music[2] * FPS)}
@@ -529,6 +535,22 @@ const CLASH_REVEAL = mk({src: 'bt/clash_reveal.mp4', words: CSRV as Wd[], capWor
   punch: [7.0, 13.54],
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 4.45, f: 'g-riser-sfx', v: 0.7, d: 2.05}, {t: 7.0, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 9.833, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 13.54, f: 'g-money-sfx', v: 0.5, d: 3.09}],
   end: '', endEmoji: ''});
+const CLASH_MISS = mk({src: 'bt/clash_miss.mp4', words: CSMS as Wd[], capPhrase: true, refLook: true, flicker: [[5.48, 6.0], [13.7, 14.2]], introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1090,
+  // 12-28 CLASH: 2017 Finals corner three 1506.75-1526.55 (skips "it's a different voice") + host "I don't believe his best LeBron story is missing a huge shot" 1542.2-1545.72
+  // 12-28 ref f31b700d look: black title bar + white title, solid red flash fading 0.33 s with the radio click, strobe flicker on the 2 big beats
+  // captions = PhraseCaps (user ref Delivery-Fee.mp4: phrase builds word by word, cyan/white/yellow)
+  music: ['ts-pmo.mp3', 0.4, 0],
+  capKey: {}, segs: [[0, 19.2]],
+  shots: [{t: 0, cx: 1150, k: 1.38}, {t: 2.133, cx: 960, k: 1.38}, {t: 2.433, cx: 1150, k: 1.38}, {t: 5.45, cx: 1150, k: 1.75, cy: 440}, {t: 7.3, cx: 1150, k: 1.5, cy: 500},
+    {t: 8.467, cx: 1320, k: 1.75, cy: 560}, {t: 13.867, cx: 1150, k: 1.38}, {t: 15.833, cx: 420, k: 1.38}, {t: 18.767, cx: 960, k: 1.38}],
+  tparts: [["He Missed The Corner Three In The "], ["2017 Finals", "#e5161d"], ["… Then "], ["LeBron Said This", "#12a83a"]], title: ["He Missed The Corner Three In The ", "2017 Finals", "… Then LeBron Said This"], emoji: '1f62d',
+  acts: [{t: 5.5, text: "*MISSED IT*", st: 'checking_orange', d: 1.2}, {t: 13.2, text: "*10 TIMES OVER*", st: 'money_lime', d: 1.3}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 2.433, col: '#ffffff'}, {t: 5.48, col: '#ff2a2a'}, {t: 8.467, col: '#ffffff'}, {t: 12.0, col: '#ffffff'}, {t: 13.7, col: '#ff2a2a'}, {t: 15.833, col: '#ffffff'}], black: [],
+  punch: [5.48, 13.7],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 2.433, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 5.48, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 5.5, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 8.467, f: 'jorho-flash', v: 0.6, d: 1.95},
+    {t: 12.0, f: 'g-ding-sfx', v: 0.5, d: 2.98}, {t: 13.7, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 13.72, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 15.833, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}],
+  end: '', endEmoji: ''});
+
 
 
 const BT_STATIC = mk({src: 'bt/static.mp4', words: BTS as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,
@@ -768,5 +790,5 @@ const NANA_FLY = mk({src: 'nana/fly.mp4', words: NANAF as Wd[], capWord: true, i
   flashes: [{t: 0.02, col: '#3dff5a'}, {t: 28.5, col: '#ff2a2a'}, {t: 29.0, col: '#ff2a2a'}], punch: [28.5],
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.6, d: 1.49}, {t: 28.5, f: 'user-vine-boom', v: 0.7, d: 1.31}, {t: 29.0, f: 'user-tuco-get-out', v: 0.9, d: 1.04}]});
 
-export const Modo = {Clash61: CLASH_61.Comp, ClashKorver: CLASH_KORVER.Comp, ClashReveal: CLASH_REVEAL.Comp, ClashSamsung: CLASH_SAMSUNG.Comp, ClashSamsungQ: CLASH_SAMSUNGQ.Comp, BtSamosa: BT_SAMOSA.Comp, BtHotsauce: BT_HOTSAUCE.Comp, BtHorse: BT_HORSE.Comp, BtReaper: BT_REAPER.Comp, BtMayo: BT_MAYO.Comp, BtReview: BT_REVIEW.Comp, BtSub: BT_SUB.Comp, BtTap: BT_TAP.Comp, BtHoff: BT_HOFF.Comp, BtStatic: BT_STATIC.Comp, BtEars: BT_EARS.Comp, BtLoser: BT_LOSER.Comp, BtPlate: BT_PLATE.Comp, BtMezcal: BT_MEZCAL.Comp, BtBeer: BT_BEER.Comp, BtNatto: BT_NATTO.Comp, BtNobody: BT_NOBODY.Comp, BtChilli: BT_CHILLI.Comp, NanaKing: NANA_KING.Comp, NanaCouch: NANA_COUCH.Comp, NanaFly: NANA_FLY.Comp, NanaKevinRat: NANA_KEVIN_RAT.Comp, NanaSociety: NANA_SOCIETY.Comp, NanaPeel: NANA_PEEL.Comp, NanaMark: NANA_MARK.Comp, NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
-export const MODO_MS = {Clash61: Math.round(CLASH_61.total * 1000), ClashKorver: Math.round(CLASH_KORVER.total * 1000), ClashReveal: Math.round(CLASH_REVEAL.total * 1000), ClashSamsung: Math.round(CLASH_SAMSUNG.total * 1000), ClashSamsungQ: Math.round(CLASH_SAMSUNGQ.total * 1000), BtSamosa: Math.round(BT_SAMOSA.total * 1000), BtHotsauce: Math.round(BT_HOTSAUCE.total * 1000), BtHorse: Math.round(BT_HORSE.total * 1000), BtReaper: Math.round(BT_REAPER.total * 1000), BtMayo: Math.round(BT_MAYO.total * 1000), BtReview: Math.round(BT_REVIEW.total * 1000), BtSub: Math.round(BT_SUB.total * 1000), BtTap: Math.round(BT_TAP.total * 1000), BtHoff: Math.round(BT_HOFF.total * 1000), BtStatic: Math.round(BT_STATIC.total * 1000), BtEars: Math.round(BT_EARS.total * 1000), BtLoser: Math.round(BT_LOSER.total * 1000), BtPlate: Math.round(BT_PLATE.total * 1000), BtMezcal: Math.round(BT_MEZCAL.total * 1000), BtBeer: Math.round(BT_BEER.total * 1000), BtNatto: Math.round(BT_NATTO.total * 1000), BtNobody: Math.round(BT_NOBODY.total * 1000), BtChilli: Math.round(BT_CHILLI.total * 1000), NanaKing: Math.round(NANA_KING.total * 1000), NanaCouch: Math.round(NANA_COUCH.total * 1000), NanaFly: Math.round(NANA_FLY.total * 1000), NanaKevinRat: Math.round(NANA_KEVIN_RAT.total * 1000), NanaSociety: Math.round(NANA_SOCIETY.total * 1000), NanaPeel: Math.round(NANA_PEEL.total * 1000), NanaMark: Math.round(NANA_MARK.total * 1000), NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};
+export const Modo = {ClashMiss: CLASH_MISS.Comp, Clash61: CLASH_61.Comp, ClashKorver: CLASH_KORVER.Comp, ClashReveal: CLASH_REVEAL.Comp, ClashSamsung: CLASH_SAMSUNG.Comp, ClashSamsungQ: CLASH_SAMSUNGQ.Comp, BtSamosa: BT_SAMOSA.Comp, BtHotsauce: BT_HOTSAUCE.Comp, BtHorse: BT_HORSE.Comp, BtReaper: BT_REAPER.Comp, BtMayo: BT_MAYO.Comp, BtReview: BT_REVIEW.Comp, BtSub: BT_SUB.Comp, BtTap: BT_TAP.Comp, BtHoff: BT_HOFF.Comp, BtStatic: BT_STATIC.Comp, BtEars: BT_EARS.Comp, BtLoser: BT_LOSER.Comp, BtPlate: BT_PLATE.Comp, BtMezcal: BT_MEZCAL.Comp, BtBeer: BT_BEER.Comp, BtNatto: BT_NATTO.Comp, BtNobody: BT_NOBODY.Comp, BtChilli: BT_CHILLI.Comp, NanaKing: NANA_KING.Comp, NanaCouch: NANA_COUCH.Comp, NanaFly: NANA_FLY.Comp, NanaKevinRat: NANA_KEVIN_RAT.Comp, NanaSociety: NANA_SOCIETY.Comp, NanaPeel: NANA_PEEL.Comp, NanaMark: NANA_MARK.Comp, NanaKevin: NANA_KEVIN.Comp, BtGarlic: BT_GARLIC.Comp, BtWorms: BT_WORMS.Comp, BtSpat: BT_SPAT.Comp, BeastFriend: BEAST_FRIEND.Comp, BeastTarget: BEAST_TARGET.Comp, BeastJoust: BEAST_JOUST.Comp, BeastRock: BEAST_ROCK.Comp, BeastHeart: BEAST_HEART.Comp, BeastGlad: BEAST_GLAD.Comp, BeastQueen: BEAST_QUEEN.Comp, BeastTrap: BEAST_TRAP.Comp, BeastOp: BEAST_OP.Comp, BeastLambo: BEAST_LAMBO.Comp, BeastHalf: BEAST_HALF.Comp, BeastSnakes: BEAST_SNAKES.Comp, BeastButton: BEAST_BUTTON.Comp, Demo: DEMO.Comp};
+export const MODO_MS = {ClashMiss: Math.round(CLASH_MISS.total * 1000), Clash61: Math.round(CLASH_61.total * 1000), ClashKorver: Math.round(CLASH_KORVER.total * 1000), ClashReveal: Math.round(CLASH_REVEAL.total * 1000), ClashSamsung: Math.round(CLASH_SAMSUNG.total * 1000), ClashSamsungQ: Math.round(CLASH_SAMSUNGQ.total * 1000), BtSamosa: Math.round(BT_SAMOSA.total * 1000), BtHotsauce: Math.round(BT_HOTSAUCE.total * 1000), BtHorse: Math.round(BT_HORSE.total * 1000), BtReaper: Math.round(BT_REAPER.total * 1000), BtMayo: Math.round(BT_MAYO.total * 1000), BtReview: Math.round(BT_REVIEW.total * 1000), BtSub: Math.round(BT_SUB.total * 1000), BtTap: Math.round(BT_TAP.total * 1000), BtHoff: Math.round(BT_HOFF.total * 1000), BtStatic: Math.round(BT_STATIC.total * 1000), BtEars: Math.round(BT_EARS.total * 1000), BtLoser: Math.round(BT_LOSER.total * 1000), BtPlate: Math.round(BT_PLATE.total * 1000), BtMezcal: Math.round(BT_MEZCAL.total * 1000), BtBeer: Math.round(BT_BEER.total * 1000), BtNatto: Math.round(BT_NATTO.total * 1000), BtNobody: Math.round(BT_NOBODY.total * 1000), BtChilli: Math.round(BT_CHILLI.total * 1000), NanaKing: Math.round(NANA_KING.total * 1000), NanaCouch: Math.round(NANA_COUCH.total * 1000), NanaFly: Math.round(NANA_FLY.total * 1000), NanaKevinRat: Math.round(NANA_KEVIN_RAT.total * 1000), NanaSociety: Math.round(NANA_SOCIETY.total * 1000), NanaPeel: Math.round(NANA_PEEL.total * 1000), NanaMark: Math.round(NANA_MARK.total * 1000), NanaKevin: Math.round(NANA_KEVIN.total * 1000), BtGarlic: Math.round(BT_GARLIC.total * 1000), BtWorms: Math.round(BT_WORMS.total * 1000), BtSpat: Math.round(BT_SPAT.total * 1000), BeastFriend: Math.round(BEAST_FRIEND.total * 1000), BeastTarget: Math.round(BEAST_TARGET.total * 1000), BeastJoust: Math.round(BEAST_JOUST.total * 1000), BeastRock: Math.round(BEAST_ROCK.total * 1000), BeastHeart: Math.round(BEAST_HEART.total * 1000), BeastGlad: Math.round(BEAST_GLAD.total * 1000), BeastQueen: Math.round(BEAST_QUEEN.total * 1000), BeastTrap: Math.round(BEAST_TRAP.total * 1000), BeastOp: Math.round(BEAST_OP.total * 1000), BeastLambo: Math.round(BEAST_LAMBO.total * 1000), BeastHalf: Math.round(BEAST_HALF.total * 1000), BeastSnakes: Math.round(BEAST_SNAKES.total * 1000), BeastButton: Math.round(BEAST_BUTTON.total * 1000), Demo: Math.round(DEMO.total * 1000)};

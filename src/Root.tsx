@@ -519,6 +519,7 @@ export const RemotionRoot = () => (
   <Composition id="ModoClash61" component={Modo.Clash61} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.Clash61 / 1000) * 30)} />
   <Composition id="ModoClashKorver" component={Modo.ClashKorver} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.ClashKorver / 1000) * 30)} />
   <Composition id="ModoClashReveal" component={Modo.ClashReveal} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.ClashReveal / 1000) * 30)} />
+  <Composition id="ModoClashMiss" component={Modo.ClashMiss} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.ClashMiss / 1000) * 30)} />
   <Composition id="ModoBtStatic" component={Modo.BtStatic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtStatic / 1000) * 30)} />
   <Composition id="ModoBtEars" component={Modo.BtEars} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtEars / 1000) * 30)} />
   <Composition id="ModoBtLoser" component={Modo.BtLoser} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtLoser / 1000) * 30)} />
