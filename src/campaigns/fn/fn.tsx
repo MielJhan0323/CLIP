@@ -779,8 +779,8 @@ const SYBUILD: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 900, music:
   punch: [70.9, 31.72, 32.8, 69.21, 76.09, 81.6, 83.65, 90.81, 93.1, 95.62],
   props: [[72.4, 'emoji-ios/1f62d.png', 0.8], [69.21, 'emoji-ios/1f480.png', 0.8], [83.65, 'emoji-ios/1f480.png', 0.9], [95.62, 'emoji-ios/1f923.png', 0.9]],
   flash: [[70.85, '#FFFFFF'], [28.9, '#FFFFFF'], [32.8, '#FF2A2A'], [81.6, '#FF2A2A'], [88.4, '#FFFFFF'], [93.1, '#FF2A2A']],
-  sfx: [[70.85, 'g-akward-sfx.mp3', 0.9], [28.9, 'jorho-flash.mp3', 0.6], [31.72, 'user-vine-boom.mp3', 0.12], [32.8, 'g-akward-sfx.mp3', 0.9], [68.45, 'g-camera-flash-sfx.mp3', 0.5],
-    [69.21, 'user-vine-boom.mp3', 0.15], [73.95, 'jorho-flash.mp3', 0.6], [75.2, 'g-camera-flash-sfx.mp3', 0.5], [81.6, 'user-tuco-get-out.mp3', 0.25], [83.65, 'user-gunshot.mp3', 0.33],
+  sfx: [[70.85, 'g-akward-sfx.mp3', 0.9], [28.9, 'jorho-flash.mp3', 0.6], [31.72, 'user-vine-boom.mp3', 0.12], [32.8, 'g-akward-sfx.mp3', 0.9],
+    [69.21, 'user-vine-boom.mp3', 0.15], [73.95, 'jorho-flash.mp3', 0.6], [81.6, 'user-tuco-get-out.mp3', 0.25], [83.65, 'user-gunshot.mp3', 0.33],
     [88.4, 'g-camera-flash-sfx.mp3', 0.5], [93.1, 'g-fahhh-sfx.mp3', 1.0], [94.4, 'jorho-flash.mp3', 0.6], [95.62, 'user-vine-boom.mp3', 0.15]]};
 const SYDOOM: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 840, music: undefined, src: 'jx/sy_doom.mp4',
   segs: [[24.4, 34.95], [43.0, 46.25], [55.8, 60.0]],
