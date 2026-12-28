@@ -38,4 +38,5 @@ Ref cut list (Sydeon build, src = sy_build.mp4): stairs line → everybody's bui
 - Cut ends: check the word list AND the audio energy (20 ms windows) — end each seg inside a real dip after the last word; if the next word starts with no gap, end in the deepest dip before it. Whisper word ends are often 0.1 s early.
 - Never start a seg on filler ("um").
 - Flashes ≥ 1 s apart in OUTPUT time: if two cuts are < 1 s apart, flash only the first (the 2nd cut keeps its sound).
-- Placement (user): fahhh right after "I don't know how to build" (the clueless line) · awkward on the open · tuco "get out" in the silence after "how do I get out of my building" · gunshot on "I shot my own building" · vine boom (quiet) after the last line.
+- Placement = TIM RECIPE (user 12-28 final): awkward + white on the open · awkward + RED on the clueless line ("I don't know how to build") · tuco + red in the silence after "how do I get out of my building" · gunshot (no flash) on "I shot my own building" · fahhh + red on the most confused line ("in the… what?") · quiet vine boom after the last line.
+- ONE flash per sound hit; white flashes on cuts only where no other flash is within ~1.5–2 s (user: "double flash"). Output flash times for SYBUILD: 0 · 2.0 · 6.15 · 7.9 · 11.7 · 15.7 · 20.4.

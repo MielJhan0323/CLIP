@@ -775,9 +775,11 @@ const SYBUILD: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 900, music:
   segs: [[70.85, 72.85], [28.9, 33.1], [67.75, 69.45], [73.95, 74.75], [75.2, 78.17], [81.6, 85.6], [88.4, 93.3], [94.4, 96.95]],
   uefn: {tried: '#FFE14D', building: '#FFE14D', trapped: '#FF2A2A', herself: '#FF2A2A'},
   title: 'Sydeon tried building once and trapped herself', emoji: '1f62d', words: syBuildW as W[], hi: ['stuck', 'stairs', 'never', 'build', 'out', 'shot', 'storm', 'fun'],
-  punch: [33.05, 83.65], flash: [[70.85, '#FFFFFF'], [28.9, '#FFFFFF'], [31.55, '#FF2A2A'], [67.75, '#FF2A2A'], [73.95, '#FFFFFF'], [81.6, '#FF2A2A'], [83.65, '#FF2A2A'], [88.4, '#FFFFFF'], [92.15, '#FF2A2A'], [94.4, '#FFFFFF']],
-  sfx: [[70.85, 'g-akward-sfx.mp3', 0.9], [28.9, 'jorho-flash.mp3', 0.6], [33.05, 'g-fahhh-sfx.mp3', 1.0], [73.95, 'g-camera-flash-sfx.mp3', 0.5], [75.2, 'jorho-flash.mp3', 0.6],
-    [81.6, 'user-tuco-get-out.mp3', 0.25], [83.65, 'user-gunshot.mp3', 0.33], [88.4, 'g-camera-flash-sfx.mp3', 0.5], [94.4, 'jorho-flash.mp3', 0.6], [95.62, 'user-vine-boom.mp3', 0.15]]};
+  punch: [33.05, 83.65], flash: [[70.85, '#FFFFFF'], [28.9, '#FFFFFF'], [33.05, '#FF2A2A'], [73.95, '#FFFFFF'], [81.6, '#FF2A2A'], [88.4, '#FFFFFF'], [93.1, '#FF2A2A']],
+  // Tim-recipe placement (user 12-28): awkward open → awkward + red on "I don't know how to build" → tuco + red after "get out of my building"
+  // → gunshot (no flash, avoids the double) on "I shot" → fahhh + red on "in the… what?" → quiet vine boom end; one flash per hit, never 2 inside ~2 s
+  sfx: [[70.85, 'g-akward-sfx.mp3', 0.9], [28.9, 'jorho-flash.mp3', 0.6], [33.05, 'g-akward-sfx.mp3', 0.9], [73.95, 'g-camera-flash-sfx.mp3', 0.5], [75.2, 'jorho-flash.mp3', 0.6],
+    [81.6, 'user-tuco-get-out.mp3', 0.25], [83.65, 'user-gunshot.mp3', 0.33], [88.4, 'g-camera-flash-sfx.mp3', 0.5], [93.1, 'g-fahhh-sfx.mp3', 1.0], [95.62, 'user-vine-boom.mp3', 0.15]]};
 const SYDOOM: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 840, music: undefined, src: 'jx/sy_doom.mp4',
   segs: [[24.4, 34.95], [43.0, 46.25], [55.8, 60.0]],
   uefn: {raided: '#FFE14D', dr: '#FFE14D', doom: '#FFE14D', stuck: '#FF2A2A'},
