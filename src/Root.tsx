@@ -523,6 +523,7 @@ export const RemotionRoot = () => (
   <Composition id="ModoClashKorver" component={Modo.ClashKorver} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.ClashKorver / 1000) * 30)} />
   <Composition id="ModoClashReveal" component={Modo.ClashReveal} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.ClashReveal / 1000) * 30)} />
   <Composition id="ModoClashMiss" component={Modo.ClashMiss} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.ClashMiss / 1000) * 30)} />
+  <Composition id="ModoClash2016" component={Modo.Clash2016} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.Clash2016 / 1000) * 30)} />
   <Composition id="StackQjPotato" component={Stack.QjPotato} fps={30} width={1080} height={1920} durationInFrames={Math.round((STACK_MS.QjPotato / 1000) * 30)} />
   <Composition id="NeonShort" component={Neon.Short} fps={30} width={1080} height={1920} durationInFrames={Math.round((NEON_MS.Short / 1000) * 30)} />
   <Composition id="NeonLong" component={Neon.Long} fps={30} width={1920} height={1080} durationInFrames={Math.round((NEON_MS.Long / 1000) * 30)} />
