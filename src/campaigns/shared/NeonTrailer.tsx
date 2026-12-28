@@ -42,7 +42,7 @@ const mk = (base: string, beats: number[], musicFrom: number, words: [number, st
     return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       {/* dark intro wrapper */}
       <AbsoluteFill style={{transform: `scale(${pk * (intro && o >= IA ? interpolate(o - IA, [0, 0.3], [opt.tilt ? 0.9 : 1.15, 1], clamp) : 1)}) rotate(${opt.tilt && intro ? interpolate(o - IA, [0, 0.35, 0.7, 1.0], [-14, 6, -2, 0], clamp) : 0}deg)`, filter: intro && o >= IA && o < IA + 0.3 ? `blur(${interpolate(o - IA, [0, 0.3], [18, 0], clamp)}px)` : 'none'}}>
-        <Sequence durationInFrames={Math.round(logoAt * FPS)}><AbsoluteFill style={{filter: opt.dark && o < opt.dark[0] ? `brightness(${interpolate(o, [0, 0.5], [1, 0.45], clamp)}) blur(${interpolate(o, [0, 0.5], [0, 7], clamp)}px)` : 'none'}}><OffthreadVideo src={staticFile(base)} volume={0.45} /></AbsoluteFill></Sequence>
+        <Sequence durationInFrames={Math.round(logoAt * FPS)}><AbsoluteFill style={{filter: opt.dark && o < opt.dark[0] ? `brightness(${interpolate(o, [0, 0.5], [1, 0.45], clamp)}) blur(${interpolate(o, [0, 0.5], [0, 7], clamp)}px)` : 'none'}}><OffthreadVideo src={staticFile(base)} volume={(fr) => (opt.introSong && fr / FPS < opt.introSong[1] ? 0 : 0.45)} /* 12-28 user: no game gunshots in the slowed brrr part */ /></AbsoluteFill></Sequence>
       </AbsoluteFill>
       {opt.dark && o < opt.dark[0] && (() => { const D = opt.dark; const fr = Math.round(o * FPS);
         // 12-28 user: elastic keyframe pop for the line, then black closes in from the edges right before the drop
