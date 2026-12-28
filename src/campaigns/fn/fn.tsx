@@ -769,7 +769,7 @@ const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, 
 // awkward open, fahhh on the payoff line, anime wow at the end; no added music (ref has none from the kit, just the stream)
 // 12-28 UEFN: same moment as the user's Sydeon ref ("built a house and can't get out"), own cut (not 1:1) — see vault UEFN manual
 const SYBUILD: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 900, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/sy_build.mp4',
-  segs: [[70.85, 72.85], [29.1, 33.0], [68.6, 69.4], [73.9, 79.9], [82.6, 85.6], [88.5, 93.3], [94.4, 100.0]],
+  segs: [[70.85, 72.85], [29.1, 32.1], [68.6, 69.4], [73.9, 79.9], [82.6, 85.6], [88.5, 93.3], [94.4, 100.0]],
   uefn: {tried: '#FFE14D', building: '#FFE14D', trapped: '#FF2A2A', herself: '#FF2A2A'},
   title: 'Sydeon tried building once and trapped herself', emoji: '1f62d', words: syBuildW as W[], hi: ['stuck', 'stairs', 'never', 'build', 'out', 'died', 'shot', 'storm', 'fun', 'sick'],
   punch: [79.4, 92.8], flash: [[70.85, '#FFFFFF'], [29.1, '#FFFFFF'], [68.6, '#FFFFFF'], [69.25, '#FF2A2A'], [73.9, '#FFFFFF'], [79.75, '#FF2A2A'], [82.6, '#FFFFFF'], [84.25, '#B44DFF'], [88.5, '#FFFFFF'], [93.1, '#FF2A2A'], [94.4, '#FFFFFF'], [98.9, '#FF2A2A']],
