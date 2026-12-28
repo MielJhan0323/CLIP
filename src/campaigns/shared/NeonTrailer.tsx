@@ -41,7 +41,7 @@ const mk = (base: string, beats: number[], musicFrom: number, words: [number, st
     const lg = o >= logoAt;
     return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <AbsoluteFill style={{transform: `scale(${pk * (intro && o >= IA ? interpolate(o - IA, [0, 0.3], [1.15, 1], clamp) : 1)})`, filter: intro && o >= IA && o < IA + 0.3 ? `blur(${interpolate(o - IA, [0, 0.3], [18, 0], clamp)}px)` : 'none'}}>
-        <Sequence durationInFrames={Math.round(logoAt * FPS)}><OffthreadVideo src={staticFile(base)} volume={0.55} /></Sequence>
+        <Sequence durationInFrames={Math.round(logoAt * FPS)}><OffthreadVideo src={staticFile(base)} volume={0} /></Sequence>
       </AbsoluteFill>
       {intro && o >= IA && o < IA + 1.9 && (() => { const e = o - IA; const rv = interpolate(e, [0.1, 0.45], [0, 1], clamp); const op = interpolate(e, [0.08, 0.2, 1.6, 1.85], [0, 1, 1, 0], clamp);
         const jit = rv < 1 ? Math.sin(e * 90) * 14 * (1 - rv) : 0;
