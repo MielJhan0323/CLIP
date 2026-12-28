@@ -118,7 +118,8 @@ const SER: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.
 const SH5_B = [4, 3, 4, ...Array(8).fill(2), 4, 2, 2];
 const BS = BB / 1.2; // 12-28 user: sped-up WE ON GO (1.2x, pitched up)
 const T5 = (n: number) => SH5_B.slice(0, n).reduce((a, b) => a + b, 0) * BS;
-const SHORT = mk('neon/base_short5.mp4', SH5_B, 30.17 / 1.2, [[T5(11), 'ENTER'], [T5(12), 'THE']], T5(13), T5(13) + 4 * BS, [T5(13)], undefined,
+const SHORT = mk('neon/base_short5.mp4', SH5_B, 0.55, // song from its first line ('honorable', 0.7 s in the original = 0.58 sped)
+  [[T5(11), 'ENTER'], [T5(12), 'THE']], T5(13), T5(13) + 4 * BS, [T5(13)], undefined,
   {music: 'bia-we-on-go-sped.mp3', beat: BS, introSong: [0, T5(2)], dark: [T5(2), 'THE NEW ROBLOX ARENA SHOOTER'], whoosh: T5(2) - 0.55,
   vox: [[T5(4) + 0.25, 'user-neon-laughA.mp3', 1.6], [T5(7) + 0.25, 'user-neon-laughB.mp3', 1.55], [T5(10) + 0.3, 'user-neon-easybro.mp3', 2.1]]});
 const LG_B = [...Array(10).fill(4), 6, ...Array(10).fill(3), ...Array(6).fill(2), 8, 2, 2];
