@@ -33,3 +33,9 @@ Ref SFX level vs her voice (speech RMS): cut flash −3…−5 dB (LOUD) · awkw
 Kit file levels: g-akward −31 dB · jorho-flash −21 · g-camera-flash −21 · user-vine-boom −8 (very hot) · user-gunshot −17 · g-fahhh −32 · user-tuco −17.
 → volumes for a −22 dB stream voice: akward 0.9 · jorho-flash 0.6 · camera-flash 0.5 · vine boom 0.15 · gunshot 0.33 · fahhh 1.0 · tuco 0.25. Re-measure if the creator's mic is louder/quieter.
 Ref cut list (Sydeon build, src = sy_build.mp4): stairs line → everybody's building/never played/don't know how → don't want to build → how do you build → how do I get out of my building → shot my own building/no problem → storm lines → wait this is fun. ~21 s. Cut flashes on 2.0/8.0/15.8 s + every other cut.
+
+## FIXES 12-28 (user: "you cut her off", "flashes not in the same second", fahhh/awkward/get out/gunshot placement)
+- Cut ends: check the word list AND the audio energy (20 ms windows) — end each seg inside a real dip after the last word; if the next word starts with no gap, end in the deepest dip before it. Whisper word ends are often 0.1 s early.
+- Never start a seg on filler ("um").
+- Flashes ≥ 1 s apart in OUTPUT time: if two cuts are < 1 s apart, flash only the first (the 2nd cut keeps its sound).
+- Placement (user): fahhh right after "I don't know how to build" (the clueless line) · awkward on the open · tuco "get out" in the silence after "how do I get out of my building" · gunshot on "I shot my own building" · vine boom (quiet) after the last line.

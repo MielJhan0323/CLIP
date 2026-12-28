@@ -771,13 +771,13 @@ const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, 
 const SYBUILD: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 900, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/sy_build.mp4',
   // 12-28 user "copy the fucking reference": same cuts as the ref (timed against its audio), ref SFX loudness vs voice
   // (flash −3…−5 dB, awkward −10 dB, deadpan hit −7 dB, ending −8.5 dB); ref's pop/bell/wow swapped for the user's vine boom / gunshot / tuco
-  segs: [[70.85, 72.88], [28.9, 33.05], [68.3, 69.45], [73.6, 74.75], [75.2, 78.35], [82.45, 85.6], [88.4, 92.3], [94.4, 96.75]],
+  // 12-28 fixes: every seg ends inside a real gap (word-end checked), flashes >= 1 s apart, fahhh on "I don't know how to build", tuco in the silence after "get out of my building", gunshot on "I shot"
+  segs: [[70.85, 72.85], [28.9, 33.1], [67.75, 69.45], [73.95, 74.75], [75.2, 78.17], [81.6, 85.6], [88.4, 93.3], [94.4, 96.95]],
   uefn: {tried: '#FFE14D', building: '#FFE14D', trapped: '#FF2A2A', herself: '#FF2A2A'},
   title: 'Sydeon tried building once and trapped herself', emoji: '1f62d', words: syBuildW as W[], hi: ['stuck', 'stairs', 'never', 'build', 'out', 'shot', 'storm', 'fun'],
-  punch: [69.22, 92.15], flash: [[70.85, '#FFFFFF'], [28.9, '#FFFFFF'], [31.55, '#FF2A2A'], [68.3, '#FFFFFF'], [73.6, '#FFFFFF'], [75.2, '#FFFFFF'], [82.45, '#FFFFFF'], [83.1, '#B44DFF'], [88.4, '#FFFFFF'], [92.3, '#FF2A2A'], [94.4, '#FFFFFF'], [95.7, '#FF2A2A']],
-  sfx: [[70.85, 'g-akward-sfx.mp3', 0.9], [28.9, 'jorho-flash.mp3', 0.6], [68.3, 'g-camera-flash-sfx.mp3', 0.5], [69.22, 'user-vine-boom.mp3', 0.15],
-    [73.6, 'jorho-flash.mp3', 0.6], [75.2, 'g-camera-flash-sfx.mp3', 0.5], [82.45, 'jorho-flash.mp3', 0.6], [84.3, 'user-gunshot.mp3', 0.33],
-    [88.4, 'g-camera-flash-sfx.mp3', 0.5], [92.15, 'g-fahhh-sfx.mp3', 1.0], [94.4, 'jorho-flash.mp3', 0.6], [95.7, 'user-tuco-get-out.mp3', 0.25]]};
+  punch: [33.05, 83.65], flash: [[70.85, '#FFFFFF'], [28.9, '#FFFFFF'], [31.55, '#FF2A2A'], [67.75, '#FF2A2A'], [73.95, '#FFFFFF'], [81.6, '#FF2A2A'], [83.65, '#FF2A2A'], [88.4, '#FFFFFF'], [92.15, '#FF2A2A'], [94.4, '#FFFFFF']],
+  sfx: [[70.85, 'g-akward-sfx.mp3', 0.9], [28.9, 'jorho-flash.mp3', 0.6], [33.05, 'g-fahhh-sfx.mp3', 1.0], [73.95, 'g-camera-flash-sfx.mp3', 0.5], [75.2, 'jorho-flash.mp3', 0.6],
+    [81.6, 'user-tuco-get-out.mp3', 0.25], [83.65, 'user-gunshot.mp3', 0.33], [88.4, 'g-camera-flash-sfx.mp3', 0.5], [94.4, 'jorho-flash.mp3', 0.6], [95.62, 'user-vine-boom.mp3', 0.15]]};
 const SYDOOM: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 840, music: undefined, src: 'jx/sy_doom.mp4',
   segs: [[24.4, 34.95], [43.0, 46.25], [55.8, 60.0]],
   uefn: {raided: '#FFE14D', dr: '#FFE14D', doom: '#FFE14D', stuck: '#FF2A2A'},
