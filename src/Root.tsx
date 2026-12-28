@@ -514,6 +514,7 @@ export const RemotionRoot = () => (
   <Composition id="ModoBtSub" component={Modo.BtSub} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtSub / 1000) * 30)} />
   <Composition id="ModoBtTap" component={Modo.BtTap} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtTap / 1000) * 30)} />
   <Composition id="ModoBtHoff" component={Modo.BtHoff} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtHoff / 1000) * 30)} />
+  <Composition id="ModoClashSamsung" component={Modo.ClashSamsung} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.ClashSamsung / 1000) * 30)} />
   <Composition id="ModoBtStatic" component={Modo.BtStatic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtStatic / 1000) * 30)} />
   <Composition id="ModoBtEars" component={Modo.BtEars} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtEars / 1000) * 30)} />
   <Composition id="ModoBtLoser" component={Modo.BtLoser} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtLoser / 1000) * 30)} />
