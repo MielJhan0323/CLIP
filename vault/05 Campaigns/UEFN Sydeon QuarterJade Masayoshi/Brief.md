@@ -40,3 +40,8 @@ Ref cut list (Sydeon build, src = sy_build.mp4): stairs line → everybody's bui
 - Flashes ≥ 1 s apart in OUTPUT time: if two cuts are < 1 s apart, flash only the first (the 2nd cut keeps its sound).
 - Placement = TIM RECIPE (user 12-28 final): awkward + white on the open · awkward + RED on the clueless line ("I don't know how to build") · tuco + red in the silence after "how do I get out of my building" · gunshot (no flash) on "I shot my own building" · fahhh + red on the most confused line ("in the… what?") · quiet vine boom after the last line.
 - ONE flash per sound hit; white flashes on cuts only where no other flash is within ~1.5–2 s (user: "double flash"). Output flash times for SYBUILD: 0 · 2.0 · 6.15 · 7.9 · 11.7 · 15.7 · 20.4.
+- 12-28 v-final rules (user "double flash still there", "you got rid of SFX", "SFX/VFX everywhere, high dopamine"):
+  - The engine auto-adds a red flash for awkward/fahhh sounds on jx/ clips — put the manual flash on the SAME time as those sounds, never next to them.
+  - Don't flash on a moment where the game already turns red/pink (Fortnite edit walls) — it reads as a 2nd flash. Check a 20 fps strip after render.
+  - Sounds never get removed to fix flashes: EVERY cut keeps a cut sound, every funny line keeps a hit (vine boom 0.12–0.15 on small lines), punch shake on every hit, emoji pop (😭 💀 🤣, 0.8–0.9 s) on 4 lines.
+  - SYBUILD final: 14 sounds, 10 punches, 4 emoji pops, 7 flashes (0 · 2.0 · 5.6 · 7.9 · 11.7 · 15.7 · 20.4).
