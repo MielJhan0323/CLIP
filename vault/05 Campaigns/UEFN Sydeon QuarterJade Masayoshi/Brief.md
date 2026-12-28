@@ -27,3 +27,9 @@ How the ref is built (measured: scene cuts, luma/hue jumps, SFX matched against 
 8. **Music:** ref bed is the stream's own audio (no kit track matched). User wants music → rat-dance-full.mp3 at 0.05 under everything.
 9. Length 18–25 s, 6–8 cuts, ≥1 sound every ~2–3 s. Skip the ref's SpongeBob meme cutaway (creator must stay the focus).
 Config template: `SYBUILD` in `src/campaigns/fn/fn.tsx` (option `uefn: {word: colour}` turns this style on).
+
+## SFX LOUDNESS (measured from the ref, 12-28 — "copy the reference")
+Ref SFX level vs her voice (speech RMS): cut flash −3…−5 dB (LOUD) · awkward open −10 dB · deadpan hit −7 dB · ending sound −8.5 dB · fahhh ≈ voice level.
+Kit file levels: g-akward −31 dB · jorho-flash −21 · g-camera-flash −21 · user-vine-boom −8 (very hot) · user-gunshot −17 · g-fahhh −32 · user-tuco −17.
+→ volumes for a −22 dB stream voice: akward 0.9 · jorho-flash 0.6 · camera-flash 0.5 · vine boom 0.15 · gunshot 0.33 · fahhh 1.0 · tuco 0.25. Re-measure if the creator's mic is louder/quieter.
+Ref cut list (Sydeon build, src = sy_build.mp4): stairs line → everybody's building/never played/don't know how → don't want to build → how do you build → how do I get out of my building → shot my own building/no problem → storm lines → wait this is fun. ~21 s. Cut flashes on 2.0/8.0/15.8 s + every other cut.

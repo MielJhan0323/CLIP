@@ -769,13 +769,15 @@ const TIMSTANCE2: Cfg = {...TIMB, camX: 1450, camY: 10, camW: 460, gameH: 1080, 
 // awkward open, fahhh on the payoff line, anime wow at the end; no added music (ref has none from the kit, just the stream)
 // 12-28 UEFN: same moment as the user's Sydeon ref ("built a house and can't get out"), own cut (not 1:1) — see vault UEFN manual
 const SYBUILD: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 900, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/sy_build.mp4',
-  segs: [[70.85, 72.85], [29.1, 32.1], [68.6, 69.4], [73.9, 79.9], [82.6, 85.6], [88.5, 93.3], [94.4, 100.0]],
+  // 12-28 user "copy the fucking reference": same cuts as the ref (timed against its audio), ref SFX loudness vs voice
+  // (flash −3…−5 dB, awkward −10 dB, deadpan hit −7 dB, ending −8.5 dB); ref's pop/bell/wow swapped for the user's vine boom / gunshot / tuco
+  segs: [[70.85, 72.88], [28.9, 33.05], [68.3, 69.45], [73.6, 74.75], [75.2, 78.35], [82.45, 85.6], [88.4, 92.3], [94.4, 96.75]],
   uefn: {tried: '#FFE14D', building: '#FFE14D', trapped: '#FF2A2A', herself: '#FF2A2A'},
-  title: 'Sydeon tried building once and trapped herself', emoji: '1f62d', words: syBuildW as W[], hi: ['stuck', 'stairs', 'never', 'build', 'out', 'died', 'shot', 'storm', 'fun', 'sick'],
-  punch: [79.4, 92.8], flash: [[70.85, '#FFFFFF'], [29.1, '#FFFFFF'], [68.6, '#FFFFFF'], [69.25, '#FF2A2A'], [73.9, '#FFFFFF'], [79.75, '#FF2A2A'], [82.6, '#FFFFFF'], [84.25, '#B44DFF'], [88.5, '#FFFFFF'], [93.1, '#FF2A2A'], [94.4, '#FFFFFF'], [98.9, '#FF2A2A']],
-  sfx: [[70.85, 'g-akward-sfx.mp3', 0.5], [29.1, 'g-camera-flash-sfx.mp3', 0.3], [68.6, 'g-camera-flash-sfx.mp3', 0.3], [69.25, 'user-vine-boom.mp3', 0.25],
-    [73.9, 'g-camera-flash-sfx.mp3', 0.3], [79.75, 'user-gunshot.mp3', 0.45], [82.6, 'g-camera-flash-sfx.mp3', 0.3], [84.25, 'user-vine-boom.mp3', 0.25],
-    [88.5, 'g-camera-flash-sfx.mp3', 0.3], [93.1, 'g-fahhh-sfx.mp3', 0.45], [94.4, 'g-camera-flash-sfx.mp3', 0.3], [98.9, 'user-tuco-get-out.mp3', 0.7]]};
+  title: 'Sydeon tried building once and trapped herself', emoji: '1f62d', words: syBuildW as W[], hi: ['stuck', 'stairs', 'never', 'build', 'out', 'shot', 'storm', 'fun'],
+  punch: [69.22, 92.15], flash: [[70.85, '#FFFFFF'], [28.9, '#FFFFFF'], [31.55, '#FF2A2A'], [68.3, '#FFFFFF'], [73.6, '#FFFFFF'], [75.2, '#FFFFFF'], [82.45, '#FFFFFF'], [83.1, '#B44DFF'], [88.4, '#FFFFFF'], [92.3, '#FF2A2A'], [94.4, '#FFFFFF'], [95.7, '#FF2A2A']],
+  sfx: [[70.85, 'g-akward-sfx.mp3', 0.9], [28.9, 'jorho-flash.mp3', 0.6], [68.3, 'g-camera-flash-sfx.mp3', 0.5], [69.22, 'user-vine-boom.mp3', 0.15],
+    [73.6, 'jorho-flash.mp3', 0.6], [75.2, 'g-camera-flash-sfx.mp3', 0.5], [82.45, 'jorho-flash.mp3', 0.6], [84.3, 'user-gunshot.mp3', 0.33],
+    [88.4, 'g-camera-flash-sfx.mp3', 0.5], [92.15, 'g-fahhh-sfx.mp3', 1.0], [94.4, 'jorho-flash.mp3', 0.6], [95.7, 'user-tuco-get-out.mp3', 0.25]]};
 const SYDOOM: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 840, music: undefined, src: 'jx/sy_doom.mp4',
   segs: [[24.4, 34.95], [43.0, 46.25], [55.8, 60.0]],
   uefn: {raided: '#FFE14D', dr: '#FFE14D', doom: '#FFE14D', stuck: '#FF2A2A'},
