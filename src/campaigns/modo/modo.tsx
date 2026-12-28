@@ -551,17 +551,18 @@ const CLASH_MISS = mk({src: 'bt/clash_miss.mp4', words: CSMS as Wd[], capPhrase:
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 2.433, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 5.48, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 5.5, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 8.467, f: 'jorho-flash', v: 0.6, d: 1.95},
     {t: 12.0, f: 'g-ding-sfx', v: 0.5, d: 2.98}, {t: 13.7, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 13.72, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 15.833, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}],
   end: '', endEmoji: ''});
-const CLASH_2016 = mk({src: 'bt/clash_2016.mp4', words: C2016 as Wd[], capPhrase: true, refLook: true, flicker: [[9.04, 9.5], [14.29, 14.8]], introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1090,
+const CLASH_2016 = mk({src: 'bt/clash_2016.mp4', words: C2016 as Wd[], capPhrase: true, flicker: [[9.04, 9.5], [14.29, 14.8]], introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1090,
   // 12-28 CLASH: clone of user ref 88e46f53 ('Bro really said he won in 2016'), same footage 680.85-711.3 (lb), oh-my-god sfx on 'into a hole'
   music: ['ts-pmo.mp3', 0.4, 0],
   capKey: {}, segs: [[0, 21.55]],
-  shots: [{t: 0.0, cx: 540, k: 1.38}, {t: 0.367, cx: 960, k: 1.38}, {t: 1.567, cx: 1070, k: 1.38}, {t: 2.533, cx: 540, k: 1.38}, {t: 3.633, cx: 960, k: 1.38}, {t: 4.167, cx: 540, k: 1.38}, {t: 5.3, cx: 960, k: 1.38}, {t: 6.833, cx: 1060, k: 1.38}, {t: 7.867, cx: 866, k: 1.38}, {t: 8.933, cx: 540, k: 1.38}, {t: 9.533, cx: 610, k: 1.38}, {t: 10.7, cx: 960, k: 1.38}, {t: 13.0, cx: 1087, k: 1.38}, {t: 15.267, cx: 1371, k: 1.38}, {t: 17.833, cx: 960, k: 1.38}],
-  tparts: [["Bro Really "], ["Said", "#12a83a"], [" He Won In "], ["2016", "#e5161d"]], title: ["Bro Really Said He Won In ", "2016", ""], emoji: '1f62d',
-  acts: [{t: 14.4, text: "*HE JUST GAVE IT AWAY*", st: 'checking_orange', d: 1.4}],
-  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 2.533, col: '#ffffff'}, {t: 5.3, col: '#ffffff'}, {t: 9.04, col: '#ff2a2a'}, {t: 10.7, col: '#ffffff'}, {t: 14.29, col: '#ff2a2a'}, {t: 17.16, col: '#ff2a2a'}, {t: 19.3, col: '#ffffff'}], black: [],
+  shots: [{t: 0.0, cx: 1070, k: 1.38}, {t: 0.367, cx: 1360, k: 1.38}, {t: 1.567, cx: 1070, k: 1.38}, {t: 2.533, cx: 1360, k: 1.38}, {t: 3.633, cx: 1070, k: 1.5}, {t: 4.167, cx: 1360, k: 1.38},
+    {t: 5.3, cx: 460, k: 1.38}, {t: 6.833, cx: 1070, k: 1.5}, {t: 7.867, cx: 960, k: 1.2}, {t: 8.933, cx: 1070, k: 1.6}, {t: 9.533, cx: 515, k: 1.38}, {t: 10.7, cx: 460, k: 1.38}, {t: 13.0, cx: 1070, k: 1.45}, {t: 15.267, cx: 460, k: 1.38}, {t: 17.833, cx: 960, k: 1.2}],
+  tparts: [["One Answer "], ["Gave Him Away", "#12a83a"]], title: ["One Answer ", "Gave Him Away", ""], emoji: '1f480',
+  acts: [{t: 9.2, text: "*WAIT…*", st: 'money_lime', d: 1.0}, {t: 14.4, text: "*THAT WAS A MISTAKE*", st: 'checking_orange', d: 1.4}],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 5.3, col: '#ffffff'}, {t: 9.04, col: '#ff2a2a'}, {t: 10.7, col: '#ffffff'}, {t: 14.29, col: '#ff2a2a'}, {t: 17.16, col: '#ff2a2a'}, {t: 20.27, col: '#ffffff'}], black: [],
   punch: [9.04, 14.29, 17.16],
-  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 2.533, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 9.04, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 9.1, f: 'g-fahhh-sfx', v: 0.45, d: 2.32},
-    {t: 14.29, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 14.32, f: 'user-omg', v: 0.9, d: 1.35}, {t: 17.16, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 17.18, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 19.3, f: 'g-ding-sfx', v: 0.5, d: 2.25}],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 5.3, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 9.04, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 9.1, f: 'g-fahhh-sfx', v: 0.45, d: 2.32},
+    {t: 14.29, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 14.32, f: 'user-omg', v: 0.9, d: 1.35}, {t: 17.16, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 17.18, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 20.27, f: 'g-ding-sfx', v: 0.5, d: 1.3}],
   end: '', endEmoji: ''});
 
 
