@@ -73,7 +73,7 @@ type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, str
   acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[]; bw?: [number, number][]; endEmoji?: string;
   punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean; whiteTop?: number; logo?: string; noDrift?: boolean; sq?: boolean; dark?: boolean; noEnd?: boolean; swap?: [string, number, number, number, number]; capKey?: Record<string, string>; rings?: {t: number; d: number; x: number; y: number; r: number}[]; actTop?: number; logoTop?: boolean; capWord?: boolean; tparts?: [string, string?][]};
 
-const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number, number][]}) => {
+const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number, number][]; redTint?: boolean; capRed?: boolean}) => {
   const offs: number[] = []; let acc = 0; for (const [a, b] of c.segs) { offs.push(acc); acc += b - a; }
   const total = acc;
   const at = (s: number) => { for (let i = 0; i < c.segs.length; i++) { const [a, b] = c.segs[i]; if (s >= a - 0.05 && s <= b + 0.05) return offs[i] + Math.max(0, s - a); } return -1; };
@@ -100,7 +100,7 @@ const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number,
     const WT = c.whiteTop ?? 0, vc = WT ? WT + (1920 - WT) / 2 : 960; // white block on top (user 12-19): footage moved down under it
     const x = 540 - shot.cx * k, y = (c.sq ? 540 : vc) - cy * k; // sq = ref2 layout: black bg, 1080×1080 footage window at y 420
     const phi = ph.findIndex((p) => o >= p.a && o < p.b);
-    const flash = c.flashes.reduce((m, fl) => { const e = o - at(fl.t); const fd = c.refLook && fl.col === '#ff2a2a' ? 0.33 : c.logoTop && fl.col === '#ffffff' ? 0.1 : 0.3; return e >= 0 && e < fd ? {a: (fd < 0.3 ? 0.9 : 0.75) * (1 - e / fd), col: fl.col} : m; }, {a: 0, col: '#fff'}); // logoTop: white flash = quick & abrupt (user 12-21)
+    const flash = c.flashes.reduce((m, fl) => { const e = o - at(fl.t); const fd = c.redTint && fl.col === '#ff2a2a' ? 0.45 : c.refLook && fl.col === '#ff2a2a' ? 0.33 : c.logoTop && fl.col === '#ffffff' ? 0.1 : 0.3; return e >= 0 && e < fd ? {a: (fd < 0.3 ? 0.9 : 0.75) * (1 - e / fd), col: fl.col} : m; }, {a: 0, col: '#fff'}); // logoTop: white flash = quick & abrupt (user 12-21)
     // CapCut 'black flash 2' (ref 6.4–7.2 s): frame dips to near-black over 0.3 s, snaps back on the hit
     const blk = (c.black ?? []).reduce((m, bt) => { const e = at(bt) - o; return e > 0 && e <= 0.3 ? Math.max(m, 0.85 * (1 - e / 0.3)) : m; }, 0);
     const isBw = (c.bw ?? []).some(([a, b]) => src >= a && src < b);
@@ -133,7 +133,7 @@ const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number,
           <DeagText st={/^\*/.test(ac.text) ? {...DEAG[ac.st], anim: 'type', stag: 0.06, fade: 0.07} : DEAG[ac.st]} words={ac.text.split(' ')} t={o - a} life={d} sizeMul={0.95} /></div>; })}
       {/* captions like ref (Clix podcast edit): words build in one by one, white caps, ONE keyword coloured + glow, lower-middle */}
       {/* capWord (user 12-19 CapCut ref): ONE lowercase word at a time, Montserrat 800, yellow/cyan/white rotation, black outline + soft shadow, blur-in */}
-      {c.capPhrase && <PhraseCaps phrases={phr} o={o} top={1225} />}
+      {c.capPhrase && <PhraseCaps phrases={phr} o={o} top={1225} red={c.capRed} />}
       {c.capWord && !c.capPhrase && (c.noEnd || o < total - 1.6) && (() => { const aw = ph.flatMap((p) => p.w); let wi = -1; aw.forEach((w, i) => { if (w.o <= o) wi = i; });
         if (wi < 0) return null; const w = aw[wi]; const nx = aw[wi + 1]?.o ?? total; if (o > Math.min(nx, w.o + 0.8)) return null;
         const txt = w.t.replace(/[^A-Za-z0-9$%'\-]/g, '').toLowerCase().replace(/^-+|-+$/g, ''); if (!txt) return null;
@@ -161,7 +161,7 @@ const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number,
       {c.logo && <Img src={staticFile(c.logo)} style={{position: 'absolute', left: 540 - (c.logoTop ? 165 : 190), top: c.logoTop ? 36 : c.sq ? 110 : 1440, width: c.logoTop ? 330 : 380}} />}
       {fadeOut > 0 && <AbsoluteFill style={{background: '#000', opacity: fadeOut}} />}
       {blk > 0 && <AbsoluteFill style={{background: '#000', opacity: blk}} />}
-      {flash.a > 0 && <AbsoluteFill style={{top: c.refLook ? WT : 0, background: flash.col, opacity: c.refLook && flash.col === '#ff2a2a' ? Math.min(1, flash.a * 1.15) : flash.a, mixBlendMode: c.refLook && flash.col === '#ff2a2a' ? 'multiply' : 'screen'}} />}
+      {flash.a > 0 && <AbsoluteFill style={{top: c.refLook || c.redTint ? WT : 0, background: flash.col, opacity: (c.refLook || c.redTint) && flash.col === '#ff2a2a' ? Math.min(1, flash.a * 1.15) : flash.a, mixBlendMode: (c.refLook || c.redTint) && flash.col === '#ff2a2a' ? 'multiply' : 'screen'}} />}
       {/* 12-28 ref f31b700d: strobe flicker (exposure dips every other 2 frames) on hype beats */}
       {(c.flicker ?? []).some(([a, b]) => o >= a && o < b) && Math.floor(o * FPS / 2) % 2 === 1 && <AbsoluteFill style={{background: '#000', opacity: 0.13}} />}
       {tA > 0 && <AbsoluteFill style={{background: '#fff', opacity: tA}} />}
@@ -551,7 +551,7 @@ const CLASH_MISS = mk({src: 'bt/clash_miss.mp4', words: CSMS as Wd[], capPhrase:
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 2.433, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 5.48, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 5.5, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 8.467, f: 'jorho-flash', v: 0.6, d: 1.95},
     {t: 12.0, f: 'g-ding-sfx', v: 0.5, d: 2.98}, {t: 13.7, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 13.72, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 15.833, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}],
   end: '', endEmoji: ''});
-const CLASH_2016 = mk({src: 'bt/clash_2016.mp4', words: C2016 as Wd[], capPhrase: true, flicker: [[9.04, 9.5], [14.29, 14.8]], introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1090,
+const CLASH_2016 = mk({src: 'bt/clash_2016.mp4', words: C2016 as Wd[], capPhrase: true, redTint: true, capRed: true, flicker: [[9.04, 9.5], [14.29, 14.8]], introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1090,
   // 12-28 CLASH: clone of user ref 88e46f53 ('Bro really said he won in 2016'), same footage 680.85-711.3 (lb), oh-my-god sfx on 'into a hole'
   music: ['ts-pmo.mp3', 0.4, 0],
   capKey: {}, segs: [[0, 21.55]],

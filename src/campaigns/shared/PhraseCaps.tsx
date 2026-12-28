@@ -12,6 +12,7 @@ const COLS: React.CSSProperties[] = [
   {backgroundImage: 'linear-gradient(180deg, #d6ffff 0%, #5ae6ff 45%, #12b8ec 100%)'},
   {backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #f1f1f1 100%)'},
   {backgroundImage: 'linear-gradient(180deg, #fff9b0 0%, #ffe53a 50%, #ffc400 100%)'},
+  {backgroundImage: 'linear-gradient(180deg, #ff9a9a 0%, #ff3030 50%, #d80f0f 100%)'},
 ];
 const GLOW = [
   'drop-shadow(0 0 9px rgba(0,0,0,.85)) drop-shadow(0 4px 5px rgba(0,0,0,.7))',
@@ -32,7 +33,7 @@ export const buildPhrases = (ws: PW[], total: number, maxWords = 4) => {
   return out;
 };
 
-export const PhraseCaps: React.FC<{phrases: ReturnType<typeof buildPhrases>; o: number; top: number; size?: number}> = ({phrases, o, top, size = 64}) => {
+export const PhraseCaps: React.FC<{phrases: ReturnType<typeof buildPhrases>; o: number; top: number; size?: number; red?: boolean}> = ({phrases, o, top, size = 64, red}) => {
   const p = phrases.find((x) => o >= x.a && o < x.b);
   if (!p) return null;
   return <div style={{position: 'absolute', left: 70, right: 70, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: size * 0.32, rowGap: 0,
@@ -41,7 +42,7 @@ export const PhraseCaps: React.FC<{phrases: ReturnType<typeof buildPhrases>; o: 
       const txt = w.t.replace(/[^A-Za-z0-9$%'?!\-]/g, '').replace(/^-+|-+$/g, '');
       if (!txt) return null;
       const op = interpolate(o - w.o, [0, 0.05], [0, 1], clamp);
-      const ci = w.i % 3;
+      const ci = w.i % (red ? 4 : 3); // 12-28 user: red added to the rotation (Clash 2016)
       return <span key={w.i} style={{opacity: op, filter: GLOW[ci]}}>
         <span style={{...COLS[ci], WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', WebkitTextFillColor: 'transparent'}}>{txt}</span>
       </span>;
