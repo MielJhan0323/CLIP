@@ -265,7 +265,7 @@ const Clip = ({c}: {c: Cfg}) => {
     {c.uefn && !inFF && <div style={{position: 'absolute', left: 30, right: 30, top: SEAM - 70, textAlign: 'center', fontFamily: 'Anton', fontSize: 66, lineHeight: 1.08, color: '#fff', textTransform: 'uppercase',
       WebkitTextStroke: '9px #000', paintOrder: 'stroke fill', letterSpacing: 0.5}}>
       {c.title.replace(/[[\]]/g, '').split(' ').map((w, i) => <span key={i} style={{color: c.uefn![clean(w)] ?? '#fff'}}>{w} </span>)}
-      <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 60, height: 60, verticalAlign: '-8px'}} />
+      {c.emoji ? <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 60, height: 60, verticalAlign: '-8px'}} /> : null}
     </div>}
     {c.uefn && cur && (() => { const k = o - cur.a; let wi = 0; cur.ts.forEach((x, i) => { if (k >= x - cur.a - 0.02) wi = i; });
       const w = cur.t[wi].replace(/[.,!?]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t'); const wk = interpolate(k - (cur.ts[wi] - cur.a), [0, 0.06, 0.12], [0.75, 1.08, 1], clamp);
@@ -772,16 +772,15 @@ const SYBUILD: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 900, music:
   // 12-28 user "copy the fucking reference": same cuts as the ref (timed against its audio), ref SFX loudness vs voice
   // (flash −3…−5 dB, awkward −10 dB, deadpan hit −7 dB, ending −8.5 dB); ref's pop/bell/wow swapped for the user's vine boom / gunshot / tuco
   // 12-28 fixes: every seg ends inside a real gap (word-end checked), flashes >= 1 s apart, fahhh on "I don't know how to build", tuco in the silence after "get out of my building", gunshot on "I shot"
-  segs: [[70.85, 72.85], [28.9, 33.1], [68.45, 69.45], [73.95, 74.75], [75.2, 78.17], [81.6, 85.6], [88.4, 93.3], [94.4, 96.95]],
+  segs: [[70.85, 72.85], [28.9, 33.1], [75.2, 78.17], [81.6, 85.6], [88.4, 93.3], [94.4, 96.95]],
   uefn: {tried: '#FFE14D', building: '#FFE14D', trapped: '#FF2A2A', herself: '#FF2A2A'},
-  title: 'Sydeon tried building once and trapped herself', emoji: '1f62d', words: syBuildW as W[], hi: ['stuck', 'stairs', 'never', 'build', 'out', 'shot', 'storm', 'fun'],
+  title: 'Sydeon tried building once and trapped herself', emoji: '', words: syBuildW as W[], hi: ['stuck', 'stairs', 'never', 'build', 'out', 'shot', 'storm', 'fun'],
   // 12-28 "SFX/VFX everywhere, high dopamine, no double flash": a sound on EVERY cut + every funny line, punch on every hit, emoji pops; flashes >= 1.6 s apart
-  punch: [70.9, 31.72, 32.8, 69.21, 76.09, 81.6, 83.65, 90.81, 93.1, 95.62],
-  props: [[72.4, 'emoji-ios/1f62d.png', 0.8], [69.21, 'emoji-ios/1f480.png', 0.8], [83.65, 'emoji-ios/1f480.png', 0.9], [95.62, 'emoji-ios/1f923.png', 0.9]],
+  punch: [70.9, 31.72, 32.8, 76.09, 81.6, 83.65, 90.81, 93.1, 95.62],
   flash: [[70.85, '#FFFFFF'], [28.9, '#FFFFFF'], [32.8, '#FF2A2A'], [81.6, '#FFFFFF'], [88.4, '#FFFFFF'], [92.25, '#FF2A2A']],
   sfx: [[70.85, 'g-akward-sfx.mp3', 0.9], [28.9, 'jorho-flash.mp3', 0.6], [31.72, 'user-vine-boom.mp3', 0.12], [32.8, 'g-akward-sfx.mp3', 0.9],
-    [69.21, 'user-vine-boom.mp3', 0.15], [73.95, 'jorho-flash.mp3', 0.6], [81.6, 'jorho-flash.mp3', 0.6], [83.65, 'user-gunshot.mp3', 0.33],
-    [88.4, 'g-camera-flash-sfx.mp3', 0.5], [92.25, 'user-tuco-get-out.mp3', 0.25], [93.1, 'g-fahhh-sfx.mp3', 1.0], [94.4, 'jorho-flash.mp3', 0.6], [95.62, 'user-vine-boom.mp3', 0.15]]};
+    [81.6, 'jorho-flash.mp3', 0.6], [83.65, 'user-gunshot.mp3', 0.33],
+    [88.4, 'g-camera-flash-sfx.mp3', 0.5], [92.25, 'user-tuco-get-out.mp3', 0.25], [93.1, 'g-fahhh-sfx.mp3', 1.0], [95.62, 'user-vine-boom.mp3', 0.15]]};
 const SYDOOM: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 840, music: undefined, src: 'jx/sy_doom.mp4',
   segs: [[24.4, 34.95], [43.0, 46.25], [55.8, 60.0]],
   uefn: {raided: '#FFE14D', dr: '#FFE14D', doom: '#FFE14D', stuck: '#FF2A2A'},
