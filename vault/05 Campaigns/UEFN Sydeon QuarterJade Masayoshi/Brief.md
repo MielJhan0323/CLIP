@@ -49,3 +49,8 @@ Ref cut list (Sydeon build, src = sy_build.mp4): stairs line → everybody's bui
 - 12-28 "three flash sounds in a row": cut sounds (jorho-flash / camera-flash) never closer than ~3 s; when cuts bunch up, only ONE of them gets the flash sound, the others stay silent (or get the line hit instead).
 - 12-28: tuco "get out" goes ON HER DEATH (storm death card, src 92.25) + red flash; the cut after "get out of my building" gets a flash sound instead. UEFN clips (`uefn` set) no longer auto-flash on awkward/fahhh — only listed flashes show.
 - 12-28 user: UEFN captions sit in the MIDDLE of the bottom (gameplay) half (top 1270), one word at a time, rotating yellow / cyan / white.
+- 12-28 SPEAKER-CAM layout (user: "whoever is talking is whose facecam should be on screen", ref Delivery-Fee.mp4) = src/campaigns/shared/StackClip.tsx (QJ_POTATO).
+  - Download the same window from each streamer's VOD (QJ 2965352724, SY 2965361933, Masayoshi 2965367354), sync by audio xcorr + check the game event timers match.
+  - Who talks: compare each word's loudness across streams (own mic = ~+10 dB louder in own stream).
+  - ffmpeg pre-stacks top 1080x700 speaker cam (Masa crop 405x263@0,6; QJ crop 418x271@0,480) + bottom 1080x1220 QJ gameplay (crop 956x1080@540,0).
+  - Captions = PhraseCaps at top 1330; typed *action* at 1150; Anton seam title, no emoji.
