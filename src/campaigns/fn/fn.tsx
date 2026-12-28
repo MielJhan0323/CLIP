@@ -269,7 +269,7 @@ const Clip = ({c}: {c: Cfg}) => {
     </div>}
     {c.uefn && cur && (() => { const k = o - cur.a; let wi = 0; cur.ts.forEach((x, i) => { if (k >= x - cur.a - 0.02) wi = i; });
       const w = cur.t[wi].replace(/[.,!?]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t'); const wk = interpolate(k - (cur.ts[wi] - cur.a), [0, 0.06, 0.12], [0.75, 1.08, 1], clamp);
-      return <div style={{position: 'absolute', left: 0, right: 0, top: SEAM + 120, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 60, color: wi % 3 === 2 ? '#7CFF4F' : '#FFE14D',
+      return <div style={{position: 'absolute', left: 0, right: 0, top: 1270 /* 12-28 user: middle of the bottom half */, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 64, color: ['#FFE14D', '#4FE6FF', '#FFFFFF'][wi % 3] /* yellow, cyan, white */,
         WebkitTextStroke: '8px #000', paintOrder: 'stroke fill', textTransform: 'lowercase', transform: `scale(${wk})`}}>{w}</div>; })()}
     {c.titleSeam && !c.uefn && !inFF && <div style={{position: 'absolute', left: 40, right: 40, top: SEAM - 82, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 700, fontSize: 54, lineHeight: 1.42, color: '#000', transform: `scale(${c.cc ? 0.85 + 0.15 * pop(f, FPS, 'POP') : interpolate(o, [0, 0.1, 0.18], [0.85, 1.03, 1], clamp)})`}}>
       {/* user 12-13: less AI → native TikTok/CapCut "text background" look: per-line white bg hugging the words, no shadow */}
