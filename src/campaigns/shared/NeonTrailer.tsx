@@ -42,7 +42,7 @@ const mk = (base: string, beats: number[], musicFrom: number, words: [number, st
     return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       {/* dark intro wrapper */}
       <AbsoluteFill style={{transform: `scale(${pk * (intro && o >= IA ? interpolate(o - IA, [0, 0.3], [opt.tilt ? 0.9 : 1.15, 1], clamp) : 1)}) rotate(${opt.tilt && intro ? interpolate(o - IA, [0, 0.35, 0.7, 1.0], [-14, 6, -2, 0], clamp) : 0}deg)`, filter: intro && o >= IA && o < IA + 0.3 ? `blur(${interpolate(o - IA, [0, 0.3], [18, 0], clamp)}px)` : 'none'}}>
-        <Sequence durationInFrames={Math.round(logoAt * FPS)}><AbsoluteFill style={{filter: opt.dark && o < opt.dark[0] ? `brightness(${interpolate(o, [0, 0.5], [1, 0.45], clamp)}) blur(${interpolate(o, [0, 0.5], [0, 7], clamp)}px)` : 'none'}}><OffthreadVideo src={staticFile(base)} volume={1} /></AbsoluteFill></Sequence>
+        <Sequence durationInFrames={Math.round(logoAt * FPS)}><AbsoluteFill style={{filter: opt.dark && o < opt.dark[0] ? `brightness(${interpolate(o, [0, 0.5], [1, 0.45], clamp)}) blur(${interpolate(o, [0, 0.5], [0, 7], clamp)}px)` : 'none'}}><OffthreadVideo src={staticFile(base)} volume={0} /></AbsoluteFill></Sequence>
       </AbsoluteFill>
       {opt.dark && o < opt.dark[0] && (() => { const D = opt.dark; const fr = Math.round(o * FPS);
         // 12-28 user: elastic keyframe pop for the line, then black closes in from the edges right before the drop
@@ -116,11 +116,11 @@ const SER: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.
   [6.25, 'SUPER', 0.9], [7.15, 'POWERS', 1.05], [8.3, 'TRAIN', 0.9], [9.2, 'YOUR AIM', 1.1], [T3(5) + 0.02, 'HONORABLE', 0.85], [11.2, 'JUMP IN', 0.7]];
 // v5 (user 12-28): no brrr intro. Knife-edit style keyframed tilt intro on the walk to the portal -> jump -> long white flash -> gameplay opens on HONORABLE
 const SH5_B = [4, 3, 4, ...Array(8).fill(2), 4, 2, 2];
-const BS = BB / 1.2; // 12-28 user: sped-up WE ON GO (1.2x, pitched up)
+const BS = BB; // 12-28 user: original WE ON GO for the whole video (not sped)
 const T5 = (n: number) => SH5_B.slice(0, n).reduce((a, b) => a + b, 0) * BS;
-const SHORT = mk('neon/base_short5.mp4', SH5_B, 0.55, // song from its first line ('honorable', 0.7 s in the original = 0.58 sped)
+const SHORT = mk('neon/base_short5.mp4', SH5_B, 0, // song plays from 0:00 ('honorable' is its first line) through the whole video
   [[T5(11), 'ENTER'], [T5(12), 'THE']], T5(13), T5(13) + 4 * BS, [T5(13)], undefined,
-  {music: 'bia-we-on-go-sped.mp3', beat: BS, introSong: [0, T5(2)], dark: [T5(2), 'THE NEW ROBLOX ARENA SHOOTER'], whoosh: T5(2) - 0.55,
+  {music: 'bia-we-on-go.mp3', beat: BS, dark: [T5(2), 'THE NEW ROBLOX ARENA SHOOTER'], whoosh: T5(2) - 0.55,
   vox: [[T5(4) + 0.25, 'user-neon-laughA.mp3', 1.6], [T5(7) + 0.25, 'user-neon-laughB.mp3', 1.55], [T5(10) + 0.3, 'user-neon-easybro.mp3', 2.1]]});
 const LG_B = [...Array(10).fill(4), 6, ...Array(10).fill(3), ...Array(6).fill(2), 8, 2, 2];
 const LONG = mk('neon/base_long.mp4', LG_B, 0, [[50.4, 'ENTER'], [51.45, 'THE']], 52.5, 58.8, [21.0, 24.15, 52.5]);
