@@ -51,7 +51,7 @@ const mk = (base: string, beats: number[], musicFrom: number, words: [number, st
           <div style={{position: 'absolute', top: 700, fontFamily: 'Montserrat', fontWeight: 800, fontSize: 92, color: '#fff', transform: `translateX(${jit}px)`,
             WebkitMaskImage: mask, maskImage: mask, textShadow: '0 4px 10px rgba(0,0,0,.6), 0 0 2px rgba(0,0,0,.8)'}}>{intro}</div></AbsoluteFill>; })()}
       {(() => { const sw = (opt.serif ?? []).find(([t, , d]) => o >= t && o < t + d); if (!sw) return null; const e = o - sw[0];
-        return <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}><div style={{fontFamily: 'Playfair', fontWeight: 800, fontSize: 215, lineHeight: 1, textAlign: 'center', padding: '0 60px',
+        return <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}><div style={{fontFamily: 'Playfair', fontWeight: 800, fontSize: Math.min(215, 1250 / Math.max(...sw[1].split(' ').map((x) => x.length))), lineHeight: 1, textAlign: 'center', padding: '0 60px',
           backgroundImage: 'linear-gradient(180deg, #ffd27a 0%, #ff9a1a 55%, #e0650a 100%)', WebkitBackgroundClip: 'text', color: 'transparent',
           filter: 'drop-shadow(0 6px 0 rgba(60,20,0,.85)) drop-shadow(0 0 18px rgba(0,0,0,.6))', transform: `scale(${interpolate(e, [0, 0.08], [1.12, 1], clamp)})`}}>{sw[1]}</div></AbsoluteFill>; })()}
       {w && <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
@@ -100,7 +100,7 @@ const T3 = (n: number) => SH3_B.slice(0, n).reduce((a, b) => a + b, 0) * BB;
 // v4 (user 12-28, ref 'Video 6'): pre-drop = features slowed 0.5x with echo trails + repeating alphorn 'brrrr' + one big orange serif word at a time;
 // the drop opens with the Rivals knife-edit intro (blur zoom-in + 'Best Roblox Game?' glitch text)
 const SER: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.95], [2.15, 'NEW', 0.9], [3.05, 'GUNS', 1.05], [4.2, 'NEW', 0.9], [5.1, 'SKINS', 1.05],
-  [6.25, 'SUPER', 0.9], [7.15, 'POWERS', 1.05], [8.3, 'TRAIN', 0.9], [9.2, 'YOUR AIM', 1.1], [10.4, 'NOW', 0.8], [11.2, 'JUMP IN', 0.7]];
+  [6.25, 'SUPER', 0.9], [7.15, 'POWERS', 1.05], [8.3, 'TRAIN', 0.9], [9.2, 'YOUR AIM', 1.1], [T3(5) + 0.02, 'HONORABLE', 0.85], [11.2, 'JUMP IN', 0.7]];
 const SHORT = mk('neon/base_short4.mp4', SH3_B, 30.17, [[T3(16), 'ENTER'], [T3(17), 'THE']], T3(18), T3(18) + 4 * BB, [T3(7), T3(18)], 'Best Roblox Game?',
   {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77], introAt: 13.77, serif: SER, introSong: [0, 13.77], brrr: [0, T3(1), T3(2), T3(3), T3(4)],
   // user 12-28: their own laughs + 'Easy bro!' from foot4 (audio only — the picture there is a death / 2nd-place screen)
