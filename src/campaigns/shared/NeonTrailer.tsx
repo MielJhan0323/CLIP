@@ -5,6 +5,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
 import {loadFont} from '@remotion/fonts';
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
+loadFont({family: 'Playfair', url: staticFile('fonts/playfair-display-800-normal.woff2'), weight: '800'});
 loadFont({family: 'Montserrat', url: staticFile('Montserrat-Black.woff2'), weight: '800'});
 const FPS = 30; const B = 0.525;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -22,7 +23,8 @@ const Clip: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
 };
 
 const mk = (base: string, beats: number[], musicFrom: number, words: [number, string][], logoAt: number, total: number, flashes: number[], intro?: string,
-  opt: {music?: string; beat?: number; hold?: [number, number, number]} = {}) => {
+  opt: {music?: string; beat?: number; hold?: [number, number, number]; introAt?: number; brrr?: number[]; serif?: [number, string, number][]; musicVolA?: [number, number]} = {}) => {
+  const IA = opt.introAt ?? 0;
   const BT = opt.beat ?? B; // beat length for this cut
   const shots = beats.map((b) => [1, 0, b] as Shot); // 12-28: shots are pre-cropped + lanczos/sharpened by ffmpeg into base_*.mp4 (quality); only beat lengths here
   const starts: number[] = []; let acc = 0; for (const s of shots) { starts.push(acc); acc += s[2] * BT; }
@@ -38,31 +40,46 @@ const mk = (base: string, beats: number[], musicFrom: number, words: [number, st
     const hw = opt.hold ? interpolate(o, [opt.hold[0], opt.hold[1], opt.hold[2], opt.hold[2] + 0.25], [0, 1, 1, 0], clamp) : 0;
     const lg = o >= logoAt;
     return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `scale(${pk * (intro ? interpolate(o, [0, 0.3], [1.15, 1], clamp) : 1)})`, filter: intro && o < 0.3 ? `blur(${interpolate(o, [0, 0.3], [18, 0], clamp)}px)` : 'none'}}>
+      <AbsoluteFill style={{transform: `scale(${pk * (intro && o >= IA ? interpolate(o - IA, [0, 0.3], [1.15, 1], clamp) : 1)})`, filter: intro && o >= IA && o < IA + 0.3 ? `blur(${interpolate(o - IA, [0, 0.3], [18, 0], clamp)}px)` : 'none'}}>
         <Sequence durationInFrames={Math.round(logoAt * FPS)}><OffthreadVideo src={staticFile(base)} volume={0.55} /></Sequence>
       </AbsoluteFill>
-      {intro && o < 1.9 && (() => { const e = o; const rv = interpolate(e, [0.1, 0.45], [0, 1], clamp); const op = interpolate(e, [0.08, 0.2, 1.6, 1.85], [0, 1, 1, 0], clamp);
+      {intro && o >= IA && o < IA + 1.9 && (() => { const e = o - IA; const rv = interpolate(e, [0.1, 0.45], [0, 1], clamp); const op = interpolate(e, [0.08, 0.2, 1.6, 1.85], [0, 1, 1, 0], clamp);
         const jit = rv < 1 ? Math.sin(e * 90) * 14 * (1 - rv) : 0;
         const mask = rv < 1 ? `repeating-linear-gradient(180deg, #000 0 ${3 + rv * 9}px, transparent ${3 + rv * 9}px 12px)` : 'none';
         return <AbsoluteFill style={{alignItems: 'center', opacity: op}}>
           <div style={{position: 'absolute', top: 640, fontFamily: 'Montserrat', fontWeight: 800, fontSize: 250, color: '#fff', opacity: 0.12, letterSpacing: 10, transform: `translateX(${interpolate(e, [0, 1.9], [40, -40])}px)`}}>NEON</div>
           <div style={{position: 'absolute', top: 700, fontFamily: 'Montserrat', fontWeight: 800, fontSize: 92, color: '#fff', transform: `translateX(${jit}px)`,
             WebkitMaskImage: mask, maskImage: mask, textShadow: '0 4px 10px rgba(0,0,0,.6), 0 0 2px rgba(0,0,0,.8)'}}>{intro}</div></AbsoluteFill>; })()}
+      {(() => { const sw = (opt.serif ?? []).find(([t, , d]) => o >= t && o < t + d); if (!sw) return null; const e = o - sw[0];
+        return <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}><div style={{fontFamily: 'Playfair', fontWeight: 800, fontSize: 215, lineHeight: 1, textAlign: 'center', padding: '0 60px',
+          backgroundImage: 'linear-gradient(180deg, #ffd27a 0%, #ff9a1a 55%, #e0650a 100%)', WebkitBackgroundClip: 'text', color: 'transparent',
+          filter: 'drop-shadow(0 6px 0 rgba(60,20,0,.85)) drop-shadow(0 0 18px rgba(0,0,0,.6))', transform: `scale(${interpolate(e, [0, 0.08], [1.12, 1], clamp)})`}}>{sw[1]}</div></AbsoluteFill>; })()}
       {w && <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
         <div style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: v ? 190 : 230, color: '#fff', letterSpacing: 4,
           transform: `scale(${interpolate(o - w[0], [0, 0.12, 0.2], [1.5, 0.95, 1], clamp)})`, opacity: interpolate(o - w[0], [0, 0.06], [0, 1], clamp),
           textShadow: '0 10px 0 rgba(0,0,0,.35), 0 0 40px rgba(0,0,0,.55)'}}>{w[1]}</div></AbsoluteFill>}
       {lg && <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, #1a0b2e 0%, #000 70%)', alignItems: 'center', justifyContent: 'center', flexDirection: 'column'}}>
-        {(() => { const e = o - logoAt; const sc = interpolate(e, [0, 0.14, 0.24], [1.6, 0.94, 1], clamp) * interpolate(e, [0.24, total - logoAt], [1, 1.06], clamp);
+        {(() => { const e = o - logoAt; const sc = interpolate(e, [0, total - logoAt], [1, 1.06], clamp); // letters assemble themselves (no pop)
           return <div style={{transform: `scale(${sc})`, opacity: interpolate(e, [0, 0.08], [0, 1], clamp), textAlign: 'center', fontFamily: 'LemonMilk', fontWeight: 700, lineHeight: 0.95,
             fontSize: v ? 215 : 200}}>
-            <div style={{backgroundImage: 'linear-gradient(180deg, #ffb3f2 0%, #ff3fd1 50%, #b026ff 100%)', WebkitBackgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 18px rgba(255,63,209,.75)) drop-shadow(0 8px 0 #2a0040)'}}>NEON</div>
-            <div style={{backgroundImage: 'linear-gradient(180deg, #d6ffff 0%, #35e6ff 50%, #2b6bff 100%)', WebkitBackgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 0 18px rgba(53,230,255,.75)) drop-shadow(0 8px 0 #001a40)'}}>ARENA</div>
+            {/* 12-28 user: each letter coloured like the in-game sign, neon-tube glow, letters fly in and come together, one light flickers out */}
+            {[['N', '#3ff2ff'], ['E', '#35e2ff'], ['O', '#3ad2ff'], ['N', '#33bdff']].length && [[['N', '#3ff2ff'], ['E', '#35e2ff'], ['O', '#3ad2ff'], ['N', '#33bdff']], [['A', '#ffe81a'], ['R', '#ffd21a'], ['E', '#ff8a1a'], ['N', '#ff3fd8'], ['A', '#ff6ae6']]].map((row, ri) =>
+              <div key={ri} style={{display: 'flex', justifyContent: 'center', gap: v ? 6 : 10}}>{row.map(([ch, col], li) => {
+                const k = ri * 4 + li; const seed = Math.sin(k * 12.9898) * 43758.5453; const r1 = seed - Math.floor(seed), r2 = (seed * 7.13) - Math.floor(seed * 7.13);
+                const st = k * 0.035; const p = interpolate(e - st, [0, 0.42], [0, 1], {...clamp, easing: (x) => 1 - Math.pow(1 - x, 3)});
+                const dx = (r1 - 0.5) * (v ? 900 : 1400) * (1 - p), dy = (r2 - 0.5) * (v ? 1100 : 700) * (1 - p), rot = (r1 - 0.5) * 80 * (1 - p);
+                // the O (k=2) flickers then goes out
+                const fk = k === 2 ? (e > 0.9 && e < 1.5 ? (Math.floor(e * 22) % 3 === 0 ? 0.2 : 1) : e >= 1.5 ? (e < 1.7 ? 0.5 : 0.18) : 1) : 1;
+                const on = p * fk;
+                return <span key={li} style={{display: 'inline-block', transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg)`, color: on > 0.5 ? '#fff' : col,
+                  opacity: 0.25 + 0.75 * Math.min(1, p * 1.4), WebkitTextStroke: `${v ? 10 : 12}px ${col}`, paintOrder: 'stroke fill',
+                  textShadow: on > 0.3 ? `0 0 10px ${col}, 0 0 28px ${col}, 0 0 60px ${col}, 0 0 100px ${col}` : 'none', filter: `brightness(${0.4 + 0.6 * on})`}}>{ch}</span>; })}</div>)}
             <div style={{marginTop: 50, fontFamily: 'Montserrat', fontWeight: 800, fontSize: v ? 62 : 56, color: '#fff', letterSpacing: 8, opacity: interpolate(e, [0.5, 0.7], [0, 1], clamp)}}>PLAY NOW!</div>
           </div>; })()}
       </AbsoluteFill>}
       {Math.max(fl, hw) > 0 && <AbsoluteFill style={{background: '#fff', opacity: Math.max(fl, hw)}} />}
-      <Audio src={staticFile(`music/${opt.music ?? 'eclipser.mp3'}`)} startFrom={Math.round(musicFrom * FPS)} volume={(fr) => 0.9 * interpolate(fr / FPS, [total - 0.8, total], [1, 0], clamp)} />
+      <Audio src={staticFile(`music/${opt.music ?? 'eclipser.mp3'}`)} startFrom={Math.round(musicFrom * FPS)} volume={(fr) => (opt.musicVolA && fr / FPS < opt.musicVolA[0] ? opt.musicVolA[1] : 0.9) * interpolate(fr / FPS, [total - 0.8, total], [1, 0], clamp)} />
+      {(opt.brrr ?? []).map((t, i) => <Sequence key={'b' + i} from={Math.round(t * FPS)} durationInFrames={Math.ceil(1.15 * FPS)}><Audio src={staticFile('sfx/user-brrr.mp3')} volume={0.9} /></Sequence>)}
       {words.map(([t], i) => <Sequence key={'w' + i} from={Math.round(t * FPS)} durationInFrames={Math.round(1.31 * FPS)}><Audio src={staticFile('sfx/user-vine-boom.mp3')} volume={0.35} /></Sequence>)}
     </AbsoluteFill>;
   };
@@ -75,8 +92,12 @@ const SH_B = [4, 4, 4, 4, 4, 4, 6, ...Array(10).fill(2), 4, 2, 2];
 const BB = 0.6885;
 const SH3_B = [3, 3, 3, 3, 3, 5, 4, ...Array(8).fill(2), 4, 2, 2];
 const T3 = (n: number) => SH3_B.slice(0, n).reduce((a, b) => a + b, 0) * BB;
-const SHORT = mk('neon/base_short3.mp4', SH3_B, 16.40, [[T3(16), 'ENTER'], [T3(17), 'THE']], T3(18), T3(18) + 4 * BB, [T3(7), T3(18)], 'Best Roblox Game?',
-  {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77]});
+// v4 (user 12-28, ref 'Video 6'): pre-drop = features slowed 0.5x with echo trails + repeating alphorn 'brrrr' + one big orange serif word at a time;
+// the drop opens with the Rivals knife-edit intro (blur zoom-in + 'Best Roblox Game?' glitch text)
+const SER: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.95], [2.15, 'NEW', 0.9], [3.05, 'GUNS', 1.05], [4.2, 'NEW', 0.9], [5.1, 'SKINS', 1.05],
+  [6.25, 'SUPER', 0.9], [7.15, 'POWERS', 1.05], [8.3, 'TRAIN', 0.9], [9.2, 'YOUR AIM', 1.1], [10.4, 'NOW', 0.8], [11.2, 'JUMP IN', 0.7]];
+const SHORT = mk('neon/base_short4.mp4', SH3_B, 16.40, [[T3(16), 'ENTER'], [T3(17), 'THE']], T3(18), T3(18) + 4 * BB, [T3(7), T3(18)], 'Best Roblox Game?',
+  {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77], introAt: 13.77, brrr: [0, T3(1), T3(2), T3(3), T3(4)], serif: SER, musicVolA: [13.77, 0.5]});
 const LG_B = [...Array(10).fill(4), 6, ...Array(10).fill(3), ...Array(6).fill(2), 8, 2, 2];
 const LONG = mk('neon/base_long.mp4', LG_B, 0, [[50.4, 'ENTER'], [51.45, 'THE']], 52.5, 58.8, [21.0, 24.15, 52.5]);
 
