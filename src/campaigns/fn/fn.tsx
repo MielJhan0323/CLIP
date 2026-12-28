@@ -790,9 +790,11 @@ const SYDOOM: Cfg = {...TIMB, camX: 0, camY: 765, camW: 430, gameX: 840, music: 
 const QJSTEAL: Cfg = {...TIMB, camX: 0, camY: 465, camW: 420, gameX: 1000, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/qj_steal.mp4',
   segs: [[35.5, 40.0], [41.6, 50.6], [60.7, 63.0]],
   uefn: {stole: '#FFE14D', only: '#FFE14D', brainrot: '#FFE14D', left: '#FF2A2A'},
-  title: 'QuarterJade stole his only brainrot and he left', emoji: '1f62d', words: qjStealW as W[], hi: ['stole', 'dude', 'left', 'server', 'only', 'one', 'sorry', 'ruined', 'christmas'],
-  punch: [39.8, 48.45], flash: [[35.5, '#FFFFFF'], [39.8, '#B44DFF'], [44.0, '#FF2A2A'], [48.45, '#FFFFFF'], [62.75, '#FF2A2A']],
-  sfx: [[35.5, 'g-akward-sfx.mp3', 0.5], [39.8, 'user-vine-boom.mp3', 0.25], [48.45, 'jorho-ting.mp3', 0.35], [62.75, 'user-tuco-get-out.mp3', 0.7]]};
+  title: 'QuarterJade stole his only brainrot and he left', emoji: '', words: qjStealW as W[], hi: ['stole', 'dude', 'left', 'server', 'only', 'one', 'sorry', 'ruined', 'christmas'],
+  // 12-28 UEFN manual: no emoji, flash sound + white flash on each cut, every sound paired with one flash, flashes >= 1.6 s apart, ref-measured volumes
+  punch: [35.5, 39.8, 48.45, 62.75], flash: [[35.5, '#FFFFFF'], [39.8, '#B44DFF'], [44.0, '#FF2A2A'], [48.45, '#FFFFFF'], [60.7, '#FFFFFF'], [62.75, '#FF2A2A']],
+  sfx: [[35.5, 'g-akward-sfx.mp3', 0.9], [39.8, 'user-vine-boom.mp3', 0.15], [44.0, 'user-gunshot.mp3', 0.33], [48.45, 'jorho-ting.mp3', 0.35],
+    [60.7, 'g-camera-flash-sfx.mp3', 0.5], [62.75, 'user-tuco-get-out.mp3', 0.25]]};
 const TIMFPP: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_fpp.mp4',
   // 12-22 clone of ref "Shows Off His Post Malone Skin Then Eliminates Post Malone" on the TIMSTANCE2 recipe: same lines in the same order,
   // green flash on "why I'm sponsored", typed *BLASTING*, red flash on "also Post Malone", vine boom on "killed myself"
