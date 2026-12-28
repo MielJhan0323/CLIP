@@ -23,7 +23,7 @@ const Clip: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
 };
 
 const mk = (base: string, beats: number[], musicFrom: number, words: [number, string][], logoAt: number, total: number, flashes: number[], intro?: string,
-  opt: {music?: string; beat?: number; hold?: [number, number, number]; introAt?: number; brrr?: number[]; serif?: [number, string, number][]; musicVolA?: [number, number]} = {}) => {
+  opt: {vox?: [number, string, number][]; laugh?: number; music?: string; beat?: number; hold?: [number, number, number]; introAt?: number; brrr?: number[]; serif?: [number, string, number][]; musicVolA?: [number, number]} = {}) => {
   const IA = opt.introAt ?? 0;
   const BT = opt.beat ?? B; // beat length for this cut
   const shots = beats.map((b) => [1, 0, b] as Shot); // 12-28: shots are pre-cropped + lanczos/sharpened by ffmpeg into base_*.mp4 (quality); only beat lengths here
@@ -78,7 +78,9 @@ const mk = (base: string, beats: number[], musicFrom: number, words: [number, st
           </div>; })()}
       </AbsoluteFill>}
       {Math.max(fl, hw) > 0 && <AbsoluteFill style={{background: '#fff', opacity: Math.max(fl, hw)}} />}
-      <Audio src={staticFile(`music/${opt.music ?? 'eclipser.mp3'}`)} startFrom={Math.round(musicFrom * FPS)} volume={(fr) => (opt.musicVolA && fr / FPS < opt.musicVolA[0] ? opt.musicVolA[1] : 0.9) * interpolate(fr / FPS, [total - 0.8, total], [1, 0], clamp)} />
+      <Audio src={staticFile(`music/${opt.music ?? 'eclipser.mp3'}`)} startFrom={Math.round(musicFrom * FPS)} volume={(fr) => ((opt.vox ?? []).some(([t, , d]) => fr / FPS >= t && fr / FPS < t + d) ? 0.45 : opt.musicVolA && fr / FPS < opt.musicVolA[0] ? opt.musicVolA[1] : 0.9) * interpolate(fr / FPS, [total - 0.8, total], [1, 0], clamp)} />
+      {(opt.vox ?? []).map(([t, f, d], i) => <Sequence key={'vx' + i} from={Math.round(t * FPS)} durationInFrames={Math.ceil(d * FPS)}><Audio src={staticFile(`sfx/${f}`)} volume={1} /></Sequence>)}
+      {opt.laugh !== undefined && <Sequence from={Math.round(opt.laugh * FPS)} durationInFrames={Math.ceil(1.9 * FPS)}><Audio src={staticFile('sfx/user-laugh-neon.mp3')} volume={1} /></Sequence>}
       {(opt.brrr ?? []).map((t, i) => <Sequence key={'b' + i} from={Math.round(t * FPS)} durationInFrames={Math.ceil(1.15 * FPS)}><Audio src={staticFile('sfx/user-brrr.mp3')} volume={0.9} /></Sequence>)}
       {words.map(([t], i) => <Sequence key={'w' + i} from={Math.round(t * FPS)} durationInFrames={Math.round(1.31 * FPS)}><Audio src={staticFile('sfx/user-vine-boom.mp3')} volume={0.35} /></Sequence>)}
     </AbsoluteFill>;
@@ -97,7 +99,9 @@ const T3 = (n: number) => SH3_B.slice(0, n).reduce((a, b) => a + b, 0) * BB;
 const SER: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.95], [2.15, 'NEW', 0.9], [3.05, 'GUNS', 1.05], [4.2, 'NEW', 0.9], [5.1, 'SKINS', 1.05],
   [6.25, 'SUPER', 0.9], [7.15, 'POWERS', 1.05], [8.3, 'TRAIN', 0.9], [9.2, 'YOUR AIM', 1.1], [10.4, 'NOW', 0.8], [11.2, 'JUMP IN', 0.7]];
 const SHORT = mk('neon/base_short4.mp4', SH3_B, 16.40, [[T3(16), 'ENTER'], [T3(17), 'THE']], T3(18), T3(18) + 4 * BB, [T3(7), T3(18)], 'Best Roblox Game?',
-  {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77], introAt: 13.77, brrr: [0, T3(1), T3(2), T3(3), T3(4)], serif: SER, musicVolA: [13.77, 0.5]});
+  {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77], introAt: 13.77, brrr: [0, T3(1), T3(2), T3(3), T3(4)], serif: SER, musicVolA: [13.77, 0.5],
+  // user 12-28: their own laughs + 'Easy bro!' from foot4 (audio only — the picture there is a death / 2nd-place screen)
+  vox: [[T3(9) + 0.25, 'user-neon-laughA.mp3', 1.6], [T3(12) + 0.25, 'user-neon-laughB.mp3', 1.55], [T3(15) + 0.3, 'user-neon-easybro.mp3', 2.1]]});
 const LG_B = [...Array(10).fill(4), 6, ...Array(10).fill(3), ...Array(6).fill(2), 8, 2, 2];
 const LONG = mk('neon/base_long.mp4', LG_B, 0, [[50.4, 'ENTER'], [51.45, 'THE']], 52.5, 58.8, [21.0, 24.15, 52.5]);
 
