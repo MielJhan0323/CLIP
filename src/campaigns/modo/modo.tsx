@@ -577,7 +577,7 @@ const CLASH_PRES = mk({src: 'bt/clash_pres.mp4', words: CPRES as Wd[], capDeag: 
   // 12-28 CLASH: 'president' story (lb 1363-1390). v2 (user: hook non-existent, flash only in one part, bland filter, one-colour caps, no suspense, thin sfx/vfx):
   // opens straight on the story (cuts the host question), suspense typed hook at frame 0, flash + sound on every beat, vivid grade + vignette, key-word colour pops
   music: ['ts-pmo.mp3', 0.4, 0],
-  capKey: {}, segs: [[2.85, 17.9]], broll: [{t: 2.15, d: 1.45, src: 'clash/broll/escalade.mp4'}, {t: 3.78, d: 1.5, src: 'clash/broll/suit.mp4'}],
+  capKey: {}, segs: [[2.85, 17.9]], broll: [{t: 2.15, d: 1.45, src: 'clash/broll/stock_car.mp4'}, {t: 3.78, d: 1.5, src: 'clash/broll/stock_suit.mp4'}],
   capKeys: {LEBRON: 0, ESCALADE: 3, BLACK: 3, SUIT: 3, PRESIDENT: 3, THREE: 2, INCREDIBLE: 2, PRACTICE: 0},
   shots: [{t: 0.0, cx: 927, k: 1.38}, {t: 8.383, cx: 888, k: 1.38}, {t: 10.05, cx: 1061, k: 1.38}, {t: 11.25, cx: 960, k: 1.38}, {t: 11.35, cx: 674, k: 1.38}, {t: 13.917, cx: 1252, k: 1.38}],
   tparts: [["LeBron "], ["Pulled Up", "#12a83a"], [" Like…"]], title: ["LeBron ", "Pulled Up", " Like…"], emoji: '1f62d',
