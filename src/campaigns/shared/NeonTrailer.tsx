@@ -21,21 +21,33 @@ const Clip: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
     <OffthreadVideo src={staticFile(v.f)} startFrom={Math.round(s[1] * FPS)} volume={0.55} style={{width: '100%', height: '100%'}} /></div>;
 };
 
-const mk = (shots: Shot[], musicFrom: number, words: [number, string][], logoAt: number, total: number, flashes: number[]) => {
-  const starts: number[] = []; let acc = 0; for (const s of shots) { starts.push(acc); acc += s[2] * B; }
+const mk = (base: string, beats: number[], musicFrom: number, words: [number, string][], logoAt: number, total: number, flashes: number[], intro?: string,
+  opt: {music?: string; beat?: number; hold?: [number, number, number]} = {}) => {
+  const BT = opt.beat ?? B; // beat length for this cut
+  const shots = beats.map((b) => [1, 0, b] as Shot); // 12-28: shots are pre-cropped + lanczos/sharpened by ffmpeg into base_*.mp4 (quality); only beat lengths here
+  const starts: number[] = []; let acc = 0; for (const s of shots) { starts.push(acc); acc += s[2] * BT; }
   const Comp: React.FC = () => {
-    const {width: W, height: H} = useVideoConfig();
+    const {width: W, height: H} = useVideoConfig(); void W; void H;
     const o = useCurrentFrame() / FPS; const v = W < H;
     const fl = flashes.reduce((m, t) => { const e = o - t; return e >= 0 && e < 0.25 ? Math.max(m, 0.85 * (1 - e / 0.25)) : m; }, 0);
     // each cut lands with a small punch (1.06 -> 1)
-    const si = starts.findIndex((st, i) => o >= st && o < st + shots[i][2] * B);
+    const si = starts.findIndex((st, i) => o >= st && o < st + shots[i][2] * BT);
     const pk = si >= 0 ? interpolate(o - starts[si], [0, 0.18], [1.06, 1], clamp) : 1;
-    const w = words.find(([t]) => o >= t && o < t + 2 * B);
+    const w = words.find(([t]) => o >= t && o < t + 2 * BT);
+    // long white transition (portal jump -> drop): ramp in, hold white over the song's bass gap, snap out on the drop
+    const hw = opt.hold ? interpolate(o, [opt.hold[0], opt.hold[1], opt.hold[2], opt.hold[2] + 0.25], [0, 1, 1, 0], clamp) : 0;
     const lg = o >= logoAt;
     return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-      <AbsoluteFill style={{transform: `scale(${pk})`}}>
-        {shots.map((s, i) => starts[i] < logoAt && <Sequence key={i} from={Math.round(starts[i] * FPS)} durationInFrames={Math.round(s[2] * B * FPS)}><Clip s={s} W={W} H={H} /></Sequence>)}
+      <AbsoluteFill style={{transform: `scale(${pk * (intro ? interpolate(o, [0, 0.3], [1.15, 1], clamp) : 1)})`, filter: intro && o < 0.3 ? `blur(${interpolate(o, [0, 0.3], [18, 0], clamp)}px)` : 'none'}}>
+        <Sequence durationInFrames={Math.round(logoAt * FPS)}><OffthreadVideo src={staticFile(base)} volume={0.55} /></Sequence>
       </AbsoluteFill>
+      {intro && o < 1.9 && (() => { const e = o; const rv = interpolate(e, [0.1, 0.45], [0, 1], clamp); const op = interpolate(e, [0.08, 0.2, 1.6, 1.85], [0, 1, 1, 0], clamp);
+        const jit = rv < 1 ? Math.sin(e * 90) * 14 * (1 - rv) : 0;
+        const mask = rv < 1 ? `repeating-linear-gradient(180deg, #000 0 ${3 + rv * 9}px, transparent ${3 + rv * 9}px 12px)` : 'none';
+        return <AbsoluteFill style={{alignItems: 'center', opacity: op}}>
+          <div style={{position: 'absolute', top: 640, fontFamily: 'Montserrat', fontWeight: 800, fontSize: 250, color: '#fff', opacity: 0.12, letterSpacing: 10, transform: `translateX(${interpolate(e, [0, 1.9], [40, -40])}px)`}}>NEON</div>
+          <div style={{position: 'absolute', top: 700, fontFamily: 'Montserrat', fontWeight: 800, fontSize: 92, color: '#fff', transform: `translateX(${jit}px)`,
+            WebkitMaskImage: mask, maskImage: mask, textShadow: '0 4px 10px rgba(0,0,0,.6), 0 0 2px rgba(0,0,0,.8)'}}>{intro}</div></AbsoluteFill>; })()}
       {w && <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
         <div style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: v ? 190 : 230, color: '#fff', letterSpacing: 4,
           transform: `scale(${interpolate(o - w[0], [0, 0.12, 0.2], [1.5, 0.95, 1], clamp)})`, opacity: interpolate(o - w[0], [0, 0.06], [0, 1], clamp),
@@ -49,26 +61,24 @@ const mk = (shots: Shot[], musicFrom: number, words: [number, string][], logoAt:
             <div style={{marginTop: 50, fontFamily: 'Montserrat', fontWeight: 800, fontSize: v ? 62 : 56, color: '#fff', letterSpacing: 8, opacity: interpolate(e, [0.5, 0.7], [0, 1], clamp)}}>PLAY NOW!</div>
           </div>; })()}
       </AbsoluteFill>}
-      {fl > 0 && <AbsoluteFill style={{background: '#fff', opacity: fl}} />}
-      <Audio src={staticFile('music/eclipser.mp3')} startFrom={Math.round(musicFrom * FPS)} volume={(fr) => 0.9 * interpolate(fr / FPS, [total - 0.8, total], [1, 0], clamp)} />
+      {Math.max(fl, hw) > 0 && <AbsoluteFill style={{background: '#fff', opacity: Math.max(fl, hw)}} />}
+      <Audio src={staticFile(`music/${opt.music ?? 'eclipser.mp3'}`)} startFrom={Math.round(musicFrom * FPS)} volume={(fr) => 0.9 * interpolate(fr / FPS, [total - 0.8, total], [1, 0], clamp)} />
       {words.map(([t], i) => <Sequence key={'w' + i} from={Math.round(t * FPS)} durationInFrames={Math.round(1.31 * FPS)}><Audio src={staticFile('sfx/user-vine-boom.mp3')} volume={0.35} /></Sequence>)}
     </AbsoluteFill>;
   };
   return {Comp, total};
 };
 
-const KILLS: Shot[] = [[1, 60.0, 2], [1, 74.8, 2], [1, 89.0, 2], [1, 99.8, 2], [1, 148.4, 2], [1, 151.7, 2], [1, 167.8, 2], [1, 181.2, 2], [1, 263.5, 2], [1, 270.0, 2]];
-const TRIPLE: Shot = [1, 213.0, 6]; // fast triple: KO, DOUBLE KO, then sniper kill on the flying player (user ask)
-// SHORT 9:16 — music from the 12.6 s hit, drop at 8.4
-const SH: Shot[] = [[2, 12.0, 2], [1, 52.0, 2], [2, 24.0, 2], [1, 130.5, 2], [2, 39.2, 2], [1, 57.5, 2], [2, 45.0, 2], [1, 112.0, 2],
-  TRIPLE, ...KILLS, [1, 295.6, 4], [2, 26.0, 2], [1, 132.0, 2]];
-const SHORT = mk(SH, 12.6, [[24.15, 'ENTER'], [25.2, 'THE']], 26.25, 29.4, [8.4, 11.55, 26.25]);
-// LONG 16:9 — full intro from 0, drop at 21.0, break 52.5 = logo
-const LG: Shot[] = [[2, 12.0, 4], [2, 42.0, 4], [1, 380.0, 4], [2, 39.0, 4], [2, 54.0, 4], [1, 438.0, 4],
-  [1, 52.0, 2], [2, 24.0, 2], [1, 130.5, 2], [2, 45.0, 2], [1, 57.5, 2], [1, 112.0, 2], [2, 30.0, 2], [1, 301.8, 2],
-  TRIPLE, ...KILLS.map((s) => [s[0], s[1] - 0.5, 3] as Shot), [1, 40.0, 2], [1, 84.0, 2], [1, 118.0, 2], [1, 190.0, 2], [1, 222.0, 2], [1, 245.0, 2], [1, 295.6, 8],
-  [2, 26.0, 2], [1, 132.0, 2]];
-const LONG = mk(LG, 0, [[50.4, 'ENTER'], [51.45, 'THE']], 52.5, 58.8, [12.6, 21.0, 24.15, 52.5]);
+// beat lengths match scratchpad build.py shot lists (pre-drop = game features: lobby, shop, skins, powers, practice range, portal jump -> flash -> drop)
+const SH_B = [4, 4, 4, 4, 4, 4, 6, ...Array(10).fill(2), 4, 2, 2];
+// v3 (user 12-28): BIA 'WE ON GO', drop at song 30.17 -> music from 16.40 so the drop lands at 13.77 (20 beats); walk up to portal (cut off) -> 4 features -> portal jump + long white hold over the bass gap -> drop
+const BB = 0.6885;
+const SH3_B = [3, 3, 3, 3, 3, 5, 4, ...Array(8).fill(2), 4, 2, 2];
+const T3 = (n: number) => SH3_B.slice(0, n).reduce((a, b) => a + b, 0) * BB;
+const SHORT = mk('neon/base_short3.mp4', SH3_B, 16.40, [[T3(16), 'ENTER'], [T3(17), 'THE']], T3(18), T3(18) + 4 * BB, [T3(7), T3(18)], 'Best Roblox Game?',
+  {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77]});
+const LG_B = [...Array(10).fill(4), 6, ...Array(10).fill(3), ...Array(6).fill(2), 8, 2, 2];
+const LONG = mk('neon/base_long.mp4', LG_B, 0, [[50.4, 'ENTER'], [51.45, 'THE']], 52.5, 58.8, [21.0, 24.15, 52.5]);
 
 export const Neon = {Short: SHORT.Comp, Long: LONG.Comp};
 export const NEON_MS = {Short: Math.round(SHORT.total * 1000), Long: Math.round(LONG.total * 1000)};
