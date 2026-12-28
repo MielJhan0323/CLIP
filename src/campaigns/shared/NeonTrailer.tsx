@@ -23,7 +23,7 @@ const Clip: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
 };
 
 const mk = (base: string, beats: number[], musicFrom: number, words: [number, string][], logoAt: number, total: number, flashes: number[], intro?: string,
-  opt: {vox?: [number, string, number][]; laugh?: number; music?: string; beat?: number; hold?: [number, number, number]; introAt?: number; brrr?: number[]; serif?: [number, string, number][]; musicVolA?: [number, number]; introSong?: [number, number]; tilt?: boolean; dark?: [number, string]; whoosh?: number} = {}) => {
+  opt: {vox?: [number, string, number][]; laugh?: number; music?: string; beat?: number; hold?: [number, number, number]; introAt?: number; brrr?: number[]; serif?: [number, string, number][]; musicVolA?: [number, number]; introSong?: [number, number]; tilt?: boolean; dark?: [number, string]; whoosh?: number; riser?: number} = {}) => {
   const IA = opt.introAt ?? 0;
   const BT = opt.beat ?? B; // beat length for this cut
   const shots = beats.map((b) => [1, 0, b] as Shot); // 12-28: shots are pre-cropped + lanczos/sharpened by ffmpeg into base_*.mp4 (quality); only beat lengths here
@@ -55,6 +55,7 @@ const mk = (base: string, beats: number[], musicFrom: number, words: [number, st
               transform: `scale(${el}) rotate(${(1 - el) * -6}deg)`, textShadow: '0 6px 0 rgba(0,0,0,.6), 0 0 30px rgba(0,0,0,.7)'}}>{D[1]}</div></AbsoluteFill>
           {out > 0 && <AbsoluteFill style={{background: `radial-gradient(circle at 50% 50%, transparent ${r * 0.55}%, #000 ${r * 0.55 + 0.5}%)`}} />}
         </>; })()}
+      {opt.riser !== undefined && <Sequence from={Math.round(opt.riser * FPS)}><Audio src={staticFile('sfx/g-riser-sound-effect-free.mp3')} volume={0.8} /></Sequence>}
       {opt.whoosh !== undefined && <Sequence from={Math.round(opt.whoosh * FPS)}><Audio src={staticFile('sfx/whoosh-wind.mp3')} volume={0.9} /></Sequence>}
       {intro && o >= IA && o < IA + 1.9 && (() => { const e = o - IA; const rv = interpolate(e, [0.1, 0.45], [0, 1], clamp); const op = interpolate(e, [0.08, 0.2, 1.6, 1.85], [0, 1, 1, 0], clamp);
         const jit = rv < 1 ? Math.sin(e * 90) * 14 * (1 - rv) : 0;
@@ -114,14 +115,13 @@ const T3 = (n: number) => SH3_B.slice(0, n).reduce((a, b) => a + b, 0) * BB;
 // the drop opens with the Rivals knife-edit intro (blur zoom-in + 'Best Roblox Game?' glitch text)
 const SER: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.95], [2.15, 'NEW', 0.9], [3.05, 'GUNS', 1.05], [4.2, 'NEW', 0.9], [5.1, 'SKINS', 1.05],
   [6.25, 'SUPER', 0.9], [7.15, 'POWERS', 1.05], [8.3, 'TRAIN', 0.9], [9.2, 'YOUR AIM', 1.1], [T3(5) + 0.02, 'HONORABLE', 0.85], [11.2, 'JUMP IN', 0.7]];
-// v5 (user 12-28): no brrr intro. Knife-edit style keyframed tilt intro on the walk to the portal -> jump -> long white flash -> gameplay opens on HONORABLE
-const SH5_B = [4, 3, 4, ...Array(8).fill(2), 4, 2, 2];
-const BS = BB; // 12-28 user: original WE ON GO for the whole video (not sped)
-const T5 = (n: number) => SH5_B.slice(0, n).reduce((a, b) => a + b, 0) * BS;
-const SHORT = mk('neon/base_short5.mp4', SH5_B, 0, // song plays from 0:00 ('honorable' is its first line) through the whole video
-  [[T5(11), 'ENTER'], [T5(12), 'THE']], T5(13), T5(13) + 4 * BS, [T5(13)], undefined,
-  {music: 'bia-we-on-go.mp3', beat: BS, dark: [T5(2), 'THE NEW ROBLOX ARENA SHOOTER'], whoosh: T5(2) - 0.55,
-  vox: [[T5(4) + 0.25, 'user-neon-laughA.mp3', 1.6], [T5(7) + 0.25, 'user-neon-laughB.mp3', 1.55], [T5(10) + 0.3, 'user-neon-easybro.mp3', 2.1]]});
+// v6 (user 12-28, back to the brrr version): pre-drop = slowed GAMEPLAY (no features) with echo trails + alphorn brrr + serif words,
+// riser into the long white flash, WE ON GO from its first line ('honorable') at the drop, knife-edit intro on the drop
+const SER6: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.95], [2.15, 'NEON', 0.9], [3.05, 'ARENA', 1.05], [4.2, 'WHERE', 0.9], [5.1, 'EVERY', 1.05],
+  [6.25, 'SHOT', 0.9], [7.15, 'COUNTS', 1.05], [8.3, 'ARE', 0.9], [9.2, 'YOU', 1.0], [10.35, 'READY?', 1.1]];
+const SHORT = mk('neon/base_short6.mp4', SH3_B, 0.55, [[T3(16), 'ENTER'], [T3(17), 'THE']], T3(18), T3(18) + 4 * BB, [T3(7), T3(18)], 'Best Roblox Game?',
+  {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77], introAt: 13.77, brrr: [0, T3(1), T3(2), T3(3), T3(4)], serif: SER6, introSong: [0, 13.77], riser: 13.77 - 5.33,
+  vox: [[T3(9) + 0.25, 'user-neon-laughA.mp3', 1.6], [T3(12) + 0.25, 'user-neon-laughB.mp3', 1.55], [T3(15) + 0.3, 'user-neon-easybro.mp3', 2.1]]});
 const LG_B = [...Array(10).fill(4), 6, ...Array(10).fill(3), ...Array(6).fill(2), 8, 2, 2];
 const LONG = mk('neon/base_long.mp4', LG_B, 0, [[50.4, 'ENTER'], [51.45, 'THE']], 52.5, 58.8, [21.0, 24.15, 52.5]);
 
