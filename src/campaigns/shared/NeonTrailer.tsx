@@ -120,7 +120,7 @@ const SER: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.
 const SER6: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.95], [2.15, 'NEON', 0.9], [3.05, 'ARENA', 1.05], [4.2, 'WHERE', 0.9], [5.1, 'EVERY', 1.05],
   [6.25, 'SHOT', 0.9], [7.15, 'COUNTS', 1.05], [8.3, 'ARE', 0.9], [9.2, 'YOU', 1.0], [10.35, 'READY?', 1.1]];
 const SHORT = mk('neon/base_short6.mp4', SH3_B, 0.55, [[T3(16), 'ENTER'], [T3(17), 'THE']], T3(18), T3(18) + 4 * BB, [T3(7), T3(18)], undefined,
-  {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77], brrr: [0, T3(2), T3(4)], serif: SER6, introSong: [0, 13.77], riser: 13.77 - 5.33,
+  {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77], brrr: [0, T3(2), T3(4)], serif: SER6, introSong: [0, 13.77],
   vox: [[T3(9) + 0.25, 'user-neon-laughA.mp3', 1.6], [T3(12) + 0.25, 'user-neon-laughB.mp3', 1.55], [T3(15) + 0.3, 'user-neon-easybro.mp3', 2.1]]});
 const LG_B = [...Array(10).fill(4), 6, ...Array(10).fill(3), ...Array(6).fill(2), 8, 2, 2];
 const LONG = mk('neon/base_long.mp4', LG_B, 0, [[50.4, 'ENTER'], [51.45, 'THE']], 52.5, 58.8, [21.0, 24.15, 52.5]);
