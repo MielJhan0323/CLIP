@@ -15,14 +15,14 @@ How the ref is built (measured: scene cuts, luma/hue jumps, SFX matched against 
 3. **Title on the seam:** Anton caps, white + black stroke, 1–2 key words yellow (#FFE14D), the payoff word red (#FF2A2A), 😭 at the end. Short: "<CREATOR> <did X> AND <bad result>". No white box.
 4. **Captions:** ONE small lowercase word at a time (Montserrat 800, yellow, every 3rd green, black stroke) right under the title. No TEXTPRO, no typed *action* lines in this style.
 5. **A sound on EVERY cut + a white flash on every cut** (ref: jorho-flash / camera-flash on cuts at 2.0, 8.0, 15.8).
-6. **A sound on every funny line** (after the word ends, never chopping it):
+6. **A sound on every funny line — USER FILES + kit only (user 12-28: "no pop, no bell, don't make your own"):**
+   - every cut: g-camera-flash-sfx + white flash (nothing else on cuts)
    - open: g-akward-sfx + white flash
-   - "I don't want to…"-type deadpan: taco-bell-bong + red tint
-   - small beats/questions: jv2-pop-button
-   - big self-own: user-vine-boom + red flash + punch
-   - "okay okay no problem" cope: spongebob-boowomp + purple tint
-   - most confused line near the end: g-fahhh-sfx + red tint
-   - last line ("wait this is fun"): g-anime-wow-sound-effect (full 4.2 s, extend the last seg so it isn't cut)
+   - deadpan / self-own lines: user-vine-boom + red flash
+   - big fail ("until I died"): user-gunshot + red flash
+   - most confused line: g-fahhh-sfx + red tint
+   - last line: user-tuco-get-out + red flash (extend the last seg so it plays in full)
+   - BANNED here: jv2-pop-button, taco-bell-bong, spongebob-boowomp, anime wow, any sound not from the user or the whop kit
 7. **Colour tints** between cuts on reactions: red (#FF2A2A) and purple (#B44DFF), ~0.3 s. Never two tints back-to-back.
 8. **Music:** ref bed is the stream's own audio (no kit track matched). User wants music → rat-dance-full.mp3 at 0.05 under everything.
 9. Length 18–25 s, 6–8 cuts, ≥1 sound every ~2–3 s. Skip the ref's SpongeBob meme cutaway (creator must stay the focus).
