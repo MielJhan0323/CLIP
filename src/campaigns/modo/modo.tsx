@@ -465,14 +465,14 @@ const CLASH_SAMSUNG = mk({src: 'bt/clash_samsung.mp4', words: CSAM as Wd[], capW
   capKey: {}, segs: [[0, 23.4]],
   // 12-28 user: faces centred, follow the speaker, don't sit on one guy: punch-zoom steps on the long opener, cut to whoever talks
   shots: [{t: 0, cx: 925, k: 1.38}, {t: 2.4, cx: 925, k: 1.75, cy: 440}, {t: 5.4, cx: 925, k: 1.5, cy: 500}, {t: 7.867, cx: 1040, k: 1.38}, {t: 9.45, cx: 1220, k: 1.6, cy: 480}, {t: 10.467, cx: 500, k: 1.38},
-    {t: 10.8, cx: 495, k: 1.38}, {t: 12.6, cx: 495, k: 1.62, cy: 470}, {t: 13.3, cx: 1395, k: 1.38}, {t: 15.433, cx: 391, k: 1.38}, {t: 18.55, cx: 980, k: 1.38}, {t: 19.2, cx: 560, k: 1.38}, {t: 20.133, cx: 391, k: 1.38}, {t: 21.75, cx: 1250, k: 1.38}],
+    {t: 10.8, cx: 495, k: 1.38}, {t: 12.6, cx: 495, k: 1.62, cy: 470}, {t: 13.3, cx: 1395, k: 1.38}, {t: 15.433, cx: 309, k: 1.75, cy: 654}, {t: 18.55, cx: 980, k: 1.75, cy: 654}, {t: 19.2, cx: 560, k: 1.38}, {t: 20.133, cx: 309, k: 1.75, cy: 654}, {t: 21.75, cx: 1250, k: 1.75, cy: 654}],
   tparts: [["LeBron Gave The Whole Team "], ["Free Phones", "#e5161d"], [" Before The Finals… Then "], ["The Truth Came Out", "#12a83a"]], title: ["LeBron Gave The Whole Team ", "Free Phones", " Before The Finals… Then The Truth Came Out"], emoji: '1f62d',
   acts: [{t: 16.3, text: "*SPONSORED*", st: 'checking_orange', d: 1.1}],
-  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 4.1, col: '#ffffff'}, {t: 7.87, col: '#ffffff'}, {t: 10.25, col: '#ff2a2a'}, {t: 12.6, col: '#ffffff'}, {t: 16.2, col: '#ff2a2a'}, {t: 18.05, col: '#3dff5a'}, {t: 21.72, col: '#ff2a2a'}], black: [],
-  punch: [4.1, 16.2, 18.05],
+  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 4.1, col: '#ffffff'}, {t: 7.87, col: '#ffffff'}, {t: 10.25, col: '#ff2a2a'}, {t: 12.6, col: '#ffffff'}, {t: 14.6, col: '#ff2a2a'}, {t: 16.2, col: '#ff2a2a'}, {t: 18.05, col: '#3dff5a'}, {t: 19.95, col: '#ff2a2a'}], black: [],
+  punch: [4.1, 16.2, 18.05, 19.95],
   // 12-28 user "more sfx": a sound on every hit, each paired with one flash, >= 1.6 s apart
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 4.1, f: 'g-ding-sfx', v: 0.5, d: 2.98}, {t: 7.87, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 10.25, f: 'g-fahhh-sfx', v: 0.45, d: 2.32},
-    {t: 12.6, f: 'jorho-flash', v: 0.6, d: 1.95}, {t: 16.2, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 18.05, f: 'g-money-sfx', v: 0.5, d: 3.09}, {t: 21.72, f: 'user-tuco-get-out', v: 0.95, d: 1.04}],
+    {t: 12.6, f: 'jorho-flash', v: 0.6, d: 1.95}, {t: 14.6, f: 'g-fahhh-sfx', v: 0.3, d: 2.32}, {t: 16.2, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 18.05, f: 'g-money-sfx', v: 0.5, d: 3.09}, {t: 19.95, f: 'user-gunshot', v: 0.6, d: 3.45}],
   end: '', endEmoji: ''});
 
 const BT_STATIC = mk({src: 'bt/static.mp4', words: BTS as Wd[], capWord: true, introZoom: true, whiteTop: 430, logoTop: true, noEnd: true, logo: 'img/bt_logo.png', noDrift: true, actTop: 1620,

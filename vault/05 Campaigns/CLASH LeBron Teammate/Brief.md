@@ -1,3 +1,4 @@
 # CLASH x HOH — Guess The Secret LeBron Teammate
 Caption tags: @Clash.hoh (TikTok) · @Clash.HoH (IG) · @Clash (YT). ≥10 s. Only provided footage. Positive, no mocking, no swearing, no other sports brands. Full text: brief (full text).txt. Template: CLASH_SAMSUNG (modo.tsx), built with scratchpad bt/build.py (SRC=public/clash/lebron.mp4 EP=lb).
 - 12-28 user fixes: typed *ACTION* text ABOVE the subtitles (actTop 1110); follow the speaker and centre faces (face-detect each shot); break long single-shot openers with punch-zoom steps (k 1.38→1.75→1.5); MORE SFX: a sound on every hit (ding/camera flash/jorho flash/money), each paired with one flash, ≥1.6 s apart, full length.
+- 12-28 user: standing/wide shots zoom to cut the empty wall above heads (k 1.75, cy 654). CLASH SFX: light fahhh (0.3) on punchlines, gunshot instead of get out at the end-reveal; keep every SFX full length (move it earlier if the clip ends).
