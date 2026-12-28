@@ -1,3 +1,4 @@
+import {Neon, NEON_MS} from './campaigns/shared/NeonTrailer';
 import {Stack, STACK_MS} from './campaigns/shared/StackClip';
 import {Composition} from 'remotion';
 import {CARD_OUT_MS, CardPull} from './CardPull';
@@ -522,6 +523,8 @@ export const RemotionRoot = () => (
   <Composition id="ModoClashReveal" component={Modo.ClashReveal} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.ClashReveal / 1000) * 30)} />
   <Composition id="ModoClashMiss" component={Modo.ClashMiss} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.ClashMiss / 1000) * 30)} />
   <Composition id="StackQjPotato" component={Stack.QjPotato} fps={30} width={1080} height={1920} durationInFrames={Math.round((STACK_MS.QjPotato / 1000) * 30)} />
+  <Composition id="NeonShort" component={Neon.Short} fps={30} width={1080} height={1920} durationInFrames={Math.round((NEON_MS.Short / 1000) * 30)} />
+  <Composition id="NeonLong" component={Neon.Long} fps={30} width={1920} height={1080} durationInFrames={Math.round((NEON_MS.Long / 1000) * 30)} />
   <Composition id="ModoBtStatic" component={Modo.BtStatic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtStatic / 1000) * 30)} />
   <Composition id="ModoBtEars" component={Modo.BtEars} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtEars / 1000) * 30)} />
   <Composition id="ModoBtLoser" component={Modo.BtLoser} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtLoser / 1000) * 30)} />
