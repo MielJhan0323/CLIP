@@ -79,8 +79,7 @@ const mk = (base: string, beats: number[], musicFrom: number, words: [number, st
       </AbsoluteFill>}
       {Math.max(fl, hw) > 0 && <AbsoluteFill style={{background: '#fff', opacity: Math.max(fl, hw)}} />}
       {opt.introSong ? <>
-        {/* 12-28 user: open on the song's own sub-bass 'brrr' intro, its 'one two three' lands at the drop */}
-        <Sequence durationInFrames={Math.round(opt.introSong[1] * FPS)}><Audio src={staticFile(`music/${opt.music}`)} startFrom={Math.round(opt.introSong[0] * FPS)} volume={0.6} /></Sequence>
+        {/* 12-28 user: no song before the drop — only the alphorn 'brrr' like the Christoph ref; WE ON GO starts with the gameplay */}
         <Sequence from={Math.round(opt.introSong[1] * FPS)}><Audio src={staticFile(`music/${opt.music}`)} startFrom={Math.round(musicFrom * FPS)} volume={(fr) => ((opt.vox ?? []).some(([t, , d]) => (fr / FPS + opt.introSong![1]) >= t && (fr / FPS + opt.introSong![1]) < t + d) ? 0.25 : 0.6) * interpolate((fr / FPS + opt.introSong![1]), [total - 0.8, total], [1, 0], clamp)} /></Sequence>
       </> : <Audio src={staticFile(`music/${opt.music ?? 'eclipser.mp3'}`)} startFrom={Math.round(musicFrom * FPS)} volume={(fr) => ((opt.vox ?? []).some(([t, , d]) => fr / FPS >= t && fr / FPS < t + d) ? 0.25 : 0.6) * interpolate(fr / FPS, [total - 0.8, total], [1, 0], clamp)} />}
       {(opt.vox ?? []).map(([t, f, d], i) => <Sequence key={'vx' + i} from={Math.round(t * FPS)} durationInFrames={Math.ceil(d * FPS)}><Audio src={staticFile(`sfx/${f}`)} volume={1} /></Sequence>)}
@@ -103,7 +102,7 @@ const T3 = (n: number) => SH3_B.slice(0, n).reduce((a, b) => a + b, 0) * BB;
 const SER: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.95], [2.15, 'NEW', 0.9], [3.05, 'GUNS', 1.05], [4.2, 'NEW', 0.9], [5.1, 'SKINS', 1.05],
   [6.25, 'SUPER', 0.9], [7.15, 'POWERS', 1.05], [8.3, 'TRAIN', 0.9], [9.2, 'YOUR AIM', 1.1], [10.4, 'NOW', 0.8], [11.2, 'JUMP IN', 0.7]];
 const SHORT = mk('neon/base_short4.mp4', SH3_B, 30.17, [[T3(16), 'ENTER'], [T3(17), 'THE']], T3(18), T3(18) + 4 * BB, [T3(7), T3(18)], 'Best Roblox Game?',
-  {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77], introAt: 13.77, serif: SER, introSong: [1.18, 13.77],
+  {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77], introAt: 13.77, serif: SER, introSong: [0, 13.77], brrr: [0, T3(1), T3(2), T3(3), T3(4)],
   // user 12-28: their own laughs + 'Easy bro!' from foot4 (audio only — the picture there is a death / 2nd-place screen)
   vox: [[T3(9) + 0.25, 'user-neon-laughA.mp3', 1.6], [T3(12) + 0.25, 'user-neon-laughB.mp3', 1.55], [T3(15) + 0.3, 'user-neon-easybro.mp3', 2.1]]});
 const LG_B = [...Array(10).fill(4), 6, ...Array(10).fill(3), ...Array(6).fill(2), 8, 2, 2];
