@@ -40,10 +40,16 @@ export const PhraseCaps: React.FC<{phrases: ReturnType<typeof buildPhrases>; o: 
     {p.w.map((w) => {
       const txt = w.t.replace(/[^A-Za-z0-9$%'?!\-]/g, '').replace(/^-+|-+$/g, '');
       if (!txt) return null;
-      const op = interpolate(o - w.o, [0, 0.05], [0, 1], clamp);
+      // 12-28 user: thicker outline, heavier shadow, each word fades in AND zooms (1.35 -> 1, 0.15 s, slight overshoot)
+      const e = o - w.o;
+      const op = interpolate(e, [0, 0.06], [0, 1], clamp);
+      const sc = interpolate(e, [0, 0.1, 0.16], [1.35, 0.96, 1], clamp);
       const ci = w.i % 3;
-      return <span key={w.i} style={{opacity: op, filter: GLOW[ci]}}>
-        <span style={{...COLS[ci], WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', WebkitTextFillColor: 'transparent'}}>{txt}</span>
+      return <span key={w.i} style={{position: 'relative', display: 'inline-block', opacity: op, transform: `scale(${sc})`, transformOrigin: '50% 60%'}}>
+        <span style={{position: 'absolute', inset: 0, color: '#000', WebkitTextStroke: `${Math.round(size * 0.23)}px #000`, paintOrder: 'stroke fill',
+          filter: 'drop-shadow(0 7px 0 rgba(0,0,0,.95)) drop-shadow(0 0 16px rgba(0,0,0,.85))'}}>{txt}</span>
+        <span style={{position: 'relative', ...COLS[ci], WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', WebkitTextFillColor: 'transparent',
+          filter: ci === 2 ? 'drop-shadow(0 0 6px rgba(255,214,0,.5))' : 'none'}}>{txt}</span>
       </span>;
     })}
   </div>;
