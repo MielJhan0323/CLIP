@@ -141,8 +141,8 @@ const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number,
       {c.capDeag && (() => { const pi = phr.findIndex((x) => o >= x.a && o < x.b); if (pi < 0) return null; const p = phr[pi]; // 12-28 user: TEXTPRO captions like Tim
         const words = p.w.map((w) => w.t.replace(/[.,]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t')).filter(Boolean);
         const hi = words.findIndex((w) => c.capKeys?.[w.toUpperCase().replace(/[^A-Z0-9]/g, '')] !== undefined);
-        return <div style={{position: 'absolute', left: 0, right: 0, top: 1210}}>
-          <DeagText st={DEAG[CAPTION_ROT[pi % CAPTION_ROT.length]]} words={words} t={o - p.a} life={p.b - p.a} sizeMul={1.25} acc={(i) => i === (hi >= 0 ? hi : words.length - 1)} /></div>; })()}
+        return <div style={{position: 'absolute', left: 150, right: 150, top: 1230}}>
+          <DeagText st={DEAG[CAPTION_ROT[pi % CAPTION_ROT.length]]} words={words} t={o - p.a} life={p.b - p.a} sizeMul={0.82} acc={(i) => i === (hi >= 0 ? hi : words.length - 1)} /></div>; })()}
       {c.capWord && !c.capPhrase && (c.noEnd || o < total - 1.6) && (() => { const aw = ph.flatMap((p) => p.w); let wi = -1; aw.forEach((w, i) => { if (w.o <= o) wi = i; });
         if (wi < 0) return null; const w = aw[wi]; const nx = aw[wi + 1]?.o ?? total; if (o > Math.min(nx, w.o + 0.8)) return null;
         const txt = w.t.replace(/[^A-Za-z0-9$%'\-]/g, '').toLowerCase().replace(/^-+|-+$/g, ''); if (!txt) return null;
@@ -560,7 +560,7 @@ const CLASH_MISS = mk({src: 'bt/clash_miss.mp4', words: CSMS as Wd[], capPhrase:
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 2.433, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 5.48, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 5.5, f: 'g-fahhh-sfx', v: 0.45, d: 2.32}, {t: 8.467, f: 'jorho-flash', v: 0.6, d: 1.95},
     {t: 12.0, f: 'g-ding-sfx', v: 0.5, d: 2.98}, {t: 13.7, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 13.72, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 15.833, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}],
   end: '', endEmoji: ''});
-const CLASH_2016 = mk({src: 'bt/clash_2016.mp4', words: C2016 as Wd[], capPhrase: true, redTint: true, capRed: true, flicker: [[9.04, 9.5], [14.29, 14.8]], introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1090,
+const CLASH_2016 = mk({src: 'bt/clash_2016.mp4', words: C2016 as Wd[], capDeag: true, vivid: true, redTint: true, capRed: true, introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1090,
   // 12-28 CLASH: clone of user ref 88e46f53 ('Bro really said he won in 2016'), same footage 680.85-711.3 (lb), oh-my-god sfx on 'into a hole'
   music: ['ts-pmo.mp3', 0.4, 0],
   capKey: {}, segs: [[0, 21.55]],
