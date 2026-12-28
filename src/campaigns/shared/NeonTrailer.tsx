@@ -23,7 +23,7 @@ const Clip: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
 };
 
 const mk = (base: string, beats: number[], musicFrom: number, words: [number, string][], logoAt: number, total: number, flashes: number[], intro?: string,
-  opt: {vox?: [number, string, number][]; laugh?: number; music?: string; beat?: number; hold?: [number, number, number]; introAt?: number; brrr?: number[]; serif?: [number, string, number][]; musicVolA?: [number, number]; introSong?: [number, number]; tilt?: boolean; dark?: [number, string]; whoosh?: number; riser?: number} = {}) => {
+  opt: {vox?: [number, string, number][]; laugh?: number; music?: string; beat?: number; hold?: [number, number, number]; introAt?: number; brrr?: number[]; serif?: [number, string, number][]; musicVolA?: [number, number]; introSong?: [number, number]; tilt?: boolean; dark?: [number, string]; whoosh?: number; riser?: number; zoomIn?: boolean} = {}) => {
   const IA = opt.introAt ?? 0;
   const BT = opt.beat ?? B; // beat length for this cut
   const shots = beats.map((b) => [1, 0, b] as Shot); // 12-28: shots are pre-cropped + lanczos/sharpened by ffmpeg into base_*.mp4 (quality); only beat lengths here
@@ -41,7 +41,7 @@ const mk = (base: string, beats: number[], musicFrom: number, words: [number, st
     const lg = o >= logoAt;
     return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       {/* dark intro wrapper */}
-      <AbsoluteFill style={{transform: `scale(${pk * (intro && o >= IA ? interpolate(o - IA, [0, 0.3], [opt.tilt ? 0.9 : 1.15, 1], clamp) : 1)}) rotate(${opt.tilt && intro ? interpolate(o - IA, [0, 0.35, 0.7, 1.0], [-14, 6, -2, 0], clamp) : 0}deg)`, filter: intro && o >= IA && o < IA + 0.3 ? `blur(${interpolate(o - IA, [0, 0.3], [18, 0], clamp)}px)` : 'none'}}>
+      <AbsoluteFill style={{transform: `scale(${pk * ((intro || opt.zoomIn) && o >= IA ? interpolate(o - IA, [0, 0.3], [opt.tilt ? 0.9 : 1.15, 1], clamp) : 1)}) rotate(${opt.tilt && intro ? interpolate(o - IA, [0, 0.35, 0.7, 1.0], [-14, 6, -2, 0], clamp) : 0}deg)`, filter: (intro || opt.zoomIn) && o >= IA && o < IA + 0.3 ? `blur(${interpolate(o - IA, [0, 0.3], [18, 0], clamp)}px)` : 'none'}}>
         <Sequence durationInFrames={Math.round(logoAt * FPS)}><AbsoluteFill style={{filter: opt.dark && o < opt.dark[0] ? `brightness(${interpolate(o, [0, 0.5], [1, 0.45], clamp)}) blur(${interpolate(o, [0, 0.5], [0, 7], clamp)}px)` : 'none'}}><OffthreadVideo src={staticFile(base)} volume={(fr) => (opt.introSong && fr / FPS < opt.introSong[1] ? 0 : 0.45)} /* 12-28 user: no game gunshots in the slowed brrr part */ /></AbsoluteFill></Sequence>
       </AbsoluteFill>
       {opt.dark && o < opt.dark[0] && (() => { const D = opt.dark; const fr = Math.round(o * FPS);
@@ -115,13 +115,14 @@ const T3 = (n: number) => SH3_B.slice(0, n).reduce((a, b) => a + b, 0) * BB;
 // the drop opens with the Rivals knife-edit intro (blur zoom-in + 'Best Roblox Game?' glitch text)
 const SER: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.95], [2.15, 'NEW', 0.9], [3.05, 'GUNS', 1.05], [4.2, 'NEW', 0.9], [5.1, 'SKINS', 1.05],
   [6.25, 'SUPER', 0.9], [7.15, 'POWERS', 1.05], [8.3, 'TRAIN', 0.9], [9.2, 'YOUR AIM', 1.1], [T3(5) + 0.02, 'HONORABLE', 0.85], [11.2, 'JUMP IN', 0.7]];
-// v6 (user 12-28, back to the brrr version): pre-drop = slowed GAMEPLAY (no features) with echo trails + alphorn brrr + serif words,
-// riser into the long white flash, WE ON GO from its first line ('honorable') at the drop, knife-edit intro on the drop
-const SER6: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.95], [2.15, 'NEON', 0.9], [3.05, 'ARENA', 1.05], [4.2, 'WHERE', 0.9], [5.1, 'EVERY', 1.05],
-  [6.25, 'SHOT', 0.9], [7.15, 'COUNTS', 1.05], [8.3, 'ARE', 0.9], [9.2, 'YOU', 1.0], [10.35, 'READY?', 1.1]];
-const SHORT = mk('neon/base_short6.mp4', SH3_B, 0.55, [[T3(16), 'ENTER'], [T3(17), 'THE']], T3(18), T3(18) + 4 * BB, [T3(7), T3(18)], undefined,
-  {music: 'bia-we-on-go.mp3', beat: BB, hold: [11.85, 12.3, 13.77], brrr: [0, T3(2), T3(4)], serif: SER6, introSong: [0, 13.77],
-  vox: [[T3(9) + 0.25, 'user-neon-laughA.mp3', 1.6], [T3(12) + 0.25, 'user-neon-laughB.mp3', 1.55], [T3(15) + 0.3, 'user-neon-easybro.mp3', 2.1]]});
+// v7 (user 12-28): shorter brrr start = 3 slowed gameplay shots (3 brrrs) + portal, blur zoom-in animation back on the drop (no text), no riser
+const SH7_B = [3, 3, 3, 5, 4, ...Array(8).fill(2), 4, 2, 2];
+const T7 = (n: number) => SH7_B.slice(0, n).reduce((a, b) => a + b, 0) * BB;
+const D7 = T7(4); // drop
+const SER7: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.95], [2.15, 'NEON', 0.9], [3.05, 'ARENA', 1.05], [4.2, 'ARE', 0.9], [5.1, 'YOU', 0.95], [6.1, 'READY?', 1.1]];
+const SHORT = mk('neon/base_short7.mp4', SH7_B, 0.55, [[T7(14), 'ENTER'], [T7(15), 'THE']], T7(16), T7(16) + 4 * BB, [D7, T7(16)], undefined,
+  {music: 'bia-we-on-go.mp3', beat: BB, hold: [D7 - 1.92, D7 - 1.47, D7], introAt: D7, zoomIn: true, brrr: [0, T7(1), T7(2)], serif: SER7, introSong: [0, D7],
+  vox: [[T7(7) + 0.25, 'user-neon-laughA.mp3', 1.6], [T7(10) + 0.25, 'user-neon-laughB.mp3', 1.55], [T7(13) + 0.3, 'user-neon-easybro.mp3', 2.1]]});
 const LG_B = [...Array(10).fill(4), 6, ...Array(10).fill(3), ...Array(6).fill(2), 8, 2, 2];
 const LONG = mk('neon/base_long.mp4', LG_B, 0, [[50.4, 'ENTER'], [51.45, 'THE']], 52.5, 58.8, [21.0, 24.15, 52.5]);
 
