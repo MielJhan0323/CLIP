@@ -2,7 +2,7 @@
 // beat 0.525 s), kill-streak moments, scope shots, big white words ("ENTER" "THE") then a logo end card "PLAY NOW!".
 // Footage = the user's Roblox Studio recordings: the game viewport is cropped out (sides cut), no bars, no deaths or misses.
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
 import {loadFont} from '@remotion/fonts';
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 loadFont({family: 'Playfair', url: staticFile('fonts/playfair-display-800-normal.woff2'), weight: '800'});
@@ -23,7 +23,7 @@ const Clip: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
 };
 
 const mk = (base: string, beats: number[], musicFrom: number, words: [number, string][], logoAt: number, total: number, flashes: number[], intro?: string,
-  opt: {vox?: [number, string, number][]; laugh?: number; music?: string; beat?: number; hold?: [number, number, number]; introAt?: number; brrr?: number[]; serif?: [number, string, number][]; musicVolA?: [number, number]; introSong?: [number, number]; tilt?: boolean} = {}) => {
+  opt: {vox?: [number, string, number][]; laugh?: number; music?: string; beat?: number; hold?: [number, number, number]; introAt?: number; brrr?: number[]; serif?: [number, string, number][]; musicVolA?: [number, number]; introSong?: [number, number]; tilt?: boolean; dark?: [number, string]; whoosh?: number} = {}) => {
   const IA = opt.introAt ?? 0;
   const BT = opt.beat ?? B; // beat length for this cut
   const shots = beats.map((b) => [1, 0, b] as Shot); // 12-28: shots are pre-cropped + lanczos/sharpened by ffmpeg into base_*.mp4 (quality); only beat lengths here
@@ -40,9 +40,22 @@ const mk = (base: string, beats: number[], musicFrom: number, words: [number, st
     const hw = opt.hold ? interpolate(o, [opt.hold[0], opt.hold[1], opt.hold[2], opt.hold[2] + 0.25], [0, 1, 1, 0], clamp) : 0;
     const lg = o >= logoAt;
     return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+      {/* dark intro wrapper */}
       <AbsoluteFill style={{transform: `scale(${pk * (intro && o >= IA ? interpolate(o - IA, [0, 0.3], [opt.tilt ? 0.9 : 1.15, 1], clamp) : 1)}) rotate(${opt.tilt && intro ? interpolate(o - IA, [0, 0.35, 0.7, 1.0], [-14, 6, -2, 0], clamp) : 0}deg)`, filter: intro && o >= IA && o < IA + 0.3 ? `blur(${interpolate(o - IA, [0, 0.3], [18, 0], clamp)}px)` : 'none'}}>
-        <Sequence durationInFrames={Math.round(logoAt * FPS)}><OffthreadVideo src={staticFile(base)} volume={0} /></Sequence>
+        <Sequence durationInFrames={Math.round(logoAt * FPS)}><AbsoluteFill style={{filter: opt.dark && o < opt.dark[0] ? `brightness(${interpolate(o, [0, 0.5], [1, 0.45], clamp)}) blur(${interpolate(o, [0, 0.5], [0, 7], clamp)}px)` : 'none'}}><OffthreadVideo src={staticFile(base)} volume={1} /></AbsoluteFill></Sequence>
       </AbsoluteFill>
+      {opt.dark && o < opt.dark[0] && (() => { const D = opt.dark; const fr = Math.round(o * FPS);
+        // 12-28 user: elastic keyframe pop for the line, then black closes in from the edges right before the drop
+        const el = spring({frame: fr - 6, fps: FPS, config: {damping: 7, stiffness: 160, mass: 0.9}});
+        const out = interpolate(o, [D[0] - 0.75, D[0] - 0.05], [0, 1], {...clamp, easing: (x) => x * x});
+        const r = interpolate(out, [0, 1], [130, 0]);
+        return <>
+          <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
+            <div style={{fontFamily: 'Montserrat', fontWeight: 800, fontSize: 96, lineHeight: 1.05, color: '#fff', textAlign: 'center', padding: '0 80px',
+              transform: `scale(${el}) rotate(${(1 - el) * -6}deg)`, textShadow: '0 6px 0 rgba(0,0,0,.6), 0 0 30px rgba(0,0,0,.7)'}}>{D[1]}</div></AbsoluteFill>
+          {out > 0 && <AbsoluteFill style={{background: `radial-gradient(circle at 50% 50%, transparent ${r * 0.55}%, #000 ${r * 0.55 + 0.5}%)`}} />}
+        </>; })()}
+      {opt.whoosh !== undefined && <Sequence from={Math.round(opt.whoosh * FPS)}><Audio src={staticFile('sfx/whoosh-wind.mp3')} volume={0.9} /></Sequence>}
       {intro && o >= IA && o < IA + 1.9 && (() => { const e = o - IA; const rv = interpolate(e, [0.1, 0.45], [0, 1], clamp); const op = interpolate(e, [0.08, 0.2, 1.6, 1.85], [0, 1, 1, 0], clamp);
         const jit = rv < 1 ? Math.sin(e * 90) * 14 * (1 - rv) : 0;
         const mask = rv < 1 ? `repeating-linear-gradient(180deg, #000 0 ${3 + rv * 9}px, transparent ${3 + rv * 9}px 12px)` : 'none';
@@ -103,9 +116,10 @@ const SER: [number, string, number][] = [[0.15, 'WELCOME', 0.95], [1.1, 'TO', 0.
   [6.25, 'SUPER', 0.9], [7.15, 'POWERS', 1.05], [8.3, 'TRAIN', 0.9], [9.2, 'YOUR AIM', 1.1], [T3(5) + 0.02, 'HONORABLE', 0.85], [11.2, 'JUMP IN', 0.7]];
 // v5 (user 12-28): no brrr intro. Knife-edit style keyframed tilt intro on the walk to the portal -> jump -> long white flash -> gameplay opens on HONORABLE
 const SH5_B = [4, 3, 4, ...Array(8).fill(2), 4, 2, 2];
-const T5 = (n: number) => SH5_B.slice(0, n).reduce((a, b) => a + b, 0) * BB;
-const SHORT = mk('neon/base_short5.mp4', SH5_B, 30.17, [[T5(11), 'ENTER'], [T5(12), 'THE']], T5(13), T5(13) + 4 * BB, [T5(2), T5(13)], 'Best Roblox Game?',
-  {music: 'bia-we-on-go.mp3', beat: BB, hold: [T5(2) - 0.9, T5(2) - 0.5, T5(2)], introAt: 0, tilt: true, serif: [[T5(2) + 0.05, 'HONORABLE', 1.0]], introSong: [0, T5(2)],
+const BS = BB / 1.2; // 12-28 user: sped-up WE ON GO (1.2x, pitched up)
+const T5 = (n: number) => SH5_B.slice(0, n).reduce((a, b) => a + b, 0) * BS;
+const SHORT = mk('neon/base_short5.mp4', SH5_B, 30.17 / 1.2, [[T5(11), 'ENTER'], [T5(12), 'THE']], T5(13), T5(13) + 4 * BS, [T5(13)], undefined,
+  {music: 'bia-we-on-go-sped.mp3', beat: BS, introSong: [0, T5(2)], dark: [T5(2), 'THE NEW ROBLOX ARENA SHOOTER'], whoosh: T5(2) - 0.55,
   vox: [[T5(4) + 0.25, 'user-neon-laughA.mp3', 1.6], [T5(7) + 0.25, 'user-neon-laughB.mp3', 1.55], [T5(10) + 0.3, 'user-neon-easybro.mp3', 2.1]]});
 const LG_B = [...Array(10).fill(4), 6, ...Array(10).fill(3), ...Array(6).fill(2), 8, 2, 2];
 const LONG = mk('neon/base_long.mp4', LG_B, 0, [[50.4, 'ENTER'], [51.45, 'THE']], 52.5, 58.8, [21.0, 24.15, 52.5]);
