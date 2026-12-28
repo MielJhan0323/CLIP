@@ -45,3 +45,4 @@ Ref cut list (Sydeon build, src = sy_build.mp4): stairs line → everybody's bui
   - Don't flash on a moment where the game already turns red/pink (Fortnite edit walls) — it reads as a 2nd flash. Check a 20 fps strip after render.
   - Sounds never get removed to fix flashes: EVERY cut keeps a cut sound, every funny line keeps a hit (vine boom 0.12–0.15 on small lines), punch shake on every hit, emoji pop (😭 💀 🤣, 0.8–0.9 s) on 4 lines.
   - SYBUILD final: 14 sounds, 10 punches, 4 emoji pops, 7 flashes (0 · 2.0 · 5.6 · 7.9 · 11.7 · 15.7 · 20.4).
+- 12-28 "flashes too close in that one part": game colour bursts (pink edit walls, purple close-ups of the skin) COUNT as flashes to the viewer. Line flashes up with them (red ran over the pink walls into the cut), start the next seg after the purple shot, and leave no white cut flash within ~4 s. Final SYBUILD flashes: 0 · 2.0 · 5.9 · 11.0 · 15.0 · 19.7 (22.5 s).
