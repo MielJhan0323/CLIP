@@ -1,0 +1,29 @@
+# UEFN — Sydeon / QuarterJade / Masayoshi (Reach Clipping)
+- Brief: https://reachclipping.whop.site/brief/h1VGiW6kjHcarS5gnkNbXxsJ · $1/1K views, min 10K, max $750/clip · ≥50% US/CA/AU/UK/NZ.
+- Caption MUST include #fortnitecreative #uefn + name ≥1 creator (Sydeon / QuarterJade / Masayoshi). Captions ≤100 chars.
+- **NO logos of any kind.** No AI video. English only. Creators = main focus; Fortnite Creative gameplay = focus (user 12-27). No negative portrayal.
+- Footage: Dec 21 VODs only — QuarterJade 2965352724 (45:50–2:35:45), Sydeon 2965361933 (34:00–end), Masayoshi 2965367354 (26:50–2:34:30).
+- Transcripts: scratchpad/uefn/qj.tsv (audio t0 = VOD 2750 s), sy.tsv (audio t0 = VOD 2040 s).
+- Facecam crop: QuarterJade camX 0 camY 465 camW 420 · Sydeon camX 0 camY 765 camW 430.
+- Clips made: QJSTEAL (stole his only brainrot, he left), SYDOOM (base raid, Dr Doom stuck), SYBUILD (same moment as the user's ref, own cut).
+- Edit style = **UEFN manual** below. Renders: use `scripts/render_chunks.sh Fn<Key> uefn_<key>` (render_set dies on long jumpy seg lists).
+
+# UEFN MANUAL (from user ref "Sydeon built a house and can't get out", analysed 12-28)
+How the ref is built (measured: scene cuts, luma/hue jumps, SFX matched against the kit by cross-correlation):
+1. **Hook = funniest line first, out of order.** Ref opens on "I'm stuck underneath my own stairs" (said ~40 s later in the VOD), then rewinds to "everybody's building / I've never played build". Re-order lines so the story still reads.
+2. **Layout:** facecam top (~36%), gameplay bottom, keep her character in frame (gameX on the player, not the HUD).
+3. **Title on the seam:** Anton caps, white + black stroke, 1–2 key words yellow (#FFE14D), the payoff word red (#FF2A2A), 😭 at the end. Short: "<CREATOR> <did X> AND <bad result>". No white box.
+4. **Captions:** ONE small lowercase word at a time (Montserrat 800, yellow, every 3rd green, black stroke) right under the title. No TEXTPRO, no typed *action* lines in this style.
+5. **A sound on EVERY cut + a white flash on every cut** (ref: jorho-flash / camera-flash on cuts at 2.0, 8.0, 15.8).
+6. **A sound on every funny line** (after the word ends, never chopping it):
+   - open: g-akward-sfx + white flash
+   - "I don't want to…"-type deadpan: taco-bell-bong + red tint
+   - small beats/questions: jv2-pop-button
+   - big self-own: user-vine-boom + red flash + punch
+   - "okay okay no problem" cope: spongebob-boowomp + purple tint
+   - most confused line near the end: g-fahhh-sfx + red tint
+   - last line ("wait this is fun"): g-anime-wow-sound-effect (full 4.2 s, extend the last seg so it isn't cut)
+7. **Colour tints** between cuts on reactions: red (#FF2A2A) and purple (#B44DFF), ~0.3 s. Never two tints back-to-back.
+8. **Music:** ref bed is the stream's own audio (no kit track matched). User wants music → rat-dance-full.mp3 at 0.05 under everything.
+9. Length 18–25 s, 6–8 cuts, ≥1 sound every ~2–3 s. Skip the ref's SpongeBob meme cutaway (creator must stay the focus).
+Config template: `SYBUILD` in `src/campaigns/fn/fn.tsx` (option `uefn: {word: colour}` turns this style on).
