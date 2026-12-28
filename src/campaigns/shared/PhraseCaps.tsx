@@ -33,7 +33,7 @@ export const buildPhrases = (ws: PW[], total: number, maxWords = 4) => {
   return out;
 };
 
-export const PhraseCaps: React.FC<{phrases: ReturnType<typeof buildPhrases>; o: number; top: number; size?: number; red?: boolean}> = ({phrases, o, top, size = 64, red}) => {
+export const PhraseCaps: React.FC<{phrases: ReturnType<typeof buildPhrases>; o: number; top: number; size?: number; red?: boolean; keys?: Record<string, number>}> = ({phrases, o, top, size = 64, red, keys}) => {
   const p = phrases.find((x) => o >= x.a && o < x.b);
   if (!p) return null;
   return <div style={{position: 'absolute', left: 70, right: 70, top, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: size * 0.32, rowGap: 0,
@@ -42,8 +42,10 @@ export const PhraseCaps: React.FC<{phrases: ReturnType<typeof buildPhrases>; o: 
       const txt = w.t.replace(/[^A-Za-z0-9$%'?!\-]/g, '').replace(/^-+|-+$/g, '');
       if (!txt) return null;
       const op = interpolate(o - w.o, [0, 0.05], [0, 1], clamp);
-      const ci = w.i % (red ? 4 : 3); // 12-28 user: red added to the rotation (Clash 2016)
-      return <span key={w.i} style={{opacity: op, filter: GLOW[ci]}}>
+      const kc = keys?.[txt.toUpperCase().replace(/[?!']/g, '')];
+      const ci = kc ?? w.i % (red ? 4 : 3); // 12-28 user: red added to the rotation (Clash 2016); key words get a fixed colour
+      const pop = interpolate(o - w.o, [0, 0.08, 0.15], [kc !== undefined ? 1.45 : 1.2, 0.96, kc !== undefined ? 1.12 : 1], clamp); // word-by-word pop = suspense build
+      return <span key={w.i} style={{opacity: op, filter: GLOW[ci], display: 'inline-block', transform: `scale(${pop})`}}>
         <span style={{...COLS[ci], WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', WebkitTextFillColor: 'transparent'}}>{txt}</span>
       </span>;
     })}

@@ -74,7 +74,7 @@ type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, str
   acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[]; bw?: [number, number][]; endEmoji?: string;
   punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean; whiteTop?: number; logo?: string; noDrift?: boolean; sq?: boolean; dark?: boolean; noEnd?: boolean; swap?: [string, number, number, number, number]; capKey?: Record<string, string>; rings?: {t: number; d: number; x: number; y: number; r: number}[]; actTop?: number; logoTop?: boolean; capWord?: boolean; tparts?: [string, string?][]};
 
-const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number, number][]; redTint?: boolean; capRed?: boolean; broll?: {t: number; d: number; src: string}[]}) => {
+const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number, number][]; redTint?: boolean; capRed?: boolean; broll?: {t: number; d: number; src: string}[]; vivid?: boolean; capKeys?: Record<string, number>}) => {
   const offs: number[] = []; let acc = 0; for (const [a, b] of c.segs) { offs.push(acc); acc += b - a; }
   const total = acc;
   const at = (s: number) => { for (let i = 0; i < c.segs.length; i++) { const [a, b] = c.segs[i]; if (s >= a - 0.05 && s <= b + 0.05) return offs[i] + Math.max(0, s - a); } return -1; };
@@ -113,11 +113,11 @@ const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number,
     return <AbsoluteFill style={{background: c.sq ? '#fff' : '#000', overflow: 'hidden'}}>
       <div style={c.sq ? {position: 'absolute', left: 0, top: 420, width: 1080, height: 1080, overflow: 'hidden'} : {position: 'absolute', inset: 0}}>
       {c.segs.map(([a, b], i) => <Sequence key={i} from={Math.round(offs[i] * FPS)} durationInFrames={Math.round((b - a) * FPS)}>
-        <div style={{position: 'absolute', left: x, top: y, width: 1920 * k, height: 1080 * k, filter: c.dark ? 'brightness(0.82) contrast(1.15) saturate(1.12)' : grade}}>
+        <div style={{position: 'absolute', left: x, top: y, width: 1920 * k, height: 1080 * k, filter: c.dark ? 'brightness(0.82) contrast(1.15) saturate(1.12)' : c.vivid ? 'contrast(1.16) saturate(1.38) brightness(1.03)' : grade}}>
           <OffthreadVideo src={staticFile(c.src ?? 'modo/modo.mp4')} startFrom={Math.round(a * FPS)} style={{width: '100%', height: '100%'}}
             volume={(fr) => { const s = a + fr / FPS; return (c.mute ?? []).some(([m0, m1]) => s >= m0 && s < m1) ? 0 : 1; }} />
         </div></Sequence>)}
-      {c.dark && <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%)'}} />}
+      {(c.dark || c.vivid) && <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%)'}} />}
       </div>
       {c.sq && <div style={{position: 'absolute', left: 50, right: 50, top: 250, textAlign: 'center', fontFamily: 'Montserrat, Arial', fontWeight: 800, fontSize: 60, lineHeight: 1.22, color: '#111'}}>
         {(c.tparts ?? []).map(([tx, col], i) => <span key={i} style={col ? {color: col} : {}}>{tx}</span>)} <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 56, height: 56, verticalAlign: '-8px'}} /></div>}
@@ -137,7 +137,7 @@ const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number,
       {(c.broll ?? []).map((b, i) => <Sequence key={'br' + i} from={Math.round(b.t * 30)} durationInFrames={Math.round(b.d * 30)}>
         {/* 12-28 user: stock B-roll like the Clash refs, fills the frame under the title */}
         <AbsoluteFill style={{top: WT, background: '#000'}}><OffthreadVideo src={staticFile(b.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill></Sequence>)}
-      {c.capPhrase && <PhraseCaps phrases={phr} o={o} top={1225} red={c.capRed} />}
+      {c.capPhrase && <PhraseCaps phrases={phr} o={o} top={1225} red={c.capRed} keys={c.capKeys} />}
       {c.capWord && !c.capPhrase && (c.noEnd || o < total - 1.6) && (() => { const aw = ph.flatMap((p) => p.w); let wi = -1; aw.forEach((w, i) => { if (w.o <= o) wi = i; });
         if (wi < 0) return null; const w = aw[wi]; const nx = aw[wi + 1]?.o ?? total; if (o > Math.min(nx, w.o + 0.8)) return null;
         const txt = w.t.replace(/[^A-Za-z0-9$%'\-]/g, '').toLowerCase().replace(/^-+|-+$/g, ''); if (!txt) return null;
@@ -568,17 +568,20 @@ const CLASH_2016 = mk({src: 'bt/clash_2016.mp4', words: C2016 as Wd[], capPhrase
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 5.3, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 9.04, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 9.1, f: 'g-fahhh-sfx', v: 0.45, d: 2.32},
     {t: 14.29, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 14.32, f: 'user-omg', v: 0.9, d: 1.35}, {t: 17.16, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 17.18, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 20.27, f: 'g-ding-sfx', v: 0.5, d: 1.3}],
   end: '', endEmoji: ''});
-const CLASH_PRES = mk({src: 'bt/clash_pres.mp4', words: CPRES as Wd[], capPhrase: true, redTint: true, capRed: true, flicker: [[10.57, 11.0]], introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1090,
-  // 12-28 CLASH: user refs cee78814/e2733359/fb95deb6 — 'president' story (lb 1305-1390), Escalade + black-suit B-roll lifted from ref cee78814 (burned captions removed)
+const CLASH_PRES = mk({src: 'bt/clash_pres.mp4', words: CPRES as Wd[], capPhrase: true, redTint: true, capRed: true, vivid: true, flicker: [[4.87, 5.3], [10.42, 10.85]], introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1090,
+  // 12-28 CLASH: 'president' story (lb 1363-1390). v2 (user: hook non-existent, flash only in one part, bland filter, one-colour caps, no suspense, thin sfx/vfx):
+  // opens straight on the story (cuts the host question), suspense typed hook at frame 0, flash + sound on every beat, vivid grade + vignette, key-word colour pops
   music: ['ts-pmo.mp3', 0.4, 0],
-  capKey: {}, segs: [[0, 17.9]], broll: [{t: 5.0, d: 1.45, src: 'clash/broll/escalade.mp4'}, {t: 6.5, d: 1.6, src: 'clash/broll/suit.mp4'}],
-  shots: [{t: 0.0, cx: 540, k: 1.38}, {t: 0.3, cx: 1094, k: 1.38}, {t: 2.833, cx: 927, k: 1.38}, {t: 11.233, cx: 888, k: 1.38}, {t: 12.9, cx: 1061, k: 1.38}, {t: 14.1, cx: 960, k: 1.38}, {t: 14.2, cx: 674, k: 1.38}, {t: 16.767, cx: 1252, k: 1.38}],
+  capKey: {}, segs: [[2.85, 17.9]], broll: [{t: 2.15, d: 1.45, src: 'clash/broll/escalade.mp4'}, {t: 3.78, d: 1.5, src: 'clash/broll/suit.mp4'}],
+  capKeys: {LEBRON: 0, ESCALADE: 3, BLACK: 3, SUIT: 3, PRESIDENT: 3, THREE: 2, INCREDIBLE: 2, PRACTICE: 0},
+  shots: [{t: 0.0, cx: 927, k: 1.38}, {t: 8.383, cx: 888, k: 1.38}, {t: 10.05, cx: 1061, k: 1.38}, {t: 11.25, cx: 960, k: 1.38}, {t: 11.35, cx: 674, k: 1.38}, {t: 13.917, cx: 1252, k: 1.38}],
   tparts: [["LeBron "], ["Pulled Up", "#12a83a"], [" Like…"]], title: ["LeBron ", "Pulled Up", " Like…"], emoji: '1f62d',
-  acts: [{t: 11.3, text: "*HE MEANT IT*", st: 'checking_orange', d: 1.3}],
-  flashes: [{t: 0.02, col: '#3dff5a'}, {t: 2.833, col: '#ffffff'}, {t: 5.0, col: '#ffffff'}, {t: 10.57, col: '#ff2a2a'}, {t: 12.9, col: '#ffffff'}, {t: 16.58, col: '#ffffff'}], black: [],
-  punch: [10.57, 12.97],
-  sfx: [{t: 0, f: 'g-ding-sfx', v: 0.6, d: 2.25}, {t: 2.833, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 5.0, f: 'whoosh-wind', v: 0.6, d: 1.4},
-    {t: 10.57, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 10.6, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 12.9, f: 'user-omg', v: 0.8, d: 1.35}, {t: 16.58, f: 'g-camera-flash-sfx', v: 0.5, d: 1.3}],
+  acts: [{t: 0.1, text: "*WAIT FOR LEBRON'S ANSWER*", st: 'money_lime', d: 2.0}, {t: 8.4, text: "*HE MEANT IT*", st: 'checking_orange', d: 1.3}],
+  flashes: [{t: 0.02, col: '#ff2a2a'}, {t: 2.15, col: '#ffffff'}, {t: 3.78, col: '#ff2a2a'}, {t: 5.36, col: '#ffffff'}, {t: 7.72, col: '#ff2a2a'}, {t: 10.05, col: '#ffffff'}, {t: 11.8, col: '#ff2a2a'}, {t: 13.73, col: '#ffffff'}], black: [],
+  punch: [0.02, 3.07, 7.72, 10.12, 13.73],
+  sfx: [{t: 0, f: 'g-ding-sfx', v: 0.6, d: 2.0}, {t: 2.15, f: 'whoosh-wind', v: 0.6, d: 0.68}, {t: 3.78, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 3.8, f: 'g-camera-flash-sfx', v: 0.5, d: 1.5},
+    {t: 5.36, f: 'g-riser-sfx', v: 0.35, d: 2.04}, {t: 7.72, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 7.74, f: 'user-vine-boom', v: 0.85, d: 1.31}, {t: 10.05, f: 'user-omg', v: 0.8, d: 1.35},
+    {t: 11.8, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 11.82, f: 'g-camera-flash-sfx', v: 0.5, d: 1.8}, {t: 13.73, f: 'g-ding-sfx', v: 0.55, d: 1.3}],
   end: '', endEmoji: ''});
 
 
