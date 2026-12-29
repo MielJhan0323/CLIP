@@ -23,7 +23,7 @@ const Clip: React.FC<{s: Shot; W: number; H: number}> = ({s, W, H}) => {
 };
 
 const mk = (base: string, beats: number[], musicFrom: number, words: [number, string][], logoAt: number, total: number, flashes: number[], intro?: string,
-  opt: {vox?: [number, string, number][]; laugh?: number; music?: string; beat?: number; hold?: [number, number, number]; introAt?: number; brrr?: number[]; serif?: [number, string, number][]; musicVolA?: [number, number]; introSong?: [number, number]; tilt?: boolean; dark?: [number, string]; whoosh?: number; riser?: number; zoomIn?: boolean} = {}) => {
+  opt: {vox?: [number, string, number][]; laugh?: number; music?: string; beat?: number; hold?: [number, number, number]; introAt?: number; brrr?: number[]; serif?: [number, string, number][]; musicVolA?: [number, number]; introSong?: [number, number]; tilt?: boolean; dark?: [number, string]; whoosh?: number; riser?: number; zoomIn?: boolean; hits?: number[]} = {}) => {
   const IA = opt.introAt ?? 0;
   const BT = opt.beat ?? B; // beat length for this cut
   const shots = beats.map((b) => [1, 0, b] as Shot); // 12-28: shots are pre-cropped + lanczos/sharpened by ffmpeg into base_*.mp4 (quality); only beat lengths here
@@ -35,13 +35,14 @@ const mk = (base: string, beats: number[], musicFrom: number, words: [number, st
     // each cut lands with a small punch (1.06 -> 1)
     const si = starts.findIndex((st, i) => o >= st && o < st + shots[i][2] * BT);
     const pk = si >= 0 ? interpolate(o - starts[si], [0, 0.18], [1.06, 1], clamp) : 1;
+    const hk = (opt.hits ?? []).reduce((m, t) => { const e = o - t; return e >= 0 && e < 0.22 ? Math.max(m, 0.09 * (1 - e / 0.22)) : m; }, 0); // 12-29 kill montage: punch-zoom on every kill
     const w = words.find(([t]) => o >= t && o < t + 2 * BT);
     // long white transition (portal jump -> drop): ramp in, hold white over the song's bass gap, snap out on the drop
     const hw = opt.hold ? interpolate(o, [opt.hold[0], opt.hold[1], opt.hold[2], opt.hold[2] + 0.25], [0, 1, 1, 0], clamp) : 0;
     const lg = o >= logoAt;
     return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       {/* dark intro wrapper */}
-      <AbsoluteFill style={{transform: `scale(${pk * ((intro || opt.zoomIn) && o >= IA ? interpolate(o - IA, [0, 0.3], [opt.tilt ? 0.9 : 1.15, 1], clamp) : 1)}) rotate(${opt.tilt && intro ? interpolate(o - IA, [0, 0.35, 0.7, 1.0], [-14, 6, -2, 0], clamp) : 0}deg)`, filter: (intro || opt.zoomIn) && o >= IA && o < IA + 0.3 ? `blur(${interpolate(o - IA, [0, 0.3], [18, 0], clamp)}px)` : 'none'}}>
+      <AbsoluteFill style={{transform: `scale(${(pk + hk) * ((intro || opt.zoomIn) && o >= IA ? interpolate(o - IA, [0, 0.3], [opt.tilt ? 0.9 : 1.15, 1], clamp) : 1)}) rotate(${opt.tilt && intro ? interpolate(o - IA, [0, 0.35, 0.7, 1.0], [-14, 6, -2, 0], clamp) : 0}deg)`, filter: (intro || opt.zoomIn) && o >= IA && o < IA + 0.3 ? `blur(${interpolate(o - IA, [0, 0.3], [18, 0], clamp)}px)` : 'none'}}>
         <Sequence durationInFrames={Math.round(logoAt * FPS)}><AbsoluteFill style={{filter: opt.dark && o < opt.dark[0] ? `brightness(${interpolate(o, [0, 0.5], [1, 0.45], clamp)}) blur(${interpolate(o, [0, 0.5], [0, 7], clamp)}px)` : 'none'}}><OffthreadVideo src={staticFile(base)} volume={(fr) => (opt.introSong && fr / FPS < opt.introSong[1] ? 0 : 0.45)} /* 12-28 user: no game gunshots in the slowed brrr part */ /></AbsoluteFill></Sequence>
       </AbsoluteFill>
       {opt.dark && o < opt.dark[0] && (() => { const D = opt.dark; const fr = Math.round(o * FPS);
@@ -131,5 +132,12 @@ const ARB = [3, 2, 1, 1, 1, 2, 2, 2, 3, 2, 3, 2, 2, 2, 2, 2, 2, 2];
 const TA = (n: number) => ARB.slice(0, n).reduce((a, b) => a + b, 0) * BB;
 const ARENA = mk('neon/base_arena.mp4', ARB, 0.55, [[0.1, 'PICK'], [1.48, 'YOUR'], [2.13, 'ARENA'], [TA(16), 'ENTER'], [TA(17), 'THE']], TA(18), TA(18) + 4 * BB, [TA(5), TA(10), TA(18)], undefined,
   {music: 'bia-we-on-go.mp3', beat: BB});
-export const Neon = {Short: SHORT.Comp, Long: LONG.Comp, Arena: ARENA.Comp};
-export const NEON_MS = {Short: Math.round(SHORT.total * 1000), Long: Math.round(LONG.total * 1000), Arena: Math.round(ARENA.total * 1000)};
+// 12-29 kill montage / glazing edit (user: "less trailer, just clip my gameplay"): slowed ON FIRE replay intro -> Montagem Uranium drop -> 16 kills, each KO on the 2nd beat of its slot
+const KB = 0.5805; const KD = 4.71;
+const MB = [KD / KB, ...Array(16).fill(2)];
+const KH = Array.from({length: 16}, (_, i) => KD + i * 2 * KB + 0.78);
+const MONT_T = KD + 16 * 2 * KB + 0.6;
+const MONTAGE = mk('neon/base_montage.mp4', MB, 4.6, [], MONT_T, MONT_T, [KD, KH[0], KH[6], KH[15]], undefined,
+  {music: 'montagem-uranium.mp3', beat: KB, hits: KH, serif: [[0.3, 'THEY', 0.9], [1.25, "CAN'T", 0.9], [2.2, 'STOP', 0.9], [3.15, 'ME', 1.4]]});
+export const Neon = {Short: SHORT.Comp, Long: LONG.Comp, Arena: ARENA.Comp, Montage: MONTAGE.Comp};
+export const NEON_MS = {Short: Math.round(SHORT.total * 1000), Long: Math.round(LONG.total * 1000), Arena: Math.round(ARENA.total * 1000), Montage: Math.round(MONTAGE.total * 1000)};
