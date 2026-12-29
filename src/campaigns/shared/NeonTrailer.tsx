@@ -137,7 +137,7 @@ const KB = 0.5805; const KD = 4.71;
 const MB = [KD / KB - 6, 3, 3, ...Array(7).fill(2), 6, ...Array(8).fill(2)]; // 12-29: sniper triple kill in the middle
 const KH = [...Array.from({length: 7}, (_, i) => KD + i * 2 * KB + 0.78), KD + 14 * KB + 1.1, KD + 14 * KB + 1.9, KD + 14 * KB + 2.0, ...Array.from({length: 8}, (_, i) => KD + (20 + i * 2) * KB + 0.78)];
 const MONT_T = KD + 36 * KB + 0.4;
-const MONTAGE = mk('neon/base_montage.mp4', MB, 4.6, [], MONT_T, MONT_T, [KD, KH[0], KH[8], KH[17]], undefined,
+const MONTAGE = mk('neon/base_montage.mp4', MB, 4.6, [], MONT_T, MONT_T + 6 * KB, [KD, KH[0], KH[8], KH[17]], undefined,
   {music: 'montagem-uranium.mp3', beat: KB, hits: KH}); // 12-29: no text
 export const Neon = {Short: SHORT.Comp, Long: LONG.Comp, Arena: ARENA.Comp, Montage: MONTAGE.Comp};
 export const NEON_MS = {Short: Math.round(SHORT.total * 1000), Long: Math.round(LONG.total * 1000), Arena: Math.round(ARENA.total * 1000), Montage: Math.round(MONTAGE.total * 1000)};
