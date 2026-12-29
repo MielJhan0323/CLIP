@@ -74,7 +74,7 @@ type Cfg = {segs: [number, number][]; shots: Shot[]; title: [string, string, str
   acts: {t: number; text: string; st: 'checking_orange' | 'money_lime'; d?: number}[]; flashes: {t: number; col: string}[]; black?: number[]; bw?: [number, number][]; endEmoji?: string;
   punch: number[]; sfx: {t: number; f: string; v: number; d: number}[]; end: string; music: [string, number, number]; mute?: [number, number][]; src?: string; words?: Wd[]; capCol?: string; plainTitle?: boolean; introZoom?: boolean; whiteTop?: number; logo?: string; noDrift?: boolean; sq?: boolean; dark?: boolean; noEnd?: boolean; swap?: [string, number, number, number, number]; capKey?: Record<string, string>; rings?: {t: number; d: number; x: number; y: number; r: number}[]; actTop?: number; logoTop?: boolean; capWord?: boolean; tparts?: [string, string?][]};
 
-const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number, number][]; redTint?: boolean; capRed?: boolean; broll?: {t: number; d: number; src: string}[]; vivid?: boolean; capKeys?: Record<string, number>; capDeag?: boolean}) => {
+const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number, number][]; redTint?: boolean; capRed?: boolean; broll?: {t: number; d: number; src: string}[]; vivid?: boolean; capKeys?: Record<string, number>; capDeag?: boolean; flashMul?: number}) => {
   const offs: number[] = []; let acc = 0; for (const [a, b] of c.segs) { offs.push(acc); acc += b - a; }
   const total = acc;
   const at = (s: number) => { for (let i = 0; i < c.segs.length; i++) { const [a, b] = c.segs[i]; if (s >= a - 0.05 && s <= b + 0.05) return offs[i] + Math.max(0, s - a); } return -1; };
@@ -101,7 +101,7 @@ const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number,
     const WT = c.whiteTop ?? 0, vc = WT ? WT + (1920 - WT) / 2 : 960; // white block on top (user 12-19): footage moved down under it
     const x = 540 - shot.cx * k, y = (c.sq ? 540 : vc) - cy * k; // sq = ref2 layout: black bg, 1080×1080 footage window at y 420
     const phi = ph.findIndex((p) => o >= p.a && o < p.b);
-    const flash = c.flashes.reduce((m, fl) => { const e = o - at(fl.t); const fd = c.redTint && fl.col === '#ff2a2a' ? 0.45 : c.refLook && fl.col === '#ff2a2a' ? 0.33 : c.logoTop && fl.col === '#ffffff' ? 0.1 : 0.3; return e >= 0 && e < fd ? {a: (fd < 0.3 ? 0.9 : 0.75) * (1 - e / fd), col: fl.col} : m; }, {a: 0, col: '#fff'}); // logoTop: white flash = quick & abrupt (user 12-21)
+    const flash = c.flashes.reduce((m, fl) => { const e = o - at(fl.t); const fd = c.redTint && fl.col === '#ff2a2a' ? 0.45 : c.refLook && fl.col === '#ff2a2a' ? 0.33 : c.logoTop && fl.col === '#ffffff' ? 0.1 : 0.3; return e >= 0 && e < fd ? {a: (c.flashMul ?? 1) * (fd < 0.3 ? 0.9 : 0.75) * (1 - e / fd), col: fl.col} : m; }, {a: 0, col: '#fff'}); // logoTop: white flash = quick & abrupt (user 12-21)
     // CapCut 'black flash 2' (ref 6.4–7.2 s): frame dips to near-black over 0.3 s, snaps back on the hit
     const blk = (c.black ?? []).reduce((m, bt) => { const e = at(bt) - o; return e > 0 && e <= 0.3 ? Math.max(m, 0.85 * (1 - e / 0.3)) : m; }, 0);
     const isBw = (c.bw ?? []).some(([a, b]) => src >= a && src < b);
@@ -136,7 +136,7 @@ const mk = (c: Cfg & {capPhrase?: boolean; refLook?: boolean; flicker?: [number,
       {/* capWord (user 12-19 CapCut ref): ONE lowercase word at a time, Montserrat 800, yellow/cyan/white rotation, black outline + soft shadow, blur-in */}
       {(c.broll ?? []).map((b, i) => <Sequence key={'br' + i} from={Math.round(b.t * 30)} durationInFrames={Math.round(b.d * 30)}>
         {/* 12-28 user: stock B-roll like the Clash refs, fills the frame under the title */}
-        <AbsoluteFill style={{top: WT, background: '#000'}}><OffthreadVideo src={staticFile(b.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill></Sequence>)}
+        <AbsoluteFill style={{top: WT, height: 1920 - WT, background: '#000'}}><OffthreadVideo src={staticFile(b.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></AbsoluteFill></Sequence>)}
       {c.capPhrase && <PhraseCaps phrases={phr} o={o} top={1225} red={c.capRed} keys={c.capKeys} />}
       {c.capDeag && (() => { const pi = phr.findIndex((x) => o >= x.a && o < x.b); if (pi < 0) return null; const p = phr[pi]; // 12-28 user: TEXTPRO captions like Tim
         const words = p.w.map((w) => w.t.replace(/[.,]+$/, '').replace(/fuck/gi, 'f*ck').replace(/shit/gi, 'sh*t')).filter(Boolean);
@@ -573,20 +573,20 @@ const CLASH_2016 = mk({src: 'bt/clash_2016.mp4', words: C2016 as Wd[], capDeag: 
   sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 5.3, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 9.04, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 9.1, f: 'g-fahhh-sfx', v: 0.45, d: 2.32},
     {t: 14.29, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 14.32, f: 'user-omg', v: 0.9, d: 1.35}, {t: 17.16, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 17.18, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 20.27, f: 'g-ding-sfx', v: 0.5, d: 1.3}],
   end: '', endEmoji: ''});
-const CLASH_PRES = mk({src: 'bt/clash_pres.mp4', words: CPRES as Wd[], capDeag: true, redTint: true, capRed: true, vivid: true, introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1090,
+const CLASH_PRES = mk({src: 'bt/clash_pres.mp4', words: CPRES as Wd[], capDeag: true, flashMul: 0.45, redTint: true, capRed: true, vivid: true, introZoom: true, whiteTop: 430, noEnd: true, noDrift: true, actTop: 1090,
   // 12-28 CLASH: 'president' story (lb 1363-1390). v2 (user: hook non-existent, flash only in one part, bland filter, one-colour caps, no suspense, thin sfx/vfx):
   // opens straight on the story (cuts the host question), suspense typed hook at frame 0, flash + sound on every beat, vivid grade + vignette, key-word colour pops
   music: ['ts-pmo.mp3', 0.4, 0],
-  capKey: {}, segs: [[2.85, 17.9]], broll: [{t: 2.15, d: 1.45, src: 'clash/broll/stock_car.mp4'}, {t: 3.78, d: 1.5, src: 'clash/broll/stock_suit.mp4'}],
+  capKey: {}, segs: [[2.85, 17.9]], broll: [{t: 2.29, d: 1.3, src: 'clash/broll/escalade_pic.mp4'}, {t: 3.99, d: 1.6, src: 'clash/broll/suit_rev.mp4'}],
   capKeys: {LEBRON: 0, ESCALADE: 3, BLACK: 3, SUIT: 3, PRESIDENT: 3, THREE: 2, INCREDIBLE: 2, PRACTICE: 0},
   shots: [{t: 0.0, cx: 927, k: 1.38}, {t: 8.383, cx: 888, k: 1.38}, {t: 10.05, cx: 1061, k: 1.38}, {t: 11.25, cx: 960, k: 1.38}, {t: 11.35, cx: 674, k: 1.38}, {t: 13.917, cx: 1252, k: 1.38}],
   tparts: [["LeBron "], ["Pulled Up", "#12a83a"], [" Like…"]], title: ["LeBron ", "Pulled Up", " Like…"], emoji: '1f62d',
   acts: [{t: 0.1, text: "*WAIT FOR LEBRON'S ANSWER*", st: 'money_lime', d: 2.0}, {t: 8.4, text: "*HE MEANT IT*", st: 'checking_orange', d: 1.3}],
-  flashes: [{t: 0.02, col: '#ff2a2a'}, {t: 7.72, col: '#ff2a2a'}, {t: 11.8, col: '#ffffff'}], black: [],
+  flashes: [{t: 0.02, col: '#ff2a2a'}, {t: 7.72, col: '#ff2a2a'}], black: [],
   punch: [0.02, 7.72],
-  sfx: [{t: 0, f: 'g-ding-sfx', v: 0.6, d: 2.0}, {t: 2.15, f: 'whoosh-wind', v: 0.6, d: 0.68},
-    {t: 5.36, f: 'g-riser-sfx', v: 0.35, d: 2.04}, {t: 7.72, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 7.74, f: 'user-vine-boom', v: 0.85, d: 1.31}, {t: 10.05, f: 'user-omg', v: 0.8, d: 1.35},
-    {t: 11.8, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 11.82, f: 'g-camera-flash-sfx', v: 0.5, d: 1.8}],
+  sfx: [{t: 0, f: 'g-ding-sfx', v: 0.6, d: 2.0}, {t: 2.24, f: 'g-swoosh-sound-effects-1', v: 0.7, d: 0.36}, {t: 3.95, f: 'jorho-swish', v: 0.7, d: 0.24},
+    {t: 5.36, f: 'g-riser-sfx', v: 0.35, d: 2.04}, {t: 7.72, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 7.74, f: 'user-vine-boom', v: 0.85, d: 1.31},
+    {t: 10.05, f: 'user-omg', v: 0.8, d: 1.35}, {t: 12.6, f: 'g-ceeday-huh-sound-effect-1', v: 0.6, d: 1.2}, {t: 14.27, f: 'g-camera-nice', v: 0.6, d: 0.73}],
   end: '', endEmoji: ''});
 
 
