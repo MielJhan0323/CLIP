@@ -7,6 +7,7 @@ import {loadFont} from '@remotion/fonts';
 import {PhraseCaps, buildPhrases} from './PhraseCaps';
 import {DEAG, DeagText} from '../fn/deag';
 import QJPOT from './qj_potato.words.json';
+import QJBUILD from './qj_buildstack.words.json';
 loadFont({family: 'Anton', url: staticFile('fonts/anton-400-normal.woff2'), weight: '400'});
 loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weight: '700'});
 const FPS = 30; const SEAM = 700;
@@ -49,5 +50,16 @@ const QJ_POTATO = mk({src: 'jx/qj_potato.mp4', total: 21.6, words: QJPOT as W[],
     {t: 10.75, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 12.25, f: 'jorho-flash', v: 0.6, d: 1.95}, {t: 19.3, f: 'g-minecraft-hit-soundmp3converter', v: 0.6, d: 1.1},
     {t: 20.5, f: 'user-tuco-get-out', v: 0.3, d: 1.04}]});
 
-export const Stack = {QjPotato: QJ_POTATO.Comp};
-export const STACK_MS = {QjPotato: Math.round(QJ_POTATO.total * 1000)};
+// 12-29 QuarterJade VOD 6152.7–6178.6 + Sydeon VOD (synced +48.59 s on her build clip): Sydeon traps herself under her stairs;
+// cam = speaker (Sydeon for her lines, QJ for "how do you build?" / "wait, this is fun"), QJ gameplay bottom, both streams' audio mixed
+const QJ_BUILD = mk({src: 'jx/qj_buildstack.mp4', total: 18.1, words: QJBUILD as W[],
+  title: [['Sydeon got '], ['STUCK', '#FF2A2A'], [' under her own stairs']],
+  acts: [{t: 3.85, text: '*FIRST TIME BUILDING*', st: 'checking_orange', d: 1.5}],
+  flashes: [{t: 0.02, col: '#ffffff'}, {t: 1.88, col: '#ffffff'}, {t: 6.4, col: '#ff2a2a'}, {t: 10.3, col: '#ffffff'}, {t: 12.14, col: '#ff2a2a'}, {t: 15.46, col: '#ffffff'}],
+  punch: [0.05, 6.4, 7.5, 12.14, 14.98],
+  sfx: [{t: 0, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 1.88, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 6.4, f: 'user-gunshot', v: 0.33, d: 3.71},
+    {t: 7.5, f: 'user-vine-boom', v: 0.13, d: 1.31}, {t: 10.3, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}, {t: 12.14, f: 'g-fahhh-sfx', v: 0.6, d: 2.33},
+    {t: 14.98, f: 'g-ceeday-huh-sound-effect-1', v: 0.6, d: 1.2}, {t: 15.46, f: 'g-camera-flash-sfx', v: 0.5, d: 2.07}]});
+
+export const Stack = {QjPotato: QJ_POTATO.Comp, QjBuild: QJ_BUILD.Comp};
+export const STACK_MS = {QjPotato: Math.round(QJ_POTATO.total * 1000), QjBuild: Math.round(QJ_BUILD.total * 1000)};

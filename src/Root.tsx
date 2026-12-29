@@ -526,6 +526,7 @@ export const RemotionRoot = () => (
   <Composition id="ModoClash2016" component={Modo.Clash2016} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.Clash2016 / 1000) * 30)} />
   <Composition id="ModoClashPres" component={Modo.ClashPres} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.ClashPres / 1000) * 30)} />
   <Composition id="StackQjPotato" component={Stack.QjPotato} fps={30} width={1080} height={1920} durationInFrames={Math.round((STACK_MS.QjPotato / 1000) * 30)} />
+  <Composition id="StackQjBuild" component={Stack.QjBuild} fps={30} width={1080} height={1920} durationInFrames={Math.round((STACK_MS.QjBuild / 1000) * 30)} />
   <Composition id="NeonShort" component={Neon.Short} fps={30} width={1080} height={1920} durationInFrames={Math.round((NEON_MS.Short / 1000) * 30)} />
   <Composition id="NeonLong" component={Neon.Long} fps={30} width={1920} height={1080} durationInFrames={Math.round((NEON_MS.Long / 1000) * 30)} />
   <Composition id="ModoBtStatic" component={Modo.BtStatic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtStatic / 1000) * 30)} />
