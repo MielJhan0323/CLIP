@@ -40,6 +40,8 @@ import timToyW from './tim_toy.words.json';
 import timToyCW from './tim_toyc.words.json';
 import timStance2W from './tim_stance2.words.json';
 import qjStealW from './qj_steal.words.json';
+import qjMoneyW from './qj_money.words.json';
+import qjRobbedW from './qj_robbed.words.json';
 import syDoomW from './sy_doom.words.json';
 import syBuildW from './sy_build.words.json';
 import timFppW from './tim_fpp.words.json';
@@ -795,6 +797,25 @@ const QJSTEAL: Cfg = {...TIMB, camX: 0, camY: 465, camW: 420, gameX: 1000, music
   punch: [35.5, 39.8, 48.45, 62.75], flash: [[35.5, '#FFFFFF'], [39.8, '#B44DFF'], [44.0, '#FF2A2A'], [48.45, '#FFFFFF'], [60.7, '#FFFFFF'], [62.75, '#FF2A2A']],
   sfx: [[35.5, 'g-akward-sfx.mp3', 0.9], [39.8, 'user-vine-boom.mp3', 0.15], [44.0, 'user-gunshot.mp3', 0.33], [48.45, 'jorho-ting.mp3', 0.35],
     [60.7, 'g-camera-flash-sfx.mp3', 0.5], [62.75, 'user-tuco-get-out.mp3', 0.25]]};
+// 12-29 QJ batch (UEFN manual): hook = first sentence, cuts end in measured dips, awkward+white open, sound on each cut, money hit = green flash, flashes >= 1.6 s apart
+const QJMONEY: Cfg = {...TIMB, camX: 0, camY: 140, camW: 418, gameX: 1000, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/qj_money.mp4',
+  segs: [[18.32, 24.98], [27.06, 39.24]],
+  uefn: {almost: '#FFE14D', swiped: '#FFE14D', $100: '#5DFF3A', 'v-bucks': '#2EE8FF'},
+  title: 'QuarterJade almost swiped $100 on V-Bucks…', emoji: '', words: qjMoneyW as W[], hi: ['believe', 'no', 'gamer', 'adult', 'resist', 'money', 'kid', 'could'],
+  acts: [[27.2, '*REAL TALK*', 1.2]],
+  punch: [18.4, 20.62, 27.06, 33.62, 37.72],
+  flash: [[18.32, '#FFFFFF'], [27.06, '#FFFFFF'], [33.62, '#3DFF5A']],
+  sfx: [[18.32, 'g-akward-sfx.mp3', 0.9], [20.62, 'user-vine-boom.mp3', 0.15], [27.06, 'g-camera-flash-sfx.mp3', 0.5],
+    [33.62, 'g-money-sfx.mp3', 0.35], [37.72, 'user-vine-boom.mp3', 0.13]]};
+const QJROBBED: Cfg = {...TIMB, camX: 0, camY: 465, camW: 420, gameX: 1000, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/qj_robbed.mp4',
+  segs: [[14.27, 26.3], [28.12, 35.05]],
+  uefn: {robbed: '#FF2A2A', quarterjade: '#FFE14D', took: '#FFE14D'},
+  title: 'Someone robbed QuarterJade… wait for what they took', emoji: '', words: qjRobbedW as W[], hi: ['stole', 'good', 'no', 'umbrella', 'guy', 'really', 'bill', 'gone'],
+  acts: [[14.4, '*HER BEST BRAINROT*', 1.6]],
+  punch: [14.3, 17.86, 19.6, 28.12, 30.7, 33.1],
+  flash: [[14.27, '#FFFFFF'], [17.86, '#FF2A2A'], [28.12, '#FFFFFF'], [30.7, '#3DFF5A'], [33.1, '#FF2A2A']],
+  sfx: [[14.27, 'g-akward-sfx.mp3', 0.9], [17.86, 'g-fahhh-sfx.mp3', 1.0], [19.6, 'user-vine-boom.mp3', 0.12], [22.4, 'g-ceeday-huh-sound-effect-1.mp3', 0.6],
+    [28.12, 'g-camera-flash-sfx.mp3', 0.5], [30.7, 'g-money-sfx.mp3', 0.35], [33.1, 'user-tuco-get-out.mp3', 0.25]]};
 const TIMFPP: Cfg = {...TIMB, camX: 10, camY: 405, camW: 460, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/tim_fpp.mp4',
   // 12-22 clone of ref "Shows Off His Post Malone Skin Then Eliminates Post Malone" on the TIMSTANCE2 recipe: same lines in the same order,
   // green flash on "why I'm sponsored", typed *BLASTING*, red flash on "also Post Malone", vine boom on "killed myself"
@@ -841,6 +862,6 @@ const TIMKIDS: Cfg = {...TIMB, camX: 10, camY: 400, camW: 460, music: ['rat-danc
   punch: [60.0, 72.15], flash: [[10.62, '#3DFF5A'], [14.05, '#FF2A2A'], [60.0, '#FF2A2A'], [64.5, '#FFFFFF'], [72.15, '#FF2A2A']],
   sfx: [[10.62, 'g-akward-sfx.mp3', 0.5], [14.05, 'g-fahhh-sfx.mp3', 0.3], [55.85, 'g-riser-sfx.mp3', 0.3], [60.0, 'user-gunshot.mp3', 0.5], [64.5, 'g-ding-sfx.mp3', 0.3],
     [70.75, 'user-vine-boom.mp3', 0.25], [72.15, 'user-tuco-get-out.mp3', 0.7]]};
-const C = {SyBuild: SYBUILD, SyDoom: SYDOOM, QjSteal: QJSTEAL, TimKids: TIMKIDS, TimMeal: TIMMEAL, TimFk: TIMFK, TimSpell: TIMSPELL, TimToy: TIMTOY, TimToy2: TIMTOY2, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+const C = {SyBuild: SYBUILD, SyDoom: SYDOOM, QjSteal: QJSTEAL, QjMoney: QJMONEY, QjRobbed: QJROBBED, TimKids: TIMKIDS, TimMeal: TIMMEAL, TimFk: TIMFK, TimSpell: TIMSPELL, TimToy: TIMTOY, TimToy2: TIMTOY2, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;

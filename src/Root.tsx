@@ -584,6 +584,8 @@ export const RemotionRoot = () => (
   <Composition id="FnTimToy2" component={FN.TimToy2} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimToy2 / 1000) * 30)} />
   <Composition id="FnTimStance2" component={FN.TimStance2} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimStance2 / 1000) * 30)} />
   <Composition id="FnQjSteal" component={FN.QjSteal} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.QjSteal / 1000) * 30)} />
+  <Composition id="FnQjMoney" component={FN.QjMoney} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.QjMoney / 1000) * 30)} />
+  <Composition id="FnQjRobbed" component={FN.QjRobbed} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.QjRobbed / 1000) * 30)} />
   <Composition id="FnSyDoom" component={FN.SyDoom} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.SyDoom / 1000) * 30)} />
   <Composition id="FnSyBuild" component={FN.SyBuild} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.SyBuild / 1000) * 30)} />
   <Composition id="FnTimFpp" component={FN.TimFpp} fps={30} width={1080} height={1920} durationInFrames={Math.round((FN_MS.TimFpp / 1000) * 30)} />
