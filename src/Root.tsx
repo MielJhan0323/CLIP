@@ -528,6 +528,7 @@ export const RemotionRoot = () => (
   <Composition id="StackQjPotato" component={Stack.QjPotato} fps={30} width={1080} height={1920} durationInFrames={Math.round((STACK_MS.QjPotato / 1000) * 30)} />
   <Composition id="StackQjBuild" component={Stack.QjBuild} fps={30} width={1080} height={1920} durationInFrames={Math.round((STACK_MS.QjBuild / 1000) * 30)} />
   <Composition id="NeonShort" component={Neon.Short} fps={30} width={1080} height={1920} durationInFrames={Math.round((NEON_MS.Short / 1000) * 30)} />
+  <Composition id="NeonArena" component={Neon.Arena} fps={30} width={1080} height={1920} durationInFrames={Math.round((NEON_MS.Arena / 1000) * 30)} />
   <Composition id="NeonLong" component={Neon.Long} fps={30} width={1920} height={1080} durationInFrames={Math.round((NEON_MS.Long / 1000) * 30)} />
   <Composition id="ModoBtStatic" component={Modo.BtStatic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtStatic / 1000) * 30)} />
   <Composition id="ModoBtEars" component={Modo.BtEars} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtEars / 1000) * 30)} />

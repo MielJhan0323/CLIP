@@ -126,5 +126,10 @@ const SHORT = mk('neon/base_short7.mp4', SH7_B, 0.55, [[T7(14), 'ENTER'], [T7(15
 const LG_B = [...Array(10).fill(4), 6, ...Array(10).fill(3), ...Array(6).fill(2), 8, 2, 2];
 const LONG = mk('neon/base_long.mp4', LG_B, 0, [[50.4, 'ENTER'], [51.45, 'THE']], 52.5, 58.8, [21.0, 24.15, 52.5]);
 
-export const Neon = {Short: SHORT.Comp, Long: LONG.Comp};
-export const NEON_MS = {Short: Math.round(SHORT.total * 1000), Long: Math.round(LONG.total * 1000)};
+// 12-29 new trailer (user: "you choose"): PICK YOUR ARENA -> in-game 3 2 1 GO on the beat -> Overcharge / Legendary drop / Mega Cannon / ON FIRE / Stunned -> neon logo
+const ARB = [3, 2, 1, 1, 1, 2, 2, 2, 3, 2, 3, 2, 2, 2, 2, 2, 2, 2];
+const TA = (n: number) => ARB.slice(0, n).reduce((a, b) => a + b, 0) * BB;
+const ARENA = mk('neon/base_arena.mp4', ARB, 0.55, [[0.1, 'PICK'], [1.48, 'YOUR'], [2.13, 'ARENA'], [TA(16), 'ENTER'], [TA(17), 'THE']], TA(18), TA(18) + 4 * BB, [TA(5), TA(10), TA(18)], undefined,
+  {music: 'bia-we-on-go.mp3', beat: BB});
+export const Neon = {Short: SHORT.Comp, Long: LONG.Comp, Arena: ARENA.Comp};
+export const NEON_MS = {Short: Math.round(SHORT.total * 1000), Long: Math.round(LONG.total * 1000), Arena: Math.round(ARENA.total * 1000)};
