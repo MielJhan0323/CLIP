@@ -582,11 +582,11 @@ const CLASH_PRES = mk({src: 'bt/clash_pres.mp4', words: CPRES as Wd[], capDeag: 
   shots: [{t: 0.0, cx: 927, k: 1.38}, {t: 8.383, cx: 888, k: 1.38}, {t: 10.05, cx: 1061, k: 1.38}, {t: 11.25, cx: 960, k: 1.38}, {t: 11.35, cx: 674, k: 1.38}, {t: 13.917, cx: 1252, k: 1.38}],
   tparts: [["LeBron "], ["Pulled Up", "#12a83a"], [" Like…"]], title: ["LeBron ", "Pulled Up", " Like…"], emoji: '1f62d',
   acts: [{t: 0.1, text: "*WAIT FOR LEBRON'S ANSWER*", st: 'money_lime', d: 2.0}, {t: 8.4, text: "*HE MEANT IT*", st: 'checking_orange', d: 1.3}],
-  flashes: [{t: 0.02, col: '#ff2a2a'}, {t: 2.15, col: '#ffffff'}, {t: 3.78, col: '#ff2a2a'}, {t: 5.36, col: '#ffffff'}, {t: 7.72, col: '#ff2a2a'}, {t: 10.05, col: '#ffffff'}, {t: 11.8, col: '#ff2a2a'}, {t: 13.73, col: '#ffffff'}], black: [],
-  punch: [0.02, 3.07, 7.72, 10.12, 13.73],
-  sfx: [{t: 0, f: 'g-ding-sfx', v: 0.6, d: 2.0}, {t: 2.15, f: 'whoosh-wind', v: 0.6, d: 0.68}, {t: 3.78, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 3.8, f: 'g-camera-flash-sfx', v: 0.5, d: 1.5},
+  flashes: [{t: 0.02, col: '#ff2a2a'}, {t: 7.72, col: '#ff2a2a'}, {t: 11.8, col: '#ffffff'}], black: [],
+  punch: [0.02, 7.72],
+  sfx: [{t: 0, f: 'g-ding-sfx', v: 0.6, d: 2.0}, {t: 2.15, f: 'whoosh-wind', v: 0.6, d: 0.68},
     {t: 5.36, f: 'g-riser-sfx', v: 0.35, d: 2.04}, {t: 7.72, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 7.74, f: 'user-vine-boom', v: 0.85, d: 1.31}, {t: 10.05, f: 'user-omg', v: 0.8, d: 1.35},
-    {t: 11.8, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 11.82, f: 'g-camera-flash-sfx', v: 0.5, d: 1.8}, {t: 13.73, f: 'g-ding-sfx', v: 0.55, d: 1.3}],
+    {t: 11.8, f: 'user-radio-click', v: 0.8, d: 0.2}, {t: 11.82, f: 'g-camera-flash-sfx', v: 0.5, d: 1.8}],
   end: '', endEmoji: ''});
 
 
