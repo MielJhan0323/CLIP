@@ -1,6 +1,7 @@
 import {MemeSon, MEME_SON_S} from './campaigns/shared/MemeSon';
 import {Neon, NEON_MS} from './campaigns/shared/NeonTrailer';
 import {RobloxEmpty, RT_FPS, RT_TOTAL} from './campaigns/shared/RobloxEmpty';
+import {Vid1231, V1231_TOTAL} from './campaigns/shared/Vid1231';
 import {Stack, STACK_MS} from './campaigns/shared/StackClip';
 import {Composition} from 'remotion';
 import {CARD_OUT_MS, CardPull} from './CardPull';
@@ -532,6 +533,7 @@ export const RemotionRoot = () => (
   <Composition id="NeonArena" component={Neon.Arena} fps={30} width={1080} height={1920} durationInFrames={Math.round((NEON_MS.Arena / 1000) * 30)} />
   <Composition id="NeonMontage" component={Neon.Montage} fps={30} width={1080} height={1920} durationInFrames={Math.round((NEON_MS.Montage / 1000) * 30)} />
   <Composition id="RobloxEmpty" component={RobloxEmpty} fps={RT_FPS} width={2560} height={1440} durationInFrames={Math.round(RT_TOTAL * RT_FPS)} />
+  <Composition id="Vid1231" component={Vid1231} fps={30} width={1080} height={1920} durationInFrames={Math.round(V1231_TOTAL * 30)} />
   <Composition id="NeonLong" component={Neon.Long} fps={30} width={1920} height={1080} durationInFrames={Math.round((NEON_MS.Long / 1000) * 30)} />
   <Composition id="ModoBtStatic" component={Modo.BtStatic} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtStatic / 1000) * 30)} />
   <Composition id="ModoBtEars" component={Modo.BtEars} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BtEars / 1000) * 30)} />
