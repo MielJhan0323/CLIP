@@ -833,14 +833,14 @@ const NANA_FLY = mk({src: 'nana/fly.mp4', words: NANAF as Wd[], capWord: true, i
 // 12-31 Beast Games S3 CANADA (The Clip Ship): no added music (brief), subtitled campaign files, MrBeast first. Ep2 $500K bribe button.
 const BG_BUTTON = mk({...BW3, src: 'beast/bg_button.mp4', words: BGBTN as Wd[], music: ['rat-dance-full.mp3', 0, 0],
   // 12-31 v2 (user): keep the whole tension build before the press; SFX play their FULL file length (no abrupt cuts)
-  segs: [[1.3, 6.95], [12.3, 15.75], [16.0, 29.9], [37.3, 60.3]],
+  segs: [[43.0, 60.3]], // 12-31 v3 (user): open straight on 'their teams must be shaking in nerves'
   shots: [FF(1.3, 650), FF(3.0, 560), FF(5.0, 560), FF(6.0, 530), FF(12.3, 950), FF(13.5, 760), FF(16.0, 960), FF(17.0, 1150), FF(18.5, 650), FF(23.5, 1000), FF(27.0, 640), FF(28.5, 960),
-    FF(37.3, 960), FF(38.0, 750), FF(39.5, 1000), FF(43.5, 960), FF(45.5, 1300), FF(46.5, 1000), FF(48.0, 1180), FF(49.5, 1300), FF(51.5, 1000), FF(54.0, 640)],
+    FF(43.0, 960), FF(45.5, 1300), FF(46.5, 1000), FF(48.0, 1180), FF(49.5, 1300), FF(51.5, 1000), FF(54.0, 640)],
   tparts: [['$500,000 is '], ['one button', '#e5161d'], [' away…'], [' would you press it?', '#1e6bff']], title: ['$500,000 is ', 'one button', ' away'], emoji: '1f4b0',
-  acts: [{t: 16.1, text: '*THE JOUST BEGINS*', st: 'checking_orange', d: 1.4}, {t: 45.5, text: '*NOBODY PRESSES IT…*', st: 'checking_orange', d: 1.4}],
-  flashes: [{t: 1.32, col: '#ffffff'}, {t: 51.75, col: '#ff2a2a'}, {t: 58.8, col: '#ffffff'}], black: [51.75],
+  acts: [{t: 45.5, text: '*NOBODY PRESSES IT…*', st: 'checking_orange', d: 1.4}],
+  flashes: [{t: 43.02, col: '#ffffff'}, {t: 51.75, col: '#ff2a2a'}, {t: 58.8, col: '#ffffff'}], black: [51.75],
   punch: [],
-  sfx: [{t: 1.3, f: 'g-ding-sfx', v: 0.1, d: 2.98}, {t: 43.8, f: 'g-riser-loud', v: 0.3, d: 5.33}, {t: 51.75, f: 'user-vine-boom', v: 0.5, d: 1.31}, {t: 58.75, f: 'g-akward-sfx', v: 0.2, d: 1.49}],
+  sfx: [{t: 43.0, f: 'g-ding-sfx', v: 0.1, d: 2.98}, {t: 43.8, f: 'g-riser-loud', v: 0.3, d: 5.33}, {t: 51.75, f: 'user-vine-boom', v: 0.5, d: 1.31}, {t: 58.75, f: 'g-akward-sfx', v: 0.2, d: 1.49}],
   end: '*WATCH ON PRIME VIDEO*', endEmoji: '1f440'});
 
 
