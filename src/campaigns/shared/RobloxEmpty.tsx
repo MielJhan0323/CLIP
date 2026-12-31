@@ -10,7 +10,8 @@ loadFont({family: 'LuckiestRT', url: staticFile('fonts/luckiestguy/LuckiestGuy-R
 
 export const RT_FPS = 60;
 const PLAY_AT = 4.62; // "play" spoken in the voice line
-const BASE = 30.25; // gameplay length
+const BASE = 30.25;
+const FADE = 1.4; // 12-31 user: fade slowly into the gameplay and the song (no sudden cut) // gameplay length
 export const RT_TOTAL = PLAY_AT + BASE;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const OR = '#e8541e';
@@ -40,8 +41,8 @@ const Comp: React.FC = () => {
   return <AbsoluteFill style={{background: '#000'}}>
     <Audio src={staticFile('rt/voice_echo.wav')} volume={1} />
     <Sequence from={Math.round(PLAY_AT * RT_FPS)}>
-      <Audio src={staticFile('rt/song.mp3')} volume={(fr) => interpolate(fr / RT_FPS, [0, 0.05, BASE - 0.6, BASE], [0.6, 0.85, 0.85, 0], clamp)} />
-      <OffthreadVideo src={staticFile('rt/base.mp4')} muted />
+      <Audio src={staticFile('rt/song.mp3')} volume={(fr) => interpolate(fr / RT_FPS, [0, FADE, BASE - 0.6, BASE], [0, 0.85, 0.85, 0], {...clamp, easing: Easing.inOut(Easing.quad)})} />
+      <AbsoluteFill style={{opacity: interpolate(g, [0, FADE], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)})}}><OffthreadVideo src={staticFile('rt/base.mp4')} muted /></AbsoluteFill>
     </Sequence>
     {g < 0 && <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', flexDirection: 'column', gap: 6}}>
       {WORDS.filter((w) => w[4] === card).map((w) => <Word key={w[1]} t={w[0]} text={w[1]} size={w[2]} col={w[3]} now={now} />)}
