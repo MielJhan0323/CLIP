@@ -42,6 +42,8 @@ import timStance2W from './tim_stance2.words.json';
 import qjStealW from './qj_steal.words.json';
 import qjMoneyW from './qj_money.words.json';
 import qjRobbedW from './qj_robbed.words.json';
+import qjColorW from './qj_color.words.json';
+import qjTeamW from './qj_team.words.json';
 import syDoomW from './sy_doom.words.json';
 import syBuildW from './sy_build.words.json';
 import timFppW from './tim_fpp.words.json';
@@ -862,6 +864,25 @@ const TIMKIDS: Cfg = {...TIMB, camX: 10, camY: 400, camW: 460, music: ['rat-danc
   punch: [60.0, 72.15], flash: [[10.62, '#3DFF5A'], [14.05, '#FF2A2A'], [60.0, '#FF2A2A'], [64.5, '#FFFFFF'], [72.15, '#FF2A2A']],
   sfx: [[10.62, 'g-akward-sfx.mp3', 0.5], [14.05, 'g-fahhh-sfx.mp3', 0.3], [55.85, 'g-riser-sfx.mp3', 0.3], [60.0, 'user-gunshot.mp3', 0.5], [64.5, 'g-ding-sfx.mp3', 0.3],
     [70.75, 'user-vine-boom.mp3', 0.25], [72.15, 'user-tuco-get-out.mp3', 0.7]]};
-const C = {SyBuild: SYBUILD, SyDoom: SYDOOM, QjSteal: QJSTEAL, QjMoney: QJMONEY, QjRobbed: QJROBBED, TimKids: TIMKIDS, TimMeal: TIMMEAL, TimFk: TIMFK, TimSpell: TIMSPELL, TimToy: TIMTOY, TimToy2: TIMTOY2, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
+// 12-31 QJ pair (UEFN manual): hook = first sentence, cuts in measured dips, every sound paired with one flash, flashes >= 1.6 s apart
+const QJCOLOR: Cfg = {...TIMB, camX: 0, camY: 465, camW: 420, gameX: 1000, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/qj_color.mp4',
+  segs: [[13.2, 20.2], [30.3, 34.2], [37.0, 40.2], [47.75, 54.45]],
+  uefn: {guns: '#FF2A2A', quarterjade: '#FFE14D'},
+  title: "QuarterJade didn't know they had guns", emoji: '', words: qjColorW as W[], hi: ['gun', 'killed', 'prepared', 'shoot', 'fighting', 'scared'],
+  acts: [[13.3, '*SAFE COLOR: PINK*', 1.6]],
+  punch: [17.0, 38.9, 51.6],
+  flash: [[13.2, '#FFFFFF'], [17.0, '#FF2A2A'], [30.3, '#FFFFFF'], [37.0, '#FFFFFF'], [38.9, '#FF2A2A'], [47.75, '#FFFFFF'], [51.6, '#FF2A2A'], [53.3, '#FF2A2A']],
+  sfx: [[13.2, 'g-akward-sfx.mp3', 0.9], [17.0, 'g-fahhh-sfx.mp3', 1.0], [30.3, 'g-camera-flash-sfx.mp3', 0.5], [37.0, 'g-camera-flash-sfx.mp3', 0.5],
+    [38.9, 'user-gunshot.mp3', 0.33], [47.75, 'g-camera-flash-sfx.mp3', 0.5], [51.6, 'user-vine-boom.mp3', 0.15], [53.3, 'user-tuco-get-out.mp3', 0.25]]};
+const QJTEAM: Cfg = {...TIMB, camX: 0, camY: 465, camW: 420, gameX: 1000, music: ['rat-dance-full.mp3', 0.05, 41.3] as [string, number, number], src: 'jx/qj_team.mp4',
+  segs: [[14.55, 23.75], [33.4, 45.8]],
+  uefn: {team: '#3DFF5A', enemy: '#FF2A2A', quarterjade: '#FFE14D'},
+  title: 'QuarterJade tried to team up with her enemy', emoji: '', words: qjTeamW as W[], hi: ['two', 'team', 'chair', 'together', 'cancel', 'grab', 'god'],
+  acts: [[14.6, '*ONLY 2 LEFT*', 1.6]],
+  punch: [22.3, 37.5, 44.0],
+  flash: [[14.55, '#FFFFFF'], [17.6, '#3DFF5A'], [22.3, '#FF2A2A'], [33.4, '#FFFFFF'], [37.5, '#FF2A2A'], [44.0, '#FF2A2A']],
+  sfx: [[14.55, 'g-akward-sfx.mp3', 0.9], [17.6, 'g-ding-sfx.mp3', 0.35], [22.3, 'user-vine-boom.mp3', 0.15], [33.4, 'g-camera-flash-sfx.mp3', 0.5],
+    [37.5, 'g-fahhh-sfx.mp3', 1.0], [44.0, 'user-tuco-get-out.mp3', 0.25]]};
+const C = {SyBuild: SYBUILD, SyDoom: SYDOOM, QjSteal: QJSTEAL, QjMoney: QJMONEY, QjRobbed: QJROBBED, QjColor: QJCOLOR, QjTeam: QJTEAM, TimKids: TIMKIDS, TimMeal: TIMMEAL, TimFk: TIMFK, TimSpell: TIMSPELL, TimToy: TIMTOY, TimToy2: TIMTOY2, TimStance2: TIMSTANCE2, TimFpp: TIMFPP, TimMeet: TIMMEET, TimStance: TIMSTANCE, TimChat: TIMCHAT, TimStage: TIMSTAGE, TimRun: TIMRUN, TimNineties: TIMNINETIES, TimPoe: TIMPOE, TimBp: TIMBP, TimPick: TIMPICK, TimOg: TIMOG, TimCowboys: TIMCOWBOYS, TimPost: TIMPOST, TimDoom: TIMDOOM, TimPump: TIMPUMP, TimDoom2: TIMDOOM2, TimTwist: TIMTWIST, TimAfk: TIMAFK, TimClutch: TIMCLUTCH, TimWarn: TIMWARN, TimInvis: TIMINVIS, TimUno: TIMUNO, TimXmas: TIMXMAS, TimRanked: TIMRANKED, TimSprint: TIMSPRINT, TimLive: TIMLIVE, TimAd: TIMAD, TimBroc: TIMBROC, TimWin: TIMWIN, JxBalle: JXBALLE, JxInf: JXINF, JxSiege: JXSIEGE, JxMuted: JXMUTED, JxNick: JXNICK, JxSubs: JXSUBS, JxJonesy: JXJONESY, JxDad: JXDAD, JxDarth: JXDARTH, JxYt: JXYT, JxClutch: JXCLUTCH, JxJump: JXJUMP, JxChest: JXCHEST, JxPosty: JXPOSTY, Thor: THOR, Lock: LOCK, Boss: BOSS, OHam: OHAM, OSlam: OSLAM, OCar: OCAR, OSkull: OSKULL, OTap: OTAP, ONasty: ONASTY, OAlmost: OALMOST, OKick: OKICK};
 export const FN = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, () => <Clip c={v} />])) as Record<keyof typeof C, () => React.ReactElement>;
 export const FN_MS = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, plan(v).total * 1000])) as Record<keyof typeof C, number>;
