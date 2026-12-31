@@ -10,7 +10,8 @@ loadFont({family: 'LuckiestRT', url: staticFile('fonts/luckiestguy/LuckiestGuy-R
 
 export const RT_FPS = 60;
 const PLAY_AT = 4.62; // "play" spoken in the voice line
-const BASE = 30.25;
+const BASE = 20.0; // gameplay length (song 12.30 -> 32.30)
+const SONG_FROM = 12.30; // 12-31 user: the drop = the first high-pitched "Rock ya body, come on, rock ya body" (12.44 s)
 const FADE = 1.4; // 12-31 user: fade slowly into the gameplay and the song (no sudden cut) // gameplay length
 export const RT_TOTAL = PLAY_AT + BASE;
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -41,9 +42,13 @@ const Comp: React.FC = () => {
   return <AbsoluteFill style={{background: '#000'}}>
     <Audio src={staticFile('rt/voice_echo.wav')} volume={1} />
     <Sequence from={Math.round(PLAY_AT * RT_FPS)}>
-      <Audio src={staticFile('rt/song.mp3')} volume={(fr) => interpolate(fr / RT_FPS, [0, FADE, BASE - 0.6, BASE], [0, 0.85, 0.85, 0], {...clamp, easing: Easing.inOut(Easing.quad)})} />
+      <Audio src={staticFile('rt/song.mp3')} startFrom={Math.round(SONG_FROM * RT_FPS)} volume={(fr) => interpolate(fr / RT_FPS, [0, 0.35, BASE - 0.8, BASE], [0.25, 0.85, 0.85, 0], {...clamp, easing: Easing.inOut(Easing.quad)})} />
       <AbsoluteFill style={{opacity: interpolate(g, [0, FADE], [0, 1], {...clamp, easing: Easing.inOut(Easing.quad)})}}><OffthreadVideo src={staticFile('rt/base.mp4')} muted /></AbsoluteFill>
     </Sequence>
+    {/* 12-31 user: the turn-your-phone animation sits at the side while the intro words pop up (not its own segment) */}
+    {g < 0.4 && <div style={{position: 'absolute', left: 150, top: 220, height: 1000, width: 562, opacity: interpolate(g, [0, 0.4], [1, 0], clamp)}}>
+      <OffthreadVideo src={staticFile('rt/rotate.mp4')} muted style={{width: '100%', height: '100%'}} />
+    </div>}
     {g < 0 && <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', flexDirection: 'column', gap: 6}}>
       {WORDS.filter((w) => w[4] === card).map((w) => <Word key={w[1]} t={w[0]} text={w[1]} size={w[2]} col={w[3]} now={now} />)}
     </AbsoluteFill>}
