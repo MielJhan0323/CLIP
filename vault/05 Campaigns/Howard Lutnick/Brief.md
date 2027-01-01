@@ -16,7 +16,7 @@ Pay $1.35 CPM · $7,000 budget · max $400/clip · min $2.70 at 2,000 views · T
 
 ## Footage (YouTube bot check blocks the cloud box → user uploads the file)
 - Part 1 https://www.youtube.com/watch?v=BkAVV7RiGwc · Part 2 https://www.youtube.com/watch?v=PG74X8-tydY (transcript saved next to this note) · All-In https://www.youtube.com/watch?v=182ckTL2KBA
-  (Part 2 title confirmed; Part 1 / All-In assumed from the order in the brief.)
+  (Order confirmed by the files the user uploaded 01-01.)
 
 ## Approved moments
 - Done as client examples: P2 8:33–8:38 + 7:53–9:10 (never leaving) · P2 28:27–29:53 (they saved my life) · P2 21:44–22:40 (killed with kindness) · All-In 1:37:33–1:38:16 (family first)
@@ -28,9 +28,12 @@ Pay $1.35 CPM · $7,000 budget · max $400/clip · min $2.70 at 2,000 views · T
 - Client examples (all 4): full-screen 9:16 on his face, 2–4 line white-box hook held all clip at the top, 2–3 word Montserrat caps with the spoken word yellow, small "Howard Lutnick | US Commerce Secretary" under it. Cuts only on source cuts.
 - Ref 2 "Timing is everything" (user, 43.7 s): opens straight on borrowing money from everyone → all lost → one friend's options hit → everyone repaid → moral. One-word captions, key words green/red/yellow, gentle zoom steps, one green market b-roll, 2 cutaways to Gary. Its hook ("$1 Million Mistake… Brutal Lesson") is negative and the b-roll is outside footage → do not copy those two.
 - Ref 1 "$100M bonus" (user, 21.5 s): opens on "$100 million → $1 million bonus", payoff = friend's $1,250 bonus. Hook box sits above the captions for the first 5 s only, name line swaps when Gary talks. Too short here (30 s minimum) and "got robbed, whose side" is debate bait → only usable with more of the story and a positive hook.
-- Neither ref moment is in Part 2 or on the brief's approved list. Same moment again: at most once every 2 batches (user).
+- Both ref moments are in **Part 1**: ref 1 = 40:17–40:38, ref 2 = 42:42–44:24 (found by audio match; outside the do-not-clip ranges). Neither is on the brief's approved list. Same moment again: at most once every 2 batches (user).
 
 ## Log
 | clip | moment | status |
 |---|---|---|
-| Lut87 | 1987 crash story (ref 2), Part 1 | template + captions ready, waiting for footage: cut the moment to `public/lutnick/87.mp4`, redo word times + `shots` on it |
+| Lut87 | 1987 crash story (ref 2), Part 1 43:02–44:25, 55 s | DRAFT sent 01-01 from 144p source (picture too soft to post). Final: cut a 1080p Part 1 at 43:02.0–44:26.0 → `public/lutnick/87.mp4`, render, `NOGRADE=1 UP=1 scripts/finish_4k.sh`. Check the file starts on the same frame first |
+
+- Sources must be **1080p**: the 9:16 crop uses only ~a quarter of the frame width, so 144p/240p leaves ~65–110 real pixels across.
+- Title used: "He Borrowed From Everyone In 1987… Then Paid Them All Back"

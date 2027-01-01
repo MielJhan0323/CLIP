@@ -1,917 +1,1472 @@
 [
 {
-"text": "So",
+"text": "I",
 "startMs": 0,
-"endMs": 200
+"endMs": 0
+},
+{
+"text": "can't",
+"startMs": 0,
+"endMs": 220
+},
+{
+"text": "do",
+"startMs": 220,
+"endMs": 300
+},
+{
+"text": "anything.",
+"startMs": 300,
+"endMs": 500
+},
+{
+"text": "So",
+"startMs": 780,
+"endMs": 860
 },
 {
 "text": "I",
-"startMs": 200,
-"endMs": 360
+"startMs": 860,
+"endMs": 1040
 },
 {
 "text": "start",
-"startMs": 360,
-"endMs": 800
+"startMs": 1040,
+"endMs": 1540
 },
 {
 "text": "borrowing",
-"startMs": 800,
-"endMs": 1380
-},
-{
-"text": "money",
-"startMs": 1380,
-"endMs": 1680
-},
-{
-"text": "from",
-"startMs": 1680,
-"endMs": 1880
-},
-{
-"text": "everybody",
-"startMs": 1880,
+"startMs": 1540,
 "endMs": 2300
 },
 {
-"text": "I",
+"text": "money",
 "startMs": 2300,
-"endMs": 2500
-},
-{
-"text": "know",
-"startMs": 2500,
-"endMs": 2660
-},
-{
-"text": "to",
-"startMs": 2660,
-"endMs": 2840
-},
-{
-"text": "short",
-"startMs": 2840,
-"endMs": 2940
-},
-{
-"text": "the",
-"startMs": 2940,
-"endMs": 3120
-},
-{
-"text": "market.",
-"startMs": 3120,
-"endMs": 3320
-},
-{
-"text": "May,",
-"startMs": 3520,
-"endMs": 3680
-},
-{
-"text": "June,",
-"startMs": 3960,
-"endMs": 4140
-},
-{
-"text": "July,",
-"startMs": 4260,
-"endMs": 4460
-},
-{
-"text": "I",
-"startMs": 4560,
-"endMs": 4640
-},
-{
-"text": "borrowed",
-"startMs": 4640,
-"endMs": 4820
-},
-{
-"text": "money",
-"startMs": 4820,
-"endMs": 5020
+"endMs": 2620
 },
 {
 "text": "from",
-"startMs": 5020,
-"endMs": 5200
-},
-{
-"text": "my",
-"startMs": 5200,
-"endMs": 5420
-},
-{
-"text": "grandfather",
-"startMs": 5420,
-"endMs": 5920
-},
-{
-"text": "and",
-"startMs": 5920,
-"endMs": 6120
-},
-{
-"text": "the",
-"startMs": 6120,
-"endMs": 6260
-},
-{
-"text": "market",
-"startMs": 6260,
-"endMs": 6520
-},
-{
-"text": "keeps",
-"startMs": 6520,
-"endMs": 6740
-},
-{
-"text": "going",
-"startMs": 6740,
-"endMs": 6920
-},
-{
-"text": "up",
-"startMs": 6920,
-"endMs": 7080
-},
-{
-"text": "and",
-"startMs": 7080,
-"endMs": 7200
-},
-{
-"text": "in",
-"startMs": 7200,
-"endMs": 7440
-},
-{
-"text": "August",
-"startMs": 7440,
-"endMs": 7740
-},
-{
-"text": "of",
-"startMs": 7740,
-"endMs": 8040
-},
-{
-"text": "87",
-"startMs": 8040,
-"endMs": 8460
-},
-{
-"text": "the",
-"startMs": 8460,
-"endMs": 8860
-},
-{
-"text": "market",
-"startMs": 8860,
-"endMs": 9080
-},
-{
-"text": "hits",
-"startMs": 9080,
-"endMs": 9280
-},
-{
-"text": "absolutely",
-"startMs": 9280,
-"endMs": 9980
-},
-{
-"text": "new",
-"startMs": 9980,
-"endMs": 10220
-},
-{
-"text": "highs",
-"startMs": 10220,
-"endMs": 10420
-},
-{
-"text": "and",
-"startMs": 10420,
-"endMs": 10660
-},
-{
-"text": "I",
-"startMs": 10660,
-"endMs": 10820
-},
-{
-"text": "am",
-"startMs": 10820,
-"endMs": 11020
-},
-{
-"text": "absolutely",
-"startMs": 11020,
-"endMs": 11880
-},
-{
-"text": "broke",
-"startMs": 11880,
-"endMs": 12580
-},
-{
-"text": "in",
-"startMs": 12580,
-"endMs": 12780
-},
-{
-"text": "every",
-"startMs": 12780,
-"endMs": 13000
-},
-{
-"text": "way.",
-"startMs": 13000,
-"endMs": 13200
-},
-{
-"text": "All",
-"startMs": 13300,
-"endMs": 13380
-},
-{
-"text": "the",
-"startMs": 13380,
-"endMs": 13560
-},
-{
-"text": "money's",
-"startMs": 13560,
-"endMs": 13880
-},
-{
-"text": "gone,",
-"startMs": 13880,
-"endMs": 14180
-},
-{
-"text": "everything's",
-"startMs": 14380,
-"endMs": 14800
-},
-{
-"text": "gone.",
-"startMs": 14800,
-"endMs": 15000
-},
-{
-"text": "I",
-"startMs": 15160,
-"endMs": 15160
-},
-{
-"text": "bet",
-"startMs": 15160,
-"endMs": 15500
-},
-{
-"text": "it",
-"startMs": 15500,
-"endMs": 15640
-},
-{
-"text": "all.",
-"startMs": 15640,
-"endMs": 15880
-},
-{
-"text": "Interest",
-"startMs": 16100,
-"endMs": 16180
-},
-{
-"text": "rates",
-"startMs": 16180,
-"endMs": 16360
-},
-{
-"text": "are",
-"startMs": 16360,
-"endMs": 16540
-},
-{
-"text": "flying.",
-"startMs": 16540,
-"endMs": 16800
-},
-{
-"text": "I'm",
-"startMs": 16900,
-"endMs": 16980
-},
-{
-"text": "saying",
-"startMs": 16980,
-"endMs": 17100
-},
-{
-"text": "this",
-"startMs": 17100,
-"endMs": 17260
-},
-{
-"text": "baby's",
-"startMs": 17260,
-"endMs": 17580
-},
-{
-"text": "gonna",
-"startMs": 17580,
-"endMs": 17700
-},
-{
-"text": "crash",
-"startMs": 17700,
-"endMs": 18000
-},
-{
-"text": "and",
-"startMs": 18000,
-"endMs": 18180
-},
-{
-"text": "it's",
-"startMs": 18180,
-"endMs": 18400
-},
-{
-"text": "hitting",
-"startMs": 18400,
-"endMs": 18520
-},
-{
-"text": "new",
-"startMs": 18520,
-"endMs": 18740
-},
-{
-"text": "highs,",
-"startMs": 18740,
-"endMs": 18920
-},
-{
-"text": "new",
-"startMs": 19060,
-"endMs": 19140
-},
-{
-"text": "highs",
-"startMs": 19140,
-"endMs": 19340
-},
-{
-"text": "and",
-"startMs": 19340,
-"endMs": 19500
-},
-{
-"text": "I",
-"startMs": 19500,
-"endMs": 19680
-},
-{
-"text": "am",
-"startMs": 19680,
-"endMs": 19880
-},
-{
-"text": "broke.",
-"startMs": 19880,
-"endMs": 20280
-},
-{
-"text": "Stock",
-"startMs": 20500,
-"endMs": 20680
-},
-{
-"text": "market",
-"startMs": 20680,
-"endMs": 20920
-},
-{
-"text": "breaks",
-"startMs": 20920,
-"endMs": 21280
-},
-{
-"text": "in",
-"startMs": 21280,
-"endMs": 21480
-},
-{
-"text": "October.",
-"startMs": 21480,
-"endMs": 21860
-},
-{
-"text": "But",
-"startMs": 22020,
-"endMs": 22220
-},
-{
-"text": "one",
-"startMs": 22220,
-"endMs": 22440
-},
-{
-"text": "friend",
-"startMs": 22440,
-"endMs": 22820
-},
-{
-"text": "of",
-"startMs": 22820,
-"endMs": 23020
-},
-{
-"text": "mine,",
-"startMs": 23020,
-"endMs": 23300
-},
-{
-"text": "I",
-"startMs": 23460,
-"endMs": 23540
-},
-{
-"text": "borrowed",
-"startMs": 23540,
-"endMs": 23780
-},
-{
-"text": "money",
-"startMs": 23780,
-"endMs": 24000
-},
-{
-"text": "from",
-"startMs": 24000,
-"endMs": 24240
-},
-{
-"text": "him",
-"startMs": 24240,
-"endMs": 24380
-},
-{
-"text": "and",
-"startMs": 24380,
-"endMs": 24460
-},
-{
-"text": "he",
-"startMs": 24460,
-"endMs": 24540
-},
-{
-"text": "was",
-"startMs": 24540,
-"endMs": 24640
-},
-{
-"text": "a",
-"startMs": 24640,
-"endMs": 24860
-},
-{
-"text": "stockbroker",
-"startMs": 24860,
-"endMs": 25380
-},
-{
-"text": "in",
-"startMs": 25380,
-"endMs": 25580
-},
-{
-"text": "California",
-"startMs": 25580,
-"endMs": 25940
-},
-{
-"text": "and",
-"startMs": 25940,
-"endMs": 26120
-},
-{
-"text": "he",
-"startMs": 26120,
-"endMs": 26240
-},
-{
-"text": "bought",
-"startMs": 26240,
-"endMs": 26500
-},
-{
-"text": "options",
-"startMs": 26500,
-"endMs": 27060
-},
-{
-"text": "that",
-"startMs": 27060,
-"endMs": 27280
-},
-{
-"text": "matured",
-"startMs": 27280,
-"endMs": 27720
-},
-{
-"text": "at",
-"startMs": 27720,
-"endMs": 28140
-},
-{
-"text": "the",
-"startMs": 28140,
-"endMs": 28140
-},
-{
-"text": "end",
-"startMs": 28140,
-"endMs": 28280
-},
-{
-"text": "of",
-"startMs": 28280,
-"endMs": 28420
-},
-{
-"text": "October",
-"startMs": 28420,
-"endMs": 28780
-},
-{
-"text": "and",
-"startMs": 28780,
-"endMs": 29000
-},
-{
-"text": "it",
-"startMs": 29000,
-"endMs": 29140
-},
-{
-"text": "hit",
-"startMs": 29140,
-"endMs": 29340
-},
-{
-"text": "and",
-"startMs": 29340,
-"endMs": 29580
-},
-{
-"text": "I",
-"startMs": 29580,
-"endMs": 29780
-},
-{
-"text": "earned",
-"startMs": 29780,
-"endMs": 30160
-},
-{
-"text": "enough",
-"startMs": 30160,
-"endMs": 30500
-},
-{
-"text": "money",
-"startMs": 30500,
-"endMs": 30880
-},
-{
-"text": "to",
-"startMs": 30880,
-"endMs": 31020
-},
-{
-"text": "pay",
-"startMs": 31020,
-"endMs": 31160
+"startMs": 2620,
+"endMs": 2820
 },
 {
 "text": "everybody",
-"startMs": 31160,
-"endMs": 31560
-},
-{
-"text": "back",
-"startMs": 31560,
-"endMs": 31860
-},
-{
-"text": "and",
-"startMs": 31860,
-"endMs": 32020
+"startMs": 2820,
+"endMs": 3240
 },
 {
 "text": "I",
-"startMs": 32020,
-"endMs": 32140
+"startMs": 3240,
+"endMs": 3440
 },
 {
-"text": "lost",
-"startMs": 32140,
-"endMs": 32360
-},
-{
-"text": "all",
-"startMs": 32360,
-"endMs": 32500
-},
-{
-"text": "mine.",
-"startMs": 32500,
-"endMs": 32740
-},
-{
-"text": "But",
-"startMs": 32860,
-"endMs": 32880
-},
-{
-"text": "imagine",
-"startMs": 32880,
-"endMs": 33200
-},
-{
-"text": "I",
-"startMs": 33200,
-"endMs": 33440
-},
-{
-"text": "borrowed",
-"startMs": 33440,
-"endMs": 33680
-},
-{
-"text": "10,000",
-"startMs": 33680,
-"endMs": 34300
-},
-{
-"text": "bucks",
-"startMs": 34300,
-"endMs": 34420
-},
-{
-"text": "from",
-"startMs": 34420,
-"endMs": 34600
-},
-{
-"text": "you",
-"startMs": 34600,
-"endMs": 34720
-},
-{
-"text": "and",
-"startMs": 34720,
-"endMs": 34860
-},
-{
-"text": "I",
-"startMs": 34860,
-"endMs": 34940
-},
-{
-"text": "walk",
-"startMs": 34940,
-"endMs": 35160
-},
-{
-"text": "in",
-"startMs": 35160,
-"endMs": 35320
-},
-{
-"text": "after",
-"startMs": 35320,
-"endMs": 35540
-},
-{
-"text": "it",
-"startMs": 35540,
-"endMs": 35720
-},
-{
-"text": "crashed.",
-"startMs": 35720,
-"endMs": 35860
-},
-{
-"text": "I",
-"startMs": 36200,
-"endMs": 36440
-},
-{
-"text": "give",
-"startMs": 36440,
-"endMs": 36620
-},
-{
-"text": "you",
-"startMs": 36620,
-"endMs": 36740
-},
-{
-"text": "a",
-"startMs": 36740,
-"endMs": 36860
-},
-{
-"text": "10.",
-"startMs": 36860,
-"endMs": 36960
-},
-{
-"text": "You're",
-"startMs": 37040,
-"endMs": 37120
-},
-{
-"text": "like,",
-"startMs": 37120,
-"endMs": 37220
-},
-{
-"text": "oh,",
-"startMs": 37300,
-"endMs": 37480
-},
-{
-"text": "Howard,",
-"startMs": 37740,
-"endMs": 37860
-},
-{
-"text": "you",
-"startMs": 38080,
-"endMs": 38080
-},
-{
-"text": "killed",
-"startMs": 38080,
-"endMs": 38260
-},
-{
-"text": "it.",
-"startMs": 38260,
-"endMs": 38440
-},
-{
-"text": "Meanwhile,",
-"startMs": 38480,
-"endMs": 38680
-},
-{
-"text": "I",
-"startMs": 38840,
-"endMs": 38860
-},
-{
-"text": "had",
-"startMs": 38860,
-"endMs": 38960
+"text": "know",
+"startMs": 3440,
+"endMs": 3600
 },
 {
 "text": "to",
-"startMs": 38960,
-"endMs": 39040
+"startMs": 3600,
+"endMs": 3740
 },
 {
-"text": "go",
-"startMs": 39040,
-"endMs": 39140
-},
-{
-"text": "back",
-"startMs": 39140,
-"endMs": 39280
-},
-{
-"text": "to",
-"startMs": 39280,
-"endMs": 39420
-},
-{
-"text": "my",
-"startMs": 39420,
-"endMs": 39540
-},
-{
-"text": "grandfather",
-"startMs": 39540,
-"endMs": 39880
-},
-{
-"text": "and",
-"startMs": 39880,
-"endMs": 40040
-},
-{
-"text": "borrow",
-"startMs": 40040,
-"endMs": 40160
-},
-{
-"text": "money",
-"startMs": 40160,
-"endMs": 40360
-},
-{
-"text": "to",
-"startMs": 40360,
-"endMs": 40520
-},
-{
-"text": "pay",
-"startMs": 40520,
-"endMs": 40680
-},
-{
-"text": "rent.",
-"startMs": 40680,
-"endMs": 40920
-},
-{
-"text": "But",
-"startMs": 41140,
-"endMs": 41160
+"text": "short",
+"startMs": 3740,
+"endMs": 3900
 },
 {
 "text": "the",
-"startMs": 41160,
-"endMs": 41280
+"startMs": 3900,
+"endMs": 4060
 },
 {
-"text": "moral",
-"startMs": 41280,
-"endMs": 41520
+"text": "market.",
+"startMs": 4060,
+"endMs": 4320
+},
+{
+"text": "Jesus",
+"startMs": 4940,
+"endMs": 4940
+},
+{
+"text": "Christ.",
+"startMs": 4940,
+"endMs": 5160
+},
+{
+"text": "May,",
+"startMs": 5700,
+"endMs": 5900
+},
+{
+"text": "June,",
+"startMs": 6160,
+"endMs": 6440
+},
+{
+"text": "July,",
+"startMs": 6540,
+"endMs": 6740
+},
+{
+"text": "I",
+"startMs": 6880,
+"endMs": 6940
+},
+{
+"text": "borrowed",
+"startMs": 6940,
+"endMs": 7100
+},
+{
+"text": "money",
+"startMs": 7100,
+"endMs": 7340
+},
+{
+"text": "from",
+"startMs": 7340,
+"endMs": 7480
+},
+{
+"text": "my",
+"startMs": 7480,
+"endMs": 7700
+},
+{
+"text": "grandfather,",
+"startMs": 7700,
+"endMs": 8220
+},
+{
+"text": "which",
+"startMs": 8440,
+"endMs": 8460
+},
+{
+"text": "is",
+"startMs": 8460,
+"endMs": 8900
+},
+{
+"text": "bad",
+"startMs": 8900,
+"endMs": 9000
+},
+{
+"text": "news",
+"startMs": 9000,
+"endMs": 9200
+},
+{
+"text": "if",
+"startMs": 9200,
+"endMs": 9340
+},
+{
+"text": "you",
+"startMs": 9340,
+"endMs": 9400
+},
+{
+"text": "can't",
+"startMs": 9400,
+"endMs": 9600
+},
+{
+"text": "pay",
+"startMs": 9600,
+"endMs": 9640
+},
+{
+"text": "him",
+"startMs": 9640,
+"endMs": 9700
+},
+{
+"text": "back,",
+"startMs": 9700,
+"endMs": 9860
+},
+{
+"text": "and",
+"startMs": 10100,
+"endMs": 10280
+},
+{
+"text": "I",
+"startMs": 10280,
+"endMs": 10400
+},
+{
+"text": "borrow",
+"startMs": 10400,
+"endMs": 10840
+},
+{
+"text": "from",
+"startMs": 10840,
+"endMs": 11100
+},
+{
+"text": "everybody,",
+"startMs": 11100,
+"endMs": 11920
+},
+{
+"text": "okay?",
+"startMs": 12600,
+"endMs": 12800
+},
+{
+"text": "And",
+"startMs": 13020,
+"endMs": 13260
+},
+{
+"text": "the",
+"startMs": 13260,
+"endMs": 13380
+},
+{
+"text": "market",
+"startMs": 13380,
+"endMs": 13640
+},
+{
+"text": "keeps",
+"startMs": 13640,
+"endMs": 13860
+},
+{
+"text": "going",
+"startMs": 13860,
+"endMs": 14040
+},
+{
+"text": "up,",
+"startMs": 14040,
+"endMs": 14380
+},
+{
+"text": "and",
+"startMs": 14820,
+"endMs": 14920
+},
+{
+"text": "you",
+"startMs": 14920,
+"endMs": 15160
+},
+{
+"text": "don't",
+"startMs": 15160,
+"endMs": 15280
+},
+{
+"text": "remember,",
+"startMs": 15280,
+"endMs": 15580
+},
+{
+"text": "but",
+"startMs": 15680,
+"endMs": 15760
+},
+{
+"text": "in",
+"startMs": 15760,
+"endMs": 15940
+},
+{
+"text": "August",
+"startMs": 15940,
+"endMs": 16440
 },
 {
 "text": "of",
-"startMs": 41520,
-"endMs": 41700
+"startMs": 16440,
+"endMs": 17540
+},
+{
+"text": "87,",
+"startMs": 17540,
+"endMs": 17960
+},
+{
+"text": "the",
+"startMs": 18400,
+"endMs": 18540
+},
+{
+"text": "market",
+"startMs": 18540,
+"endMs": 18740
+},
+{
+"text": "hits",
+"startMs": 18740,
+"endMs": 18940
+},
+{
+"text": "absolutely",
+"startMs": 18940,
+"endMs": 19660
+},
+{
+"text": "new",
+"startMs": 19660,
+"endMs": 19940
+},
+{
+"text": "highs,",
+"startMs": 19940,
+"endMs": 20340
+},
+{
+"text": "and",
+"startMs": 20600,
+"endMs": 20680
+},
+{
+"text": "I",
+"startMs": 20680,
+"endMs": 20860
+},
+{
+"text": "am",
+"startMs": 20860,
+"endMs": 21160
+},
+{
+"text": "absolutely,",
+"startMs": 21160,
+"endMs": 22200
+},
+{
+"text": "completely,",
+"startMs": 22460,
+"endMs": 23220
+},
+{
+"text": "and",
+"startMs": 23640,
+"endMs": 23640
+},
+{
+"text": "totally",
+"startMs": 23640,
+"endMs": 24200
+},
+{
+"text": "broke",
+"startMs": 24200,
+"endMs": 24700
+},
+{
+"text": "in",
+"startMs": 24700,
+"endMs": 24920
+},
+{
+"text": "every",
+"startMs": 24920,
+"endMs": 25120
+},
+{
+"text": "way.",
+"startMs": 25120,
+"endMs": 25360
+},
+{
+"text": "All",
+"startMs": 25680,
+"endMs": 25780
+},
+{
+"text": "the",
+"startMs": 25780,
+"endMs": 25980
+},
+{
+"text": "money's",
+"startMs": 25980,
+"endMs": 26320
+},
+{
+"text": "gone,",
+"startMs": 26320,
+"endMs": 26580
+},
+{
+"text": "everything's",
+"startMs": 26760,
+"endMs": 27200
+},
+{
+"text": "gone.",
+"startMs": 27200,
+"endMs": 27420
+},
+{
+"text": "I",
+"startMs": 27600,
+"endMs": 27600
+},
+{
+"text": "bet",
+"startMs": 27600,
+"endMs": 27900
+},
+{
+"text": "it",
+"startMs": 27900,
+"endMs": 28080
+},
+{
+"text": "all.",
+"startMs": 28080,
+"endMs": 28320
+},
+{
+"text": "Interest",
+"startMs": 28700,
+"endMs": 28820
+},
+{
+"text": "rates",
+"startMs": 28820,
+"endMs": 29040
+},
+{
+"text": "are",
+"startMs": 29040,
+"endMs": 29200
+},
+{
+"text": "flying.",
+"startMs": 29200,
+"endMs": 29460
+},
+{
+"text": "I'm",
+"startMs": 29460,
+"endMs": 29640
+},
+{
+"text": "saying",
+"startMs": 29640,
+"endMs": 29760
+},
+{
+"text": "this",
+"startMs": 29760,
+"endMs": 29960
+},
+{
+"text": "baby's",
+"startMs": 29960,
+"endMs": 30260
+},
+{
+"text": "gonna",
+"startMs": 30260,
+"endMs": 30380
+},
+{
+"text": "crash,",
+"startMs": 30380,
+"endMs": 30700
+},
+{
+"text": "and",
+"startMs": 30820,
+"endMs": 30840
+},
+{
+"text": "it's",
+"startMs": 30840,
+"endMs": 31080
+},
+{
+"text": "hitting",
+"startMs": 31080,
+"endMs": 31200
+},
+{
+"text": "new",
+"startMs": 31200,
+"endMs": 31440
+},
+{
+"text": "highs,",
+"startMs": 31440,
+"endMs": 31620
+},
+{
+"text": "new",
+"startMs": 31800,
+"endMs": 31800
+},
+{
+"text": "highs,",
+"startMs": 31800,
+"endMs": 32040
+},
+{
+"text": "and",
+"startMs": 32100,
+"endMs": 32460
+},
+{
+"text": "I",
+"startMs": 32460,
+"endMs": 32640
+},
+{
+"text": "am",
+"startMs": 32640,
+"endMs": 33020
+},
+{
+"text": "broke,",
+"startMs": 33020,
+"endMs": 33740
+},
+{
+"text": "and",
+"startMs": 34000,
+"endMs": 34440
+},
+{
+"text": "I",
+"startMs": 34440,
+"endMs": 34620
+},
+{
+"text": "had",
+"startMs": 34620,
+"endMs": 34760
+},
+{
+"text": "borrowed",
+"startMs": 34760,
+"endMs": 34840
+},
+{
+"text": "money",
+"startMs": 34840,
+"endMs": 35080
+},
+{
+"text": "from",
+"startMs": 35080,
+"endMs": 35260
+},
+{
+"text": "everybody",
+"startMs": 35260,
+"endMs": 35680
+},
+{
+"text": "and",
+"startMs": 35680,
+"endMs": 35900
+},
+{
+"text": "shorted",
+"startMs": 35900,
+"endMs": 36200
+},
+{
+"text": "it.",
+"startMs": 36200,
+"endMs": 36520
+},
+{
+"text": "Stock",
+"startMs": 36720,
+"endMs": 36900
+},
+{
+"text": "market",
+"startMs": 36900,
+"endMs": 37140
+},
+{
+"text": "breaks",
+"startMs": 37140,
+"endMs": 37500
+},
+{
+"text": "in",
+"startMs": 37500,
+"endMs": 37680
+},
+{
+"text": "October.",
+"startMs": 37680,
+"endMs": 38160
+},
+{
+"text": "All",
+"startMs": 38900,
+"endMs": 38960
+},
+{
+"text": "right,",
+"startMs": 38960,
+"endMs": 39060
+},
+{
+"text": "but",
+"startMs": 39060,
+"endMs": 39160
+},
+{
+"text": "that's",
+"startMs": 39160,
+"endMs": 39400
+},
+{
+"text": "the",
+"startMs": 39400,
+"endMs": 39480
+},
+{
+"text": "way",
+"startMs": 39480,
+"endMs": 39540
+},
+{
+"text": "the",
+"startMs": 39540,
+"endMs": 39660
+},
+{
+"text": "world",
+"startMs": 39660,
+"endMs": 39800
+},
+{
+"text": "works,",
+"startMs": 39800,
+"endMs": 40120
+},
+{
+"text": "right?",
+"startMs": 40120,
+"endMs": 40360
+},
+{
+"text": "It",
+"startMs": 40440,
+"endMs": 40620
+},
+{
+"text": "comes",
+"startMs": 40620,
+"endMs": 40900
+},
+{
+"text": "after",
+"startMs": 40900,
+"endMs": 41320
+},
+{
+"text": "you",
+"startMs": 41320,
+"endMs": 41460
+},
+{
+"text": "go",
+"startMs": 41460,
+"endMs": 41560
+},
+{
+"text": "broke.",
+"startMs": 41560,
+"endMs": 41880
+},
+{
+"text": "But",
+"startMs": 42280,
+"endMs": 42600
+},
+{
+"text": "one",
+"startMs": 42600,
+"endMs": 43000
+},
+{
+"text": "friend",
+"startMs": 43000,
+"endMs": 43380
+},
+{
+"text": "of",
+"startMs": 43380,
+"endMs": 43580
+},
+{
+"text": "mine,",
+"startMs": 43580,
+"endMs": 43860
+},
+{
+"text": "I",
+"startMs": 44200,
+"endMs": 44280
+},
+{
+"text": "borrowed",
+"startMs": 44280,
+"endMs": 44540
+},
+{
+"text": "money",
+"startMs": 44540,
+"endMs": 44760
+},
+{
+"text": "from",
+"startMs": 44760,
+"endMs": 45000
+},
+{
+"text": "him,",
+"startMs": 45000,
+"endMs": 45140
+},
+{
+"text": "and",
+"startMs": 45140,
+"endMs": 45240
+},
+{
+"text": "he",
+"startMs": 45240,
+"endMs": 45300
+},
+{
+"text": "was",
+"startMs": 45300,
+"endMs": 45400
+},
+{
+"text": "a",
+"startMs": 45400,
+"endMs": 45600
+},
+{
+"text": "stockbroker",
+"startMs": 45600,
+"endMs": 46120
+},
+{
+"text": "in",
+"startMs": 46120,
+"endMs": 46320
+},
+{
+"text": "California,",
+"startMs": 46320,
+"endMs": 46700
+},
+{
+"text": "and",
+"startMs": 46700,
+"endMs": 46880
+},
+{
+"text": "he",
+"startMs": 46880,
+"endMs": 47020
+},
+{
+"text": "bought",
+"startMs": 47020,
+"endMs": 47280
+},
+{
+"text": "options",
+"startMs": 47280,
+"endMs": 47880
 },
 {
 "text": "that",
-"startMs": 41700,
-"endMs": 41820
+"startMs": 47880,
+"endMs": 48200
+},
+{
+"text": "matured",
+"startMs": 48200,
+"endMs": 48620
+},
+{
+"text": "at",
+"startMs": 49140,
+"endMs": 49360
+},
+{
+"text": "the",
+"startMs": 49360,
+"endMs": 49400
+},
+{
+"text": "end",
+"startMs": 49400,
+"endMs": 49540
+},
+{
+"text": "of",
+"startMs": 49540,
+"endMs": 49680
+},
+{
+"text": "October,",
+"startMs": 49680,
+"endMs": 50080
+},
+{
+"text": "and",
+"startMs": 50460,
+"endMs": 50660
+},
+{
+"text": "it",
+"startMs": 50660,
+"endMs": 51620
+},
+{
+"text": "hit,",
+"startMs": 51620,
+"endMs": 51840
+},
+{
+"text": "and",
+"startMs": 51980,
+"endMs": 52080
+},
+{
+"text": "I",
+"startMs": 52080,
+"endMs": 52240
+},
+{
+"text": "earned",
+"startMs": 52240,
+"endMs": 52660
+},
+{
+"text": "enough",
+"startMs": 52660,
+"endMs": 53040
+},
+{
+"text": "money",
+"startMs": 53040,
+"endMs": 53380
+},
+{
+"text": "to",
+"startMs": 53380,
+"endMs": 53820
+},
+{
+"text": "pay",
+"startMs": 53820,
+"endMs": 53960
+},
+{
+"text": "everybody",
+"startMs": 53960,
+"endMs": 54380
+},
+{
+"text": "back,",
+"startMs": 54380,
+"endMs": 54760
+},
+{
+"text": "and",
+"startMs": 54940,
+"endMs": 55100
+},
+{
+"text": "I",
+"startMs": 55100,
+"endMs": 55260
+},
+{
+"text": "lost",
+"startMs": 55260,
+"endMs": 55420
+},
+{
+"text": "all",
+"startMs": 55420,
+"endMs": 55620
+},
+{
+"text": "mine.",
+"startMs": 55620,
+"endMs": 55860
+},
+{
+"text": "But",
+"startMs": 56080,
+"endMs": 56240
+},
+{
+"text": "imagine",
+"startMs": 56240,
+"endMs": 56540
+},
+{
+"text": "I",
+"startMs": 56540,
+"endMs": 56760
+},
+{
+"text": "borrowed",
+"startMs": 56760,
+"endMs": 57060
+},
+{
+"text": "10,000",
+"startMs": 57060,
+"endMs": 57620
+},
+{
+"text": "bucks",
+"startMs": 57620,
+"endMs": 57760
+},
+{
+"text": "from",
+"startMs": 57760,
+"endMs": 57940
+},
+{
+"text": "you,",
+"startMs": 57940,
+"endMs": 58220
+},
+{
+"text": "and",
+"startMs": 58220,
+"endMs": 58660
+},
+{
+"text": "I",
+"startMs": 58660,
+"endMs": 58740
+},
+{
+"text": "walk",
+"startMs": 58740,
+"endMs": 58960
+},
+{
+"text": "in",
+"startMs": 58960,
+"endMs": 59120
+},
+{
+"text": "after",
+"startMs": 59120,
+"endMs": 59340
+},
+{
+"text": "it",
+"startMs": 59340,
+"endMs": 59520
+},
+{
+"text": "crashes,",
+"startMs": 59520,
+"endMs": 59740
+},
+{
+"text": "and",
+"startMs": 59920,
+"endMs": 59920
+},
+{
+"text": "I",
+"startMs": 59920,
+"endMs": 60000
+},
+{
+"text": "go,",
+"startMs": 60000,
+"endMs": 60100
+},
+{
+"text": "I",
+"startMs": 60740,
+"endMs": 61140
+},
+{
+"text": "give",
+"startMs": 61140,
+"endMs": 61300
+},
+{
+"text": "you",
+"startMs": 61300,
+"endMs": 61420
+},
+{
+"text": "10.",
+"startMs": 61420,
+"endMs": 61620
+},
+{
+"text": "You're",
+"startMs": 61740,
+"endMs": 61800
+},
+{
+"text": "like,",
+"startMs": 61800,
+"endMs": 61900
+},
+{
+"text": "oh,",
+"startMs": 62020,
+"endMs": 62200
+},
+{
+"text": "Howard,",
+"startMs": 62340,
+"endMs": 62540
+},
+{
+"text": "you",
+"startMs": 62680,
+"endMs": 62720
+},
+{
+"text": "killed",
+"startMs": 62720,
+"endMs": 62940
+},
+{
+"text": "it.",
+"startMs": 62940,
+"endMs": 63240
+},
+{
+"text": "Meanwhile,",
+"startMs": 63300,
+"endMs": 63560
+},
+{
+"text": "I",
+"startMs": 63660,
+"endMs": 63760
+},
+{
+"text": "had",
+"startMs": 63760,
+"endMs": 63840
+},
+{
+"text": "to",
+"startMs": 63840,
+"endMs": 63920
+},
+{
+"text": "go",
+"startMs": 63920,
+"endMs": 64020
+},
+{
+"text": "back",
+"startMs": 64020,
+"endMs": 64160
+},
+{
+"text": "to",
+"startMs": 64160,
+"endMs": 64280
+},
+{
+"text": "my",
+"startMs": 64280,
+"endMs": 64400
+},
+{
+"text": "grandfather,",
+"startMs": 64400,
+"endMs": 64780
+},
+{
+"text": "borrow",
+"startMs": 64900,
+"endMs": 65040
+},
+{
+"text": "money",
+"startMs": 65040,
+"endMs": 65240
+},
+{
+"text": "to",
+"startMs": 65240,
+"endMs": 65420
+},
+{
+"text": "pay",
+"startMs": 65420,
+"endMs": 65560
+},
+{
+"text": "rent,",
+"startMs": 65560,
+"endMs": 65880
+},
+{
+"text": "and",
+"startMs": 66640,
+"endMs": 66700
+},
+{
+"text": "when",
+"startMs": 66700,
+"endMs": 67020
+},
+{
+"text": "you",
+"startMs": 67020,
+"endMs": 67120
+},
+{
+"text": "go",
+"startMs": 67120,
+"endMs": 67240
+},
+{
+"text": "to",
+"startMs": 67240,
+"endMs": 67300
+},
+{
+"text": "your",
+"startMs": 67300,
+"endMs": 67400
+},
+{
+"text": "grandfather",
+"startMs": 67400,
+"endMs": 67760
+},
+{
+"text": "and",
+"startMs": 67760,
+"endMs": 67920
+},
+{
+"text": "say,",
+"startMs": 67920,
+"endMs": 68060
+},
+{
+"text": "I",
+"startMs": 68140,
+"endMs": 68260
+},
+{
+"text": "need",
+"startMs": 68260,
+"endMs": 68260
+},
+{
+"text": "money",
+"startMs": 68260,
+"endMs": 68440
+},
+{
+"text": "to",
+"startMs": 68440,
+"endMs": 68580
+},
+{
+"text": "pay",
+"startMs": 68580,
+"endMs": 68700
+},
+{
+"text": "rent,",
+"startMs": 68700,
+"endMs": 68980
+},
+{
+"text": "that",
+"startMs": 69380,
+"endMs": 69500
+},
+{
+"text": "is",
+"startMs": 69500,
+"endMs": 69660
+},
+{
+"text": "really",
+"startMs": 69660,
+"endMs": 70280
+},
+{
+"text": "painful.",
+"startMs": 70280,
+"endMs": 70720
+},
+{
+"text": "So.",
+"startMs": 71120,
+"endMs": 71180
+},
+{
+"text": "Because",
+"startMs": 71400,
+"endMs": 71400
+},
+{
+"text": "did",
+"startMs": 71400,
+"endMs": 71740
+},
+{
+"text": "you,",
+"startMs": 71740,
+"endMs": 71900
+},
+{
+"text": "that",
+"startMs": 72260,
+"endMs": 72380
+},
+{
+"text": "million",
+"startMs": 72380,
+"endMs": 72700
+},
+{
+"text": "bucks",
+"startMs": 72700,
+"endMs": 72920
+},
+{
+"text": "you",
+"startMs": 72920,
+"endMs": 73100
+},
+{
+"text": "made",
+"startMs": 73100,
+"endMs": 73260
+},
+{
+"text": "in",
+"startMs": 73260,
+"endMs": 73400
+},
+{
+"text": "86,",
+"startMs": 73400,
+"endMs": 73720
+},
+{
+"text": "you",
+"startMs": 74920,
+"endMs": 75240
+},
+{
+"text": "invested",
+"startMs": 75240,
+"endMs": 75560
+},
+{
+"text": "it?",
+"startMs": 75560,
+"endMs": 75900
+},
+{
+"text": "Oh",
+"startMs": 76200,
+"endMs": 76200
+},
+{
+"text": "no,",
+"startMs": 76200,
+"endMs": 76300
+},
+{
+"text": "I",
+"startMs": 76460,
+"endMs": 76460
+},
+{
+"text": "bet",
+"startMs": 76460,
+"endMs": 76560
+},
+{
+"text": "it.",
+"startMs": 76560,
+"endMs": 76800
+},
+{
+"text": "I",
+"startMs": 76920,
+"endMs": 77240
+},
+{
+"text": "bet",
+"startMs": 77240,
+"endMs": 77400
+},
+{
+"text": "it,",
+"startMs": 77400,
+"endMs": 77520
+},
+{
+"text": "because",
+"startMs": 77540,
+"endMs": 77640
+},
+{
+"text": "it",
+"startMs": 77640,
+"endMs": 77820
+},
+{
+"text": "was",
+"startMs": 77820,
+"endMs": 77940
+},
+{
+"text": "definitely",
+"startMs": 77940,
+"endMs": 78240
+},
+{
+"text": "a",
+"startMs": 78240,
+"endMs": 78420
+},
+{
+"text": "break,",
+"startMs": 78420,
+"endMs": 78660
+},
+{
+"text": "and",
+"startMs": 78860,
+"endMs": 79020
+},
+{
+"text": "I",
+"startMs": 79020,
+"endMs": 79120
+},
+{
+"text": "was",
+"startMs": 79120,
+"endMs": 79240
+},
+{
+"text": "completely",
+"startMs": 79240,
+"endMs": 79480
+},
+{
+"text": "right,",
+"startMs": 79480,
+"endMs": 79820
+},
+{
+"text": "but",
+"startMs": 80080,
+"endMs": 80240
+},
+{
+"text": "the",
+"startMs": 80240,
+"endMs": 80380
+},
+{
+"text": "moral",
+"startMs": 80380,
+"endMs": 80580
+},
+{
+"text": "of",
+"startMs": 80580,
+"endMs": 80760
+},
+{
+"text": "that",
+"startMs": 80760,
+"endMs": 80900
 },
 {
 "text": "story",
-"startMs": 41820,
-"endMs": 42140
+"startMs": 80900,
+"endMs": 81200
 },
 {
-"text": "is",
-"startMs": 42140,
-"endMs": 42400
-},
-{
-"text": "timing",
-"startMs": 42400,
-"endMs": 42660
-},
-{
-"text": "is",
-"startMs": 42660,
-"endMs": 42860
-},
-{
-"text": "everything.",
-"startMs": 42860,
-"endMs": 43060
+"text": "is.",
+"startMs": 81200,
+"endMs": 81420
 },
 {
 "text": "Timing",
-"startMs": 43140,
-"endMs": 43340
+"startMs": 81500,
+"endMs": 81780
 },
 {
 "text": "is",
-"startMs": 43340,
-"endMs": 43460
+"startMs": 81780,
+"endMs": 81900
 },
 {
 "text": "everything.",
-"startMs": 43460,
-"endMs": 43620
+"startMs": 81900,
+"endMs": 82140
+},
+{
+"text": "Timing",
+"startMs": 82180,
+"endMs": 82400
+},
+{
+"text": "is",
+"startMs": 82400,
+"endMs": 82520
+},
+{
+"text": "everything.",
+"startMs": 82520,
+"endMs": 82780
+},
+{
+"text": "So",
+"startMs": 83120,
+"endMs": 83180
+},
+{
+"text": "I",
+"startMs": 83180,
+"endMs": 83720
+},
+{
+"text": "was.",
+"startMs": 83720,
+"endMs": 83840
 }
 ]
