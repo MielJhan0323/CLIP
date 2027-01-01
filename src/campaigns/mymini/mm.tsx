@@ -74,9 +74,9 @@ export const makeSoft = (c: SoftCfg) => {
     return <AbsoluteFill style={{background: '#000'}}>
     {c.segs.map(([a, b, src], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={f(starts[i] + (b - a) * 1000) - f(starts[i])}>
       <OffthreadVideo src={staticFile(src ?? c.src)} trimBefore={Math.round(a * FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence>)}
-    {text && <div style={{position: 'absolute', left: 90, right: 90, top: c.textTop ?? 560, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 700, fontSize: 50, lineHeight: '62px', color: 'white',
-      textShadow: '0 0 2px rgba(0,0,0,0.9), 0 2px 8px rgba(0,0,0,0.6)', opacity: st ? Math.min(1, (o - starts[si]) / 200) : 1}}>{text}
-      {emoji && <Img src={staticFile(`emoji-ios/${emoji}.png`)} style={{width: 50, height: 50, marginLeft: 8, verticalAlign: '-9px'}} />}</div>}
+    {text && <div style={{position: 'absolute', left: 90, right: 90, top: c.textTop ?? 560, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: 62, lineHeight: '76px', color: 'white',
+      WebkitTextStroke: '7px #000', paintOrder: 'stroke fill', textShadow: '0 3px 10px rgba(0,0,0,0.6)', opacity: st ? Math.min(1, (o - starts[si]) / 200) : 1}}>{text}
+      {emoji && <Img src={staticFile(`emoji-ios/${emoji}.png`)} style={{width: 60, height: 60, marginLeft: 8, verticalAlign: '-10px'}} />}</div>}
     <Audio src={staticFile(`music/${c.music[0]}`)} trimBefore={Math.round((c.music[2] ?? 0) * FPS)} volume={(fr) => c.music[1] * Math.min(1, fr / 9, (f(total) - fr) / 24)} />
     {c.pop !== undefined && <SfxTrack list={[sfx('g-pop-mouth-pop-bottle', c.pop, 0.3)]} />}
   </AbsoluteFill>;
@@ -96,3 +96,48 @@ export const MM_SHOW = makeSoft({src: OB, textTop: 250, music: ['kids/mm-mom-bab
     [21.0, 23.2, OB, 'her tummy opens up...'], [30.0, 33.5, OB, '...and a tiny baby is inside', '1f979'], [48.5, 51.0, OB, 'a bunny outfit for baby', '1f430'],
     [51.8, 54.9, OB, 'mum and baby, together', '1f495']]});
 export const MmShow = MM_SHOW.Comp;
+
+// MEME duet-style (user ref 2027-01-01 "The doll got COOKED"): black bars + square footage, 2-colour top title, one-word captions, one typed *label*,
+// fast cuts, white flash on a few cuts + green tint on the payoff. No voice (ref VO was a UGC creator) → the story is told by the captions over kid music.
+type MemeSeg = [from: number, to: number, src: string, posY?: number];
+type MemeCfg = {title: [string, string]; emoji: string; segs: MemeSeg[]; lines: [atMs: number, text: string][]; label: [atMs: number, text: string];
+  white: number[]; green: number[]; pop?: number; music: [string, number]};
+const BOX = 1080, BOXT = 420; // square footage box, black bars around it
+export const makeMeme = (c: MemeCfg) => {
+  const starts: number[] = []; let acc = 0;
+  c.segs.forEach(([a, b]) => { starts.push(acc); acc += (b - a) * 1000; });
+  const total = acc;
+  // each line → one word at a time, 330 ms per word, CAPS word = green highlight
+  const words = c.lines.flatMap(([t, l]) => l.split(' ').map((w, i) => [t + i * 330, w] as [number, string]));
+  const Comp = () => {
+    const o = (useCurrentFrame() * 1000) / FPS;
+    const wi = words.findLastIndex(([t]) => o >= t), w = wi >= 0 && o < words[wi][0] + 450 ? words[wi][1] : undefined;
+    const lb = o >= c.label[0] && o < c.label[0] + 1400 ? c.label[1].slice(0, Math.ceil((o - c.label[0]) / 45)) : undefined;
+    const fl = (ts: number[], bg: string, blend?: 'color') => ts.map((t, i) => o >= t && o < t + 300 ? <AbsoluteFill key={bg + i} style={{background: bg, mixBlendMode: blend, opacity: interpolate(o - t, [0, 60, 300], [blend ? 1 : 0.8, blend ? 1 : 0.8, 0], clamp)}} /> : null);
+    return <AbsoluteFill style={{background: '#000'}}>
+      <div style={{position: 'absolute', left: 0, top: BOXT, width: BOX, height: BOX, overflow: 'hidden'}}>
+        {c.segs.map(([a, b, src, py], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={f(starts[i] + (b - a) * 1000) - f(starts[i])}>
+          <OffthreadVideo src={staticFile(src)} trimBefore={Math.round(a * FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `50% ${py ?? 50}%`}} /></Sequence>)}
+        {fl(c.white, 'white')}{fl(c.green, 'rgba(80,255,60,0.55)', 'color')}
+        {w && <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 64,
+          color: w === w.toUpperCase() && /[A-Z]/.test(w) ? '#58EE28' : 'white', WebkitTextStroke: '8px #000', paintOrder: 'stroke fill'}}>{w.toLowerCase() === w ? w : w.toLowerCase()}</div>}
+        {lb && <div style={{position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontStyle: 'normal', fontSize: 44, color: 'white',
+          WebkitTextStroke: '6px #000', paintOrder: 'stroke fill'}}>{lb}</div>}
+      </div>
+      <div style={{position: 'absolute', left: 30, right: 30, top: BOXT - 110, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 900, fontSize: 64, whiteSpace: 'nowrap'}}>
+        <span style={{color: '#58EE28'}}>{c.title[0]} </span><span style={{color: '#FF3B3B'}}>{c.title[1]}</span>
+        <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 64, height: 64, marginLeft: 10, verticalAlign: '-10px'}} /></div>
+      <Audio src={staticFile(`music/${c.music[0]}`)} volume={(fr) => c.music[1] * Math.min(1, fr / 6, (f(total) - fr) / 18)} />
+      <SfxTrack list={[sfx('g-typing-sfx', c.label[0], 0.4, c.label[1].length * 45), ...(c.pop !== undefined ? [sfx('g-pop-mouth-pop-bottle', c.pop, 0.35)] : [])]} />
+    </AbsoluteFill>;
+  };
+  return {Comp, total};
+};
+const Z = 'mymini/zuru_official.mp4';
+// cuts (out ms): 0 1300 2500 3800 5100 6500 8500 10000 11600 13200 14700 → 17100
+export const MM_MEME = makeMeme({title: ['This doll is', 'BUILT DIFFERENT'], emoji: '1f62d', music: ['Monkeys_Spinning_Monkeys.mp3', 0.32],
+  segs: [[12.3, 13.6, Z, 45], [5.0, 6.2, Z], [3.0, 4.3, OB, 62], [14.5, 15.8, Z], [19.2, 20.6, Z], [28.0, 30.0, Z], [32.3, 33.8, Z], [21.0, 22.6, OB], [39.2, 40.8, Z, 55], [51.8, 53.3, OB], [47.6, 50.0, Z, 40]],
+  lines: [[100, 'why is nobody talking about this DOLL'], [3850, "she's PREGNANT"], [5150, 'and the baby comes out in a little JELLY sack'],
+    [10050, 'then her belly FLIPS inside'], [11650, "and she's BACK in one second"], [14750, 'tag someone who needs her']],
+  label: [1350, '*pregnant doll*'], white: [2500, 6500, 10000], green: [11600, 14700], pop: 6700});
+export const MmMeme = MM_MEME.Comp;

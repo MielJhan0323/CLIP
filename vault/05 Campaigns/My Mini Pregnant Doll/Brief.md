@@ -32,3 +32,9 @@ Demo MmSoft = "wait for the way she holds her baby at the end 🥹", 16.7 s. Sta
   "Music: Kevin MacLeod (incompetech.com), CC BY 4.0" to the description when used): carefree, wallpaper, life-of-riley, happy-alley, merry-go, sunshine-a, jaunty-gumption.
   Older kid-safe ones: Fluffing_a_Duck, Monkeys_Spinning_Monkeys, joyful-chess-guide. Rotate, never the same bed twice in a batch.
 - Demo MmShow (15.9 s, mm-mom-baby). Status: sent, awaiting feedback.
+- 01-01 user: showcase captions need a clearer outline + a bit bigger → makeSoft text = Montserrat 800, 62 px, 7 px black stroke (was 50 px shadow only).
+
+## MEME duet style (user ref 01-01 "The doll got COOKED 😭", `makeMeme`)
+Ref: black bars + square footage box, 2-colour top title (green + red), one-word captions (CAPS word = green), one typed *pregnant doll* label,
+fast 1–2 s cuts, white flash on a few cuts, green tint on the payoff. The ref's voice is a UGC creator → NOT reusable; the story is told by
+one-word captions over kid music (Monkeys Spinning Monkeys). Demo MmMeme "This doll is BUILT DIFFERENT 😭", 17.1 s. Status: sent.
