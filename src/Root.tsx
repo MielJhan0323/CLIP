@@ -569,6 +569,8 @@ export const RemotionRoot = () => (
   <Composition id="ModoBgDistract" component={Modo.BgDistract} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BgDistract / 1000) * 30)} />
   <Composition id="ModoBeastTarget" component={Modo.BeastTarget} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastTarget / 1000) * 30)} />
   <Composition id="ModoBeastJoust" component={Modo.BeastJoust} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastJoust / 1000) * 30)} />
+  <Composition id="ModoBeastQuit" component={Modo.BeastQuit} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastQuit / 1000) * 30)} />
+  <Composition id="ModoBeastTrick" component={Modo.BeastTrick} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastTrick / 1000) * 30)} />
   <Composition id="ModoBeastBite" component={Modo.BeastBite} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastBite / 1000) * 30)} />
   <Composition id="ModoBeastArrow" component={Modo.BeastArrow} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastArrow / 1000) * 30)} />
   <Composition id="ModoBeastGlad" component={Modo.BeastGlad} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastGlad / 1000) * 30)} />
