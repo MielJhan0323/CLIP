@@ -38,3 +38,6 @@ Demo MmSoft = "wait for the way she holds her baby at the end 🥹", 16.7 s. Sta
 Ref: black bars + square footage box, 2-colour top title (green + red), one-word captions (CAPS word = green), one typed *pregnant doll* label,
 fast 1–2 s cuts, white flash on a few cuts, green tint on the payoff. The ref's voice is a UGC creator → NOT reusable; the story is told by
 one-word captions over kid music (Monkeys Spinning Monkeys). Demo MmMeme "This doll is BUILT DIFFERENT 😭", 17.1 s. Status: sent.
+- 01-01 user: meme version needs more SFX + better music "like the reference". Ref SFX (demucs no_vocals + cross-correlation vs public/sfx): jorho-ting @0, g-shock-sfx @3.5 ("she's pregnant"),
+  vine-boom @8.6 ("sack"), g-rizz-sfx @9.8. Ref music = a trending sound NOT in our library (no match). MmMeme v2: that SFX set on our beats + camera-flash on white flashes,
+  swoosh on cuts, ding on the end; bed = kids/jaunty-gumption 0.3 (Kevin MacLeod, credit in description).

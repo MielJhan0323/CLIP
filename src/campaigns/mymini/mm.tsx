@@ -101,7 +101,7 @@ export const MmShow = MM_SHOW.Comp;
 // fast cuts, white flash on a few cuts + green tint on the payoff. No voice (ref VO was a UGC creator) → the story is told by the captions over kid music.
 type MemeSeg = [from: number, to: number, src: string, posY?: number];
 type MemeCfg = {title: [string, string]; emoji: string; segs: MemeSeg[]; lines: [atMs: number, text: string][]; label: [atMs: number, text: string];
-  white: number[]; green: number[]; pop?: number; music: [string, number]};
+  white: number[]; green: number[]; pop?: number; music: [string, number]; extra?: [atMs: number, file: string, vol: number][]};
 const BOX = 1080, BOXT = 420; // square footage box, black bars around it
 export const makeMeme = (c: MemeCfg) => {
   const starts: number[] = []; let acc = 0;
@@ -128,14 +128,17 @@ export const makeMeme = (c: MemeCfg) => {
         <span style={{color: '#58EE28'}}>{c.title[0]} </span><span style={{color: '#FF3B3B'}}>{c.title[1]}</span>
         <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 64, height: 64, marginLeft: 10, verticalAlign: '-10px'}} /></div>
       <Audio src={staticFile(`music/${c.music[0]}`)} volume={(fr) => c.music[1] * Math.min(1, fr / 6, (f(total) - fr) / 18)} />
-      <SfxTrack list={[sfx('g-typing-sfx', c.label[0], 0.4, c.label[1].length * 45), ...(c.pop !== undefined ? [sfx('g-pop-mouth-pop-bottle', c.pop, 0.35)] : [])]} />
+      <SfxTrack list={[sfx('g-typing-sfx', c.label[0], 0.4, c.label[1].length * 45), ...(c.pop !== undefined ? [sfx('g-pop-mouth-pop-bottle', c.pop, 0.35)] : []), ...(c.extra ?? []).map(([t, n, v]) => sfx(n, t, v))]} />
     </AbsoluteFill>;
   };
   return {Comp, total};
 };
 const Z = 'mymini/zuru_official.mp4';
 // cuts (out ms): 0 1300 2500 3800 5100 6500 8500 10000 11600 13200 14700 → 17100
-export const MM_MEME = makeMeme({title: ['This doll is', 'BUILT DIFFERENT'], emoji: '1f62d', music: ['Monkeys_Spinning_Monkeys.mp3', 0.32],
+export const MM_MEME = makeMeme({title: ['This doll is', 'BUILT DIFFERENT'], emoji: '1f62d', music: ['kids/jaunty-gumption.mp3', 0.3],
+  // ref SFX found by cross-correlation (ting 0 · g-shock 3.5 · vine boom 8.6 · rizz 9.8) mapped to our beats + camera flash on white flashes, swoosh on cuts, ding on the end
+  extra: [[0, 'jorho-ting', 0.5], [3850, 'g-shock-sfx', 0.35], [7790, 'user-vine-boom', 0.25], [12310, 'g-rizz-sfx', 0.35], [2500, 'g-camera-flash-sfx', 0.3], [6500, 'g-camera-flash-sfx', 0.3],
+    [10000, 'g-camera-flash-sfx', 0.3], [1300, 'g-swoosh-sound-effects-1', 0.25], [5100, 'g-swoosh-sound-effects-1', 0.25], [8500, 'g-swoosh-sound-effects-1', 0.25], [13200, 'g-swoosh-sound-effects-1', 0.25], [14750, 'g-ding-sfx', 0.35]],
   segs: [[12.3, 13.6, Z, 45], [5.0, 6.2, Z], [3.0, 4.3, OB, 62], [14.5, 15.8, Z], [19.2, 20.6, Z], [28.0, 30.0, Z], [32.3, 33.8, Z], [21.0, 22.6, OB], [39.2, 40.8, Z, 55], [51.8, 53.3, OB], [47.6, 50.0, Z, 40]],
   lines: [[100, 'why is nobody talking about this DOLL'], [3850, "she's PREGNANT"], [5150, 'and the baby comes out in a little JELLY sack'],
     [10050, 'then her belly FLIPS inside'], [11650, "and she's BACK in one second"], [14750, 'tag someone who needs her']],
