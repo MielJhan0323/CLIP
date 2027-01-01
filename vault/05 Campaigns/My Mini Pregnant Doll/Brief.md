@@ -17,3 +17,9 @@
 
 ## Demo MmLabour (2027-01-01) — `src/campaigns/mymini/mm.tsx` (`makeMm`)
 TIMSTANCE2 recipe on doll footage: awkward + green flash at 0 → fahhh + red on "WAIT... WHERE'S KEN" → vine boom + red + punch on "IT'S A BABY" → 0.5× replay on Let Me Know slowed → typed *bounced back in 1 second* → tuco + red + slam "WHO'S THE DAD?" 👀. Title small white below the My Mini logo (top 400, never over the logo). 18.7 s. Status: sent, awaiting feedback.
+
+## ⭐ STYLE RULE (user 2027-01-01): SOFT, like the reference folder — NOT the Tim/TIMSTANCE2 recipe
+"dont make it like tim and others make it a softer approach like the reference folder". Overrides the default formula + TEXTPRO for this campaign.
+Template `makeSoft` (mm.tsx): one small white lowercase caption held all clip (Montserrat 700, 50 px, top 560, iOS emoji), calm music (Blue, 0.35),
+plain hard cuts, no flashes / tints / punch / meme SFX / typed lines / slam; only a soft pop on the baby coming out. Arc: pregnant → sac → baby out → holds baby. ~15–17 s.
+Demo MmSoft = "wait for the way she holds her baby at the end 🥹", 16.7 s. Status: sent, awaiting feedback. (MmLabour = rejected style.)

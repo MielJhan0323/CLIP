@@ -59,3 +59,26 @@ export const MM_LABOUR = makeMm({src: 'mymini/zuru_official.mp4', title: 'shorte
     [32.3, 34.3, 1, "IT'S A BABY"], [29.6, 31.1, 0.5, 'ONE MORE TIME'], [39.2, 41.2, 1, '*bounced back in 1 second*'], [48.0, 50.9]],
   green: [0], fah: 3600, boom: 8800, pop: 5700, end: "WHO'S THE DAD?", endEmoji: '1f440'});
 export const MmLabour = MM_LABOUR.Comp;
+
+// SOFT style (user 2027-01-01: "don't make it like Tim, softer like the reference folder"): one small white caption held all clip, calm music,
+// plain hard cuts, no flashes / meme SFX / big text / punch. Only sound besides music = a soft pop on the sac (ASMR, brief hook "popping the sac").
+type SoftCfg = {src: string; caption: string; emoji: string; segs: [number, number][]; music: [string, number, number?]; pop?: number};
+export const makeSoft = (c: SoftCfg) => {
+  const starts: number[] = []; let acc = 0;
+  c.segs.forEach(([a, b]) => { starts.push(acc); acc += (b - a) * 1000; });
+  const total = acc;
+  const Comp = () => <AbsoluteFill style={{background: '#000'}}>
+    {c.segs.map(([a, b], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={f(starts[i] + (b - a) * 1000) - f(starts[i])}>
+      <OffthreadVideo src={staticFile(c.src)} trimBefore={Math.round(a * FPS)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence>)}
+    <div style={{position: 'absolute', left: 90, right: 90, top: 560, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 700, fontSize: 50, lineHeight: '62px', color: 'white',
+      textShadow: '0 0 2px rgba(0,0,0,0.9), 0 2px 8px rgba(0,0,0,0.6)'}}>{c.caption}
+      <Img src={staticFile(`emoji-ios/${c.emoji}.png`)} style={{width: 50, height: 50, marginLeft: 8, verticalAlign: '-9px'}} /></div>
+    <Audio src={staticFile(`music/${c.music[0]}`)} trimBefore={Math.round((c.music[2] ?? 0) * FPS)} volume={(fr) => c.music[1] * Math.min(1, fr / 9, (f(total) - fr) / 24)} />
+    {c.pop !== undefined && <SfxTrack list={[sfx('g-pop-mouth-pop-bottle', c.pop, 0.3)]} />}
+  </AbsoluteFill>;
+  return {Comp, total};
+};
+// Soft demo — doc format #5 ("the way she holds her baby at the end") + curiosity tail; arc = pregnant → sac → baby out → holds baby (every ref's arc)
+export const MM_SOFT = makeSoft({src: 'mymini/zuru_official.mp4', caption: 'wait for the way she holds her baby at the end', emoji: '1f979', music: ['blue-yung-kai.mp3', 0.35],
+  segs: [[12.3, 14.0], [14.5, 16.0], [19.2, 21.2], [27.5, 31.2], [32.3, 34.8], [45.0, 47.0], [47.6, 50.9]], pop: 1700 + 1500 + 1000 + 3700 * 0.8});
+export const MmSoft = MM_SOFT.Comp;
