@@ -24,3 +24,6 @@
   → BEAST_TRICK full 0–20 s linear; BEAST_QUIT (15 s source) dropped for BEAST_CHESS (e2_11 45.4–53.2 "trapdoor chess, you're the pieces" + e2_14, 30.9 s).
 - ⭐ 2027-01-01 user: "way too zoomed + bad clip choice, not hooked. Magnus appears — have that cameo, build up to it for most of the video." → RULES: (1) cameo/celebrity = the clip; build up, reveal at ~70%, riser in the pause before. (2) less zoom: new `wideK: 0.8` in mk (like sample vid #3: wider shot + blurred copy behind). Use wideK on all new Beast clips.
   → BEAST_MAGNUS (e2_12 14.8→43.6 linear, 27.3 s, reveal 33.95 s src). Chess clip (BEAST_CHESS) rejected as a weak pick.
+- ⭐ 2027-01-01 user: STOP AI-sounding descriptive hooks. Title = short suspense line that hints, never explains (≤6 words): "he was watching the whole time 😭", "he was the secret mastermind", "he manipulated him into losing". No "X does Y while Z" descriptions. Magnus title → "He was watching the whole time 😭".
+- 2027-01-01 user "more beast games": BEAST_CULT (e3_7, 25.5 s: tour → "weird stuff going on here" → "looked like a cult") + BEAST_DIRTY (e3_6, 26.5 s: "you guys are my family" → "play dirty… take out the laundry"). Both wideK 0.8, linear, suspense-hint titles.
+- Used now also: e1_2x e3_4 e2_chess e3_6 e3_7. Skipped: e1_11 (only ~10 s of speech), e1_12 (rules explainer), e1_3 (= bg_flags).
