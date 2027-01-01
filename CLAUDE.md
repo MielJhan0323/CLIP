@@ -18,6 +18,7 @@
 - **Bad Taste ⭐ WINNER = BT_WORMS v6** (`src/campaigns/modo/modo.tsx`, recipe at bottom of `vault/05 Campaigns/Bad Taste/Brief.md`).
 - **UEFN (Sydeon/QJ/Masayoshi) = UEFN MANUAL** in `vault/05 Campaigns/UEFN Sydeon QuarterJade Masayoshi/Brief.md`; template `SYBUILD` (fn.tsx). Sound + white flash on every cut, a sound on every funny line, no logos.
 - **My Mini Pregnant Doll** = `vault/05 Campaigns/My Mini Pregnant Doll/Brief.md`; template `makeSoft` (`src/campaigns/mymini/mm.tsx`) — SOFT/showcase style like the ref folder + kid-friendly music from `public/music/kids/` (user 01-01), NOT Tim/TIMSTANCE2/TEXTPRO. Never reuse UGC creator clips; official/asset-pack footage only.
+- **Howard Lutnick** = `vault/05 Campaigns/Howard Lutnick/Brief.md`; template `makeLut` (`src/campaigns/lutnick/lutnick.tsx`) — 30–90 s, calm, positive, white-box hook + clean captions; NO TIMSTANCE2/TEXTPRO/meme SFX/flashes (client brief bans drama edits).
 - **Tim ⭐ WINNER = TIMSTANCE2 recipe** (`vault/05 Campaigns/TimTheTatman FortniteFP/Brief.md`, bottom): copy the ref 1:1, awkward→fahhh→vine boom→tuco, no chopped words, ~1 s of dead time max.
 - Setup (fresh container): see `vault/03 Workflow/WORKFLOW (follow this).md` step 1. Never bypass YouTube bot check.
 

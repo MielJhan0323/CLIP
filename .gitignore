@@ -58,3 +58,6 @@ public/v1231/
 refs/mymini/*.mp4
 refs/mymini/*.webm
 public/mymini/
+
+# Howard Lutnick source video (large), keep local only
+public/lutnick/

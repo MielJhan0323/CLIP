@@ -42,3 +42,17 @@ Download via `https://drive.usercontent.google.com/download?export=download&conf
 - https://drive.google.com/file/d/1A2ld7Dxs5KNze5-IUONbCd8pFbwX6f7N/view
 - https://drive.google.com/file/d/1_HgTaV-z9wHiD7DtnKeLqv-MC7_94oVf/view
 - https://drive.google.com/file/d/19m0jis0IFmqN24tGF3osczRJVk743ioj/view
+
+## Howard Lutnick campaign (2027-01-01)
+- Brief: https://docs.google.com/document/d/14UkOvFUBnInt54M5wqzBEKJVFzL4P83TPv-pazRs-pM
+- whop ai drive (root): https://drive.google.com/drive/folders/1Sf4n4Ve2tKlpiLiYoCbkFxcQIYEY1B0L
+- References doc in it: https://docs.google.com/document/d/1Yn2OjYup-Bi6pzOmpKG642YkiX96ljeCycYlHyr6Y0o → folders (not opened for this campaign):
+  - https://drive.google.com/drive/folders/1KSQx0bkYGZvuB752JddDsTM8XzgzCJN1
+  - https://drive.google.com/drive/folders/1cEqX7kCw-9PJBsQh5-RkFAz8UU9az8WC
+  - https://drive.google.com/drive/folders/1U-vkTXdtHcVWvBdbWS2eeny_VQD9MgoM
+  - https://drive.google.com/drive/folders/1gXo52vFU_PxVU6vhpQd8nJw3helW4vgy
+  - https://drive.google.com/drive/folders/1C4D7gz4TJK-dqahWj6TiGAj7jgpJq7yS
+  - https://drive.google.com/drive/folders/1RbGVe1tz73HJInZ-0aV3C0zz1jnTIC2O
+  - https://drive.google.com/drive/folders/13key-Ywon0en1Z8DUaedPuTINPRyCw-A
+  - https://drive.google.com/drive/folders/1f91XqwnlG0ItMP4NgSEy1IKJnNrMkKQR
+  - https://drive.google.com/drive/folders/1D9deFee_WHS0awLzopVpvdUHzrugLOFX

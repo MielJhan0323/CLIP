@@ -1,0 +1,36 @@
+# Howard Lutnick (Content Rewards, added 2027-01-01)
+Brief: https://docs.google.com/document/d/14UkOvFUBnInt54M5wqzBEKJVFzL4P83TPv-pazRs-pM · Refs: `refs/lutnick/` · Template: `makeLut` in `src/campaigns/lutnick/lutnick.tsx`
+Pay $1.35 CPM · $7,000 budget · max $400/clip · min $2.70 at 2,000 views · TikTok or Instagram. IG also needs the analytics form https://forms.gle/1gC92YWnatTLD44A8 (insights screenshot) or no payout.
+
+## Must
+- **30–90 s** (not our usual 15–22 s). Only the 3 source videos. Howard is the main talker. One story that stands alone. English.
+- Hook text on screen in the first second. Captions the whole clip. Paid partnership label ON (Instagram) + each platform's paid-content rules.
+- Calm music or none. No sad/scary music, no fast "drama" edits. Never change his meaning or splice words into a new sentence.
+- Positive angle: leadership, resilience, generosity, loyalty, crediting others.
+## Never
+- Villain / ruthless / bully framing, "questionable but here's why", leading with allegations or hostile questions, "destroyed / crushed / humiliated", tragedy as promo.
+- Attacks on a named person, party or politician. Moments where the hosts do most of the talking.
+- **Do not clip:** Part 1 50:28–56:40 · All-In 41:30–43:30, 1:10:34–1:22:49, 1:35:00–1:36:32.
+- Rejected: <30 s or >90 s, other footage, no hook/captions, **"AI edited videos"**, botted views, <0.8 % engagement, IG without the form.
+- **This campaign overrides the repo default:** no TIMSTANCE2, TEXTPRO, meme SFX, flashes or pitch-up here.
+
+## Footage (YouTube bot check blocks the cloud box → user uploads the file)
+- Part 1 https://www.youtube.com/watch?v=BkAVV7RiGwc · Part 2 https://www.youtube.com/watch?v=PG74X8-tydY (transcript saved next to this note) · All-In https://www.youtube.com/watch?v=182ckTL2KBA
+  (Part 2 title confirmed; Part 1 / All-In assumed from the order in the brief.)
+
+## Approved moments
+- Done as client examples: P2 8:33–8:38 + 7:53–9:10 (never leaving) · P2 28:27–29:53 (they saved my life) · P2 21:44–22:40 (killed with kindness) · All-In 1:37:33–1:38:16 (family first)
+- Part 1: 5:10–5:42 mom's lesson · 17:39–19:24 intern notes · 49:35–50:21 "hire everybody you love" (stop at 50:21)
+- Part 2: 1:11–2:10 dinner, doubled execs' stake (stop 2:10) · 14:29–14:58 money to families · 17:49–18:22 hired 4,000 · 19:17–20:11 Microsoft/Cisco helped · 31:14–33:13 pivot · 42:41–43:27 great at one thing
+- All-In: 1:38:08–1:39:12 four kids. (Moments under 30 s need the lines around them.)
+
+## Style
+- Client examples (all 4): full-screen 9:16 on his face, 2–4 line white-box hook held all clip at the top, 2–3 word Montserrat caps with the spoken word yellow, small "Howard Lutnick | US Commerce Secretary" under it. Cuts only on source cuts.
+- Ref 2 "Timing is everything" (user, 43.7 s): opens straight on borrowing money from everyone → all lost → one friend's options hit → everyone repaid → moral. One-word captions, key words green/red/yellow, gentle zoom steps, one green market b-roll, 2 cutaways to Gary. Its hook ("$1 Million Mistake… Brutal Lesson") is negative and the b-roll is outside footage → do not copy those two.
+- Ref 1 "$100M bonus" (user, 21.5 s): opens on "$100 million → $1 million bonus", payoff = friend's $1,250 bonus. Hook box sits above the captions for the first 5 s only, name line swaps when Gary talks. Too short here (30 s minimum) and "got robbed, whose side" is debate bait → only usable with more of the story and a positive hook.
+- Neither ref moment is in Part 2 or on the brief's approved list. Same moment again: at most once every 2 batches (user).
+
+## Log
+| clip | moment | status |
+|---|---|---|
+| Lut87 | 1987 crash story (ref 2), Part 1 | template + captions ready, waiting for footage: cut the moment to `public/lutnick/87.mp4`, redo word times + `shots` on it |
