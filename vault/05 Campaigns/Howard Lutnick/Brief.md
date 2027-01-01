@@ -35,6 +35,7 @@ Pay $1.35 CPM · $7,000 budget · max $400/clip · min $2.70 at 2,000 views · T
 |---|---|---|
 | Lut87 | 1987 crash story (ref 2), Part 1 43:02–44:25, 55 s | demo sent 01-01 from the 720p source (draft from 144p before it), awaiting user feedback |
 
+- **No `finish_4k.sh` here**: its sharpening makes his skin look painted/AI, and the brief rejects AI-looking edits. Deliver the plain 1080p render + loudnorm -14.
 - Sources: 720p works (1080p better); 144p/240p is too soft. Keep crop zoom ≤ 1.22 on 720p.
 - **Next idea:** All-In 1:39:40–1:41:30, "the teacher doesn't like me" lesson (respect the people fighting for you; credits his wife). Not on the approved list, outside do-not-clip. Better than the approved "four kids" part, where the hosts talk a lot and wide shots leave him tiny.
 - Title used: "He Borrowed From Everyone In 1987… Then Paid Them All Back"
