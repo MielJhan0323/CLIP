@@ -14,3 +14,7 @@
 - 12-19 user: vine boom = user file public/sfx/user-vine-boom.mp3 (bass-boosted one is wrong). Titles SHORT (≤ ~8 words) with MULTIPLE highlight colours via `tparts` (red/blue/green/orange/purple). No bg music for now.
 - 12-19 user: NO punch-in pulses on Beast clips (looked like jumping/pulsating) → punch: [] everywhere; keep only the opening zoom-out.
 - 12-19 user: NEVER frame a wall/gap while someone talks. Check every shot with YuNet face detector (scratchpad reframe.py, /tmp/yunet.onnx) + old/new box sheet; object/view shots (boulder, heart smash, wheel, operation board) stay on the object.
+- 2027-01-01: Drive folder downloads again (gdown --folder, all 47 files). Transcripts: scratchpad bg/tx.json (base.en, word times). OpenCV 5 breaks face_track.py → `pip install "opencv-python-headless<5"`.
+- 2027-01-01 user: "new unique hype vids, add your own kick" → BEAST_BITE (e1_8: money hook "every bite = $8,000 for charity" first, then the infinite Starbucks hype; kick = green flash + typed *$8,000 PER BITE* + money sfx; whisper brand words fixed: Jack Link's / Feastables / Beast City)
+  + BEAST_ARROW (e1_6: blindfolded puzzle while rivals shoot arrows; riser → hit at 19.25 s = red flash + B&W + red ring on the puzzle + vine boom). Crop cx must stay 303–1617 at k 1.78 (else black strip at the edge).
+- Used clips so far: e1_5 e1_6 e1_8 e1_9 e2_1 e2_4 e2_5 e2_8 e2_10 e2_12 e2_13 e3_1 e3_3 e3_5 e3_12 + bg_*. Still free: e1_2 (slapbox, 13 s), e1_4, e1_12, e2_14, e3_2, e3_4 (trust no one), e3_10.
