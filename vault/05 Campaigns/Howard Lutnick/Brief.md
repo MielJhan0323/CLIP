@@ -1,6 +1,6 @@
 # Howard Lutnick (Content Rewards, added 2027-01-01)
 Brief: https://docs.google.com/document/d/14UkOvFUBnInt54M5wqzBEKJVFzL4P83TPv-pazRs-pM · Refs: `refs/lutnick/` · Template: `makeLut` in `src/campaigns/lutnick/lutnick.tsx`
-Pay $1.35 CPM · $7,000 budget · max $400/clip · min $2.70 at 2,000 views · TikTok or Instagram. IG also needs the analytics form https://forms.gle/1gC92YWnatTLD44A8 (insights screenshot) or no payout.
+Pay $1.35 CPM · $7,000 budget · max $400/clip · min $2.70 at 2,000 views · TikTok, Instagram or YouTube Shorts (YouTube confirmed by user 01-01). IG also needs the analytics form https://forms.gle/1gC92YWnatTLD44A8 (insights screenshot) or no payout.
 
 ## Must
 - **30–90 s** (not our usual 15–22 s). Only the 3 source videos. Howard is the main talker. One story that stands alone. English.
