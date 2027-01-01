@@ -1,3 +1,4 @@
+import {MM_LABOUR, MmLabour} from './campaigns/mymini/mm';
 import {MemeSon, MEME_SON_S} from './campaigns/shared/MemeSon';
 import {Neon, NEON_MS} from './campaigns/shared/NeonTrailer';
 import {RobloxEmpty, RT_FPS, RT_TOTAL} from './campaigns/shared/RobloxEmpty';
@@ -771,6 +772,7 @@ export const RemotionRoot = () => (
     ['JorhoTigerGift', JorhoTigerGift, TIGER_J_MS], ['JorhoEnters', JorhoEnters, ENTERS_J_MS], ['JorhoV2Celly', JorhoV2Celly, V2_CELLY_MS], ['JorhoTicketLight', JorhoTicketLight, TICKET_J_MS], ['JorhoFormulaAnt', JorhoFormulaAnt, FORMULA_MS], ['JorhoNbaGoat', JorhoNbaGoat, NBAGOAT_MS], ['JorhoPlaybookDemo', JorhoPlaybookDemo, PLAYBOOK_DEMO_MS], ['JorhoLeftyVO', JorhoLeftyVO, LEFTY_VO_MS],
     ['B7NbaGoat', B7NbaGoat, B7_NBA_MS], ['B7Peyton', B7Peyton, B7_PEYTON_MS], ['B7Redeem', B7Redeem, B7_REDEEM_MS], ['B7Golf', B7Golf, B7_GOLF_MS], ['B7Coen', B7Coen, B7_COEN_MS]] as const).map(([id, C, ms]) => (
     <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />))}
+        <Composition id="MmLabour" component={MmLabour} fps={30} width={1080} height={1920} durationInFrames={Math.round((MM_LABOUR.total / 1000) * 30)} />
         <Composition id="MemeSon" component={MemeSon} durationInFrames={Math.round(MEME_SON_S * 30)} fps={30} width={1080} height={1920} />
     </>
 );

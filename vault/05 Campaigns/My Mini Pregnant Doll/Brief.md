@@ -1,0 +1,19 @@
+# My Mini Pregnant Doll (Clip Influence, ZURU) — brief 2027-01-01
+- Guidelines doc: https://docs.google.com/document/d/1lh8GkQg31axwGc0x-2vN_pImzw7-Oz_mFeWrLM31ULw (tabs: Guidelines + Strategy & Inspiration)
+- Clip examples doc: https://docs.google.com/document/d/1UPBtDKBhEj4d9Q9c_0kO9EZB9EgdwBIihicI5wwebSI
+- Asset pack (Drive): https://drive.google.com/drive/folders/1nG_zobXpLSuC8syNmyjvFCNiwfc5SSqz — IMAGES (21), MORE PREG DOLL VIDS (14 raw .MOV = usable footage), VIDEOS (141 UGC/creator TikToks = study only). ID list: gdown --folder lists them; direct download hit Drive quota 2027-01-01 (retry later / ask user to upload).
+- MUST: #myminipregnantdoll · tag @mymini_official (TT/IG) / @mymini (YT) · hook text on screen first seconds · no typos · 30%+ US · no editor/AI watermarks · ≥0.20% engagement.
+- Recommended tags: #pregnantdoll #pregnancydoll #mymini #myminibaby #myminiunhinged
+- BANNED: re-using UGC creators' content (the VIDEOS folder / doc examples) · teen pregnancy · alcohol/smoking/unsafe pregnancy · calling the doll gross or bad for kids · anything negative about race · Barbie/Bratz/Miniverse/Haven names or tags in posts.
+- Tone: bold + cheeky, always positive. Treat her like a character with a life, not a product. Dolls: Nicky (black hair), Maria (brown), Brittany (blonde).
+- Viral angles: "pregnant doll", "who's the father", "where's ken", "fastest birth ever", "bounced back in a second", POVs, trending sounds, tag-a-friend, name the baby, gender reveal, guess boy/girl.
+- Hooks list (brief): Don't freak out… we're having a BABY · My doll had a baby before I did · Went to Target for milk, came out a mum · Shortest labour in history · Secret Santa got me a baby · Popping the sac ASMR · Who's the dad? Wrong answers only · Help me name my baby · Called in sick because my doll's in labour · Gender reveal · This is your sign to become a mini mum · Guess boy or girl before the end · Storytime: mum in 5 seconds · Rate my birth plan · Deliver my future child with me.
+
+## Ref analysis (15 refs, 2027-01-01, local `refs/mymini/`, sheets `refs/mymini/sheets/`)
+- 8–15 s, one small white TikTok caption (POV / relatable / "the way she holds her baby at the end"), held all clip, no heavy edit.
+- Trending sound or no voice; ASMR close-ups (sac pop, baby out); belly close-up → baby out → she holds baby = the arc every winner uses.
+- Doll acted as a person (car, tractor, therapist skit) wins on meme pages; unboxing/haul = lower energy.
+- Official ZURU post (`public/mymini/zuru_official.mp4`, 51 s, no audio) = box → standing pregnant → lying → sac close-up → baby out → flat belly → bunny suit → holding baby. Allowed (brand content, not UGC).
+
+## Demo MmLabour (2027-01-01) — `src/campaigns/mymini/mm.tsx` (`makeMm`)
+TIMSTANCE2 recipe on doll footage: awkward + green flash at 0 → fahhh + red on "WAIT... WHERE'S KEN" → vine boom + red + punch on "IT'S A BABY" → 0.5× replay on Let Me Know slowed → typed *bounced back in 1 second* → tuco + red + slam "WHO'S THE DAD?" 👀. Title small white below the My Mini logo (top 400, never over the logo). 18.7 s. Status: sent, awaiting feedback.
