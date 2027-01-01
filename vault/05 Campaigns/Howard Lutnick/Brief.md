@@ -33,9 +33,12 @@ Pay $1.35 CPM · $7,000 budget · max $400/clip · min $2.70 at 2,000 views · T
 ## Log
 | clip | moment | status |
 |---|---|---|
-| Lut87 | 1987 crash story (ref 2), Part 1 43:02–44:25, 55 s | demo sent 01-01 from the 720p source (draft from 144p before it), awaiting user feedback |
+| Lut87 v2 | 1987 crash story (ref 2), Part 1 43:02–44:25, 55 s | v2 sent 01-01 in ref 2 style (user asked to copy its text position, music style and b-roll), awaiting feedback. v1 = client-example layout |
 
 - **No `finish_4k.sh` here**: its sharpening makes his skin look painted/AI, and the brief rejects AI-looking edits. Deliver the plain 1080p render + loudnorm -14.
 - Sources: 720p works (1080p better); 144p/240p is too soft. Keep crop zoom ≤ 1.22 on 720p.
 - **Next idea:** All-In 1:39:40–1:41:30, "the teacher doesn't like me" lesson (respect the people fighting for you; credits his wife). Not on the approved list, outside do-not-clip. Better than the approved "four kids" part, where the hosts talk a lot and wide shots leave him tiny.
-- Title used: "He Borrowed From Everyone In 1987… Then Paid Them All Back"
+- Title used: "He Borrowed Money From Everyone… Then October 1987 Happened"
+- **User rules (01-01), every Lutnick clip:** copy ref 2's layout (now built into `makeLut`): one-word captions at mid-frame under the chin with coloured key words, 2-line white hook right below them only for the first line he says. **Hook, title and caption = his first words + context (who / when), suspense only, NEVER the ending** ("paid everyone back" was a spoiler).
+- B-roll: ref 2 uses one green market graphic on "the market keeps going up". Ours is drawn in code (`MarketUp`), because stock footage breaks "only the 3 videos". Max one per clip.
+- Music: ref 2 = sustained ambient pad with slow sliding lead, soft beat enters late at the payoff. Ours = `music/ambient-316-cc0.mp3` (Freesound 353145 "316" by BuytheField, CC0): start at (78 s − payoff time) so the rhythm returns on the payoff. Gain 0.08 ≈ 15 dB under the voice.
