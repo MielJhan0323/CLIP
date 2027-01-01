@@ -1,4 +1,4 @@
-import {MM_LABOUR, MmLabour, MM_SOFT, MmSoft} from './campaigns/mymini/mm';
+import {MM_LABOUR, MmLabour, MM_SOFT, MmSoft, MM_SHOW, MmShow} from './campaigns/mymini/mm';
 import {MemeSon, MEME_SON_S} from './campaigns/shared/MemeSon';
 import {Neon, NEON_MS} from './campaigns/shared/NeonTrailer';
 import {RobloxEmpty, RT_FPS, RT_TOTAL} from './campaigns/shared/RobloxEmpty';
@@ -774,6 +774,7 @@ export const RemotionRoot = () => (
     <Composition key={id} id={id} component={C} fps={30} width={1080} height={1920} durationInFrames={Math.round((ms / 1000) * 30)} />))}
         <Composition id="MmLabour" component={MmLabour} fps={30} width={1080} height={1920} durationInFrames={Math.round((MM_LABOUR.total / 1000) * 30)} />
         <Composition id="MmSoft" component={MmSoft} fps={30} width={1080} height={1920} durationInFrames={Math.round((MM_SOFT.total / 1000) * 30)} />
+        <Composition id="MmShow" component={MmShow} fps={30} width={1080} height={1920} durationInFrames={Math.round((MM_SHOW.total / 1000) * 30)} />
         <Composition id="MemeSon" component={MemeSon} durationInFrames={Math.round(MEME_SON_S * 30)} fps={30} width={1080} height={1920} />
     </>
 );

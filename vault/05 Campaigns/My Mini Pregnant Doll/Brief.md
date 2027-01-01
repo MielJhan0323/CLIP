@@ -23,3 +23,12 @@ TIMSTANCE2 recipe on doll footage: awkward + green flash at 0 → fahhh + red on
 Template `makeSoft` (mm.tsx): one small white lowercase caption held all clip (Montserrat 700, 50 px, top 560, iOS emoji), calm music (Blue, 0.35),
 plain hard cuts, no flashes / tints / punch / meme SFX / typed lines / slam; only a soft pop on the baby coming out. Arc: pregnant → sac → baby out → holds baby. ~15–17 s.
 Demo MmSoft = "wait for the way she holds her baby at the end 🥹", 16.7 s. Status: sent, awaiting feedback. (MmLabour = rejected style.)
+
+## ⭐ SHOWCASE style + kid music (user 2027-01-01, ref = official "Introducing NEW My Mini Mom & Baby Surprise", local `public/mymini/official_mombaby.mp4`)
+"i need more kid friendly bg music like this and basic editing like this reference showcasing doll features and models".
+- BASIC edit: show the 3 models (lineup shot 3.0–4.6 s keeps the ad's own "Born to be besties 💕"), then the features in order: box → doll standing → tummy opens → tiny baby inside → outfit → mum holds baby.
+  One small white line per shot (`makeSoft` per-seg text, `textTop: 250` so it never sits on the doll's face), plain cuts, no SFX.
+- MUSIC = kid-friendly only, pool `public/music/kids/`: mm-mom-baby (user, the ad's track), mm-tiny-baby (user, 15.4 s), + Kevin MacLeod (CC BY 4.0 → add
+  "Music: Kevin MacLeod (incompetech.com), CC BY 4.0" to the description when used): carefree, wallpaper, life-of-riley, happy-alley, merry-go, sunshine-a, jaunty-gumption.
+  Older kid-safe ones: Fluffing_a_Duck, Monkeys_Spinning_Monkeys, joyful-chess-guide. Rotate, never the same bed twice in a batch.
+- Demo MmShow (15.9 s, mm-mom-baby). Status: sent, awaiting feedback.
