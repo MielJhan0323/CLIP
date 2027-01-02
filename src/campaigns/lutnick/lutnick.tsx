@@ -6,16 +6,24 @@ import {loadFont} from '@remotion/fonts';
 import {FPS} from '../../e3/kit';
 import {buildPhrases} from '../shared/PhraseCaps';
 import W87 from './lut_87.words.json';
+import WB from './lut_bonus.words.json';
+import WI from './lut_intern.words.json';
 
 loadFont({family: 'Montserrat', url: staticFile('fonts/montserrat-var-normal.ttf'), weight: '100 900'});
 loadFont({family: 'InterHook', url: staticFile('fonts/inter-latin-700-normal.woff2'), weight: '700'});
 
 type Word = {text: string; startMs: number; endMs: number};
 type Shot = [from: number, cx: number, cy: number, zoom?: number, name?: string]; // source sec, face centre 0-1, name = someone else on screen
-type Cfg = {src: string; hook: [text: string, color?: string][][]; hookEnd: number; segs: [number, number][]; shots: Shot[]; words: Word[]; keys: Record<string, string>;
+type Cfg = {src: string; hook: [text: string, color?: string][][]; hookEnd: number; segs: [number, number][]; shots: Shot[]; words: Word[];
   chart?: [number, number]; music: [file: string, volume: number, from: number]}; // hookEnd, chart = source sec
 const HOWARD = 'Howard Lutnick  |  US Commerce Secretary';
 const G = '#1EF04A', R = '#FF3434', Y = '#F7F72E', C = '#2FE6E6';
+
+// caption colours, all clips: green money/wins, red losses, yellow story words
+const KEYS: Record<string, string> = {BORROWING: Y, BORROWED: Y, MONEY: G, "MONEY'S": G, MAY: C, JUNE: '#FF5FB0', JULY: '#4AA8FF', GRANDFATHER: Y, MARKET: Y, HIGHS: G, TOTALLY: Y, BROKE: R, GONE: R, CRASH: R, CRASHES: R, BREAKS: R,
+    OCTOBER: Y, STOCKBROKER: Y, CALIFORNIA: C, HIT: G, EARNED: G, PAY: Y, LOST: R, '10,000': G, BUCKS: G, '10': G, KILLED: G, RENT: R, TIMING: Y, EVERYTHING: Y,
+  HUNDRED: G, MILLION: G, BILLION: G, DOLLARS: G, DOUBLES: G, BONUS: G, '$1,250': G, BURLINGTON: C, DUPONT: C, SPLIT: Y, STOCK: Y, FRIENDS: Y, '25': Y, '1983': C, '86': C,
+  BOSS: Y, NOTES: C, NOTE: C, OFFICE: Y, NEVER: R, LAST: Y, EVERY: G, SUMMER: C, JOB: G, '250': G, WEEK: G, DEPOSIT: Y, BANK: G, COLLEGE: C, SCHOOL: C, STOP: R, KEEP: G, KEPT: G, PAYING: G, SEMESTER: Y, TABLE: Y, HULK: G};
 
 // Drawn here, not stock video: the brief rejects any footage from outside the 3 podcasts.
 const MarketUp: React.FC<{t: number}> = ({t}) => {
@@ -49,7 +57,7 @@ export const makeLut = (c: Cfg) => {
         <OffthreadVideo src={staticFile(c.src)} trimBefore={Math.round(a * FPS)} style={{position: 'absolute', width: vw, height: vh, maxWidth: 'none', left: fit(540 - cx * vw, 1080 - vw), top: fit(600 - cy * vh, 1920 - vh)}} /></Sequence>)}
       {chart && <MarketUp t={src - c.chart![0]} />}
       {w && <div style={{position: 'absolute', left: 0, right: 0, top: 975, textAlign: 'center', fontWeight: 900, fontSize: 70, lineHeight: '84px', letterSpacing: '-0.045em', textTransform: 'uppercase',
-        color: c.keys[w.toUpperCase()] ?? '#fff', textShadow: '0 5px 6px rgba(0,0,0,0.75), 0 0 14px rgba(0,0,0,0.55)'}}>{w}</div>}
+        color: KEYS[w.toUpperCase()] ?? '#fff', textShadow: '0 5px 6px rgba(0,0,0,0.75), 0 0 14px rgba(0,0,0,0.55)'}}>{w}</div>}
       {hookOn && <div style={{position: 'absolute', left: 0, right: 0, top: 1098, display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: 'InterHook', fontWeight: 700, fontSize: 54, letterSpacing: '-0.035em'}}>
         {c.hook.map((l, i) => <div key={i} style={{background: '#fff', color: '#000', lineHeight: '66px', padding: '0 20px', marginTop: i ? -2 : 0, borderRadius: 14, whiteSpace: 'pre'}}>{l.map(([t, col], n) => <span key={n} style={{color: col}}>{t}</span>)}</div>)}</div>}
       {!chart && <div style={{position: 'absolute', left: 0, right: 0, top: hookOn ? 1244 : 1066, textAlign: 'center', fontWeight: 600, fontSize: 25, color: '#fff', textShadow: '0 0 4px #000, 0 2px 6px rgba(0,0,0,0.9)'}}>{name ?? HOWARD}</div>}
@@ -68,8 +76,26 @@ export const LUT_87 = makeLut({src: 'lutnick/87.mp4', hookEnd: 5, chart: [13.05,
   segs: [[0.7, 4.6], [5.62, 8.55], [13.05, 16.65], [17.3, 33.97], [36.5, 38.45], [42.35, 55.95], [56.1, 60.05], [60.6, 66.15], [80.05, 82.95]],
   shots: [[0, 0.55, 0.25, 1.1], [5.6, 0.555, 0.24, 1.22], [13, 0.54, 0.29, 1.1], [17.3, 0.52, 0.31, 1.22], [18.23, 0.55, 0.35, 1], [20.37, 0.54, 0.27, 1.22], [25.6, 0.56, 0.25, 1.1], [33.1, 0.56, 0.33, 1],
     [36.5, 0.52, 0.27, 1.22], [42.3, 0.53, 0.26, 1.1], [50, 0.56, 0.26, 1.1], [55.93, 0.31, 0.42, 1.05, GV], [60.27, 0.57, 0.26, 1.15], [80, 0.55, 0.31, 1.15], [81.3, 0.32, 0.42, 1.05, GV], [82.87, 0.54, 0.31, 1.15]],
-  keys: {BORROWING: Y, BORROWED: Y, MONEY: G, "MONEY'S": G, MAY: C, JUNE: '#FF5FB0', JULY: '#4AA8FF', GRANDFATHER: Y, MARKET: Y, HIGHS: G, TOTALLY: Y, BROKE: R, GONE: R, CRASH: R, CRASHES: R, BREAKS: R,
-    OCTOBER: Y, STOCKBROKER: Y, CALIFORNIA: C, HIT: G, EARNED: G, PAY: Y, LOST: R, '10,000': G, BUCKS: G, '10': G, KILLED: G, RENT: R, TIMING: Y, EVERYTHING: Y},
   // pad-only breakdown (62-78 s of the track) sits under the lead-up, rhythm returns on "and it hit"
   words: W87, music: ['ambient-316-cc0.mp3', 0.08, 40]});
 export const Lut87 = LUT_87.Comp;
+
+// $100M bonus (user's ref 1). bonus.mp4 = Part 1 cut at 39:54.0-40:42.0. The unclear line at 37.4-38.5 is left out.
+export const LUT_BONUS = makeLut({src: 'lutnick/bonus.mp4', hookEnd: 7, chart: [17.75, 19.4],
+  hook: [[['His Boss Let Him Invest '], ['$100M', '#12C23F']], [['Then Came '], ['Bonus Day', '#E01515']]],
+  segs: [[2.6, 4.4], [4.8, 12.4], [12.95, 17], [17.75, 19.45], [20.05, 23.2], [24.75, 28.1], [29.1, 30.05], [30.5, 37.4], [38.46, 44.16]],
+  shots: [[0, 0.61, 0.33, 1], [4.7, 0.57, 0.27, 1.1], [12.9, 0.53, 0.29, 1.22], [14.5, 0.58, 0.34, 1], [17.63, 0.54, 0.25, 1.1], [20, 0.54, 0.26, 1.22], [24.7, 0.53, 0.27, 1.1], [29, 0.52, 0.28, 1.22],
+    [30.43, 0.63, 0.34, 1], [33.27, 0.55, 0.25, 1.1], [37.3, 0.28, 0.45, 1.1, GV], [41.23, 0.53, 0.27, 1.15]],
+  words: WB, music: ['ambient-vibes-cc0.mp3', 0.08, 0]});
+export const LutBonus = LUT_BONUS.Comp;
+
+// Intern notes to the boss (approved list, Part 1 17:39-19:24). intern.mp4 = Part 1 cut at 17:52.0-19:30.0. Skips the host's swearing aside.
+export const LUT_INTERN = makeLut({src: 'lutnick/intern.mp4', hookEnd: 7.4,
+  hook: [[['He Kept Writing His '], ['Boss Notes', '#12C23F']], [['Then His '], ['Last Day', '#E01515'], [' Came']]],
+  segs: [[2.4, 7.35], [7.5, 9.45], [10.15, 16.42], [36.5, 40.78], [41.5, 48.6], [54.6, 57.7], [58.4, 62.9], [64.65, 65.8], [67.2, 68.85], [69.7, 75.55], [75.92, 77.35], [77.58, 79.35],
+    [81.05, 82.55], [83, 85], [85.7, 86.95], [87.7, 88.85], [89.3, 95.6]],
+  shots: [[0, 0.6, 0.26, 1.1], [7.5, 0.6, 0.28, 1.22], [10, 0.6, 0.3, 1.1], [36.4, 0.61, 0.3, 1.22], [41.4, 0.61, 0.29, 1.1], [54.5, 0.62, 0.33, 1.22], [58.3, 0.61, 0.28, 1.1], [64.6, 0.61, 0.3, 1.22],
+    [67.1, 0.61, 0.3, 1.1], [69.6, 0.62, 0.3, 1.22], [75.9, 0.61, 0.3, 1.1], [77.37, 0.65, 0.33, 1], [80.97, 0.3, 0.42, 1.05, GV], [82.57, 0.61, 0.28, 1.22], [85.6, 0.6, 0.28, 1.1], [87.6, 0.6, 0.26, 1.22], [89.2, 0.63, 0.27, 1.1]],
+  // rhythm returns (78 s in the track) on "he kept paying me"
+  words: WI, music: ['ambient-316-cc0.mp3', 0.08, 31.6]});
+export const LutIntern = LUT_INTERN.Comp;

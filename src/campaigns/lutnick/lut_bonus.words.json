@@ -1,0 +1,702 @@
+[
+{
+"text": "single",
+"startMs": 0,
+"endMs": 280
+},
+{
+"text": "person.",
+"startMs": 280,
+"endMs": 580
+},
+{
+"text": "He",
+"startMs": 2280,
+"endMs": 2720
+},
+{
+"text": "gives",
+"startMs": 2720,
+"endMs": 2840
+},
+{
+"text": "me",
+"startMs": 2840,
+"endMs": 2960
+},
+{
+"text": "a",
+"startMs": 2960,
+"endMs": 3140
+},
+{
+"text": "hundred",
+"startMs": 3140,
+"endMs": 3360
+},
+{
+"text": "million",
+"startMs": 3360,
+"endMs": 3640
+},
+{
+"text": "to",
+"startMs": 3640,
+"endMs": 3840
+},
+{
+"text": "invest.",
+"startMs": 3840,
+"endMs": 4160
+},
+{
+"text": "He",
+"startMs": 4880,
+"endMs": 4920
+},
+{
+"text": "buys",
+"startMs": 4920,
+"endMs": 5100
+},
+{
+"text": "a",
+"startMs": 5100,
+"endMs": 5260
+},
+{
+"text": "hundred",
+"startMs": 5260,
+"endMs": 5520
+},
+{
+"text": "million",
+"startMs": 5520,
+"endMs": 5800
+},
+{
+"text": "at",
+"startMs": 5800,
+"endMs": 6060
+},
+{
+"text": "Burlington",
+"startMs": 6060,
+"endMs": 6180
+},
+{
+"text": "Northern",
+"startMs": 6180,
+"endMs": 6520
+},
+{
+"text": "Stock.",
+"startMs": 6520,
+"endMs": 6840
+},
+{
+"text": "They",
+"startMs": 7220,
+"endMs": 7380
+},
+{
+"text": "announced",
+"startMs": 7380,
+"endMs": 7660
+},
+{
+"text": "they're",
+"startMs": 7660,
+"endMs": 7880
+},
+{
+"text": "gonna",
+"startMs": 7880,
+"endMs": 7920
+},
+{
+"text": "split",
+"startMs": 7920,
+"endMs": 8140
+},
+{
+"text": "the",
+"startMs": 8140,
+"endMs": 8280
+},
+{
+"text": "company",
+"startMs": 8280,
+"endMs": 8500
+},
+{
+"text": "to",
+"startMs": 8500,
+"endMs": 8840
+},
+{
+"text": "Burlington",
+"startMs": 8840,
+"endMs": 9600
+},
+{
+"text": "Northern,",
+"startMs": 9600,
+"endMs": 10020
+},
+{
+"text": "the",
+"startMs": 10280,
+"endMs": 10400
+},
+{
+"text": "railroad,",
+"startMs": 10400,
+"endMs": 10640
+},
+{
+"text": "and",
+"startMs": 10780,
+"endMs": 10900
+},
+{
+"text": "Burlington",
+"startMs": 10900,
+"endMs": 11240
+},
+{
+"text": "resources",
+"startMs": 11240,
+"endMs": 11740
+},
+{
+"text": "the",
+"startMs": 11740,
+"endMs": 12000
+},
+{
+"text": "land.",
+"startMs": 12000,
+"endMs": 12380
+},
+{
+"text": "DuPont",
+"startMs": 13100,
+"endMs": 13520
+},
+{
+"text": "comes",
+"startMs": 13520,
+"endMs": 13860
+},
+{
+"text": "in",
+"startMs": 13860,
+"endMs": 14000
+},
+{
+"text": "and",
+"startMs": 14000,
+"endMs": 14120
+},
+{
+"text": "pays",
+"startMs": 14120,
+"endMs": 14360
+},
+{
+"text": "six",
+"startMs": 14360,
+"endMs": 15140
+},
+{
+"text": "billion",
+"startMs": 15140,
+"endMs": 15920
+},
+{
+"text": "dollars",
+"startMs": 15920,
+"endMs": 16340
+},
+{
+"text": "for",
+"startMs": 16340,
+"endMs": 16540
+},
+{
+"text": "the",
+"startMs": 16540,
+"endMs": 16680
+},
+{
+"text": "land.",
+"startMs": 16680,
+"endMs": 16940
+},
+{
+"text": "The",
+"startMs": 17740,
+"endMs": 17920
+},
+{
+"text": "stock",
+"startMs": 17920,
+"endMs": 18140
+},
+{
+"text": "goes",
+"startMs": 18140,
+"endMs": 18340
+},
+{
+"text": "up,",
+"startMs": 18340,
+"endMs": 18600
+},
+{
+"text": "doubles,",
+"startMs": 18900,
+"endMs": 19100
+},
+{
+"text": "right?",
+"startMs": 20000,
+"endMs": 20240
+},
+{
+"text": "As",
+"startMs": 20240,
+"endMs": 20500
+},
+{
+"text": "it's",
+"startMs": 20500,
+"endMs": 20720
+},
+{
+"text": "doubling",
+"startMs": 20720,
+"endMs": 20940
+},
+{
+"text": "he",
+"startMs": 20940,
+"endMs": 21140
+},
+{
+"text": "sells",
+"startMs": 21140,
+"endMs": 21380
+},
+{
+"text": "as",
+"startMs": 21380,
+"endMs": 21520
+},
+{
+"text": "fast",
+"startMs": 21520,
+"endMs": 21720
+},
+{
+"text": "as",
+"startMs": 21720,
+"endMs": 21860
+},
+{
+"text": "he",
+"startMs": 21860,
+"endMs": 21920
+},
+{
+"text": "can,",
+"startMs": 21920,
+"endMs": 22080
+},
+{
+"text": "he",
+"startMs": 22100,
+"endMs": 22160
+},
+{
+"text": "makes",
+"startMs": 22160,
+"endMs": 22320
+},
+{
+"text": "a",
+"startMs": 22320,
+"endMs": 22440
+},
+{
+"text": "hundred",
+"startMs": 22440,
+"endMs": 22620
+},
+{
+"text": "million",
+"startMs": 22620,
+"endMs": 22860
+},
+{
+"text": "dollars,",
+"startMs": 22860,
+"endMs": 23240
+},
+{
+"text": "okay?",
+"startMs": 24160,
+"endMs": 24340
+},
+{
+"text": "And",
+"startMs": 24680,
+"endMs": 24900
+},
+{
+"text": "he",
+"startMs": 24900,
+"endMs": 24960
+},
+{
+"text": "gives",
+"startMs": 24960,
+"endMs": 25100
+},
+{
+"text": "me",
+"startMs": 25100,
+"endMs": 25220
+},
+{
+"text": "a",
+"startMs": 25220,
+"endMs": 25380
+},
+{
+"text": "bonus",
+"startMs": 25380,
+"endMs": 25540
+},
+{
+"text": "of",
+"startMs": 25540,
+"endMs": 26140
+},
+{
+"text": "one",
+"startMs": 26140,
+"endMs": 27420
+},
+{
+"text": "million",
+"startMs": 27420,
+"endMs": 27780
+},
+{
+"text": "dollars.",
+"startMs": 27780,
+"endMs": 28260
+},
+{
+"text": "25",
+"startMs": 29520,
+"endMs": 29560
+},
+{
+"text": "years",
+"startMs": 29560,
+"endMs": 29780
+},
+{
+"text": "old.",
+"startMs": 29780,
+"endMs": 30020
+},
+{
+"text": "My",
+"startMs": 30580,
+"endMs": 30700
+},
+{
+"text": "friends",
+"startMs": 30700,
+"endMs": 30940
+},
+{
+"text": "are",
+"startMs": 30940,
+"endMs": 31040
+},
+{
+"text": "like,",
+"startMs": 31040,
+"endMs": 31240
+},
+{
+"text": "he",
+"startMs": 31340,
+"endMs": 31420
+},
+{
+"text": "made",
+"startMs": 31420,
+"endMs": 31640
+},
+{
+"text": "a",
+"startMs": 31640,
+"endMs": 31800
+},
+{
+"text": "hundred",
+"startMs": 31800,
+"endMs": 32060
+},
+{
+"text": "million,",
+"startMs": 32060,
+"endMs": 32360
+},
+{
+"text": "you",
+"startMs": 32480,
+"endMs": 32520
+},
+{
+"text": "only",
+"startMs": 32520,
+"endMs": 32680
+},
+{
+"text": "got",
+"startMs": 32680,
+"endMs": 32820
+},
+{
+"text": "a",
+"startMs": 32820,
+"endMs": 32960
+},
+{
+"text": "million?",
+"startMs": 32960,
+"endMs": 33220
+},
+{
+"text": "I'm",
+"startMs": 33480,
+"endMs": 33580
+},
+{
+"text": "like,",
+"startMs": 33580,
+"endMs": 33740
+},
+{
+"text": "what",
+"startMs": 33930,
+"endMs": 34040
+},
+{
+"text": "do",
+"startMs": 34040,
+"endMs": 34130
+},
+{
+"text": "you",
+"startMs": 34130,
+"endMs": 34220
+},
+{
+"text": "got?",
+"startMs": 34220,
+"endMs": 34400
+},
+{
+"text": "What",
+"startMs": 35120,
+"endMs": 35140
+},
+{
+"text": "do",
+"startMs": 35140,
+"endMs": 35200
+},
+{
+"text": "you",
+"startMs": 35200,
+"endMs": 35480
+},
+{
+"text": "got?",
+"startMs": 35480,
+"endMs": 35580
+},
+{
+"text": "$1,250",
+"startMs": 36080,
+"endMs": 36700
+},
+{
+"text": "bonus",
+"startMs": 36700,
+"endMs": 37200
+},
+{
+"text": "I",
+"startMs": 37520,
+"endMs": 37540
+},
+{
+"text": "bet",
+"startMs": 37540,
+"endMs": 37640
+},
+{
+"text": "I",
+"startMs": 37640,
+"endMs": 37720
+},
+{
+"text": "got",
+"startMs": 37720,
+"endMs": 37800
+},
+{
+"text": "a",
+"startMs": 37800,
+"endMs": 38020
+},
+{
+"text": "million",
+"startMs": 38020,
+"endMs": 38300
+},
+{
+"text": "dollars.",
+"startMs": 38300,
+"endMs": 38480
+},
+{
+"text": "I",
+"startMs": 38480,
+"endMs": 38620
+},
+{
+"text": "just",
+"startMs": 38620,
+"endMs": 38820
+},
+{
+"text": "need",
+"startMs": 38820,
+"endMs": 38960
+},
+{
+"text": "everybody",
+"startMs": 38960,
+"endMs": 39240
+},
+{
+"text": "to",
+"startMs": 39240,
+"endMs": 39340
+},
+{
+"text": "understand",
+"startMs": 39340,
+"endMs": 39540
+},
+{
+"text": "this",
+"startMs": 39540,
+"endMs": 39680
+},
+{
+"text": "is",
+"startMs": 39680,
+"endMs": 39860
+},
+{
+"text": "1983",
+"startMs": 39860,
+"endMs": 40200
+},
+{
+"text": "now,",
+"startMs": 40200,
+"endMs": 40680
+},
+{
+"text": "4?",
+"startMs": 40940,
+"endMs": 41000
+},
+{
+"text": "No,",
+"startMs": 41340,
+"endMs": 41520
+},
+{
+"text": "this",
+"startMs": 41600,
+"endMs": 41700
+},
+{
+"text": "is",
+"startMs": 41700,
+"endMs": 42160
+},
+{
+"text": "86,",
+"startMs": 42160,
+"endMs": 43340
+},
+{
+"text": "I'm",
+"startMs": 43560,
+"endMs": 43700
+},
+{
+"text": "25.",
+"startMs": 43700,
+"endMs": 44040
+},
+{
+"text": "Again,",
+"startMs": 44680,
+"endMs": 44960
+},
+{
+"text": "I'm",
+"startMs": 45120,
+"endMs": 45240
+},
+{
+"text": "just",
+"startMs": 45240,
+"endMs": 45380
+},
+{
+"text": "sad",
+"startMs": 45380,
+"endMs": 45860
+},
+{
+"text": "because",
+"startMs": 45860,
+"endMs": 46520
+},
+{
+"text": "money",
+"startMs": 46520,
+"endMs": 47680
+},
+{
+"text": "got",
+"startMs": 47680,
+"endMs": 47920
+}
+]

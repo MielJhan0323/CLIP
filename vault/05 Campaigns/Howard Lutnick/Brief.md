@@ -34,6 +34,8 @@ Pay $1.35 CPM · $7,000 budget · max $400/clip · min $2.70 at 2,000 views · T
 | clip | moment | status |
 |---|---|---|
 | Lut87 v2 | 1987 crash story (ref 2), Part 1 43:02–44:25, 55 s | v2 sent 01-01 in ref 2 style (user asked to copy its text position, music style and b-roll), awaiting feedback. v1 = client-example layout |
+| LutBonus | $100M bonus (ref 1), Part 1 39:57–40:38, 35 s. Not on approved list | sent 01-02, awaiting feedback |
+| LutIntern | intern notes to the boss, Part 1 17:54–19:28, 56 s. **Approved list** | sent 01-02, awaiting feedback |
 
 - **No `finish_4k.sh` here**: its sharpening makes his skin look painted/AI, and the brief rejects AI-looking edits. Deliver the plain 1080p render + loudnorm -14.
 - Sources: 720p works (1080p better); 144p/240p is too soft. Keep crop zoom ≤ 1.22 on 720p.
@@ -42,3 +44,6 @@ Pay $1.35 CPM · $7,000 budget · max $400/clip · min $2.70 at 2,000 views · T
 - **User rules (01-01), every Lutnick clip:** copy ref 2's layout (now built into `makeLut`): one-word captions at mid-frame under the chin with coloured key words, 2-line white hook right below them only for the first line he says. **Hook, title and caption = his first words + context (who / when), suspense only, NEVER the ending** ("paid everyone back" was a spoiler).
 - B-roll: ref 2 uses one green market graphic on "the market keeps going up". Ours is drawn in code (`MarketUp`), because stock footage breaks "only the 3 videos". Max one per clip.
 - Music: ref 2 = sustained ambient pad with slow sliding lead, soft beat enters late at the payoff. Ours = `music/ambient-316-cc0.mp3` (Freesound 353145 "316" by BuytheField, CC0): start at (78 s − payoff time) so the rhythm returns on the payoff. Gain 0.08 ≈ 15 dB under the voice.
+- Second bed: `music/ambient-vibes-cc0.mp3` (Freesound 706092 "Minimalist vibraphone ambience" by xkeril, CC0, levelled). Alternate beds within a batch.
+- Hook pattern that fits the no-spoiler rule: line 1 = what he says first, line 2 = "Then came / happened <event>". Used: October 1987, Bonus Day, Last Day → vary the next batch.
+- Ref 1 and ref 2 moments are both used now → not again until 2 batches later. Render one clip at a time (two in parallel ran out of memory).
