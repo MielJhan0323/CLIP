@@ -27,3 +27,4 @@
 - ⭐ 2027-01-01 user: STOP AI-sounding descriptive hooks. Title = short suspense line that hints, never explains (≤6 words): "he was watching the whole time 😭", "he was the secret mastermind", "he manipulated him into losing". No "X does Y while Z" descriptions. Magnus title → "He was watching the whole time 😭".
 - 2027-01-01 user "more beast games": BEAST_CULT (e3_7, 25.5 s: tour → "weird stuff going on here" → "looked like a cult") + BEAST_DIRTY (e3_6, 26.5 s: "you guys are my family" → "play dirty… take out the laundry"). Both wideK 0.8, linear, suspense-hint titles.
 - Used now also: e1_2x e3_4 e2_chess e3_6 e3_7. Skipped: e1_11 (only ~10 s of speech), e1_12 (rules explainer), e1_3 (= bg_flags).
+- ⭐ 2027-01-02 user: on-screen TITLE wrapped in "" quotes (e.g. "Something weird is going on in here"). Apply to all new Beast titles.
