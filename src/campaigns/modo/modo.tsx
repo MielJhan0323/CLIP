@@ -499,13 +499,13 @@ const B3_BUNKER = mk({...BW3, src: 'beast/e2_16.mp4', words: BE216 as Wd[], musi
   sfx: [{t: 12.8, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 14.2, f: 'g-swoosh-sound-effects-1', v: 0.5, d: 0.36}, {t: 16.2, f: 'g-sudden-suspense-sound-effect', v: 0.6, d: 1.41}, {t: 20.36, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 24.5, f: 'g-swoosh-sound-effects-1', v: 0.5, d: 0.36}, {t: 28.96, f: 'g-riser-sfx', v: 0.5, d: 2.04}, {t: 31.0, f: 'g-shock-sfx', v: 0.7, d: 1.46}, {t: 32.2, f: 'g-studio-audience-awwww-sound-fx', v: 0.5, d: 3.0}, {t: 34.05, f: 'user-tuco-get-out', v: 0.95, d: 1.03}],
   end: "*I'M GOING HOME*", endEmoji: '1f62d'});
 const B3_CULT = mk({...BW3, src: 'beast/e3_7.mp4', words: BE37 as Wd[], music: ['rat-dance-full.mp3', 0, 0], wideK: 0.8, 
-  segs: [[2.05, 26.3]],
+  segs: [[12.45, 15.15], [1.95, 11.6], [15.15, 26.3]],
   shots: [{t: 0, cx: 929, k: 1}, {t: 9.13, cx: 947, k: 1}, {t: 15.31, cx: 941, k: 1}, {t: 24.23, cx: 1064, k: 1}],
   tparts: [['SOMETHING IS '], ['OFF', '#e5161d'], [' HERE']], title: ['', '', ''], emoji: '1f62d',
-  acts: [{t: 7.8, text: "*THE WORKOUT SPOT*", st: 'checking_orange', d: 1.3}, {t: 13.0, text: "*WEIRD STUFF*", st: 'checking_orange', d: 1.2}, {t: 16.0, text: "*THE CIRCLE*", st: 'checking_orange', d: 1.2}, {t: 21.7, text: "*A CULT?!*", st: 'checking_orange', d: 1.3}],
-  flashes: [{t: 2.07, col: '#ffffff'}, {t: 12.48, col: '#ffffff'}, {t: 21.65, col: '#ff2a2a'}],
+  acts: [{t: 12.5, text: "*WEIRD STUFF?*", st: 'checking_orange', d: 1.3}, {t: 7.8, text: "*THE WORKOUT SPOT*", st: 'checking_orange', d: 1.3}, {t: 16.0, text: "*THE CIRCLE*", st: 'checking_orange', d: 1.2}, {t: 21.7, text: "*A CULT?!*", st: 'checking_orange', d: 1.3}],
+  flashes: [{t: 12.47, col: '#ffffff'}, {t: 1.97, col: '#ffffff'}, {t: 21.65, col: '#ff2a2a'}],
   punch: [],
-  sfx: [{t: 2.05, f: 'g-ding-sfx', v: 0.5, d: 2.98}, {t: 4.95, f: 'g-swoosh-sound-effects-1', v: 0.55, d: 0.36}, {t: 9.2, f: 'g-swoosh-sound-effects-1', v: 0.5, d: 0.36}, {t: 11.6, f: 'g-sudden-suspense-sound-effect', v: 0.6, d: 1.41}, {t: 15.2, f: 'g-swoosh-sound-effects-1', v: 0.55, d: 0.36}, {t: 21.65, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 24.0, f: 'g-swoosh-sound-effects-1', v: 0.5, d: 0.36}],
+  sfx: [{t: 12.45, f: 'g-akward-sfx', v: 0.8, d: 1.49}, {t: 4.95, f: 'g-swoosh-sound-effects-1', v: 0.55, d: 0.36}, {t: 9.2, f: 'g-swoosh-sound-effects-1', v: 0.5, d: 0.36}, {t: 15.1, f: 'g-sudden-suspense-sound-effect', v: 0.6, d: 1.41}, {t: 15.2, f: 'g-swoosh-sound-effects-1', v: 0.55, d: 0.36}, {t: 21.65, f: 'user-vine-boom', v: 0.8, d: 1.31}, {t: 24.0, f: 'g-swoosh-sound-effects-1', v: 0.5, d: 0.36}],
   end: "*CULT?*", endEmoji: '1f480'});
 
 // BEAST JOUST (user 12-20: stick fight, almost hits the button, team panics). Hook = "Be careful with the button." Reactions kept, one continuous take.
