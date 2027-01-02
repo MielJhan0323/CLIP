@@ -41,3 +41,5 @@ one-word captions over kid music (Monkeys Spinning Monkeys). Demo MmMeme "This d
 - 01-01 user: meme version needs more SFX + better music "like the reference". Ref SFX (demucs no_vocals + cross-correlation vs public/sfx): jorho-ting @0, g-shock-sfx @3.5 ("she's pregnant"),
   vine-boom @8.6 ("sack"), g-rizz-sfx @9.8. Ref music = a trending sound NOT in our library (no match). MmMeme v2: that SFX set on our beats + camera-flash on white flashes,
   swoosh on cuts, ding on the end; bed = kids/jaunty-gumption 0.3 (Kevin MacLeod, credit in description).
+- 2027-01-02 user "1 doll one": MM_UNBOX = official @zurutoys ASMR unboxing (refs/mymini/ref_7663679000467868941 → public/mymini/zurutoys_unbox.mp4, vertical 51 s), makeSoft showcase, 1 line per shot at textTop 1300, kids/carefree (Kevin MacLeod credit). 20.4 s.
+- Drive asset pack still won't download (gdown lists 176 files, gets 0). Official accounts in the Drive list: zurutoys_*, folders MYMINI_MOM / MYMINI_MOM_CS / MYMINI_ADVENT_CS. "mymini_*" uploader = unverified, don't assume official.

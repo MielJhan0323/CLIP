@@ -144,3 +144,11 @@ export const MM_MEME = makeMeme({title: ['This doll is', 'BUILT DIFFERENT'], emo
     [10050, 'then her belly FLIPS inside'], [11650, "and she's BACK in one second"], [14750, 'tag someone who needs her']],
   label: [1350, '*pregnant doll*'], white: [2500, 6500, 10000], green: [11600, 14700], pop: 6700});
 export const MmMeme = MM_MEME.Comp;
+
+// UNBOX (user 01-02 "give me 1 doll one"): official @zurutoys ASMR unboxing (new footage), soft showcase style = makeSoft, 1 line per shot, kid bed.
+const ZU = 'mymini/zurutoys_unbox.mp4';
+export const MM_UNBOX = makeSoft({src: ZU, textTop: 1300, music: ['kids/carefree.mp3', 0.4], pop: 12000,
+  segs: [[5.2, 6.8, ZU, 'POV: you unbox the viral pregnant doll', '1f380'], [9.2, 10.8], [10.0, 11.4, ZU, 'everything baby needs', '1f37c'], [12.0, 13.6],
+    [15.2, 17.2, ZU, 'her tummy opens up...'], [19.2, 21.0, ZU, "and there's a baby inside", '1f979'], [24.0, 26.0],
+    [34.0, 35.6, ZU, 'hi little one', '1f476'], [39.5, 41.5, ZU, 'mum bounces right back', '2728'], [44.5, 46.5, ZU, 'cosy in her bunny suit', '1f430'], [48.2, 51.0, ZU, 'mum and baby, together', '1f495']]});
+export const MmUnbox = MM_UNBOX.Comp;
