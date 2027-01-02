@@ -1,0 +1,2227 @@
+[
+{
+"text": "that",
+"startMs": 0,
+"endMs": 80
+},
+{
+"text": "directly",
+"startMs": 80,
+"endMs": 580
+},
+{
+"text": "it",
+"startMs": 580,
+"endMs": 940
+},
+{
+"text": "was",
+"startMs": 940,
+"endMs": 1060
+},
+{
+"text": "a",
+"startMs": 1060,
+"endMs": 1380
+},
+{
+"text": "huge",
+"startMs": 1380,
+"endMs": 1940
+},
+{
+"text": "factor",
+"startMs": 1940,
+"endMs": 2360
+},
+{
+"text": "in",
+"startMs": 2360,
+"endMs": 2520
+},
+{
+"text": "how",
+"startMs": 2520,
+"endMs": 2600
+},
+{
+"text": "I",
+"startMs": 2600,
+"endMs": 2740
+},
+{
+"text": "see",
+"startMs": 2740,
+"endMs": 2880
+},
+{
+"text": "life.",
+"startMs": 2880,
+"endMs": 3180
+},
+{
+"text": "Of",
+"startMs": 3380,
+"endMs": 3740
+},
+{
+"text": "the",
+"startMs": 3740,
+"endMs": 3880
+},
+{
+"text": "three",
+"startMs": 3880,
+"endMs": 4080
+},
+{
+"text": "of",
+"startMs": 4080,
+"endMs": 4220
+},
+{
+"text": "you,",
+"startMs": 4220,
+"endMs": 4380
+},
+{
+"text": "how",
+"startMs": 4660,
+"endMs": 4800
+},
+{
+"text": "did",
+"startMs": 4800,
+"endMs": 4960
+},
+{
+"text": "you",
+"startMs": 4960,
+"endMs": 5100
+},
+{
+"text": "all",
+"startMs": 5100,
+"endMs": 5280
+},
+{
+"text": "take",
+"startMs": 5280,
+"endMs": 5640
+},
+{
+"text": "that",
+"startMs": 5640,
+"endMs": 5920
+},
+{
+"text": "moment?",
+"startMs": 5920,
+"endMs": 6220
+},
+{
+"text": "Well,",
+"startMs": 6620,
+"endMs": 6760
+},
+{
+"text": "my",
+"startMs": 6880,
+"endMs": 7360
+},
+{
+"text": "mother,",
+"startMs": 7360,
+"endMs": 7740
+},
+{
+"text": "they",
+"startMs": 8600,
+"endMs": 9480
+},
+{
+"text": "gave",
+"startMs": 9480,
+"endMs": 9620
+},
+{
+"text": "her",
+"startMs": 9620,
+"endMs": 9760
+},
+{
+"text": "six",
+"startMs": 9760,
+"endMs": 9920
+},
+{
+"text": "months",
+"startMs": 9920,
+"endMs": 10120
+},
+{
+"text": "to",
+"startMs": 10120,
+"endMs": 10320
+},
+{
+"text": "live,",
+"startMs": 10320,
+"endMs": 10520
+},
+{
+"text": "and",
+"startMs": 11020,
+"endMs": 11340
+},
+{
+"text": "she",
+"startMs": 11340,
+"endMs": 11500
+},
+{
+"text": "lived",
+"startMs": 11500,
+"endMs": 11720
+},
+{
+"text": "years,",
+"startMs": 11720,
+"endMs": 12200
+},
+{
+"text": "but",
+"startMs": 12540,
+"endMs": 12640
+},
+{
+"text": "she",
+"startMs": 12640,
+"endMs": 12800
+},
+{
+"text": "lived",
+"startMs": 12800,
+"endMs": 13160
+},
+{
+"text": "like",
+"startMs": 13160,
+"endMs": 13580
+},
+{
+"text": "a",
+"startMs": 13580,
+"endMs": 13880
+},
+{
+"text": "tornado.",
+"startMs": 13880,
+"endMs": 14140
+},
+{
+"text": "She",
+"startMs": 14500,
+"endMs": 14580
+},
+{
+"text": "was",
+"startMs": 14580,
+"endMs": 14660
+},
+{
+"text": "like,",
+"startMs": 14660,
+"endMs": 14800
+},
+{
+"text": "really,",
+"startMs": 14880,
+"endMs": 15020
+},
+{
+"text": "I",
+"startMs": 15120,
+"endMs": 15220
+},
+{
+"text": "get",
+"startMs": 15220,
+"endMs": 15320
+},
+{
+"text": "six",
+"startMs": 15320,
+"endMs": 15540
+},
+{
+"text": "months?",
+"startMs": 15540,
+"endMs": 15840
+},
+{
+"text": "Let's",
+"startMs": 16560,
+"endMs": 16880
+},
+{
+"text": "go.",
+"startMs": 16880,
+"endMs": 17100
+},
+{
+"text": "And",
+"startMs": 17400,
+"endMs": 17540
+},
+{
+"text": "she'd",
+"startMs": 17540,
+"endMs": 17820
+},
+{
+"text": "go",
+"startMs": 17820,
+"endMs": 17920
+},
+{
+"text": "to",
+"startMs": 17920,
+"endMs": 18080
+},
+{
+"text": "India",
+"startMs": 18080,
+"endMs": 18400
+},
+{
+"text": "and",
+"startMs": 18400,
+"endMs": 19140
+},
+{
+"text": "just",
+"startMs": 19140,
+"endMs": 19280
+},
+{
+"text": "blow",
+"startMs": 19280,
+"endMs": 19540
+},
+{
+"text": "out",
+"startMs": 19540,
+"endMs": 19860
+},
+{
+"text": "and",
+"startMs": 19860,
+"endMs": 20060
+},
+{
+"text": "come",
+"startMs": 20060,
+"endMs": 20180
+},
+{
+"text": "back",
+"startMs": 20180,
+"endMs": 20340
+},
+{
+"text": "two",
+"startMs": 20340,
+"endMs": 20460
+},
+{
+"text": "weeks",
+"startMs": 20460,
+"endMs": 20600
+},
+{
+"text": "later,",
+"startMs": 20600,
+"endMs": 20880
+},
+{
+"text": "walk",
+"startMs": 21020,
+"endMs": 21160
+},
+{
+"text": "in",
+"startMs": 21160,
+"endMs": 21280
+},
+{
+"text": "the",
+"startMs": 21280,
+"endMs": 21400
+},
+{
+"text": "door",
+"startMs": 21400,
+"endMs": 21500
+},
+{
+"text": "and",
+"startMs": 21500,
+"endMs": 21620
+},
+{
+"text": "start",
+"startMs": 21620,
+"endMs": 21760
+},
+{
+"text": "yelling",
+"startMs": 21760,
+"endMs": 21960
+},
+{
+"text": "at",
+"startMs": 21960,
+"endMs": 22120
+},
+{
+"text": "me",
+"startMs": 22120,
+"endMs": 22220
+},
+{
+"text": "that",
+"startMs": 22220,
+"endMs": 22340
+},
+{
+"text": "I",
+"startMs": 22340,
+"endMs": 22420
+},
+{
+"text": "didn't",
+"startMs": 22420,
+"endMs": 22540
+},
+{
+"text": "do",
+"startMs": 22540,
+"endMs": 22660
+},
+{
+"text": "my",
+"startMs": 22660,
+"endMs": 22800
+},
+{
+"text": "homework.",
+"startMs": 22800,
+"endMs": 23020
+},
+{
+"text": "I'm",
+"startMs": 23320,
+"endMs": 23480
+},
+{
+"text": "like,",
+"startMs": 23480,
+"endMs": 23600
+},
+{
+"text": "hey,",
+"startMs": 23640,
+"endMs": 23840
+},
+{
+"text": "where",
+"startMs": 24200,
+"endMs": 24380
+},
+{
+"text": "you",
+"startMs": 24380,
+"endMs": 24500
+},
+{
+"text": "been?",
+"startMs": 24500,
+"endMs": 24700
+},
+{
+"text": "And",
+"startMs": 24880,
+"endMs": 24880
+},
+{
+"text": "it",
+"startMs": 24880,
+"endMs": 24980
+},
+{
+"text": "was",
+"startMs": 24980,
+"endMs": 25100
+},
+{
+"text": "like",
+"startMs": 25100,
+"endMs": 25360
+},
+{
+"text": "war",
+"startMs": 25360,
+"endMs": 26020
+},
+{
+"text": "zone.",
+"startMs": 26020,
+"endMs": 26220
+},
+{
+"text": "But",
+"startMs": 26660,
+"endMs": 26660
+},
+{
+"text": "every",
+"startMs": 26660,
+"endMs": 27220
+},
+{
+"text": "once",
+"startMs": 27220,
+"endMs": 27400
+},
+{
+"text": "in",
+"startMs": 27400,
+"endMs": 27560
+},
+{
+"text": "a",
+"startMs": 27560,
+"endMs": 27560
+},
+{
+"text": "while,",
+"startMs": 27560,
+"endMs": 27660
+},
+{
+"text": "I'd",
+"startMs": 27680,
+"endMs": 27920
+},
+{
+"text": "be",
+"startMs": 27920,
+"endMs": 28060
+},
+{
+"text": "sitting",
+"startMs": 28060,
+"endMs": 28260
+},
+{
+"text": "in",
+"startMs": 28260,
+"endMs": 28480
+},
+{
+"text": "school",
+"startMs": 28480,
+"endMs": 28660
+},
+{
+"text": "and",
+"startMs": 28660,
+"endMs": 28800
+},
+{
+"text": "the",
+"startMs": 28800,
+"endMs": 28920
+},
+{
+"text": "vice",
+"startMs": 28920,
+"endMs": 29080
+},
+{
+"text": "principal",
+"startMs": 29080,
+"endMs": 29480
+},
+{
+"text": "would",
+"startMs": 29480,
+"endMs": 29660
+},
+{
+"text": "come",
+"startMs": 29660,
+"endMs": 29780
+},
+{
+"text": "over",
+"startMs": 29780,
+"endMs": 29980
+},
+{
+"text": "and",
+"startMs": 29980,
+"endMs": 30080
+},
+{
+"text": "go,",
+"startMs": 30080,
+"endMs": 30160
+},
+{
+"text": "Howard,",
+"startMs": 30440,
+"endMs": 30460
+},
+{
+"text": "Howard,",
+"startMs": 30540,
+"endMs": 30860
+},
+{
+"text": "pull",
+"startMs": 30980,
+"endMs": 31200
+},
+{
+"text": "me",
+"startMs": 31200,
+"endMs": 31360
+},
+{
+"text": "out,",
+"startMs": 31360,
+"endMs": 31540
+},
+{
+"text": "it's",
+"startMs": 31620,
+"endMs": 31760
+},
+{
+"text": "classic.",
+"startMs": 31760,
+"endMs": 32080
+},
+{
+"text": "I",
+"startMs": 32220,
+"endMs": 32220
+},
+{
+"text": "go,",
+"startMs": 32220,
+"endMs": 32280
+},
+{
+"text": "what",
+"startMs": 32320,
+"endMs": 32360
+},
+{
+"text": "is",
+"startMs": 32360,
+"endMs": 32440
+},
+{
+"text": "it?",
+"startMs": 32440,
+"endMs": 32540
+},
+{
+"text": "He",
+"startMs": 32620,
+"endMs": 32620
+},
+{
+"text": "goes,",
+"startMs": 32620,
+"endMs": 32740
+},
+{
+"text": "it's",
+"startMs": 32880,
+"endMs": 32980
+},
+{
+"text": "your",
+"startMs": 32900,
+"endMs": 33000
+},
+{
+"text": "mom",
+"startMs": 33000,
+"endMs": 33180
+},
+{
+"text": "And",
+"startMs": 33740,
+"endMs": 33860
+},
+{
+"text": "so",
+"startMs": 33860,
+"endMs": 33940
+},
+{
+"text": "I",
+"startMs": 33940,
+"endMs": 34000
+},
+{
+"text": "go",
+"startMs": 34000,
+"endMs": 34080
+},
+{
+"text": "running",
+"startMs": 34080,
+"endMs": 34320
+},
+{
+"text": "outside",
+"startMs": 34320,
+"endMs": 34680
+},
+{
+"text": "and",
+"startMs": 34680,
+"endMs": 34800
+},
+{
+"text": "she's",
+"startMs": 34800,
+"endMs": 34960
+},
+{
+"text": "in",
+"startMs": 34960,
+"endMs": 35060
+},
+{
+"text": "the",
+"startMs": 35060,
+"endMs": 35180
+},
+{
+"text": "car.",
+"startMs": 35180,
+"endMs": 35540
+},
+{
+"text": "And",
+"startMs": 35720,
+"endMs": 36040
+},
+{
+"text": "I'm",
+"startMs": 36040,
+"endMs": 36220
+},
+{
+"text": "like,",
+"startMs": 36220,
+"endMs": 36220
+},
+{
+"text": "what,",
+"startMs": 36260,
+"endMs": 36380
+},
+{
+"text": "are",
+"startMs": 36460,
+"endMs": 36560
+},
+{
+"text": "you",
+"startMs": 36560,
+"endMs": 36620
+},
+{
+"text": "okay,",
+"startMs": 36620,
+"endMs": 36860
+},
+{
+"text": "you",
+"startMs": 36960,
+"endMs": 36980
+},
+{
+"text": "okay?",
+"startMs": 36980,
+"endMs": 37260
+},
+{
+"text": "Because",
+"startMs": 37360,
+"endMs": 37480
+},
+{
+"text": "she",
+"startMs": 37480,
+"endMs": 37560
+},
+{
+"text": "had",
+"startMs": 37560,
+"endMs": 37840
+},
+{
+"text": "terminal",
+"startMs": 37840,
+"endMs": 38040
+},
+{
+"text": "cancer,",
+"startMs": 38040,
+"endMs": 38320
+},
+{
+"text": "she's",
+"startMs": 38380,
+"endMs": 38520
+},
+{
+"text": "gonna",
+"startMs": 38520,
+"endMs": 38600
+},
+{
+"text": "die.",
+"startMs": 38600,
+"endMs": 38780
+},
+{
+"text": "She",
+"startMs": 38800,
+"endMs": 38900
+},
+{
+"text": "goes,",
+"startMs": 38900,
+"endMs": 39020
+},
+{
+"text": "yeah,",
+"startMs": 39320,
+"endMs": 39400
+},
+{
+"text": "let's",
+"startMs": 39400,
+"endMs": 39580
+},
+{
+"text": "go.",
+"startMs": 39580,
+"endMs": 39820
+},
+{
+"text": "And",
+"startMs": 40120,
+"endMs": 40340
+},
+{
+"text": "we",
+"startMs": 40340,
+"endMs": 40440
+},
+{
+"text": "go",
+"startMs": 40440,
+"endMs": 40540
+},
+{
+"text": "to",
+"startMs": 40540,
+"endMs": 40620
+},
+{
+"text": "the",
+"startMs": 40620,
+"endMs": 40780
+},
+{
+"text": "city,",
+"startMs": 40780,
+"endMs": 41120
+},
+{
+"text": "we",
+"startMs": 41140,
+"endMs": 41720
+},
+{
+"text": "go",
+"startMs": 41720,
+"endMs": 41800
+},
+{
+"text": "to",
+"startMs": 41800,
+"endMs": 41920
+},
+{
+"text": "art",
+"startMs": 41920,
+"endMs": 42120
+},
+{
+"text": "galleries,",
+"startMs": 42120,
+"endMs": 42580
+},
+{
+"text": "right?",
+"startMs": 43120,
+"endMs": 43180
+},
+{
+"text": "Then",
+"startMs": 43340,
+"endMs": 43440
+},
+{
+"text": "she'd",
+"startMs": 43440,
+"endMs": 43700
+},
+{
+"text": "take",
+"startMs": 43700,
+"endMs": 43740
+},
+{
+"text": "me",
+"startMs": 43740,
+"endMs": 43880
+},
+{
+"text": "to",
+"startMs": 43880,
+"endMs": 43980
+},
+{
+"text": "the",
+"startMs": 43980,
+"endMs": 44240
+},
+{
+"text": "opera,",
+"startMs": 44240,
+"endMs": 44540
+},
+{
+"text": "right?",
+"startMs": 45260,
+"endMs": 45580
+},
+{
+"text": "And",
+"startMs": 45580,
+"endMs": 45740
+},
+{
+"text": "then",
+"startMs": 45740,
+"endMs": 45860
+},
+{
+"text": "after",
+"startMs": 45860,
+"endMs": 46120
+},
+{
+"text": "the",
+"startMs": 46120,
+"endMs": 46320
+},
+{
+"text": "opera,",
+"startMs": 46320,
+"endMs": 46480
+},
+{
+"text": "we'd",
+"startMs": 46520,
+"endMs": 46860
+},
+{
+"text": "go",
+"startMs": 46860,
+"endMs": 47020
+},
+{
+"text": "get",
+"startMs": 47020,
+"endMs": 47720
+},
+{
+"text": "bombed",
+"startMs": 47720,
+"endMs": 48500
+},
+{
+"text": "at",
+"startMs": 48920,
+"endMs": 49240
+},
+{
+"text": "the",
+"startMs": 49240,
+"endMs": 49380
+},
+{
+"text": "local",
+"startMs": 49380,
+"endMs": 49620
+},
+{
+"text": "bar,",
+"startMs": 49620,
+"endMs": 49940
+},
+{
+"text": "right?",
+"startMs": 49940,
+"endMs": 50280
+},
+{
+"text": "And",
+"startMs": 50320,
+"endMs": 50480
+},
+{
+"text": "I",
+"startMs": 50480,
+"endMs": 50640
+},
+{
+"text": "mean",
+"startMs": 50640,
+"endMs": 50940
+},
+{
+"text": "blitzed",
+"startMs": 50940,
+"endMs": 51820
+},
+{
+"text": "and",
+"startMs": 51820,
+"endMs": 51860
+},
+{
+"text": "I'm",
+"startMs": 51860,
+"endMs": 52080
+},
+{
+"text": "15",
+"startMs": 52080,
+"endMs": 52420
+},
+{
+"text": "years",
+"startMs": 52420,
+"endMs": 52620
+},
+{
+"text": "old",
+"startMs": 52620,
+"endMs": 52800
+},
+{
+"text": "and",
+"startMs": 52800,
+"endMs": 52940
+},
+{
+"text": "I'm",
+"startMs": 52940,
+"endMs": 53300
+},
+{
+"text": "blitzed",
+"startMs": 53300,
+"endMs": 53680
+},
+{
+"text": "out",
+"startMs": 53680,
+"endMs": 53780
+},
+{
+"text": "of",
+"startMs": 53780,
+"endMs": 53860
+},
+{
+"text": "my",
+"startMs": 53860,
+"endMs": 53980
+},
+{
+"text": "mind.",
+"startMs": 53980,
+"endMs": 54200
+},
+{
+"text": "And",
+"startMs": 54320,
+"endMs": 54640
+},
+{
+"text": "then",
+"startMs": 54640,
+"endMs": 54760
+},
+{
+"text": "we",
+"startMs": 54760,
+"endMs": 54920
+},
+{
+"text": "drive",
+"startMs": 54920,
+"endMs": 55340
+},
+{
+"text": "home",
+"startMs": 55340,
+"endMs": 55660
+},
+{
+"text": "to",
+"startMs": 55660,
+"endMs": 55860
+},
+{
+"text": "Long",
+"startMs": 55860,
+"endMs": 56020
+},
+{
+"text": "Island",
+"startMs": 56020,
+"endMs": 56120
+},
+{
+"text": "where",
+"startMs": 56120,
+"endMs": 56300
+},
+{
+"text": "we",
+"startMs": 56300,
+"endMs": 56440
+},
+{
+"text": "lived,",
+"startMs": 56440,
+"endMs": 56680
+},
+{
+"text": "what",
+"startMs": 57120,
+"endMs": 57200
+},
+{
+"text": "I",
+"startMs": 57200,
+"endMs": 57340
+},
+{
+"text": "called",
+"startMs": 57340,
+"endMs": 57620
+},
+{
+"text": "rodeo.",
+"startMs": 57620,
+"endMs": 58600
+},
+{
+"text": "Roll",
+"startMs": 59040,
+"endMs": 59360
+},
+{
+"text": "down",
+"startMs": 59360,
+"endMs": 59600
+},
+{
+"text": "the",
+"startMs": 59600,
+"endMs": 59780
+},
+{
+"text": "windows,",
+"startMs": 59780,
+"endMs": 60140
+},
+{
+"text": "right?",
+"startMs": 60940,
+"endMs": 60940
+},
+{
+"text": "Woo",
+"startMs": 61320,
+"endMs": 61560
+},
+{
+"text": "hoo,",
+"startMs": 61560,
+"endMs": 62300
+},
+{
+"text": "like",
+"startMs": 62480,
+"endMs": 62600
+},
+{
+"text": "try",
+"startMs": 62600,
+"endMs": 62920
+},
+{
+"text": "it.",
+"startMs": 62920,
+"endMs": 63180
+},
+{
+"text": "And",
+"startMs": 63600,
+"endMs": 63600
+},
+{
+"text": "just,",
+"startMs": 63600,
+"endMs": 63800
+},
+{
+"text": "because",
+"startMs": 64100,
+"endMs": 64180
+},
+{
+"text": "she",
+"startMs": 64180,
+"endMs": 64360
+},
+{
+"text": "wasn't",
+"startMs": 64360,
+"endMs": 64500
+},
+{
+"text": "worried",
+"startMs": 64500,
+"endMs": 64680
+},
+{
+"text": "about",
+"startMs": 64680,
+"endMs": 64860
+},
+{
+"text": "dying.",
+"startMs": 64860,
+"endMs": 65100
+},
+{
+"text": "And",
+"startMs": 65300,
+"endMs": 65300
+},
+{
+"text": "I",
+"startMs": 65300,
+"endMs": 65600
+},
+{
+"text": "guess",
+"startMs": 65600,
+"endMs": 65720
+},
+{
+"text": "she",
+"startMs": 65720,
+"endMs": 65900
+},
+{
+"text": "wasn't",
+"startMs": 65900,
+"endMs": 66080
+},
+{
+"text": "worried",
+"startMs": 66080,
+"endMs": 66260
+},
+{
+"text": "about",
+"startMs": 66260,
+"endMs": 66440
+},
+{
+"text": "me",
+"startMs": 66440,
+"endMs": 66620
+},
+{
+"text": "dying",
+"startMs": 66620,
+"endMs": 66860
+},
+{
+"text": "either,",
+"startMs": 66860,
+"endMs": 67160
+},
+{
+"text": "which",
+"startMs": 67200,
+"endMs": 67320
+},
+{
+"text": "is",
+"startMs": 67320,
+"endMs": 67460
+},
+{
+"text": "a",
+"startMs": 67460,
+"endMs": 67580
+},
+{
+"text": "little.",
+"startMs": 67580,
+"endMs": 67720
+},
+{
+"text": "And",
+"startMs": 67800,
+"endMs": 67960
+},
+{
+"text": "by",
+"startMs": 67960,
+"endMs": 68060
+},
+{
+"text": "the",
+"startMs": 68060,
+"endMs": 68180
+},
+{
+"text": "way,",
+"startMs": 68180,
+"endMs": 68320
+},
+{
+"text": "kids,",
+"startMs": 68360,
+"endMs": 68600
+},
+{
+"text": "just",
+"startMs": 68740,
+"endMs": 68860
+},
+{
+"text": "to",
+"startMs": 68860,
+"endMs": 68980
+},
+{
+"text": "give",
+"startMs": 68980,
+"endMs": 69080
+},
+{
+"text": "you",
+"startMs": 69080,
+"endMs": 69180
+},
+{
+"text": "context",
+"startMs": 69180,
+"endMs": 69580
+},
+{
+"text": "on",
+"startMs": 69580,
+"endMs": 69780
+},
+{
+"text": "this",
+"startMs": 69780,
+"endMs": 69960
+},
+{
+"text": "era,",
+"startMs": 69960,
+"endMs": 70260
+},
+{
+"text": "no",
+"startMs": 70620,
+"endMs": 70880
+},
+{
+"text": "seat",
+"startMs": 70880,
+"endMs": 71180
+},
+{
+"text": "belts",
+"startMs": 71180,
+"endMs": 71400
+},
+{
+"text": "either.",
+"startMs": 71400,
+"endMs": 71780
+},
+{
+"text": "No,",
+"startMs": 72060,
+"endMs": 72340
+},
+{
+"text": "no,",
+"startMs": 72360,
+"endMs": 72560
+},
+{
+"text": "no.",
+"startMs": 72560,
+"endMs": 72720
+},
+{
+"text": "Just",
+"startMs": 72960,
+"endMs": 73140
+},
+{
+"text": "so",
+"startMs": 73140,
+"endMs": 73360
+},
+{
+"text": "everybody",
+"startMs": 73360,
+"endMs": 73660
+},
+{
+"text": "understands.",
+"startMs": 73660,
+"endMs": 74040
+},
+{
+"text": "This",
+"startMs": 74280,
+"endMs": 74280
+},
+{
+"text": "is",
+"startMs": 74280,
+"endMs": 74280
+},
+{
+"text": "real",
+"startMs": 74280,
+"endMs": 74520
+},
+{
+"text": "rodeo,",
+"startMs": 74520,
+"endMs": 75060
+},
+{
+"text": "baby,",
+"startMs": 75240,
+"endMs": 75280
+},
+{
+"text": "real",
+"startMs": 75340,
+"endMs": 75800
+},
+{
+"text": "rodeo.",
+"startMs": 75800,
+"endMs": 76300
+},
+{
+"text": "And",
+"startMs": 76400,
+"endMs": 76400
+},
+{
+"text": "let",
+"startMs": 76400,
+"endMs": 76520
+},
+{
+"text": "me",
+"startMs": 76520,
+"endMs": 76600
+},
+{
+"text": "give",
+"startMs": 76600,
+"endMs": 76680
+},
+{
+"text": "you",
+"startMs": 76680,
+"endMs": 76780
+},
+{
+"text": "something",
+"startMs": 76780,
+"endMs": 76940
+},
+{
+"text": "else",
+"startMs": 76940,
+"endMs": 77140
+},
+{
+"text": "that",
+"startMs": 77140,
+"endMs": 77280
+},
+{
+"text": "was",
+"startMs": 77280,
+"endMs": 77380
+},
+{
+"text": "happening",
+"startMs": 77380,
+"endMs": 77620
+},
+{
+"text": "on",
+"startMs": 77620,
+"endMs": 77780
+},
+{
+"text": "that",
+"startMs": 77780,
+"endMs": 77980
+},
+{
+"text": "highway",
+"startMs": 77980,
+"endMs": 78280
+},
+{
+"text": "as",
+"startMs": 78280,
+"endMs": 78480
+},
+{
+"text": "they",
+"startMs": 78480,
+"endMs": 78580
+},
+{
+"text": "drove",
+"startMs": 78580,
+"endMs": 78760
+},
+{
+"text": "from",
+"startMs": 78760,
+"endMs": 78940
+},
+{
+"text": "New",
+"startMs": 78940,
+"endMs": 79080
+},
+{
+"text": "York,",
+"startMs": 79080,
+"endMs": 79220
+},
+{
+"text": "like",
+"startMs": 79500,
+"endMs": 79560
+},
+{
+"text": "throwing",
+"startMs": 79560,
+"endMs": 80020
+},
+{
+"text": "the",
+"startMs": 80020,
+"endMs": 80200
+},
+{
+"text": "McDonald's",
+"startMs": 80200,
+"endMs": 80720
+},
+{
+"text": "out",
+"startMs": 80720,
+"endMs": 80860
+},
+{
+"text": "the",
+"startMs": 80860,
+"endMs": 81020
+},
+{
+"text": "window.",
+"startMs": 81020,
+"endMs": 81300
+},
+{
+"text": "That's",
+"startMs": 81420,
+"endMs": 81620
+},
+{
+"text": "how",
+"startMs": 81620,
+"endMs": 81720
+},
+{
+"text": "we",
+"startMs": 81720,
+"endMs": 81860
+},
+{
+"text": "dispose.",
+"startMs": 81860,
+"endMs": 82260
+},
+{
+"text": "It's",
+"startMs": 82960,
+"endMs": 83320
+},
+{
+"text": "crazy",
+"startMs": 83320,
+"endMs": 83680
+},
+{
+"text": "to",
+"startMs": 83680,
+"endMs": 83900
+},
+{
+"text": "think",
+"startMs": 83900,
+"endMs": 84040
+},
+{
+"text": "about",
+"startMs": 84040,
+"endMs": 84220
+},
+{
+"text": "some",
+"startMs": 84220,
+"endMs": 84420
+},
+{
+"text": "of",
+"startMs": 84420,
+"endMs": 84520
+},
+{
+"text": "the",
+"startMs": 84520,
+"endMs": 84640
+},
+{
+"text": "social",
+"startMs": 84640,
+"endMs": 84960
+},
+{
+"text": "norms",
+"startMs": 84960,
+"endMs": 85380
+},
+{
+"text": "of",
+"startMs": 85380,
+"endMs": 85840
+},
+{
+"text": "the",
+"startMs": 85840,
+"endMs": 86020
+},
+{
+"text": "70s",
+"startMs": 86020,
+"endMs": 86480
+},
+{
+"text": "and",
+"startMs": 86480,
+"endMs": 86600
+},
+{
+"text": "early",
+"startMs": 86600,
+"endMs": 86860
+},
+{
+"text": "80s.",
+"startMs": 86860,
+"endMs": 87580
+},
+{
+"text": "Anyway,",
+"startMs": 87580,
+"endMs": 87920
+},
+{
+"text": "nonetheless.",
+"startMs": 88000,
+"endMs": 88320
+},
+{
+"text": "So",
+"startMs": 88380,
+"endMs": 88520
+},
+{
+"text": "that",
+"startMs": 88520,
+"endMs": 88640
+},
+{
+"text": "was",
+"startMs": 88640,
+"endMs": 88760
+},
+{
+"text": "it.",
+"startMs": 88760,
+"endMs": 88940
+},
+{
+"text": "So",
+"startMs": 89020,
+"endMs": 89240
+},
+{
+"text": "I",
+"startMs": 89240,
+"endMs": 89660
+},
+{
+"text": "learned",
+"startMs": 89660,
+"endMs": 89880
+},
+{
+"text": "to",
+"startMs": 89880,
+"endMs": 90120
+},
+{
+"text": "live,",
+"startMs": 90120,
+"endMs": 90360
+},
+{
+"text": "live",
+"startMs": 90740,
+"endMs": 91000
+},
+{
+"text": "every",
+"startMs": 91000,
+"endMs": 91500
+},
+{
+"text": "day.",
+"startMs": 91500,
+"endMs": 91720
+},
+{
+"text": "So",
+"startMs": 91880,
+"endMs": 91940
+},
+{
+"text": "let",
+"startMs": 91940,
+"endMs": 92060
+},
+{
+"text": "me",
+"startMs": 92060,
+"endMs": 92160
+},
+{
+"text": "give",
+"startMs": 92160,
+"endMs": 92260
+},
+{
+"text": "you",
+"startMs": 92260,
+"endMs": 92380
+},
+{
+"text": "a",
+"startMs": 92380,
+"endMs": 92520
+},
+{
+"text": "hint.",
+"startMs": 92520,
+"endMs": 92600
+},
+{
+"text": "Today",
+"startMs": 92840,
+"endMs": 93220
+},
+{
+"text": "is",
+"startMs": 93220,
+"endMs": 94020
+},
+{
+"text": "the",
+"startMs": 94020,
+"endMs": 94200
+},
+{
+"text": "joy",
+"startMs": 94200,
+"endMs": 94340
+},
+{
+"text": "of",
+"startMs": 94340,
+"endMs": 94540
+},
+{
+"text": "life.",
+"startMs": 94540,
+"endMs": 94800
+},
+{
+"text": "Right",
+"startMs": 95080,
+"endMs": 95360
+},
+{
+"text": "here,",
+"startMs": 95360,
+"endMs": 95700
+},
+{
+"text": "right",
+"startMs": 96060,
+"endMs": 96480
+},
+{
+"text": "now.",
+"startMs": 96480,
+"endMs": 96880
+},
+{
+"text": "This",
+"startMs": 97260,
+"endMs": 97360
+},
+{
+"text": "is",
+"startMs": 97360,
+"endMs": 97540
+},
+{
+"text": "it.",
+"startMs": 97540,
+"endMs": 97800
+},
+{
+"text": "Never",
+"startMs": 98340,
+"endMs": 98740
+},
+{
+"text": "be",
+"startMs": 98740,
+"endMs": 98960
+},
+{
+"text": "depressed.",
+"startMs": 98960,
+"endMs": 99300
+},
+{
+"text": "I",
+"startMs": 99660,
+"endMs": 99820
+},
+{
+"text": "had",
+"startMs": 99820,
+"endMs": 100900
+},
+{
+"text": "non",
+"startMs": 100900,
+"endMs": 101180
+},
+{
+"text": "-Hodgkin's",
+"startMs": 101180,
+"endMs": 101640
+},
+{
+"text": "lymphoma,",
+"startMs": 101640,
+"endMs": 102020
+},
+{
+"text": "I",
+"startMs": 102120,
+"endMs": 102120
+},
+{
+"text": "had",
+"startMs": 102120,
+"endMs": 102260
+},
+{
+"text": "cancer.",
+"startMs": 102260,
+"endMs": 102580
+},
+{
+"text": "And",
+"startMs": 103060,
+"endMs": 103260
+},
+{
+"text": "people",
+"startMs": 103260,
+"endMs": 103580
+},
+{
+"text": "would",
+"startMs": 103580,
+"endMs": 103700
+},
+{
+"text": "say,",
+"startMs": 103700,
+"endMs": 103820
+},
+{
+"text": "how",
+"startMs": 103900,
+"endMs": 103940
+},
+{
+"text": "are",
+"startMs": 103940,
+"endMs": 104120
+},
+{
+"text": "you?",
+"startMs": 104120,
+"endMs": 104260
+},
+{
+"text": "I'd",
+"startMs": 104360,
+"endMs": 104600
+},
+{
+"text": "say,",
+"startMs": 104600,
+"endMs": 104780
+},
+{
+"text": "I'm",
+"startMs": 105200,
+"endMs": 105380
+},
+{
+"text": "good.",
+"startMs": 105380,
+"endMs": 105640
+},
+{
+"text": "Because",
+"startMs": 105900,
+"endMs": 106080
+},
+{
+"text": "every",
+"startMs": 106080,
+"endMs": 106360
+},
+{
+"text": "day",
+"startMs": 106360,
+"endMs": 106540
+},
+{
+"text": "I'm",
+"startMs": 106540,
+"endMs": 106700
+},
+{
+"text": "alive,",
+"startMs": 106700,
+"endMs": 107000
+},
+{
+"text": "I'm",
+"startMs": 107080,
+"endMs": 107200
+},
+{
+"text": "gonna",
+"startMs": 107200,
+"endMs": 107320
+},
+{
+"text": "make",
+"startMs": 107320,
+"endMs": 107540
+},
+{
+"text": "sure",
+"startMs": 107540,
+"endMs": 107780
+},
+{
+"text": "I'm",
+"startMs": 107780,
+"endMs": 108040
+},
+{
+"text": "happy",
+"startMs": 108040,
+"endMs": 108360
+},
+{
+"text": "and",
+"startMs": 108360,
+"endMs": 108600
+},
+{
+"text": "I'm",
+"startMs": 108600,
+"endMs": 108760
+},
+{
+"text": "living",
+"startMs": 108760,
+"endMs": 108860
+},
+{
+"text": "my",
+"startMs": 108860,
+"endMs": 109040
+},
+{
+"text": "life.",
+"startMs": 109040,
+"endMs": 109240
+},
+{
+"text": "Because",
+"startMs": 109340,
+"endMs": 109460
+},
+{
+"text": "this",
+"startMs": 109460,
+"endMs": 109660
+},
+{
+"text": "is",
+"startMs": 109660,
+"endMs": 109920
+},
+{
+"text": "the",
+"startMs": 109920,
+"endMs": 110060
+},
+{
+"text": "joy.",
+"startMs": 110060,
+"endMs": 110240
+},
+{
+"text": "You",
+"startMs": 110380,
+"endMs": 110380
+},
+{
+"text": "don't,",
+"startMs": 110380,
+"endMs": 110620
+},
+{
+"text": "my",
+"startMs": 111120,
+"endMs": 111420
+},
+{
+"text": "view,",
+"startMs": 111420,
+"endMs": 111680
+},
+{
+"text": "I",
+"startMs": 111840,
+"endMs": 111980
+},
+{
+"text": "learned",
+"startMs": 111980,
+"endMs": 112180
+},
+{
+"text": "it",
+"startMs": 112180,
+"endMs": 112280
+},
+{
+"text": "from",
+"startMs": 112280,
+"endMs": 112400
+},
+{
+"text": "my",
+"startMs": 112400,
+"endMs": 112580
+},
+{
+"text": "mom.",
+"startMs": 112580,
+"endMs": 112700
+},
+{
+"text": "You",
+"startMs": 112780,
+"endMs": 112880
+},
+{
+"text": "don't",
+"startMs": 112880,
+"endMs": 113120
+},
+{
+"text": "die.",
+"startMs": 113120,
+"endMs": 113460
+},
+{
+"text": "You",
+"startMs": 113460,
+"endMs": 113980
+},
+{
+"text": "lose",
+"startMs": 113980,
+"endMs": 114520
+},
+{
+"text": "the",
+"startMs": 114520,
+"endMs": 115340
+},
+{
+"text": "joy",
+"startMs": 115340,
+"endMs": 115880
+},
+{
+"text": "of",
+"startMs": 115880,
+"endMs": 116380
+},
+{
+"text": "living.",
+"startMs": 116380,
+"endMs": 116760
+},
+{
+"text": "I",
+"startMs": 116820,
+"endMs": 117040
+},
+{
+"text": "believe",
+"startMs": 117040,
+"endMs": 117720
+},
+{
+"text": "in",
+"startMs": 117720,
+"endMs": 117880
+},
+{
+"text": "that",
+"startMs": 117880,
+"endMs": 118060
+},
+{
+"text": "shit,",
+"startMs": 118060,
+"endMs": 118260
+},
+{
+"text": "brother.",
+"startMs": 118540,
+"endMs": 118540
+},
+{
+"text": "My",
+"startMs": 118900,
+"endMs": 119040
+},
+{
+"text": "relationship",
+"startMs": 119040,
+"endMs": 119660
+},
+{
+"text": "with.",
+"startMs": 119660,
+"endMs": 119920
+}
+]

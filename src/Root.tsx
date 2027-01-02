@@ -1,4 +1,4 @@
-import {LUT_87, Lut87, LUT_BONUS, LutBonus, LUT_INTERN, LutIntern} from './campaigns/lutnick/lutnick';
+import {LUT_87, Lut87, LUT_BONUS, LutBonus, LUT_INTERN, LutIntern, LUT_DOUBLE, LutDouble, LUT_MOM, LutMom} from './campaigns/lutnick/lutnick';
 import {MM_LABOUR, MmLabour, MM_SOFT, MmSoft, MM_SHOW, MmShow} from './campaigns/mymini/mm';
 import {MemeSon, MEME_SON_S} from './campaigns/shared/MemeSon';
 import {Neon, NEON_MS} from './campaigns/shared/NeonTrailer';
@@ -776,6 +776,8 @@ export const RemotionRoot = () => (
         <Composition id="Lut87" component={Lut87} fps={30} width={1080} height={1920} durationInFrames={Math.round((LUT_87.total / 1000) * 30)} />
         <Composition id="LutBonus" component={LutBonus} fps={30} width={1080} height={1920} durationInFrames={Math.round((LUT_BONUS.total / 1000) * 30)} />
         <Composition id="LutIntern" component={LutIntern} fps={30} width={1080} height={1920} durationInFrames={Math.round((LUT_INTERN.total / 1000) * 30)} />
+        <Composition id="LutDouble" component={LutDouble} fps={30} width={1080} height={1920} durationInFrames={Math.round((LUT_DOUBLE.total / 1000) * 30)} />
+        <Composition id="LutMom" component={LutMom} fps={30} width={1080} height={1920} durationInFrames={Math.round((LUT_MOM.total / 1000) * 30)} />
         <Composition id="MmLabour" component={MmLabour} fps={30} width={1080} height={1920} durationInFrames={Math.round((MM_LABOUR.total / 1000) * 30)} />
         <Composition id="MmSoft" component={MmSoft} fps={30} width={1080} height={1920} durationInFrames={Math.round((MM_SOFT.total / 1000) * 30)} />
         <Composition id="MmShow" component={MmShow} fps={30} width={1080} height={1920} durationInFrames={Math.round((MM_SHOW.total / 1000) * 30)} />

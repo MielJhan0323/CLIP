@@ -36,6 +36,8 @@ Pay $1.35 CPM · $7,000 budget · max $400/clip · min $2.70 at 2,000 views · T
 | Lut87 v2 | 1987 crash story (ref 2), Part 1 43:02–44:25, 55 s | v2 sent 01-01 in ref 2 style (user asked to copy its text position, music style and b-roll), awaiting feedback. v1 = client-example layout |
 | LutBonus | $100M bonus (ref 1), Part 1 39:57–40:38, 35 s. Not on approved list | sent 01-02, awaiting feedback |
 | LutIntern | intern notes to the boss, Part 1 17:54–19:28, 56 s. **Approved list** | sent 01-02, awaiting feedback |
+| LutDouble | double pay → the catch → president at 29, Part 1 20:37–21:58 + 23:16 + 25:46 + 46:51–47:08, 38 s. Score 9. Not on approved list | sent 01-02, awaiting feedback |
+| LutMom | mom's six months, Part 1 3:53–5:43, 58 s. Score 12. Lesson part is on the **approved list** | sent 01-02, awaiting feedback |
 
 - **No `finish_4k.sh` here**: its sharpening makes his skin look painted/AI, and the brief rejects AI-looking edits. Deliver the plain 1080p render + loudnorm -14.
 - Sources: 720p works (1080p better); 144p/240p is too soft. Keep crop zoom ≤ 1.22 on 720p.
@@ -47,3 +49,5 @@ Pay $1.35 CPM · $7,000 budget · max $400/clip · min $2.70 at 2,000 views · T
 - Second bed: `music/ambient-vibes-cc0.mp3` (Freesound 706092 "Minimalist vibraphone ambience" by xkeril, CC0, levelled). Alternate beds within a batch.
 - Hook pattern that fits the no-spoiler rule: line 1 = what he says first, line 2 = "Then came / happened <event>". Used: October 1987, Bonus Day, Last Day → vary the next batch.
 - Ref 1 and ref 2 moments are both used now → not again until 2 batches later. Render one clip at a time (two in parallel ran out of memory).
+- **Pick clips with `vault/02 Style Guide/Hook playbook - Kallaway.md` (user 01-02)**: score them, hook = context + contrast word. LutBonus/LutIntern were redone as LutDouble/LutMom for this.
+- Next ideas scored: "Who the hell is Howard?" Part 1 27:33–29:15 (10; swearing-light, one friend's call jumps him up the line). All-In 24:28–25:45 waiting for Elon (strong name, but it makes Elon look good, not Howard → weak brief fit).

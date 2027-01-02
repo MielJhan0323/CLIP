@@ -8,6 +8,8 @@ import {buildPhrases} from '../shared/PhraseCaps';
 import W87 from './lut_87.words.json';
 import WB from './lut_bonus.words.json';
 import WI from './lut_intern.words.json';
+import WD from './lut_double.words.json';
+import WM from './lut_mom.words.json';
 
 loadFont({family: 'Montserrat', url: staticFile('fonts/montserrat-var-normal.ttf'), weight: '100 900'});
 loadFont({family: 'InterHook', url: staticFile('fonts/inter-latin-700-normal.woff2'), weight: '700'});
@@ -23,7 +25,9 @@ const G = '#1EF04A', R = '#FF3434', Y = '#F7F72E', C = '#2FE6E6';
 const KEYS: Record<string, string> = {BORROWING: Y, BORROWED: Y, MONEY: G, "MONEY'S": G, MAY: C, JUNE: '#FF5FB0', JULY: '#4AA8FF', GRANDFATHER: Y, MARKET: Y, HIGHS: G, TOTALLY: Y, BROKE: R, GONE: R, CRASH: R, CRASHES: R, BREAKS: R,
     OCTOBER: Y, STOCKBROKER: Y, CALIFORNIA: C, HIT: G, EARNED: G, PAY: Y, LOST: R, '10,000': G, BUCKS: G, '10': G, KILLED: G, RENT: R, TIMING: Y, EVERYTHING: Y,
   HUNDRED: G, MILLION: G, BILLION: G, DOLLARS: G, DOUBLES: G, BONUS: G, '$1,250': G, BURLINGTON: C, DUPONT: C, SPLIT: Y, STOCK: Y, FRIENDS: Y, '25': Y, '1983': C, '86': C,
-  BOSS: Y, NOTES: C, NOTE: C, OFFICE: Y, NEVER: R, LAST: Y, EVERY: G, SUMMER: C, JOB: G, '250': G, WEEK: G, DEPOSIT: Y, BANK: G, COLLEGE: C, SCHOOL: C, STOP: R, KEEP: G, KEPT: G, PAYING: G, SEMESTER: Y, TABLE: Y, HULK: G};
+  BOSS: Y, NOTES: C, NOTE: C, OFFICE: Y, NEVER: R, LAST: Y, EVERY: G, SUMMER: C, JOB: G, '250': G, WEEK: G, DEPOSIT: Y, BANK: G, COLLEGE: C, SCHOOL: C, STOP: R, KEEP: G, KEPT: G, PAYING: G, SEMESTER: Y, TABLE: Y, HULK: G,
+  DOUBLE: G, '20': G, '40': G, GRAND: G, LOVE: G, HATE: R, PET: C, "PRESIDENT'S": Y, PRESIDENT: Y, FACE: R, FIRED: R, FIRES: R, COFFEE: C, NOTHING: R, ENERGY: G, '1991': C, PROMOTES: G, '29': Y,
+  MOTHER: Y, MOM: Y, SIX: R, MONTHS: R, YEARS: G, TORNADO: C, INDIA: C, CANCER: R, CITY: C, GALLERIES: C, OPERA: C, DYING: R, LIVE: G, LEARNED: Y, TODAY: Y, JOY: G, ALIVE: G, GOOD: G, HAPPY: G};
 
 // Drawn here, not stock video: the brief rejects any footage from outside the 3 podcasts.
 const MarketUp: React.FC<{t: number}> = ({t}) => {
@@ -48,7 +52,8 @@ export const makeLut = (c: Cfg) => {
     .map((w) => ({t: w.text.replace(/[.,?!]+$/, ''), o: starts[i] + w.startMs / 1000 - a, e: starts[i] + Math.min(b, w.endMs / 1000) - a}))), dur, 1);
   const Comp = () => {
     const o = useCurrentFrame() / FPS, si = starts.findLastIndex((t) => o >= t), src = c.segs[si][0] + o - starts[si];
-    const [, cx, cy, z = 1, name] = c.shots.findLast(([t]) => src >= t) ?? c.shots[0];
+    const [, cx, cy, z0 = 1, name] = c.shots.findLast(([t]) => src >= t) ?? c.shots[0];
+    const z = z0 * interpolate(o, [0, 3.5], [1, 1.07], {extrapolateRight: 'clamp'}); // slow push-in during the hook: the eye needs motion
     const vw = (1920 * 16 / 9) * z, vh = 1920 * z, fit = (v: number, min: number) => Math.min(0, Math.max(min, v));
     const w = words.findLast((x) => o >= x.a && o < Math.min(x.b, x.w[0].e! + 0.35))?.w[0].t;
     const hookOn = src < c.hookEnd, chart = c.chart && src >= c.chart[0] && src < c.chart[1];
@@ -58,9 +63,9 @@ export const makeLut = (c: Cfg) => {
       {chart && <MarketUp t={src - c.chart![0]} />}
       {w && <div style={{position: 'absolute', left: 0, right: 0, top: 975, textAlign: 'center', fontWeight: 900, fontSize: 70, lineHeight: '84px', letterSpacing: '-0.045em', textTransform: 'uppercase',
         color: KEYS[w.toUpperCase()] ?? '#fff', textShadow: '0 5px 6px rgba(0,0,0,0.75), 0 0 14px rgba(0,0,0,0.55)'}}>{w}</div>}
-      {hookOn && <div style={{position: 'absolute', left: 0, right: 0, top: 1098, display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: 'InterHook', fontWeight: 700, fontSize: 54, letterSpacing: '-0.035em'}}>
-        {c.hook.map((l, i) => <div key={i} style={{background: '#fff', color: '#000', lineHeight: '66px', padding: '0 20px', marginTop: i ? -2 : 0, borderRadius: 14, whiteSpace: 'pre'}}>{l.map(([t, col], n) => <span key={n} style={{color: col}}>{t}</span>)}</div>)}</div>}
-      {!chart && <div style={{position: 'absolute', left: 0, right: 0, top: hookOn ? 1244 : 1066, textAlign: 'center', fontWeight: 600, fontSize: 25, color: '#fff', textShadow: '0 0 4px #000, 0 2px 6px rgba(0,0,0,0.9)'}}>{name ?? HOWARD}</div>}
+      {hookOn && <div style={{position: 'absolute', left: 0, right: 0, top: 1098, display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: 'InterHook', fontWeight: 700, fontSize: 60, letterSpacing: '-0.035em'}}>
+        {c.hook.map((l, i) => <div key={i} style={{background: '#fff', color: '#000', lineHeight: '74px', padding: '0 22px', marginTop: i ? -2 : 0, borderRadius: 14, whiteSpace: 'pre'}}>{l.map(([t, col], n) => <span key={n} style={{color: col}}>{t}</span>)}</div>)}</div>}
+      {!chart && <div style={{position: 'absolute', left: 0, right: 0, top: hookOn ? 1258 : 1066, textAlign: 'center', fontWeight: 600, fontSize: 25, color: '#fff', textShadow: '0 0 4px #000, 0 2px 6px rgba(0,0,0,0.9)'}}>{name ?? HOWARD}</div>}
       <Audio src={staticFile(`music/${c.music[0]}`)} trimBefore={Math.round(c.music[2] * FPS)} volume={(f) => c.music[1] * Math.min(1, f / 15, (dur * FPS - f) / 24)} />
     </AbsoluteFill>;
   };
@@ -99,3 +104,23 @@ export const LUT_INTERN = makeLut({src: 'lutnick/intern.mp4', hookEnd: 7.4,
   // rhythm returns (78 s in the track) on "he kept paying me"
   words: WI, music: ['ambient-316-cc0.mp3', 0.08, 31.6]});
 export const LutIntern = LUT_INTERN.Comp;
+
+// Both below are picked with the hook playbook (vault/02 Style Guide/Hook playbook - Kallaway.md): context, contrast word, then his own line snaps the other way.
+// Double pay, Part 1. double.mp4 = 20:22.0 +106 s, 46:44.0 +32 s, 25:38.0 +30 s, 23:04.0 +28 s, joined; story order is the real one. The swearing line is left out.
+export const LUT_DOUBLE = makeLut({src: 'lutnick/double.mp4', hookEnd: 26.7,
+  hook: [[['They '], ['Doubled His Pay', '#12C23F']], [['But There Was A '], ['Catch', '#E01515']]],
+  segs: [[15.5, 20.2], [21.28, 23.45], [24.72, 26.66], [81.8, 85.2], [85.58, 87], [88.42, 89.95], [90.8, 91.95], [97.33, 98.15], [98.4, 103], [180.5, 182.5], [188.05, 189.0], [146.72, 147.72], [148.56, 149.72], [154.55, 155.3], [156.42, 158.6], [113.3, 114.4], [115.2, 118.8], [120.8, 122.85], [123.4, 124.42]],
+  shots: [[0, 0.62, 0.26, 1.1], [16.83, 0.65, 0.33, 1], [19.83, 0.6, 0.27, 1.1], [21.9, 0.67, 0.25, 1.1], [24.7, 0.62, 0.26, 1.15], [81.27, 0.6, 0.32, 1.1], [85.5, 0.61, 0.31, 1.2], [90.7, 0.57, 0.33, 1.1], [97.17, 0.64, 0.24, 1.1],
+    [113, 0.56, 0.28, 1.1], [115, 0.63, 0.35, 1], [117.17, 0.49, 0.23, 1.15], [120.5, 0.55, 0.29, 1.2], [123.3, 0.55, 0.28, 1.1], [146.5, 0.58, 0.3, 1.2], [154.5, 0.59, 0.27, 1.1], [180, 0.61, 0.24, 1.1], [188, 0.61, 0.24, 1.2]],
+  words: WD, music: ['ambient-vibes-cc0.mp3', 0.08, 0]});
+export const LutDouble = LUT_DOUBLE.Comp;
+
+// His mom's six months, Part 1 3:53-5:43 (lesson at 5:10 is on the approved list). mom.mp4 = Part 1 cut at 3:46.0-5:46.0. Skips the bar/driving part and the host.
+export const LUT_MOM = makeLut({src: 'lutnick/mom.mp4', hookEnd: 14.3,
+  hook: [[['His Mom Got '], ['6 Months To Live', '#E01515']], [['But She Had '], ['Other Plans', '#12C23F']]],
+  segs: [[7.2, 8.55], [9.35, 10.56], [10.95, 15.95], [16.65, 18.5], [19.0, 24.84], [27.05, 33.3], [33.75, 39.85], [40.2, 42.7], [43, 44.72], [64.05, 65.22], [89.05, 92.6], [92.78, 97.75], [99.55, 102.66], [103, 110.36], [111.12, 117]],
+  shots: [[0, 0.59, 0.33, 1.1], [12.37, 0.66, 0.33, 1], [14.17, 0.6, 0.3, 1.1], [16.6, 0.6, 0.29, 1.2], [18.9, 0.6, 0.28, 1.1], [27, 0.61, 0.32, 1.2], [33.7, 0.62, 0.29, 1.1], [40.1, 0.62, 0.28, 1.2], [42.9, 0.61, 0.28, 1.1], [62, 0.73, 0.37, 1],
+    [89.02, 0.6, 0.3, 1.1], [92.63, 0.645, 0.4, 1], [97.77, 0.6, 0.3, 1.1], [102.9, 0.6, 0.32, 1.2], [107.1, 0.6, 0.3, 1.1], [112.63, 0.68, 0.39, 1]],
+  // rhythm returns (78 s in the track) on "so I learned to live"
+  words: WM, music: ['ambient-316-cc0.mp3', 0.08, 45.0]});
+export const LutMom = LUT_MOM.Comp;
