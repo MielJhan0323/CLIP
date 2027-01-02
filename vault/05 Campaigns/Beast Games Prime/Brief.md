@@ -28,3 +28,5 @@
 - 2027-01-01 user "more beast games": BEAST_CULT (e3_7, 25.5 s: tour → "weird stuff going on here" → "looked like a cult") + BEAST_DIRTY (e3_6, 26.5 s: "you guys are my family" → "play dirty… take out the laundry"). Both wideK 0.8, linear, suspense-hint titles.
 - Used now also: e1_2x e3_4 e2_chess e3_6 e3_7. Skipped: e1_11 (only ~10 s of speech), e1_12 (rules explainer), e1_3 (= bg_flags).
 - ⭐ 2027-01-02 user: on-screen TITLE wrapped in "" quotes (e.g. "Something weird is going on in here"). Apply to all new Beast titles.
+- ⭐⭐ 2027-01-02 user (angry): "0 hook, title doesn't make sense". RULES: (1) "" quotes ONLY on words someone actually says on screen (exact words). (2) Title MUST match the first 1–3 s of the video. (3) Pick clips where SOMETHING HAPPENS (elimination, smash, reveal, trick, betrayal) — never only-talking or only-playing clips. BEAST_DIRTY rejected (pure talk).
+  → BEAST_BUNKER (e2_16 12.8→34.3, 21.5 s): MrBeast "After this game, the bunker won't be crowded" (= title, quoted) → plane home → "steady hit" → riser → heart smashed 31.0 (red + B&W + shock) → "I'm going home". BEAST_CULT cold-opens on Josh's line, title = his exact words in quotes.
