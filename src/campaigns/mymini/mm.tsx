@@ -9,7 +9,7 @@ loadFont({family: 'LemonMilk', url: staticFile('fonts/LEMONMILK-Bold.otf'), weig
 loadFont({family: 'LemonMilkIt', url: staticFile('fonts/LEMONMILK-BoldItalic.otf'), weight: '700'});
 
 type Seg = [from: number, to: number, rate?: number, txt?: string]; // txt: '*x*' = typed action, else caption
-type MmCfg = {src: string; title: string; emoji: string; segs: Seg[]; green: number[]; fah: number; boom: number; end: string; endEmoji: string; music: [string, number]; pop?: number};
+type MmCfg = {src: string; title: string; emoji: string; segs: Seg[]; green: number[]; fah: number; boom: number; end: string; endEmoji: string; music: [string, number]; pop?: number; bars?: number};
 const f = (ms: number) => Math.round((ms / 1000) * FPS);
 
 export const makeMm = (c: MmCfg) => {
@@ -25,10 +25,11 @@ export const makeMm = (c: MmCfg) => {
     const black = starts.slice(1).some((t) => o >= t && o < t + 67);
     const isEnd = si === starts.length - 1;
     return <AbsoluteFill style={{background: '#000'}}>
-      <AbsoluteFill style={{transform: `scale(${1 + punch})`, transformOrigin: '50% 45%'}}>
+      {/* bars = black top/bottom margin (px each); punch stays inside the frame */}
+      <AbsoluteFill style={{top: c.bars ?? 0, bottom: c.bars ?? 0, height: 'auto', overflow: 'hidden'}}><AbsoluteFill style={{transform: `scale(${1 + punch})`, transformOrigin: '50% 45%'}}>
         {c.segs.map(([a, b, r], i) => <Sequence key={i} from={f(starts[i])} durationInFrames={Math.max(1, f(starts[i] + ((b - a) * 1000) / (r ?? 1)) - f(starts[i]))}>
           <OffthreadVideo src={staticFile(c.src)} trimBefore={Math.round(a * FPS)} playbackRate={r ?? 1} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} /></Sequence>)}
-      </AbsoluteFill>
+      </AbsoluteFill></AbsoluteFill>
       {tint(c.green, 'rgba(80,255,60,0.55)')}{tint(red, 'rgba(255,40,40,0.6)')}
       {black && <AbsoluteFill style={{background: '#000'}} />}
       {/* small lowercase title, held (TIMSTANCE2) */}
@@ -54,7 +55,7 @@ export const makeMm = (c: MmCfg) => {
 };
 
 // Demo 1 — "shortest labour in history" (brief hook list + "fastest birth ever" / "bounced back in a second" / "who's the dad")
-export const MM_LABOUR = makeMm({src: 'mymini/zuru_official.mp4', title: 'shortest labour in [history]', emoji: '1f62d', music: ['Fluffing_a_Duck.mp3', 0.14],
+export const MM_LABOUR = makeMm({src: 'mymini/zuru_official.mp4', bars: 170, title: 'shortest labour in [history]', emoji: '1f62d', music: ['Fluffing_a_Duck.mp3', 0.14],
   segs: [[12.3, 13.9, 1, 'SHE FELT A KICK'], [14.5, 16.5, 1, '*contractions start*'], [19.2, 21.2, 1, "WAIT... WHERE'S KEN"], [28.0, 31.2, 1, '*IT IS HAPPENING*'],
     [32.3, 34.3, 1, "IT'S A BABY"], [29.6, 31.1, 0.5, 'ONE MORE TIME'], [39.2, 41.2, 1, '*bounced back in 1 second*'], [48.0, 50.9]],
   green: [0], fah: 3600, boom: 8800, pop: 5700, end: "WHO'S THE DAD?", endEmoji: '1f440'});
