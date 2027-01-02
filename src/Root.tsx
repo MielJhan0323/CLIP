@@ -569,6 +569,9 @@ export const RemotionRoot = () => (
   <Composition id="ModoBgDistract" component={Modo.BgDistract} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BgDistract / 1000) * 30)} />
   <Composition id="ModoBeastTarget" component={Modo.BeastTarget} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastTarget / 1000) * 30)} />
   <Composition id="ModoBeastJoust" component={Modo.BeastJoust} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.BeastJoust / 1000) * 30)} />
+  <Composition id="ModoB3Magnus" component={Modo.B3Magnus} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.B3Magnus / 1000) * 30)} />
+  <Composition id="ModoB3Bunker" component={Modo.B3Bunker} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.B3Bunker / 1000) * 30)} />
+  <Composition id="ModoB3Cult" component={Modo.B3Cult} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.B3Cult / 1000) * 30)} />
   <Composition id="ModoB2Magnus" component={Modo.B2Magnus} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.B2Magnus / 1000) * 30)} />
   <Composition id="ModoB2Bite" component={Modo.B2Bite} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.B2Bite / 1000) * 30)} />
   <Composition id="ModoB2Bunker" component={Modo.B2Bunker} fps={30} width={1080} height={1920} durationInFrames={Math.round((MODO_MS.B2Bunker / 1000) * 30)} />
